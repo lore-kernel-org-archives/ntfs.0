@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795920461;
-	b=rziOs+CmxA7nW4nQ4aqSRzNRoKNxBuKVo2CP9jfOjbEmcbFbhE5aH2e2m2LM2UsD/+ms
-	 AOXsxeU7kF6H+Ft1Nykulg3z/FEbo8NwcWKkSdAu5n6VVDIuVEO+2NDmWoKpGemRXBhl5
-	 aiKMbDX2DTmtr/5GeY1AE1CCK3Fl+Y5JKpbqn48ZMI9RoJA1+nnJ8qZ8nvqHaXN6Fsm1y
-	 beJchRCQyqNl8Y9upPBIm3h+lRPHN0PMUvJKEert4Q69BNYIK0rcLMpTcf233Gx+gNXF9
-	 8jRND6kod+24fxLjvuoG/bA2kRM6Qhu0L03eaF+NwulXRXDOLiAHcsP4CU6jWSX4YXg==
+	t=1795932452;
+	b=dj6Nzk69agHxjttcTBscd8BQ1+beLNoHRojJ7qHTzFyMCCfsG4Iwszc33F3aJr5cdwLk
+	 mDq/7Pf56ynz1K3Yb3DkC9Dqyf01J0UB2A0NZJGmQnZXT8+u4WHR485PHL6NZqfAzjiDe
+	 oJjXc5hiyBDe1Eu6RuVlS1rjUMxWnsQ8a5zaEuVER9xa7mfbMNLdg6abRYrfoY4hN9OBq
+	 H5sPkwmCVrVAiBA/ElW0HdtD2EBEZPvYdBb/CWKTgvmqE1Cr7UJTRhr75356F5dJ+KEUY
+	 AFaSl1oM4wkp8TNj+oQvrmOdMSlx4J+eKZw29cYTogVLJkHwu5PHKbffDrskYgBG/Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:
-	 References:In-Reply-To;
-	bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
-	b=3MUxpNwkp4B1mIsyL2dm7Q7pLMdjgtgtdwXMZ3SMUerJVHnTt4oQo7Phd9uSL5QI+jHY
-	 y2g/3WoO93A58tLegP84fj7hik0H2pv1U3wX7sbY5QbwDglDaZyQWyFQSvizBG7Pc0QRN
-	 2I6ezb++9V0JxjVzA4itIxaVvz3qcPsVBomGq3z1q4wqtTeypbOnu91YOty6GhWdzu0/z
-	 t+PJcgd6VJt1Ix+TBD7SJLebTzAH2ilsiu3NXc8oIyf6N8Tlxp0xKQOM7F53aOL63bpAW
-	 5oHNChIeJLXCY4LHf2eRaUmrwDMo+XJpLC7D03nTwvtdS6HyCgktjojZWkAnOlNrGVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932452;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=NYjN4HjYaXo8A9zWrc2zThjEcWuaKbIYxjB+d3OqHhA=;
+	b=Kc82Lh9w/mUToqM6lw9+H9Pg95p7y/6GPsx9vHPXP5WBckmWt+EX2E3Wg4GxOarPQDiL
+	 EVZspm561S95eU6BUoivFGZPldXaq1z/Rx57NWGg0C/YLFFn6x+i7BXpRbAynhXPqkKA5
+	 IBpeST9IZO7r/+GblDb6w6Xo5oMiAajhdKn9wVmajTg5TRW7L5LQY35h34BQ4i+6ipCCI
+	 lTGaTOHbtW4QXMMYj5vZ1mebm/H6uNgzRZUqXqeq/exlVYHsJxvdlh/3CMkiWEgGzFKoO
+	 rYStOcjha51SDMgwfLF53iBjgzkNW1nOAevWuFKOQs/5ggXXWwA7yK5PNq0cjuGcZ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZHHfPhA;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FG/VOK5Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12118606A327
-	for <ntfs@lists.linux.dev>; Sun, 29 Nov 2026 02:47:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12118606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DE3606A31C
+	for <ntfs@lists.linux.dev>; Sun, 29 Nov 2026 06:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZHHfPhA
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so8445232f8f.1
-        for <ntfs@lists.linux.dev>; Sat, 28 Nov 2026 18:47:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795920459; x=1796525259; darn=lists.linux.dev;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
-        b=AZHHfPhAOskJsaMpxlh/2se7g28HJQZGB1go/7wa3mU+iibzPS0QuDrQJctqOQwiLj
-         v3RyPEeYy/PizR5M8dKUZIZ3TFIbsTJ2F7fnW5ZpEGYAefSnr4QLjCHGdu0GmPuljMHo
-         vPCll2Q8/694nRvkjRULGKELKTWlY6lQJgjiZs7pbDOEnW7FNeotpd5hHTYkAoqVMNyl
-         VemasTF2TUWdgFxny+wdowJi4ooijdVf3+cGjVwnjkX87aQF0FrMnm4e8lkQd/P5OH0y
-         UsL94VrqsXZY5xNEYVG8ysNozdbbAXIm/YHIuWl0xLpTW2/VvZ4TNkG6LPzPcp8QY+6T
-         z8kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795920459; x=1796525259;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
-        b=bg6j0VEBZLRIBYP81wfY+R7OX5DIgUdvgnf3aHPKXo05odppxSQkOmLI0KvDhU6t8e
-         WoTCfPuLrWjbWoAV4uOkUnexji6V088X2k/AIMZj+d4JErL6eFSqKm2W5zSO3RUvghAr
-         AyowJPtCh59RohoQjM6WdWO7f/Wo9xpgRzT7SdVx8aZ1B2wgSxKt9pdDXo/UW8m5rLsf
-         eO7I9ABm5IkiFrPshxtJkhNNwkfC9Pxzq2gfcpsQa2V71Bbso+tW/kYL/G60xB6jXvR8
-         5io+ShsqYs7zRbAUMrTntTy40vGvFpH991QTi5ElrIXwfXXEPEPGkm4MYF6XE5ZCuFMx
-         zxFg==
-X-Forwarded-Encrypted: i=1; AL+hErGtyyDh/uhkrYAjI4Ntr5drMn0rmZ19NGzzkh09R7Yp9zOxNtIafdgNZfJNRYan4JWaonZG@lists.linux.dev
-X-Gm-Message-State: APuU4Z/4AKh2CMZXQcXVehxycWiYvbEbV4wzy8dldtAiG19WV14XucI/
-	jIV/xyVd7GkN5gWM5UnYSda5EfXjPtMWNw2dkTKYx40IBN25NlyRPR3D
-X-Gm-Gg: AZFdTZcjA510fUikrZdSp/h+g/XZtcfCB64JdgXn0sovVSRB9dEW/KHgOLmwcFMuoqW
-	D0Veru49XLUpZWlyVFYjFwz8DEwSl1HvfnyR0Zc3T0lsG/9LdzpWicbg42A8ZOrktA6if7nGAoa
-	s9B7EB+hozDXKDSW32id9T48WeJFw8USlcxnCnuOI0rTTTOKgP0bpjlDVOU2AyOStJ6hJn5bJyW
-	q2CS01bXCdCkwRe7wEE8m7MHHXU3AWutWVbkE4PR2p7mJjCkfnd+phTlIpvc5LLzqyLjtuTJdm4
-	RP4JdgDHOX3LVoMACHr2MYJbmtiBR+RafHTUtH0QZ+02Q017Pajl0EmToeO1egPfiZ71lrXQLGb
-	wull7tiY8XAQYcxcU3JlUUSYNZw+HHqqbvdE2eYzpBNyLDI6Nv7CavvF+vzpLEAMXHTKZ2IFN6P
-	Yr/ea5c5b1K1m6RljjPBvJ8Tdok8wbT8JSZnsQ0YMLQdWtnTRxlOV8dZvMDuyLectHUdATkQ6td
-	/NZS4LodUkwVZdTY/yyPxNWipAm/bSFIpx1LmKIBFCGuBRijDGKhUcahtdjTyXjr7RG6QTrzXAA
-	Hh6Qi3brjvov/XTldSsT5vtlsQVtfdMN8qdUttYWbBSqW7/EhmxeaXKWWBCfWWlUwJZvwl1/Onu
-	aADI=
-X-Received: by 2002:a05:6000:188b:b0:4af:e519:cce8 with SMTP id ffacd0b85a97d-4afe519cf4fmr48254184f8f.34.1795920459360;
-        Sat, 28 Nov 2026 18:47:39 -0800 (PST)
-Received: from localhost (93-38-122-106.ip70.fastwebnet.it. [93.38.122.106])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm64385658f8f.14.2026.11.28.18.47.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 18:47:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG/VOK5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F811F00899
+	for <ntfs@lists.linux.dev>; Sun, 29 Nov 2026 06:07:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795932451;
+	bh=NYjN4HjYaXo8A9zWrc2zThjEcWuaKbIYxjB+d3OqHhA=;
+	h=From:Date:Subject:To:Cc;
+	b=FG/VOK5Y39oYNB6Up9wlMnscK6cn8pWxZCi/m6O5d6howMXRNp3BpCyYCd4TblngU
+	 OASrFcmmihyU0Q79dZcL47glfv77XBplh+S9um0Ebkh06xv91nBkDthBZPCZuOwb/h
+	 uDFEdZ5wwLrjxF99SwUBW8xsI2Lx+NVMZp1YCamyJo1W9XH3jFk+apfRX20qWj0kuJ
+	 ai2yEkfrvR2Yi6KDFvJRb13rftKlQnCJDJp5ieIAQ8q25u1jZNvPwBEqmrOaNcQsXO
+	 KqHXC8ggK2QVZPn7E0qiBZddj9R8AgucKdq/MGG21JhU3L0g6CcLCXHIkDVQi4T+W2
+	 gSzN1jeYyuxEA==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1663228666b.2
+        for <ntfs@lists.linux.dev>; Sat, 28 Nov 2026 22:07:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEJhX32SV4KAYjagNX9NhhK0JlsgACeuTvnN/6T7n9z782dtdvCyn8VK9eifDWkH0j01Ixn@lists.linux.dev
+X-Gm-Message-State: APuU4Z8JrT48dvW/NjPYCCSzZOL1yI0DjUzCnG3MoLgk4RhbZop2kz24
+	B+KGGw9tZfsIfWWF1OwefKeNOGm4+8PxBFWTmlwWJHoTpi6tXfv1tlCZaWzYkx/+ybt49TX6Bzx
+	zUCD0t2MyNV9TT/cqR96swQCZg8KigKk=
+X-Received: by 2002:a17:907:1396:b0:c48:a838:c16d with SMTP id
+ a640c23a62f3a-c513ab4925bmr1622567866b.30.1795932450461; Sat, 28 Nov 2026
+ 22:07:30 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -87,61 +58,85 @@ List-Subscribe: <mailto:ntfs+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 03:47:30 +0100
-Message-Id: <DN7CO169EDVY.1EYSF07L5VNGK@gmail.com>
-Subject: Re: [PATCH v3 0/5] Add f*_xflags_{rw,ro}_mask flags to the fileattr
- API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "koraynilay" <koray.fra@gmail.com>, "Namjae Jeon"
- <linkinjeon@kernel.org>, "Hyunchul Lee" <hyc.lee@gmail.com>, "Jonathan
- Corbet" <corbet@lwn.net>, "Eric Biggers" <ebiggers@kernel.org>, "Theodore Y
- . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>
-Cc: "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton"
- <jlayton@kernel.org>, "Jan Kara" <jack@suse.cz>, "Alexander Aring"
- <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, "Andrey
- Albershteyn" <aalbersh@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
-In-Reply-To: <20261129024233.2361718-1-koray.fra@gmail.com>
+MIME-Version: 1.0
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 29 Nov 2026 15:07:18 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oL6vxPkroD9HKORobflJYxeC-OwJPo8PUhQKEBM78kREmw9JubxUJeEEo
+Message-ID: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
+Subject: [GIT PULL] ntfs fixes for 7.4-rc5
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	"open list:NTFS FILESYSTEM" <ntfs@lists.linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
---2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Hi Linus,
 
-...
-> [4]: https://koraynilay.neocities.org/linuxdocs/fileattr
+This is ntfs fixes pull request for v7.4-rc5. I add the description of
+this pull request below. Please pull the following ntfs fixes.
 
-And of course I had to forget something.
+Thanks!
 
-https://koraynilay.neocities.org/vfs-masks/fileattr
-				 ^^^^^^^^^ correct link for [4].
+The following changes since commit 23c62304dde29abe92013d85910d03a77dada35d:
 
-> [5]: https://koraynilay.neocities.org/vfs-masks/overlayfs-fileattr-bugs
-...
+  Merge tag 'for-linus-7.4a-rc3-tag' of
+git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip (2026-11-14
+10:59:13 -0800)
 
---2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44
-Content-Type: application/pgp-signature; name="signature.asc"
+are available in the Git repository at:
 
------BEGIN PGP SIGNATURE-----
+  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
+tags/ntfs-for-7.4-rc5
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawuSQgAKCRDmj22qf5IG
-XGkRAPsEQIKTw9jQMSOJEVyq+lWPDBymiyIaGRxCy4XCrSCNhAEA6qucYhcj65pp
-AV+gigiVTqiLvrc72bQitX3xl08o9AQ=
-=/3QR
------END PGP SIGNATURE-----
+for you to fetch changes up to ea04295b4f1f4c40b955e85f432ddde72f659ee3:
 
---2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44--
+  ntfs: convert a named $DATA stream safely when making room in a
+record (2026-11-21 21:05:20 +0900)
+
+----------------------------------------------------------------
+- Convert the correct named $DATA stream when making room in a full
+  MFT record. Check for an exact name match, skip cached sibling
+  streams, and avoid waiting on folio locks under the MFT record
+  lock to prevent resize deadlocks.
+
+- Wait uninterruptibly for metadata reads to prevent fatal signals
+  from leaving metadata updates incomplete or causing spurious
+  mount failures and read-only remounts.
+
+- Flush sibling attribute mappings during stream fsync to make data
+  moved out of an MFT record during resize durable. Skip self-parent
+  FILE_NAME entries to avoid recursively locking the root directory's
+  MFT record.
+
+- Limit mount-time $MFTMirr comparisons to system records 0 through
+  15. This avoids false corruption reports and read-only mounts when
+  Windows 10 leaves later mirror records stale on volumes with large
+  clusters.
+
+----------------------------------------------------------------
+Baolin Liu (1):
+      ntfs: limit MFT mirror comparisons to system records
+
+Namjae Jeon (1):
+      ntfs: flush sibling attribute mappings during stream fsync
+
+Wahid Khan (1):
+      ntfs: convert a named $DATA stream safely when making room in a record
+
+Yue Yang (1):
+      ntfs: don't let a fatal signal interrupt metadata reads
+
+ fs/ntfs/aops.c     |  60 +++++++++++++++++++++++++++++
+ fs/ntfs/attrib.c   | 111 ++++++++++++++++++++++++++++++++++++++++++++++++-----
+ fs/ntfs/bdev-io.c  |   2 +-
+ fs/ntfs/bitmap.c   |   7 ++--
+ fs/ntfs/dir.c      |   4 +-
+ fs/ntfs/file.c     |  11 ++----
+ fs/ntfs/inode.c    |  40 +++++++++++++++++--
+ fs/ntfs/inode.h    |   2 +
+ fs/ntfs/lcnalloc.c |   2 +-
+ fs/ntfs/logfile.c  |   4 +-
+ fs/ntfs/mft.c      |  20 +++++-----
+ fs/ntfs/ntfs.h     |   4 ++
+ fs/ntfs/super.c    |  23 +++++++----
+ 13 files changed, 242 insertions(+), 48 deletions(-)
