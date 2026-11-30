@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796001416;
-	b=0INkVnhHDwSaz2zQVNn5NwmPRQuRfCCDGYKF+apq5XcLo6BnjnOru7gJoMtrkFpx73hX
-	 VE3i2F4NLNFqcGpe/GHnAa1IAfv+uUQ0Vvf4xYNll3c3Ry9g0q+u/7EN0NshBKcYthMRi
-	 ZOGJlC1eSyKh6qlIdfTyFivpq85ImWIeUFHzwmkgkcu3nGYVwz8pz4V8sfgrDD5Se6R3O
-	 FWkeAxO+S/OcbA+Lw5y5rvM7GifyFGKm49IWvQ+1c/P78gxR8YyVboUdSp3WL3SlJ7DQV
-	 ycZXGhHxUHNJMIl3rxTsWuvGY24d2Rny1z3SMscjha0PYhQ9lxVam1usi7jmIlGdbOQ==
+	b=BWZ5kFT8k22SpajExWR/x+JNngtfHwmVqyDYv8HBAsaPUB8UG3CHtFiTdVVkwzctceVe
+	 5Nzu76m2sddIwIqUgPJu/syV6NsnwMIgni4po9Zgo6ztModnWrRmgsGpj069112ajUoor
+	 qeN15Xi95HjxU/9jPwvaYnuOXuwXdKhnZrDn71gGMNQgx1ZwtAtUCWtePIkGVH5wqkSFI
+	 pm3PNTEX5QF9kxf57NIcGip/RLxVfSZ3dhzeGAicyTHnrMIUPK6Tyebf08o6oEsHl3f0O
+	 dUZqqEPqlTb6hE6fS6nYUu1scvrar2oSJ3BvhYohQb1ctq86Zzqqd1YRo6MJTpRzkXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796001416;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zUOzdGDd151CMJZFj9PQFaYQh/rvFNCz5XccwVpbb1w=;
-	b=tXMMeTcmlg1Vgy3aQCYqvZJurx1U6fsRjd9RX+kozhO/JmFswpowtuqjGrg9ve8RchvV
-	 O/yhAfcyX6+APeV7qdBtQUv1gmvmP9ji0B4o7svgvD1rYN4VZdmk6NyXav6c1squnsd9t
-	 otkatffJdvR5ahOZvqFIIibbnWDVCPweaewsSeG2YQ6cS5WBR0cj+zRtAbptURppOiFIt
-	 7kdFcGhn4QaxVgUwXXNB0hMZEXSlcUIwGQzNwgQFzLqbLg/x9jKm2qetBhIgbAI2cQDGn
-	 xK+lIzFTXGT4PsBGgQ+zZ522S5aIKAS6s/aZPtzopxyBXz0Fos2JhwCRiUEfptaw3iw==
+	bh=a1HIv/j0pV213WzPa7wQMtMfiBB5Cl1Nqm5pXvp3FAY=;
+	b=vWqBO3sNVjz519H5zlf1kwrI9MHZATsAZHt5dZnBUl95urLHPu757Rf2m1JE3CzrAHyv
+	 Z8HYQnsb0AuaiQzD5IkiMOmd7tOlUpJizsQvuiPIv4EJ48hvhaW6xoC1W895Ma7alC8Lh
+	 NIqE9/fOqqUEi3py35JE58TN5imBPXtXfoofTLn5EufRSEbga+GaeVOjt+6cNN84GTWVF
+	 bgRLChtjaHutKzQwZgdcZZ4lr4/OlrQ3oAPjOzGJ5pGJzlanlFbLBjACxVXOi/1Jkoju4
+	 1AikIjRSvzCySDVLIdIwSCuhVbuTyyp2dOu+6rTl8DRUYl5BwTirGKHXS20O9YcCt6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,41 +26,44 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39562606A327
-	for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 01:16:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39562606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A09C606A32C
+	for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 01:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A09C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: b1fce6b6ec5b11f19a56ed5b684f684d-20261130
+X-UUID: b29160fcec5b11f19a56ed5b684f684d-20261130
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:50ad3626-34f8-4df7-93bb-e216872fd725,IP:0,U
+X-CID-O-INFO: VERSION:1.3.19,REQID:0362f70c-99cf-48b1-8460-24fe9c2b0530,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:6a9110b9ce1b4b8f21be81b680d229eb,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
-	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
-	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:1f85270fea3b40e67d57c7cb537118aa,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
+	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
+	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b1fce6b6ec5b11f19a56ed5b684f684d-20261130
+X-UUID: b29160fcec5b11f19a56ed5b684f684d-20261130
 X-User: zenghongling@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <zenghongling@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1652435890; Mon, 30 Nov 2026 09:16:39 +0800
+	with ESMTP id 107909476; Mon, 30 Nov 2026 09:16:40 +0800
 From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH v2 0/6] ntfs: synchronize the in-memory size handling
-Date: Mon, 30 Nov 2026 09:16:29 +0800
-Message-Id: <20261130011635.18589-1-zenghongling@kylinos.cn>
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/6] ntfs: roll back the size update when the attribute lookup fails
+Date: Mon, 30 Nov 2026 09:16:31 +0800
+Message-Id: <20261130011635.18589-3-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261130011635.18589-1-zenghongling@kylinos.cn>
+References: <20261130011635.18589-1-zenghongling@kylinos.cn>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -72,63 +75,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The in-memory size fields of an ntfs inode - data_size,
-initialized_size, allocated_size and the compressed size - are
-meant to be protected by size_lock, but the iomap readers and the
-runtime writers reach them without the lock in several paths, and
-the mmap write fault path extends initialized_size without the MFT
-record lock every other caller of ntfs_attr_set_initialized_size()
-holds.
+ntfs_enlarge_attribute() truncates the attribute to the end of the
+write before looking it up again, because the truncation can move the
+attribute to a different mft record. If the lookup fails, the write
+fails but the attribute stays extended.
 
-The first two patches fix bugs found while auditing those paths: a
-resident write whose data can land in an extent record that is
-never marked dirty, and a failed write that leaves the attribute
-extended. The remaining four close the races: the iomap paths
-take a coherent snapshot of initialized_size, the writers publish
-the sizes under size_lock, the fault path is serialized with the
-MFT record lock, and the mmap prepare path reads initialized_size
-under the size lock.
+Undo the truncation before returning the error. A resident resize
+shrinks the value in place without sleeping on a folio, so it is
+safe under mrec_lock. A non-resident shrink has to drop the folios
+beyond the old EOF, which cannot happen under mrec_lock: writeback
+locks a folio and waits for mrec_lock in
+ntfs_write_iomap_begin_non_resident(). Defer it to
+ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
+ntfs_setattr_size(): truncate_setsize() outside the lock, then
+__ntfs_attr_truncate_vfs() under it, after re-checking that no
+concurrent write took over the extension. If the rollback fails,
+mark the volume and sync i_size with data_size.
 
-Compile-tested on x86_64.
+Fixes: af0db57d4293 ("ntfs: update inode operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+---
+ fs/ntfs/inode.c | 129 ++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 125 insertions(+), 4 deletions(-)
 
-Changes in v2:
-
-- 0002: a non-resident attribute rollback would have to truncate the
-  page cache beyond the old EOF under mrec_lock, which can deadlock
-  with writeback. Defer the rollback to ntfs_inode_attr_pwrite(),
-  which releases mrec_lock first and then follows ntfs_setattr_size():
-  truncate_setsize() outside the lock, __ntfs_attr_truncate_vfs()
-  under it.
-
-- 0003: reuse the initialized_size snapshot taken for the unwritten
-  mapping decision in the length adjustment of
-  ntfs_read_iomap_begin_non_resident() instead of taking a second
-  snapshot, so the type and the length of a mapped extent cannot be
-  decided against different boundaries.  Also take the
-  size_lock in ntfs_iomap_read_end_io(), whose unlocked
-  initialized_size read in the bio completion path can tear on 32-bit
-  builds (Hyunchul Lee).
-
-- 0004: hold size_lock across the index root size updates in
-  ntfs_ir_reparent() so the reparent path publishes the sizes under
-  the lock like the other resident resize paths.
-
-Hongling Zeng (6):
-  ntfs: mark the record dirtied by a resident write at iomap begin
-  ntfs: roll back the size update when the attribute lookup fails
-  ntfs: read initialized_size under size_lock in the iomap paths
-  ntfs: update the in-memory sizes under the size lock
-  ntfs: serialize the mmap write fault initialized size update
-  ntfs: read initialized_size under size_lock in the mmap prepare path
-
- fs/ntfs/aops.c   |   3 +
- fs/ntfs/attrib.c |  49 ++++++++++++--
- fs/ntfs/file.c   |  11 +++-
- fs/ntfs/index.c  |   5 ++
- fs/ntfs/inode.c  | 163 +++++++++++++++++++++++++++++++++++++++++++----
- fs/ntfs/iomap.c  |  63 ++++++++++++++----
- 6 files changed, 264 insertions(+), 30 deletions(-)
-
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 4fbdcd459652..1eda23c387bc 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -3838,12 +3838,24 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
+ }
+ 
+ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+-					 struct ntfs_attr_search_ctx *ctx)
++					 struct ntfs_attr_search_ctx *ctx,
++					 bool *deferred_rollback)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct super_block *sb = vi->i_sb;
++	unsigned long flags;
++	s64 old_data_size;
+ 	int ret;
+ 
++	/*
++	 * Snapshot the old data_size under size_lock: it is the rollback
++	 * target, the other sizes are updated by ntfs_attr_truncate()
++	 * itself
++	 */
++	read_lock_irqsave(&ni->size_lock, flags);
++	old_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++
+ 	if (pos + count <= ni->initialized_size)
+ 		return 0;
+ 
+@@ -3853,7 +3865,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 	if (NInoCompressed(ni))
+ 		return -EOPNOTSUPP;
+ 
+-	if (pos + count > ni->data_size) {
++	if (pos + count > old_data_size) {
+ 		ret = ntfs_attr_truncate(ni, pos + count);
+ 		if (ret) {
+ 			ntfs_debug("Failed to truncate attribute");
+@@ -3865,7 +3877,56 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 				       CASE_SENSITIVE,
+ 				       0, NULL, 0, ctx);
+ 		if (ret) {
+-			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
++			int rollback_err;
++
++			/*
++			 * The truncation already happened, so undo it
++			 * before returning the error.  A resident resize
++			 * shrinks the value in place, and the conversion
++			 * to non-resident uses FGP_NOWAIT, so it never
++			 * sleeps on a folio under mrec_lock.
++			 */
++			if (NInoNonResident(ni)) {
++				/*
++				 * Dropping the folios beyond the old EOF
++				 * cannot happen under mrec_lock: writeback
++				 * locks a folio and waits for mrec_lock in
++				 * ntfs_write_iomap_begin_non_resident().
++				 * Let the caller roll back with the lock
++				 * released.
++				 */
++				*deferred_rollback = true;
++				ntfs_error(sb, "Failed to look up attr %#x",
++					 ni->type);
++				return ret;
++			}
++			rollback_err = ntfs_attr_truncate(ni, old_data_size);
++			if (rollback_err) {
++				s64 current_data_size;
++
++				/*
++				 * The sizes may be inconsistent now.
++				 * Mark the volume and sync i_size with
++				 * data_size.
++				 */
++				read_lock_irqsave(&ni->size_lock, flags);
++				current_data_size = ni->data_size;
++				read_unlock_irqrestore(&ni->size_lock, flags);
++
++				i_size_write(vi, current_data_size);
++				NVolSetErrors(ni->vol);
++				ntfs_error(sb,
++					"Failed to look up attr %#x and "
++					"roll back the size update: %d",
++					ni->type, rollback_err);
++			} else {
++				/*
++				 * Rollback succeeded, the sizes were updated
++				 * by ntfs_attr_truncate() itself
++				 */
++				ntfs_error(sb, "Failed to look up attr %#x",
++					ni->type);
++			}
+ 			return ret;
+ 		}
+ 	}
+@@ -4085,6 +4146,61 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
+ 	return ret ? ret : written;
+ }
+ 
++/*
++ * ntfs_inode_rollback_enlarge - undo the size update that
++ * ntfs_enlarge_attribute() deferred
++ *
++ * Like ntfs_setattr_size(): truncate_setsize() drops the folios
++ * beyond the old EOF with mrec_lock released, then
++ * __ntfs_attr_truncate_vfs() shrinks the attribute under mrec_lock.
++ * The stream ioctl already holds the invalidate lock, so only the
++ * internal attributes take it here.
++ */
++static void ntfs_inode_rollback_enlarge(struct inode *vi,
++		struct ntfs_inode *mrec_ni, s64 new_data_size,
++		s64 old_data_size)
++{
++	struct ntfs_inode *ni = NTFS_I(vi);
++	bool stream = ntfs_inode_is_named_stream(ni);
++	unsigned long flags;
++	s64 current_data_size;
++	int rollback_err = 0;
++
++	if (!stream)
++		filemap_invalidate_lock(vi->i_mapping);
++
++	truncate_setsize(vi, old_data_size);
++
++	mutex_lock(&mrec_ni->mrec_lock);
++	read_lock_irqsave(&ni->size_lock, flags);
++	current_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++	if (current_data_size == new_data_size)
++		rollback_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
++				old_data_size);
++	mutex_unlock(&mrec_ni->mrec_lock);
++	if (rollback_err) {
++		/*
++		 * The sizes may be inconsistent now.
++		 * Mark the volume and sync i_size with
++		 * data_size.
++		 */
++		read_lock_irqsave(&ni->size_lock, flags);
++		current_data_size = ni->data_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		i_size_write(vi, current_data_size);
++		NVolSetErrors(ni->vol);
++		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
++				rollback_err);
++	} else if (current_data_size != new_data_size) {
++		/* A concurrent write took over the extension. */
++		i_size_write(vi, current_data_size);
++	}
++
++	if (!stream)
++		filemap_invalidate_unlock(vi->i_mapping);
++}
++
+ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+@@ -4095,6 +4211,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	loff_t old_data_size, old_init_size;
+ 	s64 ret;
+ 	bool modified = false;
++	bool deferred_rollback = false;
+ 
+ 	WARN_ON(!NInoAttr(ni));
+ 
+@@ -4141,7 +4258,8 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 
+ 	old_data_size = ni->data_size;
+ 	old_init_size = ni->initialized_size;
+-	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
++	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
++				      &deferred_rollback);
+ 	modified = ni->data_size != old_data_size ||
+ 		   ni->initialized_size != old_init_size;
+ 	if (ret)
+@@ -4184,6 +4302,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	ntfs_attr_put_search_ctx(ctx);
+ out_unlock:
+ 	mutex_unlock(&mrec_ni->mrec_lock);
++	if (deferred_rollback)
++		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
++					  old_data_size);
+ 	if (modified && ntfs_inode_is_named_stream(ni))
+ 		ntfs_stream_update_base_time(base_ni);
+ 	return ret;
 -- 
 2.25.1
 
