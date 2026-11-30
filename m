@@ -1,95 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007748;
-	b=Bxoo4NLFhf8xJTve8NNCb1ipi4HrenftqLdvlGltMHSXAQO6p64sxl6yY7hb6kdU/dIR
-	 YjbHFzDDDd+z6KaNLqyutGaOqFdrvMySsJ8cIbcHP+ixjK1wrVtQbs5V1n8ZIUKtjRRfo
-	 5he20oIfTRSbwSPkDXngsTxj+r0olw4BvfSPK0gKAAnjIXEQDuyrfAD5sqDPiOY7GXRBy
-	 uPj7zVlbfiGXieZrpk11lPPUUev0dGBHP2bCcziTxefG432Bh6hHB2a8vD/u1f/nBD8n3
-	 neAxt32GLf2xGNIAS8rlQ6+/LR94De795e1POmhDQtbKwQ1PguF50xEUzpnAKAYlGHA==
+	t=1796008041;
+	b=DN73x3uall7Tby0H/lUUF+OD3JzsNfOXi7pwwVhIGXp03ibGiZ6dDFIXlzxx72Mx4AAa
+	 fOmiWHgIdsP+bF7DZ7akdE/AMWygID1tNdtxm7DDg2HAEaKtzCB1cvKjNOQtsFHcusMzF
+	 LsoCCIVfsZ7p998lmR+u9t/3veZ5s4CYFaE0oWgRpulGk+hxAKGk1lkJon09SXkYwURN7
+	 cjQf8z2TaylCoP9N8OtOx/1y3125V4bOC5G81ku8I+WXfLkBtFZraZR3D6p71f4zMR+m+
+	 RR84G8CjyK+JV2BhwAeITi8FqgbABnEDCbjQwJ+Wj1i6uU1sZS7q/qP2WOc9gxuPUOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008041;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N+98l3m31AxWbFOI1i3QqwS1m/mTsUt5xjHBwRZpvPw=;
-	b=SO+0TKSw3T6oGsoZpS5/0Qky9SWiiU8IUzdPjkBx9kWv2Tn9FBrCqDj8doc1azFCTxuv
-	 vNgrKLIzicpA+z+CyuwkM7OuPGMSgc1VljEIosXzgf9zNoSqMN9dz/Il45r/Je2zS/eve
-	 /GmGcck+a48S05eayQvP31WE6u6XXdLB3gf6PbckeRqKEVFWaTe5ljUWtaqQl69s6gMDX
-	 AXl5RvxMpL5pRUZiD1pi3/CogwPJ1X0v4BlQN44Oq54yFkNL443CxlO06MU1BDjw7JKOC
-	 ir3HIz+/C3ZUS4dXAwF16dXM5hGjysq0XPNLQJ4LOFShAqhrzbz4Q0GTPY0limAPfoA==
+	bh=x9/j0ho0go9K6lJ7El8XeWMQeKEf4qWc0b1SmrWdPrs=;
+	b=n32iBPy4j7OsbMpBh+k/6lVULi1py2DI+YhF1IiGtwifpawHyYbStlebXTEB6tdyEA6G
+	 YgW/1eBVisP73UK7ClNAdCuU2d/aDR0cPRCp7SOKQGyK0zS3YIfH4wgH2fUqBbNhDnSdi
+	 j67E9ifB+o2vJmuwAumUZEiDWisncum+zCcx6oMlL2TF0e4KMN+aOM7akLHv+CbzEH9Eb
+	 JCQ+cO8tX6qPwO0eyLTnrDg6ZQxEcDiwao50043WqssYQG4ceCCXOVT9xvuVV1rkuNgcZ
+	 YxYIhbSI4Eho1fbypWXDR7kO2IMVimgL0JcIjCQf/0ZVbVTDfEk3goNBre2Jh6UEnNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hqswRzz1;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E45606A31C
-	for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 03:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E45606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hqswRzz1
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cde84cb8803so2766937a12.1
-        for <ntfs@lists.linux.dev>; Sun, 29 Nov 2026 19:02:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796007747; x=1796612547; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N+98l3m31AxWbFOI1i3QqwS1m/mTsUt5xjHBwRZpvPw=;
-        b=hqswRzz1yvH6vHTQOEllFeYAqNJeJXXtY23yrlTFffiXUjsdnBfvXu9QtyB/My2hgd
-         eiPpwEEYHc0zxMi6257ruE/I9DScyfq883MOGu45i83kcjekdf1q0skqw8C006LFvR8W
-         /IGuQCT7Z5EHunRuYePvfhZieER8Z91bdckHZ/ir0AXTZTi8DP5K82Z/m3cIS6CNhGy3
-         dbQFuAL31YSNd7DN+AEntgmMcFnQ/KhEYffmPDF1omaM+qT2HLN1IfP1DrOdFpuEx6on
-         NHEtOO0X18P4xfAkaAKuOf0/48Qa+IPS0rQtSf1BL6RBu1Hj8pcP+WXaZwwrRy3iVXc+
-         ppNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796007747; x=1796612547;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N+98l3m31AxWbFOI1i3QqwS1m/mTsUt5xjHBwRZpvPw=;
-        b=QDdhLooH8Lhf9K/xnL/7LJig9DZfTLls+E664LmX/QgrcV41ulfzqEwmiB5n3YftOT
-         Szuimvfx889PRPo3x0y+IGVnuvVJ1eh+p6JjrlIyEzBiiMIyyhvuNrPB2a1bANUD8eep
-         /kgJPD6JGBMI1DH/SOqVEo9TnUpuMHWRGet53XYaqlTaVb7U2/OSCvZUJ2Ff5yCKaFhQ
-         Xz4b2j5K9y8+tdRZQXEjM5Dg1/GgQOF2NUbgty/zNpaPJOSfFI/srybrT/nc+Mwi6LCT
-         2zgRx2xcNoJShDNrHIYRXkypeWa+U58O4/84h3SzoxUNTL6TxO6mzNFkTczWJqmHe550
-         op7w==
-X-Forwarded-Encrypted: i=1; AL+hErH6oLOZVp3LN1nmh09hl95nFUs0WOOn/z89lwmx6XDIFq2ZhNw7BxrleNs8yLV0Q+Iz0tlP@lists.linux.dev
-X-Gm-Message-State: APuU4Z+Bc+TedtxGzyUNvmqCoNc5ZOnS/SiX6nbC2UzoW8X0+hC7KsO1
-	wzKifoALM+GfkhQIlnQRHlzdnwZ759xXCVzadM4pDw3DMdfxfmMwiPYg
-X-Gm-Gg: AZFdTZfVfhPCvSbxeVvUWfahoJWMieMZumjKvY7aC0qxGLC79mKVnluO0euhTbLBS1Q
-	ZYSDaGwkr6OuNMTncwlXzX8gDoVzxbXSelHgQIoPXTrwM+FLW/PYwA44nmvAqBZ2JbdWif1lHMx
-	FZCEQW/gGOMCMQlwwrnte0IlhCxTxJLpVGfC+TIEnkCMaYBmuUl7KUSmeA1VbgNar6lsQ6aos20
-	qjoUmH4XGZB7vW26At0KIWjJt+CrcfGThlfEsN33AvRtv6cRAKXUfaMthtRnpXwafTgL64xvGM8
-	14W8lsPWNcIub7h2mvB235W+4d/cU7r8IrWqqeGyDOqoJrc5W0yYnJP1lx5bDjdC72S0ONYA5M8
-	FrLlX5YHJbWCc/f4MBrW7B6Quu4ZhMO1oACL7rNYFVYy/gb7LhZ33dT1LdQHkB8X6/TYtOzS8IF
-	v8eEICWq8gM67BCbNK+VsolZYLGZ5A/X9Z59HG6tUHVTWmtydLkIHaLjz+43lOOjU5M9BEzahK3
-	ZBmjOFTLMneM5g3s0RUZgejAzt7EBO2bxV35BJX7CdQ6cF92czJZoqfV4UqaYz4gNDmpOzvMv8V
-	UQs59FSlAtuAS1hCCkMBBkvDO1DKQN+2O3M3z0v91Sqm7Q==
-X-Received: by 2002:a17:90a:e7d0:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b41c8d5a52mr30070755a91.17.1796007746850;
-        Sun, 29 Nov 2026 19:02:26 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b6fc28asm25012012a91.1.2026.11.29.19.02.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:02:26 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A47606A32A
+	for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 03:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66A47606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2377d760ec6b11f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:d9edc975-04b2-48e9-9255-dfa7ef9d0e24,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:1d2e843abafcc3103488f44b9f42aae3,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2377d760ec6b11f19a56ed5b684f684d-20261130
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2015790466; Mon, 30 Nov 2026 11:07:12 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: zero up to a page that a shared mapping makes writable
-Date: Mon, 30 Nov 2026 11:02:20 +0800
-Message-ID: <20261130030220.1100209-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v3 1/6] ntfs: mark the record dirtied by a resident write at iomap begin
+Date: Mon, 30 Nov 2026 11:07:03 +0800
+Message-Id: <20261130030708.59798-2-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261130030708.59798-1-zenghongling@kylinos.cn>
+References: <20261130030708.59798-1-zenghongling@kylinos.cn>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -101,81 +75,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+A buffered write to a resident attribute is copied straight into the
+mft record found by the search in ntfs_write_iomap_begin_resident().
+With an attribute list that record can be an extent record, while
+ntfs_write_iomap_end_resident() only marks the base inode dirty, so
+the record holding the copied data is never written out and the write
+is lost on a clean unmount.
 
-A page fault that makes a page of a shared mapping writable moves the
-initialized size to the end of that page.  If the page starts past the
-initialized size, nothing zeroes the range in between, and the
-allocated tail of the cluster holding the old initialized size becomes
-readable with whatever the disk held before.  This needs clusters larger
-than a page.
+Mark the record the lookup found at begin time, while the search
+context still points at it.  This is safe against a concurrent
+writeback of the record: extent records are only written out from the
+write_inode path of the base inode, which takes the same mrec_lock
+the write path holds until iomap_end.
 
-For example, with 64K clusters, write 4K to a new file, map it 4M
-MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-through the mapping.  After msync() and a remount, [4K, 64K) reads back
-the old contents of the cluster.
-
-Zero the gap with ntfs_extend_initialized_size() before the fault takes
-the invalidate lock, as a write past the initialized size does.
+Keep marking the base record in iomap_end.  The base record also
+holds the standard information, which the write's timestamp update
+modifies and which is likewise only written out when the record is
+marked dirty.
 
 Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
-Tested in a VM on ntfs-next 8b42a85768e9, with all free space filled
-with a known pattern first.  The example above, bytes of old data in
-[0, 64K) after remount:
+ fs/ntfs/iomap.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-                   ntfs-next  patched
-  4K clusters      0          0
-  64K clusters     61440      0
-
-The 4K written first and the bytes stored at 2M are kept in both.  A
-pwrite() of one byte at 2M instead of the store gives 0 with and without
-the patch.  Shared mappings made writable with mprotect(), the killed
-and stalled writer cases, fsx (buffered and O_DIRECT), insert/collapse
-range and the partial O_DIRECT cases give the same results with and
-without the patch.  No lockdep or KASAN reports.
-
-This only runs for a page past the initialized size.
-ntfs_file_mmap_prepare() already moves it to the end of the mapping, so
-that takes a file grown after mmap().
-
- fs/ntfs/file.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 612498b45fbb..d0da022d0860 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -993,6 +993,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
- 	struct address_space *mapping = inode->i_mapping;
- 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-+	loff_t pos;
- 	int err;
- 	vm_fault_t ret;
- 
-@@ -1011,6 +1012,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 		file_update_time(vmf->vma->vm_file);
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index ce916707f69b..8933f432aa68 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -682,6 +682,15 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
+ 		goto out;
  	}
  
 +	/*
-+	 * Making the page writable moves the initialized size up to its end.
-+	 * If the page starts past the initialized size, zero what lies between
-+	 * first, as a write there would, or the tail of the last initialized
-+	 * cluster becomes readable with whatever the disk held.
++	 * The record holding a resident attribute can be an extent record.
++	 * Mark the record the lookup found dirty here, while the search
++	 * context still points at it.  The writeout of the record cannot
++	 * overtake the inline copy: it is serialized by the mrec_lock held
++	 * until iomap_end.
 +	 */
-+	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-+	if (NInoNonResident(NTFS_I(inode)) &&
-+	    pos > NTFS_I(inode)->initialized_size) {
-+		err = ntfs_extend_initialized_size(inode, pos, pos);
-+		if (err)
-+			goto out_error;
-+	}
++	mark_mft_record_dirty(ctx->ntfs_ino);
 +
- 	/*
- 	 * Serialize against truncate/fallocate which hold the lock
- 	 * exclusively while invalidating pagecache and changing extents.
+ 	a = ctx->attr;
+ 	/* The total length of the attribute value. */
+ 	attr_len = le32_to_cpu(a->data.resident.value_length);
 -- 
-2.43.0
+2.25.1
 
