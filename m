@@ -1,60 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031325;
-	b=q0DJ0cxkIzGK0y0/tdzAeAbGU6Mwb3r+i+vxD7bK6UXahnotV+J9SW/O7gdAmfor3tlg
-	 zQelvDgLYMLOVXSZjWi9jFcugCfRnb2DChg+xT/qapH5n8fkTaxoKBrgEJs5PjJFGNnAQ
-	 rSMgSQh75II4MpQUYOPTpEORI9gsRvxJX+ds26DFejzWosJeZjHNHnlrmif8tPZicUhKa
-	 dJSLIGOVxtNvpx7aD/qrXLvSdrg8MFCXiYX2tqIAyu8eqHw6GzLKl4RezqR5NehTiurcH
-	 0jOR0o3AiLz+AZHqXuHkvpHtHZKSj9bRkYjA66kMc+Bl1Yloi17YoP9lBVkydEoY42g==
+	t=1796031680;
+	b=Lkw33wpb4lVAK4e1Rl9os6ElHYmWgrO/8V9zqxEItWXZjwofdB37elEpDH+E4GgtFoq9
+	 GEYDh4kBPcYeul7YUqrlIcqhm/Am7Gw+1d3IutervexRANPNNG1ZDOAdubhyGdn47wuM2
+	 I+gAR04IDrx/XT6FtY/doeRExvIU1OBbg1dwj5RuZa8F7nwXOUOk2f3MRbsMVEq0r4fX2
+	 VmS6smhzJmkRGq+uTy2JgSAuUnuzqqcv8TovzVsxhgZiU44eaHjYM6BIQUNnMopd+T9PR
+	 yNKcHCQWhLbIVVJC19XX0d2eueDQXM3Oj1csFRWk/TgzGtTyj5OpXnLELJ5jpt2P4LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031325;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fwiV0+iSIh1Cd1rloUPcv4JcWeF/JOAwJelGdu12PfY=;
-	b=kKT/W9okUMuhVInXvAktc0po6ushgcFTpX/Em4kWciibHYnJJmTchz1lhr2zqayg85lx
-	 uzNYCJyByINYnH5nKmcPRJZhcUfWgHeC57U6l2e3MR6jI+eWeywVeQTHYHxh8qhFQ0ZkP
-	 ata7iIzZ8nag2QhNvW1fKfLQ0JeiQkpIsTMzyRFdEfMf96lB83JTdC4qsFcfI3jWjMkOQ
-	 4I/JL8hEbCRKlaFnCmGhqGYW4jvdv7USzZxQaZErssXrgn0gNRt5OF81HgBmdhSpyd0H5
-	 j4DRfCI4gv9StL+lEqQOJrpDR41FxiV6HR49pgeRXNYKpgcy4mWXeA3vnPthacB4QOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031680;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=Dw1myTdpZytytBm/zbwdztqPi7V3A6tI4UHdblpamF8=;
+	b=LbMjDZL6jPP4KbngM1WJ3rbpxr9b+Miljq6Oh1oyOEhojmOkVYE5L5Zqvvlz1sFZZFsZ
+	 SgDsdMvrtTI43GX1K5y1F8nZWaTzlHCtDrs74LfdCqzxkgbRXkpV7KtTTrerPsCSXBVFI
+	 svVdVmD6kNOGUu6v9ubKe0E5IGWll2BbdbVDZZDSOTfGc4UR8MIrCfBUJj828K3WoYihN
+	 kdxYByOq0ey3EtqoE9D2X9jdLM5nsmQ40WFRen/wETfzCYJol1901DcJI9rmGzxzLTG+u
+	 uV/uM6yCD7bSmxrFHmzS4bNQ8utDK+mo9M6WxQNau14D1L6vVL3DH/JCXiQxRJtBggA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mHg3NLuK;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GP1ItNZj;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8041606A684
-	for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 09:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8041606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9CE606A32C
+	for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 09:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E9CE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mHg3NLuK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796031321; x=1796290521;
-	bh=fwiV0+iSIh1Cd1rloUPcv4JcWeF/JOAwJelGdu12PfY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mHg3NLuK0JQrbMpdqXa4uOm6rWVBc4/PO3+n1Y5N7Y0vvHN+xuSDzINMUlp/d3PCV
-	 rPmHleTop5YXBvFi6wiaE8e6m25oOLr2Bdqzqz2HoB2MWj3rcP6vBRwxFHUeFzID52
-	 llqSdPodESBXqdWZXk0q9eVQ/a52PD+pi8QeGJZbT9G+kL9D32VoSGcCicYSJqQ8v6
-	 q08WKAsE8LWqmKnZTiHmTWDtxwp9hIIZpiL6OAZjX0CR0uo/y2lAJAxJfPk2S8xvWg
-	 x3iil2uGeuPz3EFJlJHTcqFh4P8oRqUy02tYBJ/xjeD88s+Xkt0zxKXMz0GqOFgQLq
-	 48tQ8A8fgFhiA==
-Date: Mon, 30 Nov 2026 09:35:15 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>, ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>
-Subject: Re: [PATCH v2 4/4] generic: test a short copy into a hole of reused blocks
-Message-ID: <179603130921.1743548.12366239856922820564.b4-reply@b4>
-In-Reply-To: <9c2b4abe-8150-4b90-ac31-c3c3de90034e@163.com>
-References: <20261126-ntfs-reproducers-v2-0-7d5fa5a688b9@proton.me> <20261126-ntfs-reproducers-v2-4-7d5fa5a688b9@proton.me> <9c2b4abe-8150-4b90-ac31-c3c3de90034e@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 6397773488af2b7ec90fe58e1e43f798d609f593
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GP1ItNZj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=Dw1myTdpZytytBm/zbwdztqPi7V3A6tI4UHdblpamF8=;
+	b=GP1ItNZjqUmTGYyYxBAksp5kAX40aBEexnNfZWF+GIK+S1qyfp3mVCiZ5haRhX
+	vIofpIyVS/w2yijY2W6bqx3L3lOl3Z4Ax3DqJUL1pe27n43/dux2oEmnlWg58PIv
+	vIgdfcHqcCtp6gnil+/SnLlIDV8hAjabomtoVmP6Ky3aQ=
+Received: from [IPV6:2409:8900:6ae:3295:bdf5:7149:7d26:d2ca] (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnn6WqRA1rFPJAJA--.35626S2;
+	Mon, 30 Nov 2026 17:41:00 +0800 (CST)
+Message-ID: <a3abc675-fb6e-41c6-b1ee-da60d436751b@163.com>
+Date: Mon, 30 Nov 2026 17:40:58 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -64,57 +54,120 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: zero up to a page that a shared mapping makes
+ writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, stable@vger.kernel.org
+References: <20261130030220.1100209-1-zhanxusheng1024@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261130030220.1100209-1-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCnn6WqRA1rFPJAJA--.35626S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1fKF17XryUZrykAF4UXFb_yoWrGrWxpr
+	9xtan8Cws0g3y2qwnxu3WkX3WF9a1rArWUCrW3Jw1xCwnYyrnYqFWUt3ykXF4kGrsYvF1j
+	yF4j93y7W3Z8Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeYLkUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g1aJWsNRK3cUwAA3Y
 
-On Fri, Nov 27, 2026 at 07:43:23PM +0800, liubaolin wrote:
-> > +# Online discard can make freed blocks read back as zeroes, which hide=
-s the
-> > +# missing zeroing.
-> > +_exclude_scratch_mount_option "discard"
->
->     This helper checks MOUNT_OPTIONS using a substring match, so it also
-> matches "nodiscard" and skips the test when discard is explicitly disable=
-d.
->     It also misses discard enabled by default.
-[...]
->     Could we check the effective mount options after _scratch_mount inste=
-ad,
-> matching "discard" or "discard=3D..." as a complete option so that
-> "nodiscard" is not excluded?
 
-Yes. In v3, the test reads the options of the mounted scratch
-filesystem with findmnt after _scratch_mount, splits them on commas, and
-skips only if an option is "discard" or starts with "discard=3D". So
-"nodiscard" no longer causes a skip, and a filesystem that enables
-discard by default is skipped (for example btrfs since Linux 6.2, on
-devices that support discard).
 
-> > +$XFS_IO_PROG -f -c "pwrite -S 0xcd -b 1m 0 512m" "$SCRATCH_MNT/fill1" =
-\
-> > +=09>> "$seqres.full" 2>&1
-> > +_scratch_sync
-[...]
->     Could we check the results of these fill writes and fail on errors
-> other than the expected ENOSPC? The _scratch_sync results should also be
-> checked.
+在 2026/11/30 11:02, Zhan Xusheng 写道:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> 
+> A page fault that makes a page of a shared mapping writable moves the
+> initialized size to the end of that page.  If the page starts past the
+> initialized size, nothing zeroes the range in between, and the
+> allocated tail of the cluster holding the old initialized size becomes
+> readable with whatever the disk held before.  This needs clusters larger
+> than a page.
+> 
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+> through the mapping.  After msync() and a remount, [4K, 64K) reads back
+> the old contents of the cluster.
+> 
+> Zero the gap with ntfs_extend_initialized_size() before the fault takes
+> the invalidate lock, as a write past the initialized size does.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> ---
+> Tested in a VM on ntfs-next 8b42a85768e9, with all free space filled
+> with a known pattern first.  The example above, bytes of old data in
+> [0, 64K) after remount:
+> 
+>                     ntfs-next  patched
+>    4K clusters      0          0
+>    64K clusters     61440      0
+> 
+> The 4K written first and the bytes stored at 2M are kept in both.  A
+> pwrite() of one byte at 2M instead of the store gives 0 with and without
+> the patch.  Shared mappings made writable with mprotect(), the killed
+> and stalled writer cases, fsx (buffered and O_DIRECT), insert/collapse
+> range and the partial O_DIRECT cases give the same results with and
+> without the patch.  No lockdep or KASAN reports.
+> 
+> This only runs for a page past the initialized size.
+> ntfs_file_mmap_prepare() already moves it to the end of the mapping, so
+> that takes a file grown after mmap().
+> 
+>   fs/ntfs/file.c | 15 +++++++++++++++
+>   1 file changed, 15 insertions(+)
+> 
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 612498b45fbb..d0da022d0860 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -993,6 +993,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   	struct inode *inode = file_inode(vmf->vma->vm_file);
+>   	struct address_space *mapping = inode->i_mapping;
+>   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
+> +	loff_t pos;
+>   	int err;
+>   	vm_fault_t ret;
+>   
+> @@ -1011,6 +1012,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   		file_update_time(vmf->vma->vm_file);
+>   	}
+>   
+> +	/*
+> +	 * Making the page writable moves the initialized size up to its end.
+> +	 * If the page starts past the initialized size, zero what lies between
+> +	 * first, as a write there would, or the tail of the last initialized
+> +	 * cluster becomes readable with whatever the disk held.
+> +	 */
+> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +	if (NInoNonResident(NTFS_I(inode)) &&
+> +	    pos > NTFS_I(inode)->initialized_size) {
+> +		err = ntfs_extend_initialized_size(inode, pos, pos);
 
-Done in v3. Both fill passes now use a small helper that captures the
-xfs_io output, still writes it to $seqres.full, and checks two things.
-First, the pass must run out of space: a write fails with ENOSPC, the
-fill file cannot be created because the filesystem is full, or the last
-write is short (xfs_io stops without printing an error when a large
-write hits a full filesystem). Second, no write and no file creation
-may fail with any other error. The _scratch_sync calls after each pass
-and after removing the spare file now fail the test if syncfs returns
-an error. So a fill that stops early on EIO now fails the test instead
-of continuing to the short-copy checks.
-
-With these checks, the results are the same as in v2. generic/818 fails
-on ntfs-next at 512-byte, 4 KiB and 64 KiB clusters, and with 4 KiB
-sectors (the file shows old data after the short copy). It passes with
-the delalloc series, and on XFS and ext4 with 1k and 4k blocks.
+Hi Xusheng,
+    There is a race with truncate here.
+    A fault at 2 MiB could reach page_mkwrite(), then another thread
+  could shrink the file to 64 KiB before ntfs_extend_initialized_size()
+  takes the invalidate lock.
+    The helper doesn't check the current EOF. Zeroing beyond the
+  allocation can be skipped as a hole, so it can still set
+  initialized_size to 2 MiB while data_size is only 64 KiB.
+iomap_page_mkwrite() checks for truncation later, but rejecting the
+folio at that point won't undo the initialized_size update.
+    Could we check the fault offset against the current EOF after taking
+the invalidate lock, and keep the lock held through the zeroing and
+initialized_size update?
 
 Thanks,
-Ernest
+Baolin.
+
+> +		if (err)
+> +			goto out_error;
+> +	}
+> +
+>   	/*
+>   	 * Serialize against truncate/fallocate which hold the lock
+>   	 * exclusively while invalidating pagecache and changing extents.
 
