@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796113678;
-	b=y4lj2D/3NYkWSFTSQPwoPm/XjLxcZSes2Z0aaT4Un0G3F+QuJ7aqZapJW6MBlYXW6A72
-	 DgqAr+R+NAoBpQdYP4SGHg8AbN8QjZsxmpmiaA540sJDLW9uv8yANhAwSK7ADMgcQ1mNX
-	 rWkBJCG9xNLu1/gg3nBMQW1EOBdImyqaEkhJdTCB3FJa1e8F++6kxlf00QjwRZparq11K
-	 0smfg456J37TTqLLExm/3HNuczdIgA6Eivhk/BTQqjwR4itHcSvn9Yru1GRaEmkGdRgae
-	 05sn1v8Fqy+bmXGa+wT+U5f8pJfkZa+JHb0h5yajxK5ntnLc1SISHdfM+IGHPmeQW9Q==
+	b=fxk5uiO3gW8NaDTyUw0h8VvthYlmp3S99dvdKeQ1rF9rwYvbBLcs/jCLzPtYc3v7R96T
+	 cyeCshylPubRx7rwo2jjLVXG+h/aS6xV5med6leOYLNLNzRp+BEccEVgobDlYHOAN1mee
+	 iD3dgU1Slvcy+j54KJPDf59wMexz6l6+BNjrZ2nOXfic4IDys45gB1qTIEYlyzzZz0fv0
+	 BoBm9XyO/0sUxzr2jsQD3hJaInSVRqnKrZXo9WiQUPK0AjxOd/T7RoMyqs9quplEFUn4w
+	 voIhJEAUcrvvT4RjYXVmHt47QQBVGIc1+ru28dM7DwrdAYhrD+UflMMncjm4geaqO8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796113678;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=sQFU81d9ZQHmqiagvUboV5iAhdj+PVzGr7ZHKaiwny4=;
-	b=H3jic51MEBX+3bi4zx9raXjepjEYredu2xa5O8f92CE7RCvNcV991Tq49FH7UYae5gNp
-	 5Zc3VHMSYJ4xZja5cvOrx6A82amKCFRcUxH+CZSmRsMOc/CeaZVow4ny0qapDVYGRUQzz
-	 o3zLcChTDdhU8aSWRjrYe62mbbm9VjnNA8gaq1m62Pg7+Ri4YdY7CJklg1KIr/v1OUemc
-	 UVjsRt5f4oQsenNCUcNE1OG3MgCxYfOdcwLcsNYRn8IiwZsKZ9RW6SrRNAhc3BthN6C/c
-	 XWCMVtQ8esfzCFDQIyytcGZciWGJOCE/gj5aXX4teOkafVeULBg+7hgwOn+I/Ho/3Iw==
+	bh=feT+wRLOEsnu/quNAJg8dnHj7BbM5R0vo73LJRITtes=;
+	b=i3gvYOKQdkS37Kxt1SwpCtBQB9WPls15jfeg1zMlUHxmPsUk/wE+4FoJaZCevgKsJZU/
+	 JFYwHkPpnbsj8aWfpE2pP9tg77upR53sJeaC1xuFxdzrzE6Die5QwQSi/Jde60ZQGt9EH
+	 RF1SBwF1YK4/l4b91XwCacQvGsstkrMonRBbFsMlmmfK5WPZZbuJVxGfhOysGlC93luM/
+	 cnfros/faos2lXDCVHJhld9/a76+rrjlrXmBWijfWkDYF/41xrHSXxwC0XyaaCw4WImGw
+	 oxz/NYXQ0yPxtHjAoCxrXz3r8PL79UKS6ZDPs0Y4Jh4rN1oo7onmPXCZbxIRbx/NQEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ia5FW6Da;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cD3kb4g5;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7BE606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8465C606A327
 	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 08:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E7BE606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8465C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ia5FW6Da
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cD3kb4g5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sQ
-	FU81d9ZQHmqiagvUboV5iAhdj+PVzGr7ZHKaiwny4=; b=ia5FW6DaCBIKz8SsQT
-	4x8lqwYYjAS+wq9uk6eEU+SPN2dIujubVbNeZGWRNq8lpp+IDEUAHnlYEz29BKfn
-	/B9JUI8j3rh/Jq5VRu37/J4/LA6BcumkGisaDsagTqNLbwpYBI6d1vbhGQXAAlMf
-	7H3MBCATOAiajRbzqqLeyRKoI=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fe
+	T+wRLOEsnu/quNAJg8dnHj7BbM5R0vo73LJRITtes=; b=cD3kb4g5wJ0Wd08PBM
+	w1VWisSZGEWU8y4O6KNAGIw39/x7KfN00cut8DtFXcwdQmNYTnXmOmKLnsJ6Vmsd
+	MHv0CHs3eo+kswZGNUJgiTf1qAI+OhjnzQx1jhJNJeOa7i516cAwQABbz94b2uo0
+	vtDG8D+gno0xq5ZT/Gm6r3WnM=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnljjuhA5rNgf+Lg--.40832S4;
-	Tue, 01 Dec 2026 16:27:29 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnljjuhA5rNgf+Lg--.40832S3;
+	Tue, 01 Dec 2026 16:27:28 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
-	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 02/18] ntfs: trace iomap mappings and writeback
-Date: Tue,  1 Dec 2026 16:27:08 +0800
-Message-Id: <20261201082724.1167008-3-dand_wu@163.com>
+Subject: [PATCH v1 01/18] ntfs: add local trace events for file I/O and fsync
+Date: Tue,  1 Dec 2026 16:27:07 +0800
+Message-Id: <20261201082724.1167008-2-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261201082724.1167008-1-dand_wu@163.com>
 References: <20261201082724.1167008-1-dand_wu@163.com>
@@ -66,232 +65,176 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCnljjuhA5rNgf+Lg--.40832S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3tr4ftFy5AF17Zry8ZFyUGFg_yoWkAw4UpF
-	yv9as8Ga1fJry7Wws7tFWYvr4Fv3WkKrW8Jry5W3sxA3Wxtr17KFW8KFyFvrn5t3sxAw1x
-	KFs09rWkGw15ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zReMKAUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6hG7U2sOhPFdOgAA3k
+X-CM-TRANSID:_____wCnljjuhA5rNgf+Lg--.40832S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JFyxuF4xCF4xZFyxAFWkZwb_yoW3AF43pF
+	9rAa43Kws3Jr42gws3ta1Yqw4S9FZ7urWUKr9rW34xA3W8tr1DKr4UKr40qr95t395A34r
+	XF4q9rZ8CFW5Xw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zNYL9nUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6hC7U2sOhPBdFQAA3L
 
-From: Dandan Wu <wudandan@kylinos.cn>
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-Add stream-aware iomap results for reads, buffered/direct/mmap writes
-and writeback, plus writepages entry/exit events. This relates mapping
-and writeback activity to the originating NTFS attribute.
+Add read/write request and fsync entry/exit events to identify the
+stream involved in NTFS file I/O. Record device, MFT number, attribute
+type and UTF-16LE name, retaining the original stream on fsync exit.
 
-Capture ranges, mapping types and errors without reading mapping outputs
-on failure. The writepages exit reports submission, not I/O completion.
+Keep the definitions and instantiation in fs/ntfs and wire them into
+the build. The events do not require CONFIG_NTFS_DEBUG.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/aops.c       |  17 +++++--
- fs/ntfs/iomap.c      |  50 +++++++++++++-----
- fs/ntfs/ntfs_trace.c |   3 ++
- fs/ntfs/ntfs_trace.h | 118 +++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 170 insertions(+), 18 deletions(-)
+ fs/ntfs/Makefile     |   5 +-
+ fs/ntfs/file.c       |  27 ++++++++---
+ fs/ntfs/ntfs_trace.c |   6 +++
+ fs/ntfs/ntfs_trace.h | 109 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 140 insertions(+), 7 deletions(-)
+ create mode 100644 fs/ntfs/ntfs_trace.c
+ create mode 100644 fs/ntfs/ntfs_trace.h
 
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index d0d1a8402bc4..b4f77e26c2cc 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -15,6 +15,7 @@
- #include "ntfs.h"
- #include "debug.h"
- #include "iomap.h"
+diff --git a/fs/ntfs/Makefile b/fs/ntfs/Makefile
+index 3e8549577653..47a84ebc6f8f 100644
+--- a/fs/ntfs/Makefile
++++ b/fs/ntfs/Makefile
+@@ -2,10 +2,13 @@
+ 
+ obj-$(CONFIG_NTFS_FS) += ntfs.o
+ 
++ccflags-y += -I $(src)		# needed for trace events
++
+ ntfs-y := aops.o attrib.o collate.o dir.o file.o index.o inode.o \
+ 	  mft.o mst.o namei.o runlist.o super.o unistr.o attrlist.o ea.o \
+ 	  upcase.o bitmap.o lcnalloc.o logfile.o reparse.o compress.o \
+-	  iomap.o debug.o sysctl.o object_id.o bdev-io.o named_stream.o
++	  iomap.o debug.o sysctl.o object_id.o bdev-io.o named_stream.o \
++	  ntfs_trace.o
+ 
+ ntfs-$(CONFIG_NTFS_FS_WOF_COMPRESSION) += wof.o \
+ 	lib/decompress_common.o lib/lzx_decompress.o lib/xpress_decompress.o
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 612498b45fbb..3abe87cd4335 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -33,6 +33,7 @@
+ #include "volume.h"
+ #include "mft.h"
+ #include "stream.h"
 +#include "ntfs_trace.h"
  
- static void ntfs_iomap_read_end_io(struct bio *bio)
- {
-@@ -262,13 +263,16 @@ static int ntfs_writepages(struct address_space *mapping,
- 		.ops		= &ntfs_writeback_ops,
- 	};
- 	bool need_iput = false;
--	int ret;
-+	int ret = 0;
+ /*
+  * ntfs_file_open - called when an inode is about to be opened
+@@ -307,14 +308,19 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 	LIST_HEAD(attrs);
+ 	bool non_resident, stream;
  
--	if (NVolShutdown(ni->vol))
++	trace_ntfs_file_fsync_enter(ni, start, end, datasync, 0);
+ 	ntfs_debug("Entering for inode 0x%llx.", ni->mft_no);
+ 
+-	if (NVolShutdown(vol))
 -		return -EIO;
-+	trace_ntfs_writepages_enter(ni, wbc, 0);
-+	if (NVolShutdown(ni->vol)) {
++	if (NVolShutdown(vol)) {
 +		ret = -EIO;
 +		goto out;
 +	}
  
- 	if (!NInoNonResident(ni))
--		return 0;
+ 	err = file_write_and_wait_range(filp, start, end);
+-	if (err)
+-		return err;
++	if (err) {
++		ret = err;
 +		goto out;
++	}
  
- 	/*
- 	 * EFS-encrypted files are not supported.
-@@ -276,7 +280,8 @@ static int ntfs_writepages(struct address_space *mapping,
- 	 */
- 	if (NInoEncrypted(ni)) {
- 		ntfs_debug("Encrypted I/O not supported");
--		return -EOPNOTSUPP;
-+		ret = -EOPNOTSUPP;
+ 	stream = ntfs_inode_is_named_stream(ni);
+ 	non_resident = NInoNonResident(ni);
+@@ -328,8 +334,10 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 	write_inode_now(vi, !datasync);
+ 
+ 	ctx = ntfs_attr_get_search_ctx(ni, NULL);
+-	if (IS_ERR(ctx))
+-		return PTR_ERR(ctx);
++	if (IS_ERR(ctx)) {
++		ret = PTR_ERR(ctx);
 +		goto out;
- 	}
++	}
  
- 	/*
-@@ -289,6 +294,8 @@ static int ntfs_writepages(struct address_space *mapping,
- 
- 	ret = iomap_writepages(&wpc);
- 
+ 	mutex_lock_nested(&ni->mrec_lock, NTFS_INODE_MUTEX_NORMAL_CHILD);
+ 	while (!(err = ntfs_attr_lookup(AT_UNUSED, NULL, 0, 0, 0, NULL, 0, ctx))) {
+@@ -431,6 +439,9 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 		ntfs_warning(vi->i_sb,
+ 				"Failed to f%ssync inode 0x%llx.  Error %u.",
+ 				datasync ? "data" : "", ni->mft_no, -ret);
 +out:
-+	trace_ntfs_writepages_exit(ni, wbc, ret);
- 	if (need_iput)
- 		iput(inode);
- 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..8f38763f4776 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -11,6 +11,7 @@
- #include "mft.h"
- #include "ntfs.h"
- #include "iomap.h"
-+#include "ntfs_trace.h"
- 
- static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- 					      unsigned int len, struct folio *folio)
-@@ -270,11 +271,17 @@ static int __ntfs_read_iomap_begin(struct inode *inode, loff_t offset, loff_t le
- 		unsigned int flags, struct iomap *iomap, struct iomap *srcmap,
- 		bool need_unwritten, bool keep_mrec_lock)
- {
-+	int error;
-+
- 	if (NInoNonResident(NTFS_I(inode)))
--		return ntfs_read_iomap_begin_non_resident(inode, offset, length,
--				flags, iomap, need_unwritten);
--	return ntfs_read_iomap_begin_resident(inode, offset, length,
--					     flags, iomap, keep_mrec_lock);
-+		error = ntfs_read_iomap_begin_non_resident(inode, offset, length,
-+							   flags, iomap, need_unwritten);
-+	else
-+		error = ntfs_read_iomap_begin_resident(inode, offset, length,
-+						       flags, iomap, keep_mrec_lock);
-+	trace_ntfs_read_iomap_begin(NTFS_I(inode), offset, length, flags,
-+				    iomap, error);
-+	return error;
++	trace_ntfs_file_fsync_exit(NTFS_I(filp->f_mapping->host), start, end,
++				   datasync, ret);
+ 	return ret;
  }
  
- static int ntfs_read_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
-@@ -747,8 +754,13 @@ static int ntfs_write_iomap_begin(struct inode *inode, loff_t offset,
- 				  loff_t length, unsigned int flags,
- 				  struct iomap *iomap, struct iomap *srcmap)
- {
--	return __ntfs_write_iomap_begin(inode, offset, length, flags, iomap,
--			NTFS_IOMAP_FLAGS_BEGIN);
-+	int error;
-+
-+	error = __ntfs_write_iomap_begin(inode, offset, length, flags, iomap,
-+					 NTFS_IOMAP_FLAGS_BEGIN);
-+	trace_ntfs_write_iomap_begin(NTFS_I(inode), offset, length, flags,
-+				     iomap, error);
-+	return error;
- }
+@@ -709,6 +720,8 @@ ssize_t ntfs_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	struct super_block *sb = vi->i_sb;
+ 	ssize_t ret;
  
- static int ntfs_write_iomap_end_resident(struct inode *inode, loff_t pos,
-@@ -779,8 +791,13 @@ static int ntfs_page_mkwrite_iomap_begin(struct inode *inode, loff_t offset,
- 				  loff_t length, unsigned int flags,
- 				  struct iomap *iomap, struct iomap *srcmap)
- {
--	return __ntfs_write_iomap_begin(inode, offset, length, flags, iomap,
--			NTFS_IOMAP_FLAGS_MKWRITE);
-+	int error;
-+
-+	error = __ntfs_write_iomap_begin(inode, offset, length, flags, iomap,
-+					 NTFS_IOMAP_FLAGS_MKWRITE);
-+	trace_ntfs_page_mkwrite_iomap_begin(NTFS_I(inode), offset, length, flags,
-+					    iomap, error);
-+	return error;
- }
++	trace_ntfs_file_read_iter(NTFS_I(vi), iocb->ki_pos, iov_iter_count(to),
++				  iocb->ki_flags);
+ 	if (NVolShutdown(NTFS_SB(sb)))
+ 		return -EIO;
  
- DEFINE_IOMAP_ITER_NEXT_END(ntfs_page_mkwrite_iomap_next,
-@@ -790,8 +807,13 @@ static int ntfs_dio_iomap_begin(struct inode *inode, loff_t offset,
- 				  loff_t length, unsigned int flags,
- 				  struct iomap *iomap, struct iomap *srcmap)
- {
--	return __ntfs_write_iomap_begin(inode, offset, length, flags, iomap,
--			NTFS_IOMAP_FLAGS_DIO);
-+	int error;
-+
-+	error = __ntfs_write_iomap_begin(inode, offset, length, flags, iomap,
-+					 NTFS_IOMAP_FLAGS_DIO);
-+	trace_ntfs_dio_iomap_begin(NTFS_I(inode), offset, length, flags,
-+				   iomap, error);
-+	return error;
- }
+@@ -859,6 +872,8 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	int err;
+ 	loff_t old_data_size, old_init_size;
  
- DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
-@@ -802,12 +824,14 @@ static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- {
- 	if (offset < wpc->iomap.offset ||
- 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
-+		loff_t length = NTFS_I(wpc->inode)->allocated_size - offset;
- 		int error;
++	trace_ntfs_file_write_iter(ni, iocb->ki_pos, iov_iter_count(from),
++				   iocb->ki_flags);
+ 	if (NVolShutdown(vol))
+ 		return -EIO;
  
- 		error = __ntfs_write_iomap_begin(wpc->inode, offset,
--				NTFS_I(wpc->inode)->allocated_size - offset,
--				IOMAP_WRITE, &wpc->iomap,
--				NTFS_IOMAP_FLAGS_WRITEBACK);
-+						 length, IOMAP_WRITE, &wpc->iomap,
-+						 NTFS_IOMAP_FLAGS_WRITEBACK);
-+		trace_ntfs_writeback_iomap_begin(NTFS_I(wpc->inode), offset,
-+						 length, IOMAP_WRITE, &wpc->iomap, error);
- 		if (error)
- 			return error;
- 	}
 diff --git a/fs/ntfs/ntfs_trace.c b/fs/ntfs/ntfs_trace.c
-index 02fbf73e9326..d6e99c394f57 100644
---- a/fs/ntfs/ntfs_trace.c
+new file mode 100644
+index 000000000000..02fbf73e9326
+--- /dev/null
 +++ b/fs/ntfs/ntfs_trace.c
-@@ -1,5 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0
- 
-+#include <linux/iomap.h>
-+#include <linux/writeback.h>
+@@ -0,0 +1,6 @@
++// SPDX-License-Identifier: GPL-2.0
 +
- #include "ntfs.h"
- 
- #define CREATE_TRACE_POINTS
++#include "ntfs.h"
++
++#define CREATE_TRACE_POINTS
++#include "ntfs_trace.h"
 diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-index 3a5439e12f7b..ae6497ed6dcf 100644
---- a/fs/ntfs/ntfs_trace.h
+new file mode 100644
+index 000000000000..3a5439e12f7b
+--- /dev/null
 +++ b/fs/ntfs/ntfs_trace.h
-@@ -12,7 +12,9 @@
- #if !defined(_NTFS_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
- #define _NTFS_TRACE_H
- 
-+#include <linux/iomap.h>
- #include <linux/tracepoint.h>
-+#include <linux/writeback.h>
- 
- #include "ntfs.h"
- 
-@@ -57,6 +59,74 @@ DEFINE_EVENT(ntfs_io_class, name, \
- DEFINE_NTFS_IO_EVENT(ntfs_file_read_iter);
- DEFINE_NTFS_IO_EVENT(ntfs_file_write_iter);
- 
-+DECLARE_EVENT_CLASS(ntfs_iomap_class,
-+	TP_PROTO(struct ntfs_inode *ni, loff_t pos, loff_t length,
-+		 unsigned int flags, const struct iomap *iomap, int error),
-+	TP_ARGS(ni, pos, length, flags, iomap, error),
+@@ -0,0 +1,109 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * NTFS trace events are not a stable ABI.
++ *
++ * File offsets and lengths are in bytes; VCNs, LCNs and cluster counts are
++ * in volume clusters.  Attribute names are recorded as raw UTF-16LE bytes
++ * to distinguish streams sharing an MFT record and attribute type.
++ */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM ntfs
++
++#if !defined(_NTFS_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _NTFS_TRACE_H
++
++#include <linux/tracepoint.h>
++
++#include "ntfs.h"
++
++DECLARE_EVENT_CLASS(ntfs_io_class,
++	TP_PROTO(struct ntfs_inode *ni, loff_t pos, size_t count,
++		 unsigned int flags),
++	TP_ARGS(ni, pos, count, flags),
 +	TP_STRUCT__entry(
 +		__field(dev_t, dev)
 +		__field(u64, ino)
 +		__field(u32, attr_type)
 +		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
 +		__field(loff_t, pos)
-+		__field(loff_t, length)
++		__field(size_t, count)
 +		__field(unsigned int, flags)
-+		__field(u64, addr)
-+		__field(loff_t, map_offset)
-+		__field(u64, map_length)
-+		__field(unsigned int, map_type)
-+		__field(unsigned int, map_flags)
-+		__field(int, error)
 +	),
 +	TP_fast_assign(
 +		__entry->dev = ni->vol->sb->s_dev;
@@ -301,68 +244,38 @@ index 3a5439e12f7b..ae6497ed6dcf 100644
 +			memcpy(__get_dynamic_array(name), ni->name,
 +			       ni->name_len * sizeof(__le16));
 +		__entry->pos = pos;
-+		__entry->length = length;
++		__entry->count = count;
 +		__entry->flags = flags;
-+		/* A failed lookup need not have initialized any iomap fields. */
-+		__entry->addr = !error && (iomap->type == IOMAP_MAPPED ||
-+					 iomap->type == IOMAP_UNWRITTEN) ?
-+				iomap->addr : IOMAP_NULL_ADDR;
-+		__entry->map_offset = error ? 0 : iomap->offset;
-+		__entry->map_length = error ? 0 : iomap->length;
-+		__entry->map_type = error ? 0 : iomap->type;
-+		__entry->map_flags = error ? 0 : iomap->flags;
-+		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s pos %lld length %lld flags 0x%x addr 0x%llx map_offset %lld map_length %llu map_type %s map_flags 0x%x error %d",
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s pos %lld count %zu flags 0x%x",
 +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
 +		  __entry->attr_type,
 +		  __print_hex_str(__get_dynamic_array(name),
 +				  __get_dynamic_array_len(name)),
-+		  __entry->pos, __entry->length, __entry->flags, __entry->addr,
-+		  __entry->map_offset, __entry->map_length,
-+		  __entry->error ? "INVALID" :
-+		  __print_symbolic(__entry->map_type,
-+			{ IOMAP_HOLE, "HOLE" },
-+			{ IOMAP_DELALLOC, "DELALLOC" },
-+			{ IOMAP_MAPPED, "MAPPED" },
-+			{ IOMAP_UNWRITTEN, "UNWRITTEN" },
-+			{ IOMAP_INLINE, "INLINE" }),
-+		  __entry->map_flags, __entry->error)
++		  __entry->pos, __entry->count, __entry->flags)
 +);
 +
-+#define DEFINE_NTFS_IOMAP_EVENT(name) \
-+DEFINE_EVENT(ntfs_iomap_class, name, \
-+	TP_PROTO(struct ntfs_inode *ni, loff_t pos, loff_t length, \
-+		 unsigned int flags, const struct iomap *iomap, int error), \
-+	TP_ARGS(ni, pos, length, flags, iomap, error))
++#define DEFINE_NTFS_IO_EVENT(name) \
++DEFINE_EVENT(ntfs_io_class, name, \
++	TP_PROTO(struct ntfs_inode *ni, loff_t pos, size_t count, \
++		 unsigned int flags), \
++	TP_ARGS(ni, pos, count, flags))
 +
-+DEFINE_NTFS_IOMAP_EVENT(ntfs_read_iomap_begin);
-+DEFINE_NTFS_IOMAP_EVENT(ntfs_write_iomap_begin);
-+DEFINE_NTFS_IOMAP_EVENT(ntfs_dio_iomap_begin);
-+DEFINE_NTFS_IOMAP_EVENT(ntfs_page_mkwrite_iomap_begin);
-+DEFINE_NTFS_IOMAP_EVENT(ntfs_writeback_iomap_begin);
++DEFINE_NTFS_IO_EVENT(ntfs_file_read_iter);
++DEFINE_NTFS_IO_EVENT(ntfs_file_write_iter);
 +
- DECLARE_EVENT_CLASS(ntfs_fsync_class,
- 	TP_PROTO(struct ntfs_inode *ni, loff_t start, loff_t end,
- 		 int datasync, int error),
-@@ -100,6 +170,54 @@ DEFINE_EVENT(ntfs_fsync_class, name, \
- DEFINE_NTFS_FSYNC_EVENT(ntfs_file_fsync_enter);
- DEFINE_NTFS_FSYNC_EVENT(ntfs_file_fsync_exit);
- 
-+DECLARE_EVENT_CLASS(ntfs_writepages_class,
-+	TP_PROTO(struct ntfs_inode *ni, struct writeback_control *wbc,
-+		 int error),
-+	TP_ARGS(ni, wbc, error),
++DECLARE_EVENT_CLASS(ntfs_fsync_class,
++	TP_PROTO(struct ntfs_inode *ni, loff_t start, loff_t end,
++		 int datasync, int error),
++	TP_ARGS(ni, start, end, datasync, error),
 +	TP_STRUCT__entry(
 +		__field(dev_t, dev)
 +		__field(u64, ino)
 +		__field(u32, attr_type)
 +		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
-+		__field(loff_t, range_start)
-+		__field(loff_t, range_end)
-+		__field(long, nr_to_write)
-+		__field(int, sync_mode)
-+		__field(bool, range_cyclic)
++		__field(loff_t, start)
++		__field(loff_t, end)
++		__field(int, datasync)
 +		__field(int, error)
 +	),
 +	TP_fast_assign(
@@ -372,32 +285,33 @@ index 3a5439e12f7b..ae6497ed6dcf 100644
 +		if (ni->name_len)
 +			memcpy(__get_dynamic_array(name), ni->name,
 +			       ni->name_len * sizeof(__le16));
-+		__entry->range_start = wbc->range_start;
-+		__entry->range_end = wbc->range_end;
-+		__entry->nr_to_write = wbc->nr_to_write;
-+		__entry->sync_mode = wbc->sync_mode;
-+		__entry->range_cyclic = wbc->range_cyclic;
++		__entry->start = start;
++		__entry->end = end;
++		__entry->datasync = datasync;
 +		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s range_start %lld range_end %lld nr_to_write %ld sync_mode %d range_cyclic %d error %d",
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s start %lld end %lld datasync %d error %d",
 +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
 +		  __entry->attr_type,
 +		  __print_hex_str(__get_dynamic_array(name),
 +				  __get_dynamic_array_len(name)),
-+		  __entry->range_start, __entry->range_end, __entry->nr_to_write,
-+		  __entry->sync_mode, __entry->range_cyclic, __entry->error)
++		  __entry->start, __entry->end, __entry->datasync, __entry->error)
 +);
 +
-+#define DEFINE_NTFS_WRITEPAGES_EVENT(name) \
-+DEFINE_EVENT(ntfs_writepages_class, name, \
-+	TP_PROTO(struct ntfs_inode *ni, struct writeback_control *wbc, \
-+		 int error), \
-+	TP_ARGS(ni, wbc, error))
++#define DEFINE_NTFS_FSYNC_EVENT(name) \
++DEFINE_EVENT(ntfs_fsync_class, name, \
++	TP_PROTO(struct ntfs_inode *ni, loff_t start, loff_t end, \
++		 int datasync, int error), \
++	TP_ARGS(ni, start, end, datasync, error))
 +
-+DEFINE_NTFS_WRITEPAGES_EVENT(ntfs_writepages_enter);
-+DEFINE_NTFS_WRITEPAGES_EVENT(ntfs_writepages_exit);
++DEFINE_NTFS_FSYNC_EVENT(ntfs_file_fsync_enter);
++DEFINE_NTFS_FSYNC_EVENT(ntfs_file_fsync_exit);
 +
- #endif /* _NTFS_TRACE_H */
- 
- #undef TRACE_INCLUDE_PATH
++#endif /* _NTFS_TRACE_H */
++
++#undef TRACE_INCLUDE_PATH
++#define TRACE_INCLUDE_PATH .
++#undef TRACE_INCLUDE_FILE
++#define TRACE_INCLUDE_FILE ntfs_trace
++#include <trace/define_trace.h>
 
