@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113741;
-	b=zzjmfGy7a6C38tXrxO48eJ5t7To+yp/a4dTr4CB6f8+3bbeSkj/V/v4/4ts6NsOfMcb6
-	 nUowBigfssACnM+651N1jJUZqKVYRRQoDjE4Eua+etDOfZajXWpftCR6zwNxAq1Ff63vn
-	 iX0vzwOeZRqEaxPZF4v5Ftd8FvcqvpcnD42hSyjvunTnF0BK3b7MaCUjcOkcjLQCrIbGR
-	 IheY+oqkpzVuB9lMuc4xSUPHJjAi0rkaCHs9FIyy8xlGt7zxHi1XiCHzh4RzCdnq0qMrY
-	 J4tnPtxaOEvTO4xdJ62wh6fXVbZ+yabqaGNYB6idrTr2qkForMVi9M6ruSiSId6xfIg==
+	t=1796113803;
+	b=SO1j0FkH9iB42dGfIJybROr++UX+qoskfHGpsx6EkVsYyiR1sHCf7kfpYOjAAZi3uzWU
+	 51/RKrcJhGNeIQgmvlJcJYRlZs+OIh/Evrnn1BxjI0LnjGKk4WiJARohVDxe+8KyYhefY
+	 WavzzzGzEcrdDl2BxbN5v0qc2DwxATTpRrv6ouFI9ULEqGzFfG2P3J3+ZkeY5Up4JWNzb
+	 xFl7fwgt4ILotnkrxD16994GCZE50Gv4zoKD5/LZvOgMCM3UoCmhz1i/YIMJIiYi2hE1L
+	 66v/BWu3epRFcMdHpSRA0s//HET2QlPgfqUDwOS1+UxT8sz9wUWtw6iNuTIThlMjTDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113803;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=XOVUeQYlBxzlInFXKhFRjRd+zzSlIWzGsdfISlfd/kg=;
-	b=PP3P+0Ls5o/R2su/J5hhkO27FfY+fIR1Bd/nI3Y40SviOUUlVd+wYEw4Tfhf/rqJZPEG
-	 J26gF+DVxAUltQugwgmVghJRnlLhyo1YZMOkmo6Gy+dFyyCJrjjmvcsxBjgca4GfX1WU4
-	 OoLFOXVkJx6hHB+DubnTA0KxOkfNEnmHtDmmhOZxhvyT6jfzzKo2YaZex547Kl4D4q1S5
-	 QtUALYK88FUR0Be1aZiOw3m8CXjPXFwz3uIfxRIxmt78VbEQ4SxjpIigWHUfnTBzKo9gb
-	 K1vZKHoJhnEnKb/FjlVnMvjOYM8+opb7F2vrDcOphK8nACMMc2337VE6AjLqTwdK0Qg==
+	bh=1UOVnomCPQ19DL39ZDOqLE2fY1UDSTaqcKlAB4Cbz1Q=;
+	b=dWcanQuh7IJZWwcNz9YuBDotzKhew23FYAsq9M1zJD2MAeFPIVnZv+3TAHIbvwez1T/9
+	 qGyXvpQpkqqNc0mzvratuZRdRLVUgI3vlc6LqxPtnP/yOMhLxKh9gvbP1cykOOv6Y+pvL
+	 GSVtATUe6Bqwg9o5HdWVHJXUuqe6WgcwAbu1YwErObWJY9ql/zOeNnveuuAaNkl3lhmvc
+	 RTftVbeswOfmGnhPPkkpIMrDBY0EogQeteQJ963PA+9Gw95kiqQ2WTMz6+u5WWyJXjgS3
+	 WgHYxTCE1xCN9XzmEt+ihsqFwzrqx63T/9T/FXqmPxioz/rMHzguP6y2LBzxox3mGqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZWCYIWIC;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GbqF1ic0;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AB6606A31A
-	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 08:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AB6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35520606A329
+	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 08:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35520606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZWCYIWIC
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GbqF1ic0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=XO
-	VUeQYlBxzlInFXKhFRjRd+zzSlIWzGsdfISlfd/kg=; b=ZWCYIWICj8Pv4fYBNc
-	2oLMNF3QW6fX+Y4MOidYRyu7Y2xN45X/xpjESXVUiUwJK2zX533fevb7vw12FXtL
-	e0r35t/FAO6AyldcX4ouBKzKiQnB02bVCL3GmaWUzPY/qfASyz4JbLsEWihHH1DZ
-	73B30OQlIrcH5AIyqa5XymYJE=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=1U
+	OVnomCPQ19DL39ZDOqLE2fY1UDSTaqcKlAB4Cbz1Q=; b=GbqF1ic0c92SoXIf5x
+	54IpPKh+QVf3DuOoCp4WMvwoQ/jY2batf3sQjCwDLtqc/zS/NVHdA+fW4kIkNxDb
+	c5w9NNLZRPZy1OhlO3xwBYU3XFTnUOY0KVWsRzhopGBc/W05h8eX4gTduwnoujgN
+	QZruTOBezYQUpJ4UaY/5uLYus=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD336owhQ5rlKDwLg--.51742S9;
-	Tue, 01 Dec 2026 16:28:38 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3j4ZyhQ5ryIYoLQ--.27921S3;
+	Tue, 01 Dec 2026 16:29:40 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -50,9 +50,9 @@ To: linkinjeon@kernel.org,
 Cc: ntfs@lists.linux.dev,
 	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 15/18] ntfs: trace LogFile checking and emptying
-Date: Tue,  1 Dec 2026 16:27:21 +0800
-Message-Id: <20261201082724.1167008-16-dand_wu@163.com>
+Subject: [PATCH v1 17/18] ntfs: trace extended attribute get and set results
+Date: Tue,  1 Dec 2026 16:27:23 +0800
+Message-Id: <20261201082724.1167008-18-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261201082724.1167008-1-dand_wu@163.com>
 References: <20261201082724.1167008-1-dand_wu@163.com>
@@ -66,158 +66,207 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD336owhQ5rlKDwLg--.51742S9
-X-Coremail-Antispam: 1Uf129KBjvJXoWxurWUJrW7ZFW3uw1UJry3twb_yoWrZw15pF
-	nakFs3K3y8ur17KrnayFWUA3Wa934SyanFqryIv34Sqws2vr4Utw1UKay09a48trZ5Ca47
-	GF1Yyry2kF4UZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_rWr_UUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RbMZGsOhTaCGwAA3Y
+X-CM-TRANSID:_____wD3j4ZyhQ5ryIYoLQ--.27921S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Wr1rWF4UJFyfJr17KrWrGrg_yoW7Zr1kpF
+	97CFy5Gw43Jrnrtr92gw1qq3W5ZrW8Gryjkr17K3Z3Crs2qw1Utw1YyF9Y9F9YyrZ2v34r
+	KFs09w4Yka1UZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMtCzOUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RTcdGsOhXSO8QAA3+
 
 From: Dandan Wu <wudandan@kylinos.cn>
 
-Trace the boolean results of LogFile validation and emptying to help
-diagnose mount and remount failures. Enable these events before mounting
-to capture initial checks. The events describe existing LogFile handling.
+Trace EA get/set results to diagnose missing attributes, size limits
+and metadata failures. Record names, sizes, flags and removal state,
+without copying values. Get returns a byte count or negative errno;
+set returns zero or negative errno.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 ---
- fs/ntfs/logfile.c    | 31 +++++++++++++++++++++++--------
- fs/ntfs/ntfs_trace.h | 24 ++++++++++++++++++++++++
- 2 files changed, 47 insertions(+), 8 deletions(-)
+ fs/ntfs/ea.c         | 60 ++++++++++++++++++++++++++++++--------------
+ fs/ntfs/ntfs_trace.h | 37 +++++++++++++++++++++++++++
+ 2 files changed, 78 insertions(+), 19 deletions(-)
 
-diff --git a/fs/ntfs/logfile.c b/fs/ntfs/logfile.c
-index cdc951309d0c..36999b6a311f 100644
---- a/fs/ntfs/logfile.c
-+++ b/fs/ntfs/logfile.c
-@@ -10,6 +10,7 @@
- #include "attrib.h"
- #include "logfile.h"
- #include "ntfs.h"
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index 08a053be3e30..d6196c3fd270 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -18,6 +18,7 @@
+ #include "index.h"
+ #include "dir.h"
+ #include "ea.h"
 +#include "ntfs_trace.h"
  
- /*
-  * ntfs_check_restart_page_header - check the page header for consistency
-@@ -463,6 +464,7 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 	int log_page_size, err;
- 	bool logfile_is_empty = true;
- 	u8 log_page_bits;
-+	bool success;
+ static int ntfs_write_ea(struct ntfs_inode *ni, __le32 type, char *value, s64 ea_off,
+ 		s64 ea_size, bool need_truncate)
+@@ -120,24 +121,31 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
+ 	u16 ea_value_len;
+ 	struct ea_information *p_ea_info;
  
- 	ntfs_debug("Entering.");
- 	/* An empty LogFile must have been clean before it got emptied. */
-@@ -496,7 +498,8 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 	if (size < log_page_size * 2 || (size - log_page_size * 2) >>
- 			log_page_bits < MinLogRecordPages) {
- 		ntfs_error(vol->sb, "LogFile is too small.");
--		return false;
-+		success = false;
+-	if (!NInoHasEA(ni))
+-		return -ENODATA;
++	if (!NInoHasEA(ni)) {
++		err = -ENODATA;
++		goto trace_out;
++	}
+ 
+ 	p_ea_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
+ 			&ea_info_size);
+-	if (IS_ERR(p_ea_info))
+-		return PTR_ERR(p_ea_info);
++	if (IS_ERR(p_ea_info)) {
++		err = PTR_ERR(p_ea_info);
++		goto trace_out;
++	}
+ 	if (ea_info_size != sizeof(struct ea_information)) {
+ 		kvfree(p_ea_info);
+-		return -EUCLEAN;
++		err = -EUCLEAN;
 +		goto trace_out;
  	}
- 	/*
- 	 * Read through the file looking for a restart page.  Since the restart
-@@ -591,12 +594,14 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 		NVolSetLogFileEmpty(vol);
- is_empty:
- 		ntfs_debug("Done.  (LogFile is empty.)");
--		return true;
-+		success = true;
+ 
+ 	ea_info_qlen = le32_to_cpu(p_ea_info->ea_query_length);
+ 	kvfree(p_ea_info);
+ 
+ 	ea_buf = ntfs_attr_readall(ni, AT_EA, NULL, 0, &all_ea_size);
+-	if (IS_ERR(ea_buf))
+-		return PTR_ERR(ea_buf);
++	if (IS_ERR(ea_buf)) {
++		err = PTR_ERR(ea_buf);
++		goto trace_out;
++	}
+ 
+ 	if (ea_info_qlen > all_ea_size) {
+ 		err = -EUCLEAN;
+@@ -151,7 +159,8 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
+ 		ea_value_len = le16_to_cpu(p_ea->ea_value_length);
+ 		if (!buffer) {
+ 			kvfree(ea_buf);
+-			return ea_value_len;
++			err = ea_value_len;
++			goto trace_out;
+ 		}
+ 
+ 		if (ea_value_len > size) {
+@@ -162,13 +171,16 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
+ 		memcpy(buffer, &p_ea->ea_name[p_ea->ea_name_length + 1],
+ 				ea_value_len);
+ 		kvfree(ea_buf);
+-		return ea_value_len;
++		err = ea_value_len;
 +		goto trace_out;
  	}
- 	if (!rstr1_ph) {
- 		ntfs_error(vol->sb,
- 			"Did not find any restart pages in LogFile and it was not empty.");
--		return false;
-+		success = false;
-+		goto trace_out;
- 	}
- 	/* If both restart pages were found, use the more recent one. */
- 	if (rstr2_ph) {
-@@ -621,10 +626,14 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 	else
- 		kvfree(rstr1_ph);
- 	ntfs_debug("Done.");
--	return true;
-+	success = true;
-+	goto trace_out;
- err_out:
- 	kvfree(rstr1_ph);
--	return false;
-+	success = false;
+ 
+ 	if (err == -ENOENT)
+ 		err = -ENODATA;
+ free_ea_buf:
+ 	kvfree(ea_buf);
 +trace_out:
-+	trace_ntfs_check_logfile(vol, success);
-+	return success;
++	trace_ntfs_ea_get(ni, name, name_len, size, 0, false, err);
+ 	return err;
  }
  
- /*
-@@ -650,11 +659,13 @@ bool ntfs_empty_logfile(struct inode *log_vi)
- 	bool should_wait = true;
- 	char *empty_buf = NULL;
- 	struct file_ra_state *ra = NULL;
-+	bool success;
+@@ -240,27 +252,35 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
+ 	int err, info_err, ea_err, packed = 0, needed = 0;
+ 	bool exists, remove = !value;
  
- 	ntfs_debug("Entering.");
- 	if (NVolLogFileEmpty(vol)) {
- 		ntfs_debug("Done.");
--		return true;
-+		success = true;
+-	if (name_len > U8_MAX)
+-		return -ENAMETOOLONG;
+-	if (val_size > U16_MAX)
+-		return -E2BIG;
++	if (name_len > U8_MAX) {
++		err = -ENAMETOOLONG;
 +		goto trace_out;
- 	}
++	}
++	if (val_size > U16_MAX) {
++		err = -E2BIG;
++		goto trace_out;
++	}
  
- 	/*
-@@ -762,7 +773,8 @@ bool ntfs_empty_logfile(struct inode *log_vi)
- 	/* Set the flag so we do not have to do it again on remount. */
- 	NVolSetLogFileEmpty(vol);
- 	ntfs_debug("Done.");
--	return true;
-+	success = true;
-+	goto trace_out;
- io_err:
- 	ntfs_error(sb, "Failed to write buffer.  Unmount and run chkdsk.");
- 	goto dirty_err;
-@@ -777,5 +789,8 @@ bool ntfs_empty_logfile(struct inode *log_vi)
- 	up_write(&log_ni->runlist.lock);
- 	ntfs_error(sb, "Failed to fill LogFile with 0xff bytes (error %d).",
- 			-err);
--	return false;
-+	success = false;
+ 	err = ntfs_ea_attr_lookup(ni, AT_EA_INFORMATION);
+ 	if (err && err != -ENOENT)
+-		return err;
++		goto trace_out;
+ 	exists = !err;
+ 	err = ntfs_ea_attr_lookup(ni, AT_EA);
+ 	if (err && err != -ENOENT)
+-		return err;
++		goto trace_out;
+ 	/* Do not silently discard an orphaned attribute. */
+-	if (exists != !err)
+-		return -EUCLEAN;
++	if (exists != !err) {
++		err = -EUCLEAN;
++		goto trace_out;
++	}
+ 
+ 	if (exists) {
+ 		old_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
+ 					     &info_size);
+-		if (IS_ERR(old_info))
+-			return PTR_ERR(old_info);
++		if (IS_ERR(old_info)) {
++			err = PTR_ERR(old_info);
++			goto trace_out;
++		}
+ 		if (info_size != sizeof(*old_info)) {
+ 			err = -EUCLEAN;
+ 			goto out;
+@@ -388,6 +408,8 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
+ 	kvfree(ea);
+ 	kvfree(old_ea);
+ 	kvfree(old_info);
 +trace_out:
-+	trace_ntfs_empty_logfile(vol, success);
-+	return success;
++	trace_ntfs_ea_set(ni, name, name_len, val_size, flags, remove, err);
+ 	return err;
  }
+ /*
 diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-index 42ea545c5e45..1cf3169e7c8d 100644
+index ccc150c6b512..13c8f3220ff1 100644
 --- a/fs/ntfs/ntfs_trace.h
 +++ b/fs/ntfs/ntfs_trace.h
-@@ -1492,6 +1492,30 @@ DEFINE_EVENT(ntfs_error_action_class, name, \
+@@ -1598,6 +1598,43 @@ DEFINE_EVENT(ntfs_stream_validate_class, name, \
  
- DEFINE_NTFS_ERROR_ACTION_EVENT(ntfs_error_action);
+ DEFINE_NTFS_STREAM_VALIDATE_EVENT(ntfs_stream_validate);
  
-+DECLARE_EVENT_CLASS(ntfs_logfile_class,
-+	TP_PROTO(struct ntfs_volume *vol, bool success),
-+	TP_ARGS(vol, success),
++DECLARE_EVENT_CLASS(ntfs_ea_class,
++	TP_PROTO(struct ntfs_inode *ni, const char *name, size_t name_len,
++		 size_t size, int flags, bool remove, int ret),
++	TP_ARGS(ni, name, name_len, size, flags, remove, ret),
 +	TP_STRUCT__entry(
 +		__field(dev_t, dev)
-+		__field(bool, success)
++		__field(u64, ino)
++		__string_len(name, name, min_t(size_t, name_len, U8_MAX))
++		__field(size_t, size)
++		__field(int, flags)
++		__field(bool, remove)
++		__field(int, ret)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = vol->sb->s_dev;
-+		__entry->success = success;
++		__entry->dev = ni->vol->sb->s_dev;
++		__entry->ino = ni->mft_no;
++		__assign_str(name);
++		__entry->size = size;
++		__entry->flags = flags;
++		__entry->remove = remove;
++		__entry->ret = ret;
 +	),
-+	TP_printk("dev %d:%d success %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev),
-+		  __entry->success)
++	TP_printk("dev %d:%d ino 0x%llx name %s size %zu flags 0x%x remove %d ret %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __get_str(name), __entry->size, __entry->flags,
++		  __entry->remove, __entry->ret)
 +);
 +
-+#define DEFINE_NTFS_LOGFILE_EVENT(name) \
-+DEFINE_EVENT(ntfs_logfile_class, name, \
-+	TP_PROTO(struct ntfs_volume *vol, bool success), \
-+	TP_ARGS(vol, success))
++#define DEFINE_NTFS_EA_EVENT(event) \
++DEFINE_EVENT(ntfs_ea_class, event, \
++	TP_PROTO(struct ntfs_inode *ni, const char *name, size_t name_len, \
++		 size_t size, int flags, bool remove, int ret), \
++	TP_ARGS(ni, name, name_len, size, flags, remove, ret))
 +
-+DEFINE_NTFS_LOGFILE_EVENT(ntfs_check_logfile);
-+DEFINE_NTFS_LOGFILE_EVENT(ntfs_empty_logfile);
++DEFINE_NTFS_EA_EVENT(ntfs_ea_get);
++DEFINE_NTFS_EA_EVENT(ntfs_ea_set);
 +
- TRACE_EVENT(ntfs_error,
- 	TP_PROTO(const struct super_block *sb, const char *function,
- 		 const char *fmt),
+ #endif /* _NTFS_TRACE_H */
+ 
+ #undef TRACE_INCLUDE_PATH
 
