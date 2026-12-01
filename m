@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111210;
-	b=Rdtut6n51Jjam+1v+8l4lOKB1eP79qtpqEbkd2c7oizU0/aT4+OgyyxCx9uJWU6PQ3qd
-	 nm8ZtfxpWUakK8Jj+O85sGlH8rq8b5CpR+1d1UPuQlV+1FsaN/kFoeEpcvmWZK7aspjBv
-	 O+In4NWNffu5TLhgR6n6lAoJPc/v5AxURCCW1fYCj3dnbKHDUqrfbqhdnP4kS/Ajwvxl1
-	 uh48sGY2pNa5a/pMc0zlluM15dzz/fJTHsQUhzADTQ7Z1pGiGGByE4sI6ZJZ6yrTrR++h
-	 WdrlM8iwxAQ0bZidFEACGA5vkIWIJJxgU04IqGZZYutCGEKYZZRFc3/OEWcyzfWJ/og==
+	t=1796113670;
+	b=BEKlau+I6al7yiBaA51m7Hwg+wk9+xYfNOohVoXMzQr+3hpgjYazz73ONFpd4eOhiqya
+	 fXQAnDM2ZPif86LDfXwwVZiGhP437wvzypSGh0sm7S3/IEqbxZhFm9bn8+JMuaef3X3v+
+	 jHJSBG2dio9BlR6zw9w3oARw2dGfw9hmBaXAwqs57Etzl46U8WCqvJlUYEMldyFg89uNS
+	 TG24EvyP0Z6poOuI+ctUIKCHi4Gc1cgngcIu0LEpNBMVmgXwTQieyS8yGjzS71wVxeEn3
+	 xsGX9d99U2Gj8IAbKEq7xNXlZqzd9sJcI7B48hnJ6eovwxQmcWCxZJnVPNQ5er7nugg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111210;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=w1AqEvcS+EVaARNdmou27EAXY64HqnfrOQyDum0gPbo=;
-	b=E+lFBf7FgeL++VXvfBzbjobq4DrYouvvM25B4FTMrYZXWCwYfBlacYB0LyE0rzI98O18
-	 0Nl/z2bB1+MXTm27rT7hqCrZeOrRTUfHt/utIJhN+Z2aWK5MRaa3S7kPNvg1T+spJT2F7
-	 8/SW5SJf6XAWEGmMjMrGgYgcyADcsVEt3uZ7xEfrPE8VHbbVfgh8ce37ohUmbfPTErQUJ
-	 R+Tk7V8Af1gL/+DwvRp8Z52o+uReOn4keYNAtLloXXD8N9Rc6dLQlLqKk90Pcgur4s7Ui
-	 kqjCT/SpXuspfkN/NSTFCutf/dQZv8C8iD8jQVp8hy/NnJLgEalty/34xz3dyMcrATQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113670;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BYuHto4GtBXN3zEqngVj/qQSrsnZyfRXQPy+g8EIPFQ=;
+	b=bTG5sMiCZAzG9RPJWumyoirlDehm/G7ff+6XAdVFF2FvD63woR0maMCGjgva0lsulF9l
+	 SkmRFdFfET4VNqYyMSbagPhK+sTPsndXh/eiiYk4F4qkuvA3fdNzFra5hd7DeznLdAWvr
+	 nA9llUiYBuP08g3Cxe+uMVeOIfHTWlaH1+C9nk3M8SLSVzK+ClTGRQn5vvq18CHYi02MI
+	 b7F0GqZtTAtAyfyUeRNx0QKIJg/gFOl98mvWSG2+MRjk1d+liJSIPAR4SdtGcAd9IDKMF
+	 daumG+zopCRNX/dgTuKu0kcy6bar5r8hYPjIxTE8Axn7JKMVnU67YkDesErRsuTwOww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Uzcbk4vp;
-	arc=none smtp.remote-ip=220.197.31.8
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KsQgUCUu;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968F2606A31A
-	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 07:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 968F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873A2606A31A
+	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 08:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Uzcbk4vp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=w1AqEvcS+EVaARNdmou27EAXY64HqnfrOQyDum0gPbo=; b=U
-	zcbk4vp5MtHHGerpqq86zEbNszYJrqa7cHkgMhUl3hoxOI7ccmcZSsdSwibLr90u
-	cvN7tBKC23FgIgtR37iLzc4p2XuZxfdCeUjnsP0ePXmSA0bVGAMDKYQGDsgIahTq
-	hRzcjoHjIgC4U21ousc2nuR1urSDnNCaf8D6nnyN/Q=
-Date: Tue, 1 Dec 2026 15:46:34 +0800 (CST)
-From: dd  <zhongling0719@126.com>
-To: "Hyunchul Lee" <hyc.lee@gmail.com>
-Cc: "Hongling Zeng" <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
-	liubaolin12138@163.com, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re:Re: Re: [PATCH 1/6] ntfs: mark the record dirtied by a resident
- write at iomap begin
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 126com
-In-Reply-To: <aw5K0_-WbAcR09dq@hyunchul-PC02>
-References: <20261125073547.154150-1-zenghongling@kylinos.cn>
- <20261125073547.154150-2-zenghongling@kylinos.cn>
- <awfxklnX3OVrMoom@hyunchul-PC02>
- <3badf580.6efb.1a217323192.Coremail.zhongling0719@126.com>
- <aw5K0_-WbAcR09dq@hyunchul-PC02>
-X-NTES-SC: AL_Qu2SBP2avkki4imaZukfmUoQhu82WMW3uvog3I9UP514jAzjxg8FfFxFImDV0+uELwmPsCWVdSdk9vVkXY9hbb0NiphNA0IDlExoPs4Wm0AMlw==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KsQgUCUu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=BY
+	uHto4GtBXN3zEqngVj/qQSrsnZyfRXQPy+g8EIPFQ=; b=KsQgUCUumQcM2zF03U
+	Ehnj9oFcagpG9vDytWpX88X+ENbd+HsF1bzDDL9ehPKvVfEwVDGlxaVd/7UKU0wF
+	mlb2kYN1QM4fqfChWyjLI5BDvmr/6NUzp6YLxJA8/LqveXEt4xE8mTtXHMBWDvPm
+	icvTYR/JXfOtxNdOOMeA998qU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnljjuhA5rNgf+Lg--.40832S2;
+	Tue, 01 Dec 2026 16:27:28 +0800 (CST)
+From: Dandan Wu <dand_wu@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	Dandan Wu <wudandan@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v1 00/18] ntfs: add local trace events for data and metadata paths
+Date: Tue,  1 Dec 2026 16:27:06 +0800
+Message-Id: <20261201082724.1167008-1-dand_wu@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -69,55 +62,124 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <70c84537.5c60.1a23091db30.Coremail.zhongling0719@126.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:cykvCgD3H3Zaew5r9jBrAA--.36759W
-X-CM-SenderInfo: x2kr0wpolqwiqxrzqiyswou0bp/xtbBoRpTJGsOe1qlOQAA3U
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCnljjuhA5rNgf+Lg--.40832S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GFWxur45Jry5KF4kCFW5Awb_yoW7AryfpF
+	ZrCas5Kw1fJr4Ikrn2qF4Yqr10kas5J3y7tr4qg34xZFn5GF1vqFW8Kw18ZFy8AryftasF
+	qr4UZw47Wry5ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi0D77UUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RC7U2sOhPBz7wAA3c
 
-CgoKCkF0IDIwMjYtMTItMDEgMTI6MTk6MzEsICJIeXVuY2h1bCBMZWUiIDxoeWMubGVlQGdtYWls
-LmNvbT4gd3JvdGU6Cj5PbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCAwNTozMTozNVBNICswODAwLCBk
-ZCB3cm90ZToKPj4gCj4+IAo+PiAKPj4gCj4+IEF0IDIwMjYtMTEtMjYgMTY6NDU6MDYsICJIeXVu
-Y2h1bCBMZWUiIDxoeWMubGVlQGdtYWlsLmNvbT4gd3JvdGU6Cj4+ID5IaSBIb25nbGluZywKPj4g
-Pgo+PiA+PiAgCj4+ID4+ICsJLyoKPj4gPj4gKwkgKiBUaGUgcmVjb3JkIGhvbGRpbmcgYSByZXNp
-ZGVudCBhdHRyaWJ1dGUgY2FuIGJlIGFuIGV4dGVudCByZWNvcmQuCj4+ID4+ICsJICogTWFyayB0
-aGUgcmVjb3JkIHRoZSBsb29rdXAgZm91bmQgZGlydHkgaGVyZSwgd2hpbGUgdGhlIHNlYXJjaAo+
-PiA+PiArCSAqIGNvbnRleHQgc3RpbGwgcG9pbnRzIGF0IGl0LiAgVGhlIHdyaXRlb3V0IG9mIHRo
-ZSByZWNvcmQgY2Fubm90Cj4+ID4+ICsJICogb3ZlcnRha2UgdGhlIGlubGluZSBjb3B5OiBpdCBp
-cyBzZXJpYWxpemVkIGJ5IHRoZSBtcmVjX2xvY2sgaGVsZAo+PiA+PiArCSAqIHVudGlsIGlvbWFw
-X2VuZC4KPj4gPj4gKwkgKi8KPj4gPj4gKwltYXJrX21mdF9yZWNvcmRfZGlydHkoY3R4LT5udGZz
-X2lubyk7Cj4+ID4+ICsKPj4gPgo+PiA+SWYgdGhlIHdyaXRlIGZhaWxzIGJlZm9yZSB0aGUgZGF0
-YSBpcyBjb3BpZWQgaW50byB0aGUgcmVzaWRlbnQKPj4gPmF0dHJpYnV0ZSwgdGhlIE1GVCByZWNv
-cmQgaXMgc3RpbGwgbWFya2VkIGRpcnR5IGFuZCBtYXkgYmUgd3JpdHRlbiBiYWNrCj4+ID5ldmVu
-IGlmIGl0cyBjb250ZW50cyBoYXZlIG5vdCBjaGFuZ2VkLgo+PiA+Cj4+IAo+PiBUaGF0IGNhbiBo
-YXBwZW4sIGJ1dCBpdCBpcyBoYXJtbGVzcy4gIFRoZSBtYXJrIG9ubHkgc2V0cyBJX0RJUlRZX0RB
-VEFTWU5DCj4+IG9uIHRoZSBiYXNlIHZmcyBpbm9kZSAoX19tYXJrX21mdF9yZWNvcmRfZGlydHko
-KSksIGFuZCB0aGUgcmVjb3JkIGlzCj4+IHdyaXR0ZW4gb3V0IGJ5IF9fbnRmc193cml0ZV9pbm9k
-ZSgpLCB3aGljaCB0YWtlcyB0aGUgYmFzZSBtcmVjX2xvY2sKPj4gYmVmb3JlIHRvdWNoaW5nIGFu
-eSByZWNvcmQuICBUaGUgd3JpdGUgcGF0aCBob2xkcyB0aGF0IGxvY2sgdW50aWwKPj4gaW9tYXBf
-ZW5kLCBzbyB0aGUgd3JpdGViYWNrIGNhbm5vdCBzZWUgdGhlIHJlY29yZCBtaWQtY29weTogaW4g
-dGhlCj4+IGZhaWxlZC13cml0ZSBjYXNlIGl0IHdyaXRlcyBvbmUgcmVjb3JkIHdpdGggdW5jaGFu
-Z2VkIGNvbnRlbnRzLCBpbiBhCj4+IHdyaXRlIHRoYXQgaXMgYWxyZWFkeSBmYWlsaW5nLiAgVGhl
-IGJhc2UgcmVjb3JkIGFscmVhZHkgZ2V0cyB0aGUgc2FtZQo+PiB0cmVhdG1lbnQ6IG50ZnNfd3Jp
-dGVfaW9tYXBfZW5kX3Jlc2lkZW50KCkgbWFya3MgaXQgZGlydHkgcmVnYXJkbGVzcyBvZgo+PiBo
-b3cgbXVjaCB3YXMgY29waWVkLgo+PiAKPj4gRGVmZXJyaW5nIHRoZSBtYXJrIHRvIGlvbWFwX2Vu
-ZCB3b3VsZCBoYXZlIHRvIGNhcnJ5IHRoZSBpbm9kZSBvZiB0aGUKPj4gcmVjb3JkIHRoZXJlOiBi
-ZWdpbiByZWxlYXNlcyB0aGUgc2VhcmNoIGNvbnRleHQgYmVmb3JlIHJldHVybmluZywgYW5kCj4+
-IGlvbWFwX2VuZCBvbmx5IHNlZXMgdGhlIGJhc2UgaW5vZGUuCj4+IAo+PiBUaGFua3MgZm9yIHRo
-ZSByZXZpZXcuCj4KPldoYXQgSSBhbSBjb25jZXJuZWQgYWJvdXQgaXMgdGhlIHdyaXRlYmFjayBv
-ZiBhbiB1bmNoYW5nZWQgZXh0ZW50IHJlY29yZAo+b24gdGhlIGZhaWx1cmUgcGF0aC4gbWFya19t
-ZnRfcmVjb3JkX2RpcnR5KCkgc2V0cyBOSV9EaXJ0eSBiZWZvcmUgYW55Cj5kYXRhIGhhcyBiZWVu
-IGNvcGllZC4KCj4KWW91IGFyZSByaWdodCwgYW5kIG15IHByZXZpb3VzIHJlcGx5IGFuc3dlcmVk
-IGEgZGlmZmVyZW50IHF1ZXN0aW9uOgp0aGUgc3B1cmlvdXMgd3JpdGViYWNrIG9mIGFuIHVuY2hh
-bmdlZCByZWNvcmQgaXMgd29ydGggYXZvaWRpbmcgYnkKaXRzZWxmLCByYWNlIG9yIG5vIHJhY2Uu
-CgoKPkkgYWxzbyB0aGluayBjYXJyeWluZyB0aGUgZXh0ZW50IHJlY29yZCBpbm9kZSBpcyBub3Qg
-ZGlmZmljdWx0Lj5pb21hcF9iZWdpbigpIGNhbiBzdG9yZSBpdCBpbiBpb21hcC0+cHJpdmF0ZS4K
-Cj4KQWdyZWVkLiB2NSBkb2VzIHRoYXQ6IGlvbWFwX2VuZCgpIG1hcmtzIHRoZSBleHRlbnQgcmVj
-b3JkIGRpcnR5IG9ubHkKYWZ0ZXIgYnl0ZXMgYXJlIGNvcGllZCBpbnRvIGl0LiBUaGUgYmFzZSBy
-ZWNvcmQgaXMgc3RpbGwgbWFya2VkCnVuY29uZGl0aW9uYWxseSwgc2luY2UgdGhlIHdyaXRlJ3Mg
-dGltZXN0YW1wIHVwZGF0ZSBtb2RpZmllcyBpdC4KCgpUaGFua3MuPj4gCj4+IC0tCj4+IEhvbmds
-aW5nCj4+ID4+ICAJYSA9IGN0eC0+YXR0cjsKPj4gPj4gIAkvKiBUaGUgdG90YWwgbGVuZ3RoIG9m
-IHRoZSBhdHRyaWJ1dGUgdmFsdWUuICovCj4+ID4+ICAJYXR0cl9sZW4gPSBsZTMyX3RvX2NwdShh
-LT5kYXRhLnJlc2lkZW50LnZhbHVlX2xlbmd0aCk7Cj4+ID4+IC0tIAo+PiA+PiAyLjI1LjEKPj4g
-Pj4gCj4+ID4KPj4gPi0tIAo+PiA+VGhhbmtzLAo+PiA+SHl1bmNodWwKPgo+LS0gCj5UaGFua3Ms
-Cj5IeXVuY2h1bAo=
+From: Dandan Wu <wudandan@kylinos.cn>
+
+NTFS has no subsystem-specific trace events to connect file requests to
+attribute, directory-index and MFT activity. Generic iomap and writeback
+events do not distinguish attributes sharing an MFT record, and
+CONFIG_NTFS_DEBUG printk output is not a structured event interface.
+
+Add 91 events covering data and metadata paths. Keep the definitions and
+instantiation in fs/ntfs, following XFS's local trace layout. The event
+categories are based on the XFS and ext4 trace headers in this base tree,
+adapted to NTFS's attribute/MFT/index model:
+
+  - file I/O, folios, readahead, mmap faults, direct-write completion,
+    fsync, iomap results and writeback;
+  - allocation/freeing, delayed-allocation reservations, fallocate,
+    file size changes, cluster mapping and mapping-pair updates;
+  - inode lookup/eviction/writeback, MFT allocation/freeing and I/O;
+  - namespace requests, directory iteration, index lookup/update and
+    index block I/O, splits and root reparenting;
+  - attribute lookup/resizing/residency, named streams, EAs and LZNT1;
+  - volume synchronization/flags, shutdown, errors and LogFile handling.
+
+File and attribute events identify streams by device, MFT record number,
+attribute type and raw UTF-16LE name. Reservation events include stream
+identity where available and mark allocator releases without inode
+context. MFT record events support extent inodes without VFS inode access.
+Error paths avoid reading uninitialized mapping outputs or released
+runlists, bios and folios. The documentation distinguishes requests,
+results and asynchronous completion. No file data, EA values or index
+keys are recorded. Event fields and output formats are not guaranteed
+to remain compatible across kernel versions. Tools and scripts that
+depend on them may need updating.
+
+Apply the patches in order on ntfs-next at base commit
+0d9dc4ba9089357938a32e2585a749d36a18b264. Patch 1 introduces the local
+infrastructure with its first users; subsequent patches add event
+families and call sites together. Patch 7 reuses the writepages class
+introduced by patch 2. The final patch documents field interpretation
+and collection. The 18 small patches retain separate functional areas
+for review.
+
+Validation on x86_64 with GCC 13:
+
+  - All 17 code-patch trees passed W=1 builds, both as a tracing-enabled
+    module object and built-in NTFS with tracing disabled (34 builds).
+  - A freshly built kernel with built-in NTFS, tracing, WOF support and
+    lockdep boots under QEMU TCG. Also built with WOF disabled and POSIX
+    ACL support enabled.
+  - The workload covers resident/buffered/direct/mmap I/O, writeback/fsync,
+    sparse files, allocation/hole punch/collapse/insert/truncate, namespace
+    operations and index growth/shrink, streams, EAs, LZNT1 compressed,
+    zero and incompressible blocks, cache eviction, syncfs, ENOSPC,
+    shutdown/fsync-EIO and invalid-volume error reporting.
+  - All 91 retained events appear with no trace overruns/drops, unmatched
+    observed enter/exit counts, kernel warnings or lockdep reports.
+    Data comparisons and expected error checks pass. A field-value check
+    verifies compression stored sizes of 4096, 0 and 65536 bytes for the
+    workload's compressible, all-zero and incompressible 64 KiB blocks.
+  - checkpatch code checks and clean-base sequential patch application
+    pass. The existing F: fs/ntfs/ MAINTAINERS entry covers the new files.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
+
+Baolin Liu (1):
+  ntfs: add local trace events for file I/O and fsync
+
+Dandan Wu (17):
+  ntfs: trace iomap mappings and writeback
+  ntfs: trace cluster allocation and freeing
+  ntfs: trace folio reads, readahead and direct I/O completion
+  ntfs: trace file size changes and fallocate operations
+  ntfs: trace inode lookup, eviction and metadata writeback
+  ntfs: trace MFT record allocation and I/O
+  ntfs: trace directory and namespace operations
+  ntfs: trace attribute lookup, resizing and residency changes
+  ntfs: trace cluster mapping and mapping-pair updates
+  ntfs: trace delayed allocation reservation accounting
+  ntfs: trace index lookup, updates and block splits
+  ntfs: trace LZNT1 compressed reads and writes
+  ntfs: trace volume synchronization, shutdown and errors
+  ntfs: trace LogFile checking and emptying
+  ntfs: trace named stream operations and validation
+  ntfs: trace extended attribute get and set results
+  ntfs: document trace event coverage and interpretation
+
+ Documentation/filesystems/ntfs.rst |   50 +
+ fs/ntfs/Makefile                   |    5 +-
+ fs/ntfs/aops.c                     |   21 +-
+ fs/ntfs/attrib.c                   |   97 +-
+ fs/ntfs/compress.c                 |   50 +-
+ fs/ntfs/debug.c                    |    2 +
+ fs/ntfs/dir.c                      |    2 +
+ fs/ntfs/ea.c                       |   60 +-
+ fs/ntfs/file.c                     |   70 +-
+ fs/ntfs/index.c                    |   53 +-
+ fs/ntfs/inode.c                    |   42 +-
+ fs/ntfs/iomap.c                    |   55 +-
+ fs/ntfs/lcnalloc.c                 |   45 +-
+ fs/ntfs/logfile.c                  |   31 +-
+ fs/ntfs/mft.c                      |   74 +-
+ fs/ntfs/named_stream.c             |   34 +-
+ fs/ntfs/namei.c                    |   11 +
+ fs/ntfs/ntfs_trace.c               |    9 +
+ fs/ntfs/ntfs_trace.h               | 1644 ++++++++++++++++++++++++++++
+ fs/ntfs/super.c                    |   40 +-
+ 20 files changed, 2220 insertions(+), 175 deletions(-)
+ create mode 100644 fs/ntfs/ntfs_trace.c
+ create mode 100644 fs/ntfs/ntfs_trace.h
+
+
+base-commit: 0d9dc4ba9089357938a32e2585a749d36a18b264
+
