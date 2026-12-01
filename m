@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796088791;
-	b=0mijs0esWDDRVLQYfY8jaj+hG4ElmYALeteCNq9a/gd0AxIsJHWEgzDAdOeAzJGw6uR/
-	 YQH278JGZ3RLimdDdo8mIjwhTv5cmkrFpLBIilNsAg5DsKBhzORTrC1I1FTpa3iMQpZwq
-	 Um2bKZII/vgCuXhgOkbJFhAkE+bs8Tdy04H8b5nm49gN6IyxlVqIk6NWkZKXiYBPAsP/O
-	 BxrusDcX9lfMDwkz08WJnFUxRKTJHktW9/h2fJQRVIqLTy5aTR4nS+jAZQnV4cPoH4UbI
-	 tPb4AdlIrw1waT3GpHoDevdpYwo6U7iq7LmBtiNZw8TuafThf/3eSyMXwn2E5xgyUKw==
+	b=xEwEy6zvOM8PsO3FqMfj9zE9agh/63ctVCcNFR75PCa6DOeWGYbVpCUMPkx6BLVy6+wX
+	 Suu7TaD3BopdTiq/JPeSYobfpDWfzWJ1+9tX71m+hiD/+yoRKyMgUYQjBCpBYuJmjKImV
+	 UwEcknWuSJB0BP158qbb41D6MMVE7zG3xPK5xqqMRxWH9AQ4Tp6S+evumCGy2VdjK1NeB
+	 moiQiniGBI31rCQ2fhvBQL9ieei/vSn100RGFktQSZgcL5AcfXQx58oxZ50vDzz4puOCC
+	 c7PlsHhk1FoXgDohKS/tozH08lqUtSkqoogXIDWVi/rYHcBnxoXRJKhiolDy9wxgt4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796088791;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=B1ov24QhStzPe/HyyC0z1Tyo7tZ01hLWJn/G3ujc8UY=;
-	b=nTclIkBTHM4IhAyJyAJ58ELPUFVVs1s3/QORBplj05LgLZdqUJxruOdVaWCqr7CT6xN5
-	 Z0JlGNrJ1+fV5AiF9yG8asbAsvRvINavuhkEAOFxl57BzsS+ngaGr26uNWIlClrWFvWYC
-	 cczvoNfJf7Gro6KhnLQAOcyTaDdP62cPUiNEhDEbw2MSXN52tuAc+rBK/+t3ONxcbzK4P
-	 U1N9Zz93uS2n0dq3yiYXXKXAIKqXERrDbLv8jc9VbNYSydnrQRl/PL/r7eUdUva0YWXVv
-	 3y4abJDRio8uR1V4NbFitoP1p11waodAo51uppHoLAxjxJCOFIlmBKDkbZATsGqDJXg==
+	bh=x9/j0ho0go9K6lJ7El8XeWMQeKEf4qWc0b1SmrWdPrs=;
+	b=juaGt/OmzEOUBZYS99S7/1DKYCKtkGuUR/9rIZKkpWLsaVc26LGUfQwGrHLWhZTOQABS
+	 p1ZfOI5s7zwqHgBjuz2dzTIkrybaAuT90Vfh5jpPFJA0tgTzZKpzxwfF82jadAgZ0gzdW
+	 bdizmHMXC0QFfZojPQxKO1tS37oIb/lFTGm7xDo6TjfVewxD/ZamRTzwmTP4DBEUWsyaS
+	 I9jpR96SgP8X6nGiCjyoFRSscluitAnihuvwdOPp+qzIrkxMS/LYYdk7EB/iTf1+rVuTH
+	 aGqR+7wXJRoVogO0k8o5yx3VO7Us25Dm8x2HLwdfgboEnqcIPMChA+d9HvQRQmYwsGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,41 +26,44 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4315B606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FA2606A31A
 	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 01:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4315B606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42FA2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 223c97a2ed2711f19a56ed5b684f684d-20261201
+X-UUID: 22b07758ed2711f19a56ed5b684f684d-20261201
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:9ca6cdb5-d71e-4167-8168-5e0f41615fb8,IP:0,U
-	RL:0,TC:0,Content:30,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:30
-X-CID-META: VersionHash:7db8b62,CLOUDID:8dc6eec4481923336d40f4b106b155c1,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:4|15|50|99,EDM:-3,I
-	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
-	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.19,REQID:19c5b952-4682-4ab4-9105-83a92a05e891,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:6b89ebb7ae5b6428b24db1a0db25d6a9,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 223c97a2ed2711f19a56ed5b684f684d-20261201
+X-UUID: 22b07758ed2711f19a56ed5b684f684d-20261201
 X-User: zenghongling@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <zenghongling@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 565975207; Tue, 01 Dec 2026 09:32:55 +0800
+	with ESMTP id 22577527; Tue, 01 Dec 2026 09:32:56 +0800
 From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH v4 0/6] ntfs: synchronize the in-memory size handling
-Date: Tue,  1 Dec 2026 09:32:44 +0800
-Message-Id: <20261201013250.503820-1-zenghongling@kylinos.cn>
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v4 1/6] ntfs: mark the record dirtied by a resident write at iomap begin
+Date: Tue,  1 Dec 2026 09:32:45 +0800
+Message-Id: <20261201013250.503820-2-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201013250.503820-1-zenghongling@kylinos.cn>
+References: <20261201013250.503820-1-zenghongling@kylinos.cn>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -72,70 +75,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The in-memory size fields of an ntfs inode - data_size,
-initialized_size, allocated_size and the compressed size - are
-meant to be protected by size_lock, but the iomap readers and the
-runtime writers reach them without the lock in several paths, and
-the mmap write fault path extends initialized_size without the MFT
-record lock every other caller of ntfs_attr_set_initialized_size()
-holds.
+A buffered write to a resident attribute is copied straight into the
+mft record found by the search in ntfs_write_iomap_begin_resident().
+With an attribute list that record can be an extent record, while
+ntfs_write_iomap_end_resident() only marks the base inode dirty, so
+the record holding the copied data is never written out and the write
+is lost on a clean unmount.
 
-The first two patches fix bugs found while auditing those paths: a
-resident write whose data can land in an extent record that is
-never marked dirty, and a failed write that leaves the attribute
-extended. The remaining four close the races: the iomap paths
-take a coherent snapshot of initialized_size, the writers publish
-the sizes under size_lock, the fault path is serialized with the
-MFT record lock, and the mmap prepare path reads initialized_size
-under the size lock.
+Mark the record the lookup found at begin time, while the search
+context still points at it.  This is safe against a concurrent
+writeback of the record: extent records are only written out from the
+write_inode path of the base inode, which takes the same mrec_lock
+the write path holds until iomap_end.
 
-Compile-tested on x86_64.
+Keep marking the base record in iomap_end.  The base record also
+holds the standard information, which the write's timestamp update
+modifies and which is likewise only written out when the record is
+marked dirty.
 
-Changes in v4:
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+ fs/ntfs/iomap.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-- 0002: leave the folios beyond the old EOF in place when rolling
-  back an internal attribute: its callers hold the base mft record
-  lock there, which the folio locks of truncate_setsize() would
-  invert against. Recompute the modified flag after the rollback,
-  so a failed write the rollback restored completely does not
-  update the base file times of a named stream.
-
-Changes in v3:
-
-- Rebased onto the rewritten ntfs-next tip.
-
-- 0004: merge the i_size_write() upstream added to
-  ntfs_ir_reparent(), kept outside size_lock like the other
-  i_size_write() calls.
-
-Changes in v2:
-
-- 0002: defer the non-resident rollback to
-  ntfs_inode_attr_pwrite(), which truncates without mrec_lock held,
-  avoiding a deadlock with writeback.
-
-- 0003: reuse the first initialized_size snapshot in the length
-  adjustment, and take size_lock in ntfs_iomap_read_end_io()
-  (Hyunchul Lee).
-
-- 0004: hold size_lock across the index root size updates in
-  ntfs_ir_reparent().
-
-Hongling Zeng (6):
-  ntfs: mark the record dirtied by a resident write at iomap begin
-  ntfs: roll back the size update when the attribute lookup fails
-  ntfs: read initialized_size under size_lock in the iomap paths
-  ntfs: update the in-memory sizes under the size lock
-  ntfs: serialize the mmap write fault initialized size update
-  ntfs: read initialized_size under size_lock in the mmap prepare path
-
- fs/ntfs/aops.c   |   3 +
- fs/ntfs/attrib.c |  49 ++++++++++++--
- fs/ntfs/file.c   |  11 ++-
- fs/ntfs/index.c   |   5 ++
- fs/ntfs/inode.c  | 166 +++++++++++++++++++++++++++++++++++++++++++--
- fs/ntfs/iomap.c  |  63 ++++++++++++++----
- 6 files changed, 267 insertions(+), 30 deletions(-)
-
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index ce916707f69b..8933f432aa68 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -682,6 +682,15 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
+ 		goto out;
+ 	}
+ 
++	/*
++	 * The record holding a resident attribute can be an extent record.
++	 * Mark the record the lookup found dirty here, while the search
++	 * context still points at it.  The writeout of the record cannot
++	 * overtake the inline copy: it is serialized by the mrec_lock held
++	 * until iomap_end.
++	 */
++	mark_mft_record_dirty(ctx->ntfs_ino);
++
+ 	a = ctx->attr;
+ 	/* The total length of the attribute value. */
+ 	attr_len = le32_to_cpu(a->data.resident.value_length);
 -- 
 2.25.1
+
