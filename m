@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796127526;
-	b=J4zwW/IFVKeuNV8zbzoki924bRRmEUICoDssw7/qPCnK1mgTC7+gbgH4CJCO3ax4h2OI
-	 LQGd8Etqh8kDqi3YbecJVO1HTclGME33K/UWD+YGx9pwY9XKdOi0wQPUbm7443MhA3dI9
-	 Vhgv3UEHCbkGO9X8EJmW0kbqYnpb2VTT8zahzfjnukzuMkw3HFrzOtOOdwXhq7CI/ns1F
-	 BaeIAWjDEyKRjADioWc0yeVMdaHrJV0ixqXULV7ykh22h3F27lCL8oaYc3tyTwdumMjk8
-	 AGL9+DCV32jAxCuM6AdZrVxCDvgfOWCaU2QrW66w5TKK+TRi7gCL9qG/BeGZGISfw7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127526;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o5OifQGpOa7xwwJOwdC+WHRpQbS6JMRYjBr8GNPaZcs=;
-	b=qSAQ6FXjU8uJWUy+nTtPedjd9fQjRxnz9mTxK/3l24aPmURO7NoNAhDlBiD+6LCwg0w2
-	 Wp0IYHSxKGEeJqJNobTwLV7rLp8/axdYBjwF07e/y3fks4/2xgGMMLXiHhgHGQGl/lj8n
-	 UWCvkZjCgieHQgT11V3uOkznWUf5CTsAU0hgUWNkotiQCnAJrpYbg5DvoB2GAGmr4j+Pe
-	 aSmhvtTr2gzS8Sfnc5zuvaHk9JycVlSROu0Y7uvNuM61VOaWCYLaXd1278COhPja6fw/H
-	 wcBmOZFmvoyZAArPZTQA4J+Iwk6VKVyd34iFnJ8FMbvPNnqJP/zXUsdZq2pHIfuTpKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkZjSHz2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871A8606A325;
-	Tue,  1 Dec 2026 12:18:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkZjSHz2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796127526;
-	b=p0bMhGMdIh9RvmMbfPIiE+23m5RjLC7REeOuVj3ON3CqgdhzyPZDOFTG6wj3cYwCroY0
-	 IKcaxn7uJ3mM5tnlTp29Dsj8ITS9hOGJzl+qWgzKt1Pq/LOymXsNrF+2SpagLcU6ZfsZk
-	 N8JvV09keMaFH/PtYvDVI+y5AkKVh+26ODEXiCijoF96XERP67TjhRtOHERx1HIvIj72Y
-	 8XcC298z1Wch31owFOYGmhEQwQVJuWM9Bs+H4aVGp2069Ewic+Vzy41J0p609hQMthM74
-	 9yQNuE0OvqTnykOprQbFyOudA6u3bRXDXQ+aTZM47Ahg8p0JENQ6oyucZ8+eIKvxz3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796127526;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o5OifQGpOa7xwwJOwdC+WHRpQbS6JMRYjBr8GNPaZcs=;
-	b=Imxdm5scEdxN4g+PE2DEERLd9qUt+Smklm9H0iwViFYA5Ip14vTiFVcgzOZpDCr8/ux0
-	 TJnrz2UioUKl5H2IdjeVOiqeYQdOYmE7K3+ZFTRB2u83rodEPhY5TZ+nVxWyH9up+8eNQ
-	 uOLb486pC2q6xKY/wR7jDNtSek4+XNdlr77K9Fmh3wIr170uKSxPEGOoWSwPE6DBs322+
-	 0aMQmiJO2BosPHRHc+D4YkuYOUYIROpNiQAgIB7h36zK8v5ZNsLECQFQH2JS5JmFqvek6
-	 hY0BV2EFbIPPoU2p6AYMpHhnSCGSN7zL8D7uyDJPfVMq6e9VkixIN6/t/uaYxBHL79w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796129493;
+	b=GxO/8Avt2LKUg82E/oZ9PmgGeHd5BMeh+qXiqcX7zshalX2Y6L4lD8epWwebitJ0CiaP
+	 SnBGUVj1b8Kpa9t1ojyoU+M+Zsbb89Ql+abLhcV8n/hXodfs09oNiHxQ5Ht8a59rANFid
+	 mRYG7MB6wbx+4ve3k+xFO2Gc2dL2qCKNYFc7axF5wDEr69V38kBlTwth4B3ILn4xO+G44
+	 1wQ9zbNwRcZnletWnieZoLx9EXZX2+t1OfdJimTRn243eA+HCBTK47/nPucDbYGi2zFLi
+	 U3gJU4KoJ6iCgBIXj0UKlguBFWBLT0EctFtxB1GEnV597SarPID9kb8yLGPgym4MF2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uwg5MwPgOHBaoSES/43VLhxSGVlP67fjU9v2QI6wJuw=;
+	b=sO3mfzDoTkFcE1V9OaBU9pxY9vi8jDV8eFudgApn9l3cSig75KJA3hzGH1ySZcyoxC8j
+	 Jcl53OX9lr/21cF+Vr01HT0n9yKl3PGQ3ZGWk2pXxWDdAxfJXKPJOZbzGTuAli/sizXWw
+	 zGkVtR5IO5uZkYYY8VzkKy48KuwMLL/xxlX6v/a/tBFk7t5JMBp1hXY/A5Sghexg+8EHZ
+	 xzAJuynL9hE3CkmJWzizlu+GGqNoh04DDeCKGxaLpRu51fx6Ebwhjt0bOq+UATTtexHZX
+	 rGotFfHseqYX412jwXyqCX0dgwyu2GJfqE4EEdFdOfrGkvGzRyfjPUnXPbDiQ6Gybhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l0/Un3EC";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE6431F0089C;
-	Tue,  1 Dec 2026 12:18:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127526;
-	bh=o5OifQGpOa7xwwJOwdC+WHRpQbS6JMRYjBr8GNPaZcs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WkZjSHz28x9fAGzCRkTp2/2y3njhHDEHFVQPV5eEBkUB/E71NPYbu2vSiegchQLd+
-	 MsXhoaCtcrTjGtCSIjesu8Z5nzwu+DWMG9mVjj+2pIT7B+hC6OPJmkB3vK67SGdQJT
-	 DMZYsnHzI42wWGXNaiVzlV8xkshAakcFetagusPO3BovSj6LqHTYCBLJJbpVXK5SPC
-	 /q/8z2ZaRkvm5XK1wQnPIff3ZyJ8PVAfwmeVoIENzRXAxBtSZphahq3majT+T09+90
-	 s26UMn+eorPuc0sb3Kh2UvtH+SRF97ZGOXLhIRHRDqMMbLRREIlyjONd2yDxlzcrEf
-	 zyLAkD3kNKgrA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7BD144EDAB;
-	Tue,  1 Dec 2026 12:18:33 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 01 Dec 2026 13:18:34 +0100
-Subject: [PATCH v4 3/4] generic: test fallocate after a buffered write that
- faulted
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044AB606A320
+	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 12:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044AB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0/Un3EC
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so6191737b3a.1
+        for <ntfs@lists.linux.dev>; Tue, 01 Dec 2026 04:51:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796129492; x=1796734292; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uwg5MwPgOHBaoSES/43VLhxSGVlP67fjU9v2QI6wJuw=;
+        b=l0/Un3ECUsyGwEBg9ImQM8CbSdPwoSfw/VDDxa+q3OBX9dnCBLslkrjHFdAmCm2wQg
+         6NPjytTN/KA0Ishs12iMmVwrK8RTVz+nZVGN/irJRq3uRnv5FLS2qYMkmfyDIHqj0XA+
+         u8mSRekimYqi6KFi4zXcbTiRW+VUf09bGT1vNwCdoYXcVsUEFF4zVHVTZ+XmXpEC9ncv
+         se5ph9EHi4+o3TlzKtyUfpaWpVf6/njNlcY+jIk8LIy1pQEyZeHKQsTTddqWVFyGIB1M
+         6tcq324J4H/lULUPzY3KtAfku/yBSmF+b46SK3mWrL76leyqBTa0yHjat7/+7VmvbrOr
+         4bDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796129492; x=1796734292;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uwg5MwPgOHBaoSES/43VLhxSGVlP67fjU9v2QI6wJuw=;
+        b=FgupHNV6w3jEnHmG2MBpppr38CDvTTAXynJFfvYBpwE0wdywC7to2PyrQqDx54195g
+         3SBsGc+ht8T5z+2pa7p5Z6yGGoGbSWLrae2SG/Fgu3TLGh9XyFp4A4xERndDuRj75Fv7
+         B5Vi0Uha858MgAw97D1lUodKFsAYV/6+Q/rTcRxL8EJhYDtMSGcxZzoaYIq+prnrXS/p
+         cDpAFN4+AOY8vj47faBHExa6R4PGDv/LIe6Xi0g2Y6Yp0CfbPI0hPS8lHoBGoSeUZdGz
+         d+zwT3im5W4IqA9UNmhIlgG9eqEBpJmEYhCyfNZ2IkDCNICGrfXU6OFusXRpcuZ7w47d
+         PoTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgfWocnwd8dMTWRv60tKuFgEUgySc1tNC9DuCKdJdQzbYRhEFL2FaZ9C/nsMR+fW9i1/fJ@lists.linux.dev
+X-Gm-Message-State: APuU4Z9WKFkd+CHJkM5RBqxLJHxcAuql5y4ynkRmYecT3xCX8tAKXC5B
+	xSJIzITTmL7sz0MLv02/HFsNElsIAjqS8xf+gn8uwCJJMd7rqyf0DQQi
+X-Gm-Gg: AZFdTZd7g7oWp22YweR9+XX/S1AS8o6442b0llJxxVWvFFW4hGi/ogoc9xmuCjs7fIk
+	WcmUp9K4efA4/hsRgtQE25vNdCk96KwdH9niH62JTAAgCHPElKOuM86M4LeUJxeuo9K9B7f/ZYS
+	ckUJxyvMfnUyoewpD96AJIO1SK4LeYMmns9taMbltI0nxOmtEZa+L9eeGfG11lkqMjQoHAaI9mt
+	hhBosAIMgqwspyNFuQn7zVhIdWtj6h9dmdQJauQVTnYzaWomyQUcEVVDgqqS4xdd0a6cWG8NTcw
+	T4d2/FiPldaZw0zMn1t6FyL7nXG4dX69civuJIIDjza3eUC82d+X2bDHera6aPl7dlzleawpHpY
+	WYviBdXCAaa9YUecysCuNoD5agnrlkxZl5O+zjPPDIBfjUPTPu1PoBBUAgX/Sttw/Y0zoYefXfk
+	drDxQ7Gc1UlnN0ayyWLrEHsEHd5p9q0K0+oYcY00ZpESQa4tQrTxvVdwz8XByLkyRmW5JGlADls
+	o1UCW0HOG9QOPVxM2nmRgCr2euM0eAjdmNXMWS0OzPQe+TUH+CPphFp5YALjMSQuQuyEEN/PY9N
+	xcFhOueFq+ntGx6TDXO3J6rlSBVEXsmMO1yMZpuBP0uRSbwYkW9XAl/8+fBNzdwArOI=
+X-Received: by 2002:a05:6a20:db97:b0:3e2:b942:ef96 with SMTP id adf61e73a8af0-4014bc4e18bmr40660827637.35.1796129492096;
+        Tue, 01 Dec 2026 04:51:32 -0800 (PST)
+Received: from osman.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfcadffsm19859992a12.9.2026.12.01.04.51.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:51:31 -0800 (PST)
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	ernest.borowski.git@proton.me,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	zhanxusheng@xiaomi.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ntfs: zero up to a page that a shared mapping makes writable
+Date: Tue,  1 Dec 2026 20:51:26 +0800
+Message-ID: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -83,305 +99,118 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-ntfs-reproducers-v4-3-a4ba02e7444b@proton.me>
-References: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
-In-Reply-To: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me>
-To: fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>
-Cc: ntfs@lists.linux.dev, Namjae Jeon <linkinjeon@kernel.org>, 
- Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- Baolin Liu <liubaolin@kylinos.cn>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8935;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=+kXRfXDWC7uVE3anm8rQyu+J6pPCF8BoNrM6YCZ8Qj8=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmy+3eIXrpz+HnOw/UBWRKHTTMPKLdL/Q/cbdEZwyVz/t
- MN1yavHHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiIfAwjw9HiPeWRBuo3w29/
- X+bgyuz6o6zOvVph8V3LR3df1ixyf83IMFfztukzA5n9dtscH8pNFZnpevZY5cH3Pe6TvP//1jF
- l5wAA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-A buffered write into a hole may reserve or map space before copying
-from user space. When the copy faults on the first byte, the write
-fails with EFAULT and must leave nothing behind.
+A page fault that makes a page of a shared mapping writable moves the
+initialized size to the end of that page.  If the page starts past the
+initialized size, nothing zeroes the range in between, and the
+allocated tail of the cluster holding the old initialized size becomes
+readable with whatever the disk held before.  This needs clusters larger
+than a page.
 
-On ntfs the delayed allocation run stayed in the runlist without any
-dirty data. Punching, collapsing or inserting a range through it then
-shifted the run onto clusters of other files, so the file read their
-contents and ntfsck found the cluster bitmap inconsistent. The fixes
-are "ntfs: punch out the delalloc reservation of a failed buffered
-write" and "ntfs: do not shift the cluster number of a delalloc run on
-split" from the ntfs delayed allocation series, still under review.
+For example, with 64K clusters, write 4K to a new file, map it 4M
+MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+through the mapping.  After msync() and a remount, [4K, 64K) reads back
+the old contents of the cluster.
 
-Add a test that fails a write with EFAULT over the first half of a
-sparse file, then punches, collapses, inserts or writes a range inside
-that half and checks the contents after a remount. A new helper,
-src/pwrite-short-copy, calls pwrite(2) once from a buffer whose
-readable part ends after a given number of bytes and prints what
-pwrite(2) returned.
+Zero the gap with ntfs_extend_initialized_size() before the fault takes
+the invalidate lock, as a write past the initialized size does.  A
+truncate can shrink the file between the fault and the zeroing, so have
+ntfs_extend_initialized_size() check the file size under that lock, or
+the initialized size ends up past the end of the file.
 
-The test writes the last byte of each file first. A failed write that
-moves the initialized size makes ntfs zero the range when it rolls the
-write back, which gives the reservation dirty data to write and hides
-the bug.
-
-Link: https://lore.kernel.org/all/20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me/
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Cc: stable@vger.kernel.org
 ---
- .gitignore              |   1 +
- src/Makefile            |   2 +-
- src/pwrite-short-copy.c | 101 ++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/817       |  89 ++++++++++++++++++++++++++++++++++++++++++
- tests/generic/817.out   |   2 +
- 5 files changed, 194 insertions(+), 1 deletion(-)
+v2: check the file size under the invalidate lock, as a truncate
+between the fault and the zeroing left the initialized size past the
+end of the file (Baolin).  The check is in
+ntfs_extend_initialized_size(), so it also covers
+ntfs_file_mmap_prepare(), which reads the file size without the lock as
+well; that path is not tested.
 
-diff --git a/.gitignore b/.gitignore
-index cdcfa06e..afce03d4 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -123,6 +123,7 @@ tags
- /src/preallo_rw_pattern_reader
- /src/preallo_rw_pattern_writer
- /src/punch-alternating
-+/src/pwrite-short-copy
- /src/pwrite_mmap_blocked
- /src/randholes
- /src/readdir-while-renames
-diff --git a/src/Makefile b/src/Makefile
-index a1fc38d8..0b031620 100644
---- a/src/Makefile
-+++ b/src/Makefile
-@@ -38,7 +38,7 @@ LINUX_TARGETS = dirstress fill fill2 getpagesize holes lstat64 \
- 	detached_mounts_propagation ext4_resize t_readdir_3 splice2pipe \
- 	uuid_ioctl t_snapshot_deleted_subvolume fiemap-fault min_dio_alignment \
- 	rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof \
--	xfs-exchange-to-dirty-eof xfs-swapext-reflink
-+	xfs-exchange-to-dirty-eof xfs-swapext-reflink pwrite-short-copy
+v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+
+Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
+with a known pattern first.  The example above, bytes of old data in
+[0, 64K) after remount:
+
+                   ntfs-next  v2
+  4K clusters      0          0
+  64K clusters     61440      0
+
+With a test-only msleep() before the zeroing, the store at 2M waiting
+there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
+both versions.  After remount, v1 leaves "initialized size 2097152,
+data size 65536" and the inode cannot be read; v2 leaves 65536 for
+both.
+
+Shared mappings made writable with mprotect(), the killed and stalled
+writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
+the partial O_DIRECT cases give the same results with and without the
+patch.  No lockdep or KASAN reports.
+
+ fs/ntfs/file.c  | 15 +++++++++++++++
+ fs/ntfs/inode.c |  9 +++++++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 31ff35176e05..213a867dd2a4 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
++	loff_t pos;
+ 	int err;
+ 	vm_fault_t ret;
  
- EXTRA_EXECS = dmerror fill2attr fill2fs fill2fs_check scaleread.sh \
- 	      btrfs_crc32c_forged_name.py popdir.pl popattr.py \
-diff --git a/src/pwrite-short-copy.c b/src/pwrite-short-copy.c
-new file mode 100644
-index 00000000..5cba053f
---- /dev/null
-+++ b/src/pwrite-short-copy.c
-@@ -0,0 +1,101 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
-+ *
-+ * Call pwrite(2) once with a source buffer that ends in an inaccessible page,
-+ * so that the copy from user space stops after a given number of bytes: the
-+ * write comes up short, or fails with EFAULT when no byte is readable.
-+ *
-+ * usage: pwrite-short-copy [-p pattern] file offset length readable
-+ *
-+ * The first "readable" bytes of the buffer hold the pattern byte (default
-+ * 0x5c), and the page after them is PROT_NONE.  The program prints what
-+ * pwrite(2) returned: the number of bytes written, or minus the errno.
-+ * It exits 0 in both cases, and 1 on a usage or setup error.
-+ */
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+static void usage(const char *prog)
-+{
-+	fprintf(stderr,
-+		"usage: %s [-p pattern] file offset length readable\n", prog);
-+	exit(1);
-+}
-+
-+static long long parse(const char *s, const char *prog)
-+{
-+	char *end;
-+	long long v;
-+
-+	errno = 0;
-+	v = strtoll(s, &end, 0);
-+	if (errno || *end || v < 0)
-+		usage(prog);
-+	return v;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	long long offset, length, readable;
-+	size_t pagesize = getpagesize();
-+	size_t npages;
-+	int pattern = 0x5c;
-+	char *map, *buf;
-+	ssize_t ret;
-+	int fd, c;
-+
-+	while ((c = getopt(argc, argv, "p:")) != -1) {
-+		switch (c) {
-+		case 'p':
-+			pattern = parse(optarg, argv[0]) & 0xff;
-+			break;
-+		default:
-+			usage(argv[0]);
-+		}
-+	}
-+	if (argc - optind != 4)
-+		usage(argv[0]);
-+
-+	offset = parse(argv[optind + 1], argv[0]);
-+	length = parse(argv[optind + 2], argv[0]);
-+	readable = parse(argv[optind + 3], argv[0]);
-+
-+	fd = open(argv[optind], O_WRONLY);
-+	if (fd < 0) {
-+		perror(argv[optind]);
-+		return 1;
+@@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 		file_update_time(vmf->vma->vm_file);
+ 	}
+ 
++	/*
++	 * Making the page writable moves the initialized size up to its end.
++	 * If the page starts past the initialized size, zero what lies between
++	 * first, as a write there would, or the tail of the last initialized
++	 * cluster becomes readable with whatever the disk held.
++	 */
++	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
++	if (NInoNonResident(NTFS_I(inode)) &&
++	    pos > NTFS_I(inode)->initialized_size) {
++		err = ntfs_extend_initialized_size(inode, pos, pos);
++		if (err)
++			goto out_error;
 +	}
 +
-+	/* the readable bytes end where the last, inaccessible page starts */
-+	npages = (readable + pagesize - 1) / pagesize + 1;
-+	map = mmap(NULL, npages * pagesize, PROT_READ | PROT_WRITE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (map == MAP_FAILED) {
-+		perror("mmap");
-+		return 1;
-+	}
-+	buf = map + (npages - 1) * pagesize - readable;
-+	memset(buf, pattern, readable);
-+	if (mprotect(map + (npages - 1) * pagesize, pagesize, PROT_NONE)) {
-+		perror("mprotect");
-+		return 1;
-+	}
-+
-+	ret = pwrite(fd, buf, length, offset);
-+	if (ret < 0)
-+		printf("%d\n", -errno);
-+	else
-+		printf("%zd\n", ret);
-+
-+	if (close(fd)) {
-+		perror("close");
-+		return 1;
-+	}
-+	return 0;
-+}
-diff --git a/tests/generic/817 b/tests/generic/817
-new file mode 100755
-index 00000000..6e205954
---- /dev/null
-+++ b/tests/generic/817
-@@ -0,0 +1,89 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ernest Borowski.  All Rights Reserved.
-+#
-+# FS QA Test No. 817
-+#
-+# A buffered write into a hole that fails with EFAULT, because not one byte of
-+# its source buffer is readable, must not leave anything behind that later
-+# operations trip over.  After such a write over the first half of a sparse
-+# file, punch a hole through that range, collapse a range out of it, insert a
-+# range into it or write into it, and check that after a remount the file
-+# reads back as zeroes, apart from the data written.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick rw punch collapse insert
-+
-+_fixed_by_fs_commit ntfs xxxxxxxxxxxx \
-+	"ntfs: punch out the delalloc reservation of a failed buffered write"
-+_fixed_by_fs_commit ntfs xxxxxxxxxxxx \
-+	"ntfs: do not shift the cluster number of a delalloc run on split"
-+
-+_require_scratch
-+_require_test_program "pwrite-short-copy"
-+_require_xfs_io_command "fpunch"
-+_require_xfs_io_command "fcollapse"
-+_require_xfs_io_command "finsert"
-+
-+_scratch_mkfs >> "$seqres.full" 2>&1
-+_scratch_mount
-+
-+blksz=$(_get_file_block_size "$SCRATCH_MNT")
-+unit=$((blksz > 65536 ? blksz : 65536))
-+size=$((16 * unit))
-+piece=$((2 * unit))
-+
-+# Data in other files, so that blocks a broken mapping points to are not zero.
-+for i in 1 2 3 4; do
-+	$XFS_IO_PROG -f -c "pwrite -q -S 0x3$i 0 $((8 * unit))" \
-+		"$SCRATCH_MNT/other$i"
-+done
-+_scratch_sync
-+
-+for op in none punch collapse insert write; do
-+	file=$SCRATCH_MNT/$op
-+	# Write the last byte first.  Then the failed write does not move the
-+	# initialized size on ntfs, whose rollback would otherwise zero the
-+	# range and so give the reservation dirty data to write.
-+	$XFS_IO_PROG -f -c "truncate $size" \
-+		-c "pwrite -q -S 0x01 $((size - 1)) 1" -c fsync "$file"
-+
-+	# EFAULT is errno 14
-+	ret=$("$here/src/pwrite-short-copy" "$file" 0 $((size / 2)) 0)
-+	[ "$ret" = "-14" ] || \
-+		echo "$op: write from an unreadable buffer returned $ret"
-+
-+	newsize=$size
-+	case $op in
-+	punch)
-+		$XFS_IO_PROG -c "fpunch $piece $piece" "$file"
-+		;;
-+	collapse)
-+		$XFS_IO_PROG -c "fcollapse $piece $piece" "$file"
-+		newsize=$((size - piece))
-+		;;
-+	insert)
-+		$XFS_IO_PROG -c "finsert $piece $piece" "$file"
-+		newsize=$((size + piece))
-+		;;
-+	write)
-+		$XFS_IO_PROG -c "pwrite -q -S 0x77 $piece $unit" "$file"
-+		;;
-+	esac
-+
-+	$XFS_IO_PROG -f -c "truncate $newsize" \
-+		-c "pwrite -q -S 0x01 $((newsize - 1)) 1" "$tmp.$op"
-+	[ "$op" = write ] && \
-+		$XFS_IO_PROG -c "pwrite -q -S 0x77 $piece $unit" "$tmp.$op"
-+done
-+
-+# Read everything back from the disk.
-+# shellcheck disable=SC2119 # the mount options argument is optional
-+_scratch_cycle_mount
-+for op in none punch collapse insert write; do
-+	cmp -s "$SCRATCH_MNT/$op" "$tmp.$op" || \
-+		echo "$op: file contents differ after the failed write"
-+done
-+
-+echo "Silence is golden"
-+_exit 0
-diff --git a/tests/generic/817.out b/tests/generic/817.out
-new file mode 100644
-index 00000000..86920a4f
---- /dev/null
-+++ b/tests/generic/817.out
-@@ -0,0 +1,2 @@
-+QA output created by 817
-+Silence is golden
-
+ 	/*
+ 	 * Serialize against truncate/fallocate which hold the lock
+ 	 * exclusively while invalidating pagecache and changing extents.
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 3aac1d7d310f..84762691046e 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2647,10 +2647,15 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+ 				 const loff_t new_size)
+ {
+-	int err;
++	int err = 0;
+ 
+ 	filemap_invalidate_lock(vi->i_mapping);
+-	err = __ntfs_extend_initialized_size(vi, offset, new_size);
++	/*
++	 * A page fault or mmap() looks at the file size without the lock, so
++	 * a truncate may have shrunk the file since: don't initialize past it.
++	 */
++	if (new_size <= i_size_read(vi))
++		err = __ntfs_extend_initialized_size(vi, offset, new_size);
+ 	filemap_invalidate_unlock(vi->i_mapping);
+ 	return err;
+ }
 -- 
-2.56.1
-
+2.43.0
 
