@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100328;
-	b=2zR61rhFj9eOChk7i8XoBY8026DQLm32x8YuKZM+lYXbWmgzbSNdbSEajs7MMsWgbQ/g
-	 0s/bBn1aCu+6CpiD0x2f7t8bYE6VI4Dl1DN8tPgH/DxF4yeFUXuzw7j5WspfFJ2iYzeoW
-	 2NS7o80iHDgmD17n/fQ2QeOK31xoFg8NyWpOCAU7QxQGSKBbT9MW5i2sFwjHQzdV7ShcB
-	 ghAm+yoR2Eo9GMHQWrPhJAbne+ZptjPNVSOf8D9tbfg4eQ2cg2hP0X3K/f0+R/J9lH6oQ
-	 8VkweTlVQbb1UkodldF4HGdRqTajbgwE0/Je4INtwK5TZEeuJX0cyUSEo6m7TCJW/7w==
+	t=1796111210;
+	b=Rdtut6n51Jjam+1v+8l4lOKB1eP79qtpqEbkd2c7oizU0/aT4+OgyyxCx9uJWU6PQ3qd
+	 nm8ZtfxpWUakK8Jj+O85sGlH8rq8b5CpR+1d1UPuQlV+1FsaN/kFoeEpcvmWZK7aspjBv
+	 O+In4NWNffu5TLhgR6n6lAoJPc/v5AxURCCW1fYCj3dnbKHDUqrfbqhdnP4kS/Ajwvxl1
+	 uh48sGY2pNa5a/pMc0zlluM15dzz/fJTHsQUhzADTQ7Z1pGiGGByE4sI6ZJZ6yrTrR++h
+	 WdrlM8iwxAQ0bZidFEACGA5vkIWIJJxgU04IqGZZYutCGEKYZZRFc3/OEWcyzfWJ/og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WVfVkpl5nGJi+I6TTFRbH4RjN3gawujLgNgI6EUCm0g=;
-	b=QluHDu8FuxDyCQP+wf8xjzdL7/ggmsnykMdOcbVsYLQUUmfSSjabjNJ0SW9HMJ/ZjdJg
-	 oEdxmj+9Diw3FeQMQzTZtCGCFEyJhn90smmRa9p94hK5KPvoCfedceskcLhPp28+Ecp2q
-	 7psGsJW6bYDNBgT+a/3tNfl8V0491bkVFezBvK77T/Hf6b1jmhWcpuLWt94gDq0MNx7dN
-	 9ITIXqcR4dT7cAPH7QFzYtEwmDoKyBkgzwxuBawONRItf1oRTDcgI2p/SsAv3w30kghTl
-	 E8OYOtS2nm2Fm5wK5UtvunLNyTye27c/rUyB5oLPnnpzwnwC1p8fDMie5cJMglQtHFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111210;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
+	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=w1AqEvcS+EVaARNdmou27EAXY64HqnfrOQyDum0gPbo=;
+	b=E+lFBf7FgeL++VXvfBzbjobq4DrYouvvM25B4FTMrYZXWCwYfBlacYB0LyE0rzI98O18
+	 0Nl/z2bB1+MXTm27rT7hqCrZeOrRTUfHt/utIJhN+Z2aWK5MRaa3S7kPNvg1T+spJT2F7
+	 8/SW5SJf6XAWEGmMjMrGgYgcyADcsVEt3uZ7xEfrPE8VHbbVfgh8ce37ohUmbfPTErQUJ
+	 R+Tk7V8Af1gL/+DwvRp8Z52o+uReOn4keYNAtLloXXD8N9Rc6dLQlLqKk90Pcgur4s7Ui
+	 kqjCT/SpXuspfkN/NSTFCutf/dQZv8C8iD8jQVp8hy/NnJLgEalty/34xz3dyMcrATQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ac4Gv+lj;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Uzcbk4vp;
+	arc=none smtp.remote-ip=220.197.31.8
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF72606A32A
-	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 04:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF72606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968F2606A31A
+	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 07:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 968F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ac4Gv+lj
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so7117069a12.0
-        for <ntfs@lists.linux.dev>; Mon, 30 Nov 2026 20:45:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100328; x=1796705128; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WVfVkpl5nGJi+I6TTFRbH4RjN3gawujLgNgI6EUCm0g=;
-        b=ac4Gv+ljJHRKMkyhxPtBbIwbY5NDkfr4DtXwMrUhIFMPhsbtnNMwuzMU19UTDiDPyc
-         ECtT7IznL7EaHUcGsnuTUNEFzEGx2yRTiu/n5hxDqmUmYAEtFqdh8d5T9MPNDzhYVYDb
-         kstPVn1+5lMx7Zxne0dEWVKkQ01vQSsDj+cQPpB28+asZbKnFi2EnuhIbUxm6IdhoiYb
-         y2j57L+kSKYwz88NZ1jYxmgzI0EulCgJ9YvPqYanGu3ydZl43eNYkx30aUEayoeEYTYW
-         yc5Uk2IK7wvYIG5oie0A/ALqIHb+mrON/v6rHk4O/wj79lGXhjkKgt+ca9l4UBbWR3Yj
-         Ns5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100328; x=1796705128;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WVfVkpl5nGJi+I6TTFRbH4RjN3gawujLgNgI6EUCm0g=;
-        b=NUgv+cUYqr2pux640gaGSxLgdUyiA+uzFsPjNLYo7xgzmENGLOKjBlBcHN2NKGJ4/0
-         KRpM0KWL47TIhjoHEUv2O2Kso+laVLoD0AZ81m+VzJXcc0s73D+FuCu0Pd1Jj6+3EIjU
-         7m7DhmNHI+pGZsXe4h4HbiiOaBTaoj7CeOtHSqTHcrplI5PoTaDIF4UKyM1nrM8yVfSy
-         UVXo73HIuZfOtqkpyX8pwG2r0LtjDF32M0HS2dIpsiozKPAWroJRoDjXeERVQYh19RZG
-         nG4G+DTv9OGC1bayv/zIMNqPsnY5ZuHb/8C1vQ7WTXEmSrl4xJ8ZIpTSbss/sDOE9X/9
-         YRIw==
-X-Forwarded-Encrypted: i=1; AL+hErEPBXVH+0h/cpI1IGsHHt/Jt6BJ+Q7Wojsest8Wc2TNjtmjIpDveQ9iX6y+04jduv/Ig8DD@lists.linux.dev
-X-Gm-Message-State: APuU4Z+duCdqqCvbMHhPBJLgwz+0Y30X+N4GYJ5cB9y7tnTsrNxfr5Rv
-	qGgM0C1V48Z1xlFWk4eRSMVlmLwAJFjQ1kjKcOM4gNjW9SsqVttBvtUe
-X-Gm-Gg: AZFdTZfw6mi1vm/0dvaWI0sKXqv61vBWgP04+V+tHJr6pPwoY1sJsX0P8VXVqTCTKoq
-	WJ0hUrSz1dMlSnvHrI+puzenagNnie0I/yw4FAYtwyaBcrVfOqmdOuM4qKRDIlKKsg6qxwkUdoW
-	VLfdEJuKcyQkafPrDB4/K2T9BML/YpErd7MHMEaNyCvKnu3p3GNziL54BRo9qIQV+x/ccJXeNuT
-	edKyWv1AVB/jdvHez0ipOhfDzyA8X1kKaKHL9Os+jaUztJwtbAU9u7PnUHsSAhoPEwdxq4k6vRD
-	dS7YvMzoeu3/JhGSCmSC4kN6hAj5BfEpRGPU/KrPQKzYQEkPHLh8YnBssOM7PLZDysiYO38uX4h
-	cLQCOQC/Cpgn/F6KqJLSq2ceEehl3LwdDIJPyxZzLd/MvjQmGL2fnnlVOs1PVLgshsD7Xi5whfC
-	OGt97F70JC/mTLQ/HwSSxgFZ4Cwgf682jo3pwqwfjVVk7yiB8dNB5TDo9EGGerm1Pji12ctj8zu
-	vok/gSQZCUV0HxajBKXXSD7kY4EP0WMBKjN9onw8xLh+nm/ZrIorJnFKlgLOCR0JY9Cft9Jpqzc
-	Pr0KuT2KpEmj2Ubd5AQ=
-X-Received: by 2002:a17:90b:4e83:b0:3a8:32f2:f4a5 with SMTP id 98e67ed59e1d1-3b41c956a0cmr35901695a91.53.1796100327731;
-        Mon, 30 Nov 2026 20:45:27 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cff4c1asm19029157a12.15.2026.11.30.20.45.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:45:27 -0800 (PST)
-Date: Tue, 1 Dec 2026 13:45:24 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Hongling Zeng <zenghongling@kylinos.cn>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/6] ntfs: roll back the size update when the
- attribute lookup fails
-Message-ID: <aw5Q5Mpd5xWCYmqM@hyunchul-PC02>
-References: <20261130030708.59798-1-zenghongling@kylinos.cn>
- <20261130030708.59798-3-zenghongling@kylinos.cn>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Uzcbk4vp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=w1AqEvcS+EVaARNdmou27EAXY64HqnfrOQyDum0gPbo=; b=U
+	zcbk4vp5MtHHGerpqq86zEbNszYJrqa7cHkgMhUl3hoxOI7ccmcZSsdSwibLr90u
+	cvN7tBKC23FgIgtR37iLzc4p2XuZxfdCeUjnsP0ePXmSA0bVGAMDKYQGDsgIahTq
+	hRzcjoHjIgC4U21ousc2nuR1urSDnNCaf8D6nnyN/Q=
+Date: Tue, 1 Dec 2026 15:46:34 +0800 (CST)
+From: dd  <zhongling0719@126.com>
+To: "Hyunchul Lee" <hyc.lee@gmail.com>
+Cc: "Hongling Zeng" <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+	liubaolin12138@163.com, ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re:Re: Re: [PATCH 1/6] ntfs: mark the record dirtied by a resident
+ write at iomap begin
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 126com
+In-Reply-To: <aw5K0_-WbAcR09dq@hyunchul-PC02>
+References: <20261125073547.154150-1-zenghongling@kylinos.cn>
+ <20261125073547.154150-2-zenghongling@kylinos.cn>
+ <awfxklnX3OVrMoom@hyunchul-PC02>
+ <3badf580.6efb.1a217323192.Coremail.zhongling0719@126.com>
+ <aw5K0_-WbAcR09dq@hyunchul-PC02>
+X-NTES-SC: AL_Qu2SBP2avkki4imaZukfmUoQhu82WMW3uvog3I9UP514jAzjxg8FfFxFImDV0+uELwmPsCWVdSdk9vVkXY9hbb0NiphNA0IDlExoPs4Wm0AMlw==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -98,73 +69,55 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130030708.59798-3-zenghongling@kylinos.cn>
+Message-ID: <70c84537.5c60.1a23091db30.Coremail.zhongling0719@126.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:cykvCgD3H3Zaew5r9jBrAA--.36759W
+X-CM-SenderInfo: x2kr0wpolqwiqxrzqiyswou0bp/xtbBoRpTJGsOe1qlOQAA3U
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
->  		if (ret) {
-> -			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
-> +			int rollback_err;
-> +
-> +			/*
-> +			 * The truncation already happened, so undo it
-> +			 * before returning the error.  A resident resize
-> +			 * shrinks the value in place, and the conversion
-> +			 * to non-resident uses FGP_NOWAIT, so it never
-> +			 * sleeps on a folio under mrec_lock.
-> +			 */
-
-Could you trim down comments in this series?
-
-> +static void ntfs_inode_rollback_enlarge(struct inode *vi,
-> +		struct ntfs_inode *mrec_ni, s64 new_data_size,
-> +		s64 old_data_size)
-> +{
-> +	struct ntfs_inode *ni = NTFS_I(vi);
-> +	bool stream = ntfs_inode_is_named_stream(ni);
-> +	unsigned long flags;
-> +	s64 current_data_size;
-> +	int rollback_err = 0;
-> +
-> +	if (!stream)
-> +		filemap_invalidate_lock(vi->i_mapping);
-> +
-> +	truncate_setsize(vi, old_data_size);
-> +
-> +	mutex_lock(&mrec_ni->mrec_lock);
-> +	read_lock_irqsave(&ni->size_lock, flags);
-> +	current_data_size = ni->data_size;
-> +	read_unlock_irqrestore(&ni->size_lock, flags);
-> +	if (current_data_size == new_data_size)
-> +		rollback_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
-> +				old_data_size);
-> +	mutex_unlock(&mrec_ni->mrec_lock);
-> +	if (rollback_err) {
-> +		/*
-> +		 * The sizes may be inconsistent now.
-> +		 * Mark the volume and sync i_size with
-> +		 * data_size.
-> +		 */
-> +		read_lock_irqsave(&ni->size_lock, flags);
-> +		current_data_size = ni->data_size;
-> +		read_unlock_irqrestore(&ni->size_lock, flags);
-> +		i_size_write(vi, current_data_size);
-> +		NVolSetErrors(ni->vol);
-> +		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-> +				rollback_err);
-> +	} else if (current_data_size != new_data_size) {
-> +		/* A concurrent write took over the extension. */
-> +		i_size_write(vi, current_data_size);
-> +	}
-> +
-> +	if (!stream)
-> +		filemap_invalidate_unlock(vi->i_mapping);
-> +}
-
-Could you reuse rollback functions which were introduced by the patch [1]?
-
-[1]: https://lore.kernel.org/ntfs/aw4WTiSNWO7JYxww@hyunchul-PC02/T/#t
-
--- 
-Thanks,
-Hyunchul
+CgoKCkF0IDIwMjYtMTItMDEgMTI6MTk6MzEsICJIeXVuY2h1bCBMZWUiIDxoeWMubGVlQGdtYWls
+LmNvbT4gd3JvdGU6Cj5PbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCAwNTozMTozNVBNICswODAwLCBk
+ZCB3cm90ZToKPj4gCj4+IAo+PiAKPj4gCj4+IEF0IDIwMjYtMTEtMjYgMTY6NDU6MDYsICJIeXVu
+Y2h1bCBMZWUiIDxoeWMubGVlQGdtYWlsLmNvbT4gd3JvdGU6Cj4+ID5IaSBIb25nbGluZywKPj4g
+Pgo+PiA+PiAgCj4+ID4+ICsJLyoKPj4gPj4gKwkgKiBUaGUgcmVjb3JkIGhvbGRpbmcgYSByZXNp
+ZGVudCBhdHRyaWJ1dGUgY2FuIGJlIGFuIGV4dGVudCByZWNvcmQuCj4+ID4+ICsJICogTWFyayB0
+aGUgcmVjb3JkIHRoZSBsb29rdXAgZm91bmQgZGlydHkgaGVyZSwgd2hpbGUgdGhlIHNlYXJjaAo+
+PiA+PiArCSAqIGNvbnRleHQgc3RpbGwgcG9pbnRzIGF0IGl0LiAgVGhlIHdyaXRlb3V0IG9mIHRo
+ZSByZWNvcmQgY2Fubm90Cj4+ID4+ICsJICogb3ZlcnRha2UgdGhlIGlubGluZSBjb3B5OiBpdCBp
+cyBzZXJpYWxpemVkIGJ5IHRoZSBtcmVjX2xvY2sgaGVsZAo+PiA+PiArCSAqIHVudGlsIGlvbWFw
+X2VuZC4KPj4gPj4gKwkgKi8KPj4gPj4gKwltYXJrX21mdF9yZWNvcmRfZGlydHkoY3R4LT5udGZz
+X2lubyk7Cj4+ID4+ICsKPj4gPgo+PiA+SWYgdGhlIHdyaXRlIGZhaWxzIGJlZm9yZSB0aGUgZGF0
+YSBpcyBjb3BpZWQgaW50byB0aGUgcmVzaWRlbnQKPj4gPmF0dHJpYnV0ZSwgdGhlIE1GVCByZWNv
+cmQgaXMgc3RpbGwgbWFya2VkIGRpcnR5IGFuZCBtYXkgYmUgd3JpdHRlbiBiYWNrCj4+ID5ldmVu
+IGlmIGl0cyBjb250ZW50cyBoYXZlIG5vdCBjaGFuZ2VkLgo+PiA+Cj4+IAo+PiBUaGF0IGNhbiBo
+YXBwZW4sIGJ1dCBpdCBpcyBoYXJtbGVzcy4gIFRoZSBtYXJrIG9ubHkgc2V0cyBJX0RJUlRZX0RB
+VEFTWU5DCj4+IG9uIHRoZSBiYXNlIHZmcyBpbm9kZSAoX19tYXJrX21mdF9yZWNvcmRfZGlydHko
+KSksIGFuZCB0aGUgcmVjb3JkIGlzCj4+IHdyaXR0ZW4gb3V0IGJ5IF9fbnRmc193cml0ZV9pbm9k
+ZSgpLCB3aGljaCB0YWtlcyB0aGUgYmFzZSBtcmVjX2xvY2sKPj4gYmVmb3JlIHRvdWNoaW5nIGFu
+eSByZWNvcmQuICBUaGUgd3JpdGUgcGF0aCBob2xkcyB0aGF0IGxvY2sgdW50aWwKPj4gaW9tYXBf
+ZW5kLCBzbyB0aGUgd3JpdGViYWNrIGNhbm5vdCBzZWUgdGhlIHJlY29yZCBtaWQtY29weTogaW4g
+dGhlCj4+IGZhaWxlZC13cml0ZSBjYXNlIGl0IHdyaXRlcyBvbmUgcmVjb3JkIHdpdGggdW5jaGFu
+Z2VkIGNvbnRlbnRzLCBpbiBhCj4+IHdyaXRlIHRoYXQgaXMgYWxyZWFkeSBmYWlsaW5nLiAgVGhl
+IGJhc2UgcmVjb3JkIGFscmVhZHkgZ2V0cyB0aGUgc2FtZQo+PiB0cmVhdG1lbnQ6IG50ZnNfd3Jp
+dGVfaW9tYXBfZW5kX3Jlc2lkZW50KCkgbWFya3MgaXQgZGlydHkgcmVnYXJkbGVzcyBvZgo+PiBo
+b3cgbXVjaCB3YXMgY29waWVkLgo+PiAKPj4gRGVmZXJyaW5nIHRoZSBtYXJrIHRvIGlvbWFwX2Vu
+ZCB3b3VsZCBoYXZlIHRvIGNhcnJ5IHRoZSBpbm9kZSBvZiB0aGUKPj4gcmVjb3JkIHRoZXJlOiBi
+ZWdpbiByZWxlYXNlcyB0aGUgc2VhcmNoIGNvbnRleHQgYmVmb3JlIHJldHVybmluZywgYW5kCj4+
+IGlvbWFwX2VuZCBvbmx5IHNlZXMgdGhlIGJhc2UgaW5vZGUuCj4+IAo+PiBUaGFua3MgZm9yIHRo
+ZSByZXZpZXcuCj4KPldoYXQgSSBhbSBjb25jZXJuZWQgYWJvdXQgaXMgdGhlIHdyaXRlYmFjayBv
+ZiBhbiB1bmNoYW5nZWQgZXh0ZW50IHJlY29yZAo+b24gdGhlIGZhaWx1cmUgcGF0aC4gbWFya19t
+ZnRfcmVjb3JkX2RpcnR5KCkgc2V0cyBOSV9EaXJ0eSBiZWZvcmUgYW55Cj5kYXRhIGhhcyBiZWVu
+IGNvcGllZC4KCj4KWW91IGFyZSByaWdodCwgYW5kIG15IHByZXZpb3VzIHJlcGx5IGFuc3dlcmVk
+IGEgZGlmZmVyZW50IHF1ZXN0aW9uOgp0aGUgc3B1cmlvdXMgd3JpdGViYWNrIG9mIGFuIHVuY2hh
+bmdlZCByZWNvcmQgaXMgd29ydGggYXZvaWRpbmcgYnkKaXRzZWxmLCByYWNlIG9yIG5vIHJhY2Uu
+CgoKPkkgYWxzbyB0aGluayBjYXJyeWluZyB0aGUgZXh0ZW50IHJlY29yZCBpbm9kZSBpcyBub3Qg
+ZGlmZmljdWx0Lj5pb21hcF9iZWdpbigpIGNhbiBzdG9yZSBpdCBpbiBpb21hcC0+cHJpdmF0ZS4K
+Cj4KQWdyZWVkLiB2NSBkb2VzIHRoYXQ6IGlvbWFwX2VuZCgpIG1hcmtzIHRoZSBleHRlbnQgcmVj
+b3JkIGRpcnR5IG9ubHkKYWZ0ZXIgYnl0ZXMgYXJlIGNvcGllZCBpbnRvIGl0LiBUaGUgYmFzZSBy
+ZWNvcmQgaXMgc3RpbGwgbWFya2VkCnVuY29uZGl0aW9uYWxseSwgc2luY2UgdGhlIHdyaXRlJ3Mg
+dGltZXN0YW1wIHVwZGF0ZSBtb2RpZmllcyBpdC4KCgpUaGFua3MuPj4gCj4+IC0tCj4+IEhvbmds
+aW5nCj4+ID4+ICAJYSA9IGN0eC0+YXR0cjsKPj4gPj4gIAkvKiBUaGUgdG90YWwgbGVuZ3RoIG9m
+IHRoZSBhdHRyaWJ1dGUgdmFsdWUuICovCj4+ID4+ICAJYXR0cl9sZW4gPSBsZTMyX3RvX2NwdShh
+LT5kYXRhLnJlc2lkZW50LnZhbHVlX2xlbmd0aCk7Cj4+ID4+IC0tIAo+PiA+PiAyLjI1LjEKPj4g
+Pj4gCj4+ID4KPj4gPi0tIAo+PiA+VGhhbmtzLAo+PiA+SHl1bmNodWwKPgo+LS0gCj5UaGFua3Ms
+Cj5IeXVuY2h1bAo=
