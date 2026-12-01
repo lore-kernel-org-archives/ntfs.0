@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796113670;
-	b=BEKlau+I6al7yiBaA51m7Hwg+wk9+xYfNOohVoXMzQr+3hpgjYazz73ONFpd4eOhiqya
-	 fXQAnDM2ZPif86LDfXwwVZiGhP437wvzypSGh0sm7S3/IEqbxZhFm9bn8+JMuaef3X3v+
-	 jHJSBG2dio9BlR6zw9w3oARw2dGfw9hmBaXAwqs57Etzl46U8WCqvJlUYEMldyFg89uNS
-	 TG24EvyP0Z6poOuI+ctUIKCHi4Gc1cgngcIu0LEpNBMVmgXwTQieyS8yGjzS71wVxeEn3
-	 xsGX9d99U2Gj8IAbKEq7xNXlZqzd9sJcI7B48hnJ6eovwxQmcWCxZJnVPNQ5er7nugg==
+	b=DY7XS48hNvJxHrnl6jgAKJP2zou0cKegfZDUV2AnzLpZgbEKuEgrkExRhXSIKBTmE1uY
+	 5vrXYiMdzTQCPaCvphOB56mOB8536MeB7OPckLG5DyR5EJ1A6PMl80AsjUUd0PjFZFDI7
+	 rHZXU96VWAIBofM2IS4Gc4Ikz8UedygCYf17dtnM7MyJGBvvbFOiVwaAhPnwsHTynXh29
+	 UfgRnbUTNi1v5AT/9+b1J2JL7J0aTOA3zIEEEKfA+Fil1J27Jvg0T0C9h3fyowEyHZt3o
+	 goAfF6VfSxqqui6JdI79Hr9rgC11B7gE/PyAJcbmo5rkd837eP07N2m8zQDblCSdrbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796113670;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=BYuHto4GtBXN3zEqngVj/qQSrsnZyfRXQPy+g8EIPFQ=;
-	b=bTG5sMiCZAzG9RPJWumyoirlDehm/G7ff+6XAdVFF2FvD63woR0maMCGjgva0lsulF9l
-	 SkmRFdFfET4VNqYyMSbagPhK+sTPsndXh/eiiYk4F4qkuvA3fdNzFra5hd7DeznLdAWvr
-	 nA9llUiYBuP08g3Cxe+uMVeOIfHTWlaH1+C9nk3M8SLSVzK+ClTGRQn5vvq18CHYi02MI
-	 b7F0GqZtTAtAyfyUeRNx0QKIJg/gFOl98mvWSG2+MRjk1d+liJSIPAR4SdtGcAd9IDKMF
-	 daumG+zopCRNX/dgTuKu0kcy6bar5r8hYPjIxTE8Axn7JKMVnU67YkDesErRsuTwOww==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=UZ9qPVz8BXB/RV/o0mYTyNE8K+74phk8S+zBW7X9Hfo=;
+	b=ZThxmIxibmuHdfZOGLKB4FN6yEqM4UFDe8EUhHs7LQ8J/r3vL64/sJEtTgxO1Uhcx6P5
+	 +ZiQqe2NC1L33SwgrAAAOrv5YiScugB7VoeODaj5wBuSMizNk1AJkqL63wLHmxwHnkIXd
+	 MNaJMF8bR+gEZNqK+MFHaIzIWvFfUA+5nu7x5I19oTclZJ+kXkpYD9MPz4bfd9pQfDOjT
+	 GpgGOI1pUpDsTYOCjOkF7oHSecTzKpbfjsRtBV8/d8Wr39UYqWwvYIrTok2PBdIfoVWOn
+	 PCDSBg+TpzjbVF3akkanCsUxrq/2GZ0NyWZHli2Cs5bdMy83eZt9v99DzeppTE6+Jhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KsQgUCUu;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QgiP0axo;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873A2606A31A
-	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 08:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873A2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A6E606A320
+	for <ntfs@lists.linux.dev>; Tue,  1 Dec 2026 08:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A6E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KsQgUCUu
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QgiP0axo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=BY
-	uHto4GtBXN3zEqngVj/qQSrsnZyfRXQPy+g8EIPFQ=; b=KsQgUCUumQcM2zF03U
-	Ehnj9oFcagpG9vDytWpX88X+ENbd+HsF1bzDDL9ehPKvVfEwVDGlxaVd/7UKU0wF
-	mlb2kYN1QM4fqfChWyjLI5BDvmr/6NUzp6YLxJA8/LqveXEt4xE8mTtXHMBWDvPm
-	icvTYR/JXfOtxNdOOMeA998qU=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=UZ
+	9qPVz8BXB/RV/o0mYTyNE8K+74phk8S+zBW7X9Hfo=; b=QgiP0axoLAPVwRmZbD
+	URVuJq4SY9eRi01pgiOhnh7VP455MR4zw7Io+zNTQFAPkz1hkvXZaJHKUBQaPzN3
+	qvsXeZMcEZVL3UEeB7UgghUxmSodNkNrSYrbqej29xh4wwpr0Dbps4aZgK5hj6Et
+	K525ZZ1Euzc9qowHtnpZ5Dews=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnljjuhA5rNgf+Lg--.40832S2;
-	Tue, 01 Dec 2026 16:27:28 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnljjuhA5rNgf+Lg--.40832S5;
+	Tue, 01 Dec 2026 16:27:29 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -49,10 +50,12 @@ To: linkinjeon@kernel.org,
 Cc: ntfs@lists.linux.dev,
 	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 00/18] ntfs: add local trace events for data and metadata paths
-Date: Tue,  1 Dec 2026 16:27:06 +0800
-Message-Id: <20261201082724.1167008-1-dand_wu@163.com>
+Subject: [PATCH v1 03/18] ntfs: trace cluster allocation and freeing
+Date: Tue,  1 Dec 2026 16:27:09 +0800
+Message-Id: <20261201082724.1167008-4-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201082724.1167008-1-dand_wu@163.com>
+References: <20261201082724.1167008-1-dand_wu@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -63,123 +66,289 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCnljjuhA5rNgf+Lg--.40832S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3GFWxur45Jry5KF4kCFW5Awb_yoW7AryfpF
-	ZrCas5Kw1fJr4Ikrn2qF4Yqr10kas5J3y7tr4qg34xZFn5GF1vqFW8Kw18ZFy8AryftasF
-	qr4UZw47Wry5ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi0D77UUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RC7U2sOhPBz7wAA3c
+X-CM-TRANSID:_____wCnljjuhA5rNgf+Lg--.40832S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JrW5Wr1UuryfWw17CFyUZFb_yoWfur1Up3
+	WDAr9xGws5JrnrWws7t3yFyrWfua4kGa1UKr1xW34Iyws2vrnrKF4Dtr109ryvyrWvkw1v
+	qF1q9a4q9a1UZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRNAwxUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6hK7U2sOhPJdWQAA3H
 
 From: Dandan Wu <wudandan@kylinos.cn>
 
-NTFS has no subsystem-specific trace events to connect file requests to
-attribute, directory-index and MFT activity. Generic iomap and writeback
-events do not distinguish attributes sharing an MFT record, and
-CONFIG_NTFS_DEBUG printk output is not a structured event interface.
-
-Add 91 events covering data and metadata paths. Keep the definitions and
-instantiation in fs/ntfs, following XFS's local trace layout. The event
-categories are based on the XFS and ext4 trace headers in this base tree,
-adapted to NTFS's attribute/MFT/index model:
-
-  - file I/O, folios, readahead, mmap faults, direct-write completion,
-    fsync, iomap results and writeback;
-  - allocation/freeing, delayed-allocation reservations, fallocate,
-    file size changes, cluster mapping and mapping-pair updates;
-  - inode lookup/eviction/writeback, MFT allocation/freeing and I/O;
-  - namespace requests, directory iteration, index lookup/update and
-    index block I/O, splits and root reparenting;
-  - attribute lookup/resizing/residency, named streams, EAs and LZNT1;
-  - volume synchronization/flags, shutdown, errors and LogFile handling.
-
-File and attribute events identify streams by device, MFT record number,
-attribute type and raw UTF-16LE name. Reservation events include stream
-identity where available and mark allocator releases without inode
-context. MFT record events support extent inodes without VFS inode access.
-Error paths avoid reading uninitialized mapping outputs or released
-runlists, bios and folios. The documentation distinguishes requests,
-results and asynchronous completion. No file data, EA values or index
-keys are recorded. Event fields and output formats are not guaranteed
-to remain compatible across kernel versions. Tools and scripts that
-depend on them may need updating.
-
-Apply the patches in order on ntfs-next at base commit
-0d9dc4ba9089357938a32e2585a749d36a18b264. Patch 1 introduces the local
-infrastructure with its first users; subsequent patches add event
-families and call sites together. Patch 7 reuses the writepages class
-introduced by patch 2. The final patch documents field interpretation
-and collection. The 18 small patches retain separate functional areas
-for review.
-
-Validation on x86_64 with GCC 13:
-
-  - All 17 code-patch trees passed W=1 builds, both as a tracing-enabled
-    module object and built-in NTFS with tracing disabled (34 builds).
-  - A freshly built kernel with built-in NTFS, tracing, WOF support and
-    lockdep boots under QEMU TCG. Also built with WOF disabled and POSIX
-    ACL support enabled.
-  - The workload covers resident/buffered/direct/mmap I/O, writeback/fsync,
-    sparse files, allocation/hole punch/collapse/insert/truncate, namespace
-    operations and index growth/shrink, streams, EAs, LZNT1 compressed,
-    zero and incompressible blocks, cache eviction, syncfs, ENOSPC,
-    shutdown/fsync-EIO and invalid-volume error reporting.
-  - All 91 retained events appear with no trace overruns/drops, unmatched
-    observed enter/exit counts, kernel warnings or lockdep reports.
-    Data comparisons and expected error checks pass. A field-value check
-    verifies compression stored sizes of 4096, 0 and 65536 bytes for the
-    workload's compressible, all-zero and incompressible 64 KiB blocks.
-  - checkpatch code checks and clean-base sequential patch application
-    pass. The existing F: fs/ntfs/ MAINTAINERS entry covers the new files.
+Trace cluster allocation requests and results, inode-based freeing and
+individual runlist frees to diagnose space allocation and rollback.
+Record requested and actual allocation counts, first LCN, run count,
+freeing results and errors. Preserve the original free request count
+and avoid accessing a runlist after failed allocation cleanup.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
+---
+ fs/ntfs/lcnalloc.c   |  41 ++++++++++----
+ fs/ntfs/ntfs_trace.h | 124 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 155 insertions(+), 10 deletions(-)
 
-Baolin Liu (1):
-  ntfs: add local trace events for file I/O and fsync
-
-Dandan Wu (17):
-  ntfs: trace iomap mappings and writeback
-  ntfs: trace cluster allocation and freeing
-  ntfs: trace folio reads, readahead and direct I/O completion
-  ntfs: trace file size changes and fallocate operations
-  ntfs: trace inode lookup, eviction and metadata writeback
-  ntfs: trace MFT record allocation and I/O
-  ntfs: trace directory and namespace operations
-  ntfs: trace attribute lookup, resizing and residency changes
-  ntfs: trace cluster mapping and mapping-pair updates
-  ntfs: trace delayed allocation reservation accounting
-  ntfs: trace index lookup, updates and block splits
-  ntfs: trace LZNT1 compressed reads and writes
-  ntfs: trace volume synchronization, shutdown and errors
-  ntfs: trace LogFile checking and emptying
-  ntfs: trace named stream operations and validation
-  ntfs: trace extended attribute get and set results
-  ntfs: document trace event coverage and interpretation
-
- Documentation/filesystems/ntfs.rst |   50 +
- fs/ntfs/Makefile                   |    5 +-
- fs/ntfs/aops.c                     |   21 +-
- fs/ntfs/attrib.c                   |   97 +-
- fs/ntfs/compress.c                 |   50 +-
- fs/ntfs/debug.c                    |    2 +
- fs/ntfs/dir.c                      |    2 +
- fs/ntfs/ea.c                       |   60 +-
- fs/ntfs/file.c                     |   70 +-
- fs/ntfs/index.c                    |   53 +-
- fs/ntfs/inode.c                    |   42 +-
- fs/ntfs/iomap.c                    |   55 +-
- fs/ntfs/lcnalloc.c                 |   45 +-
- fs/ntfs/logfile.c                  |   31 +-
- fs/ntfs/mft.c                      |   74 +-
- fs/ntfs/named_stream.c             |   34 +-
- fs/ntfs/namei.c                    |   11 +
- fs/ntfs/ntfs_trace.c               |    9 +
- fs/ntfs/ntfs_trace.h               | 1644 ++++++++++++++++++++++++++++
- fs/ntfs/super.c                    |   40 +-
- 20 files changed, 2220 insertions(+), 175 deletions(-)
- create mode 100644 fs/ntfs/ntfs_trace.c
- create mode 100644 fs/ntfs/ntfs_trace.h
-
-
-base-commit: 0d9dc4ba9089357938a32e2585a749d36a18b264
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 7e00016f42ad..b0f1102c63e0 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -18,6 +18,7 @@
+ #include "lcnalloc.h"
+ #include "bitmap.h"
+ #include "ntfs.h"
++#include "ntfs_trace.h"
+ 
+ /*
+  * ntfs_cluster_free_from_rl_nolock - free clusters from runlist
+@@ -53,6 +54,7 @@ int ntfs_cluster_free_from_rl_nolock(struct ntfs_volume *vol,
+ 		if (rl->lcn < 0)
+ 			continue;
+ 		err = ntfs_bitmap_clear_run(lcnbmp_vi, rl->lcn, rl->length);
++		trace_ntfs_cluster_free_run(vol, rl, err);
+ 		if (likely(!err))
+ 			nr_freed += rl->length;
+ 		else if (!ret || ret == -ENOMEM)
+@@ -202,18 +204,24 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
+ 	u8 has_guess, used_zone_pos;
+ 	pgoff_t index;
+ 
++	trace_ntfs_cluster_alloc(vol, start_vcn, count, start_lcn, zone,
++				 is_extension, is_contig, is_dealloc);
+ 	ntfs_debug("Entering for start_vcn 0x%llx, count 0x%llx, start_lcn 0x%llx, zone %s_ZONE.",
+ 			start_vcn, count, start_lcn,
+ 			zone == MFT_ZONE ? "MFT" : "DATA");
+ 
+ 	lcnbmp_vi = vol->lcnbmp_ino;
+ 	if (start_vcn < 0 || start_lcn < LCN_HOLE ||
+-	    zone < FIRST_ZONE || zone > LAST_ZONE)
+-		return ERR_PTR(-EINVAL);
++	    zone < FIRST_ZONE || zone > LAST_ZONE) {
++		err = -EINVAL;
++		goto out_trace;
++	}
+ 
+ 	/* Return NULL if @count is zero. */
+-	if (count < 0 || !count)
+-		return ERR_PTR(-EINVAL);
++	if (count < 0 || !count) {
++		err = -EINVAL;
++		goto out_trace;
++	}
+ 
+ 	memalloc_flags = memalloc_nofs_save();
+ 
+@@ -805,6 +813,9 @@ switch_to_data1_zone:		search_zone = 2;
+ 	up_write(&vol->lcnbmp_lock);
+ 	memalloc_nofs_restore(memalloc_flags);
+ 
++out_trace:
++	trace_ntfs_cluster_alloc_exit(vol, start_vcn, count, err ? NULL : rl,
++				      err ? 0 : rlpos, err);
+ 	return err < 0 ? ERR_PTR(err) : rl;
+ }
+ 
+@@ -877,14 +888,18 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 	struct runlist_element *rl;
+ 	int err;
+ 	unsigned int memalloc_flags;
++	s64 requested_count = count;
+ 
++	trace_ntfs_cluster_free_enter(ni, start_vcn, count, is_rollback, 0);
+ 	ntfs_debug("Entering for i_ino 0x%llx, start_vcn 0x%llx, count 0x%llx.%s",
+ 			ni->mft_no, start_vcn, count,
+ 			is_rollback ? " (rollback)" : "");
+ 	vol = ni->vol;
+ 	lcnbmp_vi = vol->lcnbmp_ino;
+-	if (start_vcn < 0 || count < -1)
+-		return -EINVAL;
++	if (start_vcn < 0 || count < -1) {
++		err = -EINVAL;
++		goto out_error;
++	}
+ 
+ 	if (!NVolFreeClusterKnown(vol))
+ 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
+@@ -911,7 +926,7 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 				up_write(&vol->lcnbmp_lock);
+ 				memalloc_nofs_restore(memalloc_flags);
+ 			}
+-			return 0;
++			goto out_success;
+ 		}
+ 
+ 		if (!is_rollback)
+@@ -1020,7 +1035,7 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 
+ 		rl = ntfs_attr_find_vcn_nolock(ni, start_vcn, ctx);
+ 		if (IS_ERR(rl))
+-			return real_freed;
++			goto out_success;
+ 		rl_off = start_vcn - rl->vcn;
+ 		while (rl->length && total_discarded < total_freed) {
+ 			s64 to_discard = rl->length - rl_off;
+@@ -1053,15 +1068,18 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 
+ 	/* We are done.  Return the number of actually freed clusters. */
+ 	ntfs_debug("Done.");
++out_success:
++	trace_ntfs_cluster_free_exit(ni, start_vcn, requested_count, is_rollback,
++				     real_freed);
+ 	return real_freed;
+ err_out:
+ 	if (is_rollback)
+-		return err;
++		goto out_error;
+ 	/* If no real clusters were freed, no need to rollback. */
+ 	if (!real_freed) {
+ 		up_write(&vol->lcnbmp_lock);
+ 		memalloc_nofs_restore(memalloc_flags);
+-		return err;
++		goto out_error;
+ 	}
+ 	/*
+ 	 * Attempt to rollback and if that succeeds just return the error code.
+@@ -1080,5 +1098,8 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 	up_write(&vol->lcnbmp_lock);
+ 	memalloc_nofs_restore(memalloc_flags);
+ 	ntfs_error(vol->sb, "Aborting (error %i).", err);
++out_error:
++	trace_ntfs_cluster_free_exit(ni, start_vcn, requested_count, is_rollback,
++				     err);
+ 	return err;
+ }
+diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
+index ae6497ed6dcf..6f43ca8e274b 100644
+--- a/fs/ntfs/ntfs_trace.h
++++ b/fs/ntfs/ntfs_trace.h
+@@ -218,6 +218,130 @@ DEFINE_EVENT(ntfs_writepages_class, name, \
+ DEFINE_NTFS_WRITEPAGES_EVENT(ntfs_writepages_enter);
+ DEFINE_NTFS_WRITEPAGES_EVENT(ntfs_writepages_exit);
+ 
++TRACE_EVENT(ntfs_cluster_alloc,
++	TP_PROTO(struct ntfs_volume *vol, s64 vcn, s64 count, s64 lcn,
++		 int zone, bool extension, bool contig, bool dealloc),
++	TP_ARGS(vol, vcn, count, lcn, zone, extension, contig, dealloc),
++	TP_STRUCT__entry(
++		__field(dev_t, dev)
++		__field(s64, vcn)
++		__field(s64, count)
++		__field(s64, lcn)
++		__field(int, zone)
++		__field(bool, extension)
++		__field(bool, contig)
++		__field(bool, dealloc)
++	),
++	TP_fast_assign(
++		__entry->dev = vol->sb->s_dev;
++		__entry->vcn = vcn;
++		__entry->count = count;
++		__entry->lcn = lcn;
++		__entry->zone = zone;
++		__entry->extension = extension;
++		__entry->contig = contig;
++		__entry->dealloc = dealloc;
++	),
++	TP_printk("dev %d:%d vcn %lld count %lld lcn %lld zone %d extension %d contig %d dealloc %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->vcn,
++		  __entry->count, __entry->lcn, __entry->zone,
++		  __entry->extension, __entry->contig, __entry->dealloc)
++);
++
++TRACE_EVENT(ntfs_cluster_alloc_exit,
++	TP_PROTO(struct ntfs_volume *vol, s64 vcn, s64 count,
++		 const struct runlist_element *rl, int nr_runs, int error),
++	TP_ARGS(vol, vcn, count, rl, nr_runs, error),
++	TP_STRUCT__entry(
++		__field(dev_t, dev)
++		__field(s64, vcn)
++		__field(s64, count)
++		__field(s64, allocated)
++		__field(s64, first_lcn)
++		__field(int, nr_runs)
++		__field(int, error)
++	),
++	TP_fast_assign(
++		__entry->dev = vol->sb->s_dev;
++		__entry->vcn = vcn;
++		__entry->count = count;
++		__entry->allocated = error ? 0 : rl[nr_runs].vcn - vcn;
++		__entry->first_lcn = error ? LCN_HOLE : rl[0].lcn;
++		__entry->nr_runs = nr_runs;
++		__entry->error = error;
++	),
++	TP_printk("dev %d:%d vcn %lld count %lld allocated %lld first_lcn %lld nr_runs %d error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->vcn,
++		  __entry->count, __entry->allocated, __entry->first_lcn,
++		  __entry->nr_runs, __entry->error)
++);
++
++DECLARE_EVENT_CLASS(ntfs_cluster_free_class,
++	TP_PROTO(struct ntfs_inode *ni, s64 vcn, s64 count, bool rollback,
++		 s64 ret),
++	TP_ARGS(ni, vcn, count, rollback, ret),
++	TP_STRUCT__entry(
++		__field(dev_t, dev)
++		__field(u64, ino)
++		__field(u32, attr_type)
++		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
++		__field(s64, vcn)
++		__field(s64, count)
++		__field(bool, rollback)
++		__field(s64, ret)
++	),
++	TP_fast_assign(
++		__entry->dev = ni->vol->sb->s_dev;
++		__entry->ino = ni->mft_no;
++		__entry->attr_type = le32_to_cpu(ni->type);
++		if (ni->name_len)
++			memcpy(__get_dynamic_array(name), ni->name,
++			       ni->name_len * sizeof(__le16));
++		__entry->vcn = vcn;
++		__entry->count = count;
++		__entry->rollback = rollback;
++		__entry->ret = ret;
++	),
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s vcn %lld count %lld rollback %d ret %lld",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __entry->attr_type,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->vcn, __entry->count, __entry->rollback, __entry->ret)
++);
++
++#define DEFINE_NTFS_CLUSTER_FREE_EVENT(name) \
++DEFINE_EVENT(ntfs_cluster_free_class, name, \
++	TP_PROTO(struct ntfs_inode *ni, s64 vcn, s64 count, bool rollback, \
++		 s64 ret), \
++	TP_ARGS(ni, vcn, count, rollback, ret))
++
++DEFINE_NTFS_CLUSTER_FREE_EVENT(ntfs_cluster_free_enter);
++DEFINE_NTFS_CLUSTER_FREE_EVENT(ntfs_cluster_free_exit);
++
++TRACE_EVENT(ntfs_cluster_free_run,
++	TP_PROTO(struct ntfs_volume *vol, const struct runlist_element *rl,
++		 int error),
++	TP_ARGS(vol, rl, error),
++	TP_STRUCT__entry(
++		__field(dev_t, dev)
++		__field(s64, vcn)
++		__field(s64, lcn)
++		__field(s64, length)
++		__field(int, error)
++	),
++	TP_fast_assign(
++		__entry->dev = vol->sb->s_dev;
++		__entry->vcn = rl->vcn;
++		__entry->lcn = rl->lcn;
++		__entry->length = rl->length;
++		__entry->error = error;
++	),
++	TP_printk("dev %d:%d vcn %lld lcn %lld length %lld error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->vcn,
++		  __entry->lcn, __entry->length, __entry->error)
++);
++
+ #endif /* _NTFS_TRACE_H */
+ 
+ #undef TRACE_INCLUDE_PATH
 
