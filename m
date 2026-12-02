@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177773;
-	b=ULXS4momigZ3Hj6gcIQGPQfJPdcePyvBH2QHYw2eiQdZg6cG/2SF+v6TwzfA37FxLbsc
-	 rXzU39EokajA0IQoquuowd3bLeIVxJAk8b3BUI2loorZGMm6yJ1En262tBUDu3AH4mvoS
-	 2MVOkv+/SasA0l8sTX+Yh4RuDHsQo1dErERCwoJqT09ELkc7FMVe/dXxqZKlwon+5Mmaq
-	 lhMP86USLD3EtLOHGsEsLvNykJxQtf1K1q4PyZNDdDTQgJdLEpMQPC1vGtyBbYEJoF53l
-	 rOPmA2iQ5IlpX0H7cbyXY4eKop8ZInY6BuS/uO4SYSBKMP9hkMi1pLocRfuh6b6L+Bw==
+	t=1796177798;
+	b=HmF7BMYouuUolP1Z8SSASX2088vVnPvzT8rGC07i/ryCEyAr8mNukmbnVI5x8Fe2CAnR
+	 xpBXi/mpHHTouGYSAm5oxQzDUTAaEla/TToSGFFfQYRDYH+1DU2JY5WriCmrkxl9L9ZT7
+	 lkHqnZlXGROQhP2TFuymngNG0vn5HLrosuwWqXaUPAaAhpHapir+iRCMIBjGoWxbvZKh8
+	 jPdEs6JfIgTqvjcEoTuwID075DceS2pD+8zWottbKWxbgPDOiML2qVopJ13LngCLs/0au
+	 CLpDaSHtVu1XwdgWl/mzIotZmYa/9m65e1Y2zJGrKK4AAmd7uxt7IfOQjezROsfzbpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177798;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=x3esOcuXwAv6Ys/fwx2RY8pKN8g0nu4S4j9enmi54Aw=;
-	b=yB7OyVRxcIcRfnakFBESHVWOOsFa1o/vKGNg3qaRGzH8Psu5HQG9kwGVDWlgsBpFrGso
-	 xyPnpNiIzE7a6pK8Mi6GC4TxMPQ8Qksh5t72LNVDdTFxyuh0lLPA40p9Y58+ewWHNBkpT
-	 a8TNCtapXhT3GRkAVRcCl9T0mQg0tLqmIlRwPjM1rCvLcuMjStkWs8p0SF7OIJL32fjK7
-	 7txDxly1ioegVZbmnvtzy/QUu8UnQzOVeBWqoRqWSXezAVZqmiymvfLzv27EmDjZ266Ks
-	 tNwfX66QP9156zg/a/nM9EY+cOokcNHZ/GuFZNFXYiDHg0XQPbLmFMDK15XTZTB+lKA==
+	bh=MNOx/zVsmR82eMpUQr5xv70bw6GAWtAi1UHR30/Sneg=;
+	b=Y21XtFFrSy9+2Se4tTnfcn9tGaQ35iQBA7h8b32zC5vPTmfiR8+Y5a1ddZfMl2bROXNR
+	 GMH5ZwkrHnD91jTEfMPP0dVQIO1Y+EqlB2am/VZwwfsx/7RHik6fQXos8hjoxb+pQ9AZn
+	 TpqPj9Nrnb0bKgaXzvUSQM31mlJAvixxH49FNkmQLXlUZXegNXuwemjC4eh+BjdbZpuBq
+	 t/TvT+pv6HI9g/xldNvDKtncKEUx3dyjs4XA0w92juURVXBHp64WeOZIhcA82j+Z1NqRI
+	 S538HnQ0cfCITLRB4812Xzq+ijX63sjEERrZnw3kJ4tiHGiR+8c5EFhAUf//Cjhb0oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qYjvXSzU;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2WkmSZm;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074A5606A31A
-	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 02:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074A5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01151606A31A
+	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 02:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01151606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qYjvXSzU
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so5828531a91.0
-        for <ntfs@lists.linux.dev>; Tue, 01 Dec 2026 18:16:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s2WkmSZm
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so5639011b3a.3
+        for <ntfs@lists.linux.dev>; Tue, 01 Dec 2026 18:16:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796177772; x=1796782572; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796177797; x=1796782597; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=x3esOcuXwAv6Ys/fwx2RY8pKN8g0nu4S4j9enmi54Aw=;
-        b=qYjvXSzUsMJmJAhaoByQv6alKF6HeAeTACwktXIt6gZ+vN0gZ0XOiJJ0d6+OLcjcAV
-         YuqKkY8NduEe27m4D7JOECCjp/+lKyknvN5Q74Qse/n6f7788Ps2Hns7UuGu4ATpZscy
-         VEsOeYmjjIEw7VF87vEHZGSvFobMn1pvdHKbip1/R0Pme+MoHQDziAnHmqdDHoLm5C7i
-         YHdQeH7NrFusS59dCY7HzX4X9/MW/J/LcncVSfJXP0Wj9oPnn1k6KC73oyujRcXubnz8
-         8FUG9i+9O+UWlgv/76uTlX01vpdD64ibrhG5Go1jFfK7lcriGOQxiVUV2s9k9dLeAGAd
-         rBUw==
+        bh=MNOx/zVsmR82eMpUQr5xv70bw6GAWtAi1UHR30/Sneg=;
+        b=s2WkmSZmVX4RX+T/0+e+5LZuZdpoHsBpKcM5gcTYj+6x1cNPYhI4qzkvtpITGSqWHl
+         sAeUUzvuXm+t72LMVj0ZXggT35Xur0DddZJ9owcnDlazlln3KXfcUHqQuwalg9GgMSmB
+         gfX3Q9stsMOygs0lGUmk1oeh2O0UvsE/QVVk8Dm4mGKTdUfeiGMOGFz89zuAh07C3fDN
+         Gnuaxdkh2vEL5W17R9I7m9b0fZiAd9LOdlvX6P9tHQh4KnLmr/lN1VjASdZI5i0ZkHZj
+         7NFipOX0CrU/kGhXLtptB2r8hjzIYT6UQdSLEzHwpnkKyaDy1DolbJBFu5briWVGENQq
+         aBDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796177772; x=1796782572;
+        d=1e100.net; s=20260707; t=1796177797; x=1796782597;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x3esOcuXwAv6Ys/fwx2RY8pKN8g0nu4S4j9enmi54Aw=;
-        b=2Ur5imtcp1zVqUYBJj6kBhlUTPQVPB7cZ6uErniCM/P8JkuZSVT/X/T7ZfQd3iMSqP
-         iTQcZzWDKGfMDUsqLMPAXuVrYPej7KS8FKdW0AYDVR3xZeL6+QV4NSvR0PqFc3tBl5pw
-         66v9+vlG3XECP85weXYeDdhYaKN94KYv9OQtu5a5x1BdUZu4KvvpEBuJ2KH1B3zrPk2R
-         e3CLBdX08Adhxcmit8PrmgkFmfphvaY3cFDEs7Po4JArrJONNj/hbYNyqIfpWtJe8UeT
-         XHgVtiEQWfqGAweWrZv9rkO4P7sZyprSL4C11EHkLWvUEQNkpv012o9RS30XhrIaut5e
-         Qjqw==
-X-Forwarded-Encrypted: i=1; AL+hErHJQV13BXehccYwCrMZFWWzWHAmPJhdnFbMg+JAtCUwbcjZZySre78J5hNEz3wCMBrRAX7u@lists.linux.dev
-X-Gm-Message-State: APuU4Z+W3ptu7cXYSb4gYLyisf5k0yjVWamOiKUSKyV1kc7MIvxi+oz0
-	zIH1mp0ZpFYgG1cUwL+oHlmtXxZuaXhDKC8Odrw0kWlbV+h+c/PRjOqV
-X-Gm-Gg: AZFdTZf2cRCQ52zQrnSlYUZ+lcda57+NhqrhNtEWAZ5Xh3aF1P+Nhf2nQ2Ng3r8xxx7
-	tZ0rg/SjnpKXnIike+oQ6EC48jYmtVvxxAFGSE3eW48UNIqsqlrrKQKheWSI3+6PShYcQqd1zm4
-	/Oc9i89tKe6DqhnMpkuWFU3W0AAHc8uh4DjViF9RTKZ9eID7GqTHZWuoosZFh4ffL4oMh/97Mx6
-	LQi6hn3gicnxaS4Cv6/lOlynTLOAatX+/LeB6nhV0cINVFAo/spzHBfrwA2RJ+4AHC4a3/6DG5Y
-	BIjen+YNfAyVhM1ZrBziiFUbBOMuE/xhxmKpgOUS4NBF4kyoorie4s+45oH6eXDq9+QJYYh4bgQ
-	L7UIiFOTo8TivbhozbNf/KxLnbY3Cr6MD+uND79BV1kpuBD6331fVYY88+4mVUmG5x8MlJfvDp0
-	Nx1LQiA6H5n+dHLzN+3e8DaodWDDzDcrOYNht9m/GYN66JuTp2rsRVuw/z3i594clFdqiIIewjV
-	OSvdqHyoHJ3CrnR3UW97E00iPPDMlquHVlRxtXmlx1xP0j78OosYfJZwPef5ZXvaNzwWz5gWl65
-	LpcKUO4ucPDCsmAr9g==
-X-Received: by 2002:a17:90b:4e83:b0:3b3:ff70:4d06 with SMTP id 98e67ed59e1d1-3b41c9b324emr37664929a91.16.1796177772223;
-        Tue, 01 Dec 2026 18:16:12 -0800 (PST)
+        bh=MNOx/zVsmR82eMpUQr5xv70bw6GAWtAi1UHR30/Sneg=;
+        b=ZgVS1bja+C2I3nyDYEdu6PyRh5FW2DruOWeRbjVOeqtC5TizprrdOMF/MP0sr5ZT8s
+         lOpA5u98Fb7VnzIEaq0fyBDR9vBGEHIWTXpc/g1rebcVAOO6L9NImMxvh9GAV0R4vHhf
+         6dFjqb8FFH6RXPKI9/GlcWzrsg5YPBCHec0fPgXgEgv17Tq0yeOMpPJvCRInvbaW8HBf
+         cTnc8M8fsZYIK/q0TlLX+75IzC2WJmIKaubRTsM+P5L4jqz9q6F5qpyKYXWFeUgZ8qI7
+         kxijAgsOSEXOR3uEt3n7QwXOji4QXEXFN5So7w+nqq/KGQ5C7+XN9oFyE2QnG5ZdHOgW
+         HoZg==
+X-Forwarded-Encrypted: i=1; AL+hErGQANfaA7zrSIf8lJPiCjk3TV2rDg0MpLZ9CnUBFHQfEnShyxEq3di7a4bvGSTloMjLCj8S@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Ys0zU+CXLQzFyKWgQpscjzICgkIAaBXa+yE4PyaTNiPgIHNdj
+	CTRFB4SbpFBZRQAh6tUilchtXyN1W6gX45NPn7KshDnkLcsOaOYe+iWk
+X-Gm-Gg: AZFdTZfsd6ZHvWrkTjVROblDFrYj8B5MvIyFT2mAOakEJX1n7bRbXbl1DXQbAoc3EWR
+	jvqOmTaM02/vyvreKmvml2WSdOqZER2PF/7ZDLl+ree6/GeQgNzy49IhSOKZZ/qqiW0Vd/a5jlE
+	6gnzq3UOfK6DFEn3nMYcwUyg8Pgqg1IMunhcXRccYx9aZcQ/aGO7bksmOgmCDUxUSxzLAcPzJlg
+	0s4XjD5Xq+XoZyaUivU2PErVma/U9V55zOdgi0r9vhLXx/QiYTC9eEJs/AyKAGYPJ4WQcoDo4gt
+	4JcVw51VhpyC7feE8nvVe6bzW0ZrGs2h7B18GKCYq+0ImyCY2wByjwwOaFRTonsmp9iMJ1dnleq
+	S/U0fLOTQv2UDC9e5k4NYyCmjN32l8MziGyJyyPoJvo2frFjQT41oGFa+NPnLvrvMIuHBAoaA5d
+	2/3r2TQmesU2umRMoQj1mVQ7zEqd8rSqhpgC/kEqiDhrRsoj+QoBqnS9eYD7UZwYlXqgAIjF0QS
+	eelwSBwRa+aOsdSHdmLWhXDk/Jei2q154kuwZYSE+nACjVJbIcc4iTIIZJjB69BWm1MG6+LAdME
+	APmAPLLmZnATQNvvXA==
+X-Received: by 2002:a05:6a00:4207:b0:88d:8074:1a7f with SMTP id d2e1a72fcca58-8c87bac53d5mr32496559b3a.12.1796177797153;
+        Tue, 01 Dec 2026 18:16:37 -0800 (PST)
 Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b704cfesm23761956a91.1.2026.12.01.18.16.10
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e456a7sm20835939b3a.29.2026.12.01.18.16.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:16:10 -0800 (PST)
-Date: Wed, 2 Dec 2026 11:16:08 +0900
+        Tue, 01 Dec 2026 18:16:36 -0800 (PST)
+Date: Wed, 2 Dec 2026 11:16:34 +0900
 From: Hyunchul Lee <hyc.lee@gmail.com>
 To: Dandan Wu <dand_wu@163.com>
 Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
 	Dandan Wu <wudandan@kylinos.cn>, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v1 10/18] ntfs: trace cluster mapping and mapping-pair
- updates
-Message-ID: <aw9_aFkZCeYyscr2@hyunchul-PC02>
+Subject: Re: [PATCH v1 16/18] ntfs: trace named stream operations and
+ validation
+Message-ID: <aw9_gtYdzup5bkq0@hyunchul-PC02>
 References: <20261201082724.1167008-1-dand_wu@163.com>
- <20261201082724.1167008-11-dand_wu@163.com>
+ <20261201082724.1167008-17-dand_wu@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -100,20 +100,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261201082724.1167008-11-dand_wu@163.com>
+In-Reply-To: <20261201082724.1167008-17-dand_wu@163.com>
 
-> +trace_out:
-> +	trace_ntfs_attr_map_cluster(ni, vcn_start, max_clu_count,
-> +				    err ? LCN_ENOENT : *lcn_start,
-> +				    err ? 0 : *lcn_count,
-> +				    !err && *balloc, err);
+>  /*
+> @@ -620,6 +632,7 @@ struct inode *ntfs_create_named_stream(const struct mnt_idmap *idmap,
+>  	}
+>  
+>  	base_ni = NTFS_I(base_vi);
+> +	trace_ntfs_stream_create(base_ni, stream_name, stream_len);
 
-Please avoid deriving and derefencing the values at the trace call site.
-The event can accept the values and derive them.
-
-    __entry->lcn = error ? LCN_ENOENT : *lcn;
-
-Please apply this to the other patches as well.
+Please check whether This event is missing for NTFS_STREAM_IOCTL_WRITE?
 
 -- 
 Thanks,
