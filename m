@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196292;
-	b=3toqvntysH1zphJ6pfrJN2Bc33bB5SexaAKLx9GFiqn2jXMUTKROTPa1duDgCANOE9Pb
-	 c5KISFlwCGVF6nU1bJH+H/Bq0YoPpklxQjRrqIVVYzTIL1e3iJWRxqT5eYsD8SFMs1S1M
-	 MbF/wVgQ9DNX7EdkVBViRHr5Ylc0VqFx7zPkEuu/q1bwFvErugUoLaU7FjM6l3OyzhnLw
-	 hy0Li+rxp4GrczKMosYXiR/pxenOnLSQAjU/b+Z7CwIl1qPsZAHGkGibwv7r38BKTyxnz
-	 KiveE4CfaIr+TKlCASUUFqIapuZKfs7KmaUS9t6YT1OGt5Kdf3uDLcOUwrC9fXyh4Bg==
+	t=1796207042;
+	b=eGUsm8cI6fOkrVpClfgKLJOqmPdzDI5L3lOC1xR+8yiTz2QBFoEOTEa1+kkB2Ym/LD/2
+	 mFqvV6eGbc6f5rkumFbYVV3w1cIZ3Y67bYEIJRRqMSUMxPu4y9P3VQdugSsi1r7h3fiAX
+	 wXeaTLzR2RJhMrGg28z5V9O/qYQBRNdJ5rrW/M7bbqOpPjs/LN/PjOJNw6XiOsCYjUjYU
+	 F2NZIAMLWxe6/rald33nT2AXrU6BLXQqu97qST3dyoZFfbHoIJVdKbyr1gfPkuLLOHqC0
+	 XKyVANHfXOH+jFVUwY1U7EWY21gaixIEh/Z9wz9hbcHpuHd5VTAaTn/V+6pnIxbz87A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-	b=Gp7HoMavMeyAdIoObKUK8cJONoCVv00gMA6QiyQoZHz3EODeFquBgGiJ9xB189JJRY97
-	 gNHGq4K9gVVFe3Uz9Ckq+MQbtOdb2t08NRbgkuGRZlXXxxBpCkitoCubcVHWquR1Fd7g/
-	 3U3gkqAC/BB8U8Aan9PSe5Hc9p1WgqKYRDWMQbSamKd+8BaejmilIY8euslqceeq/F1bf
-	 j2tZiS90fnHnaNnJwpJMXwKqGm7NbLdiLMPmiGq9SAOQGYTt97scqt2IvDZrd3O+aBp8Y
-	 nBwAeVHgrEgQgKNH1QF8CjEuVYcgi+tgD57enJ3acNz76D3Cfduu3QejdGuBzRY7qRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207042;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
+	b=2z3NYpq1mxtzhaAIDooU9OcWNsItTok0injK5lb1rXdxdRiL4x0g5PTb6Q0+uGfMsKQ4
+	 tEtWgNgkRk07xIugU0tPDgqdU024Y+HKZaQviC1uwSZT3N3C2CcwMZQgAPW/jFVXe4yZJ
+	 FdSEx8VC6sP0YB3VUL/h1X2vXMfnB9IF/I8ftTinXjp2bFgyaKSr9gWC5nMHawtffNEf0
+	 itdgMziD86Kz0iShWmwFsuko2e3mRWEIn/qijFnfGvYXnrWyzcuF/tRvHf5oB0YlvWXoG
+	 5S32JOh0KQXn8ZEXyNLopbMEIbO1xhGEZkP0DkfKPbnQ0fe165z0hLJAR/iEKcZem9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HwzHoRdi;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D43E3606A327
-	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 07:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D43E3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HwzHoRdi
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so10071644b3a.3
-        for <ntfs@lists.linux.dev>; Tue, 01 Dec 2026 23:24:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796196291; x=1796801091; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-        b=HwzHoRdiQQTZPbUBIzCOtEiDLv/0m7rMUZuGv4dzTwcbIlLJxu6LaHRO9td79SBd+S
-         k1JQFMJUTCO+Mq/3xF+8ikrAq2ATWsnt0p5JJxRSLlFCVZm2c6YUiGeZKs+1PlImvQB2
-         pAd5taKI40vxlBK/H65bwca04jgkTAPDt0A2xaP7+v1JDBGxvF44ZdSMw3hojqbpMim4
-         /RZbqWeG7WMc/PfN23eCBXyVaKVzlo3OKt5R5Aaff7UWWrtb6IqCB5rtR1uhkN1DSXQV
-         wSw0Ctl10dMrrQqC39E24mtRRkWc8bWgp6PsyuFfNJQ63sSr2T/6duq44bkCz5ZYD37n
-         u/BA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A11606A325
+	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 10:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A11606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57e3f40cc16so6487193b6e.3
+        for <ntfs@lists.linux.dev>; Wed, 02 Dec 2026 02:24:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196291; x=1796801091;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-        b=geoHLDHxM67zdGIbHen6lQoj/7VeTB/AIcIBG6vQkj8hfBGWfMwMnLsnEANogqf73S
-         r5jd9uss3MzoLFmTU60P4bjEOKFisjsfbMQ8NCyy2ramv2wxZGjKYLzIta+LmRP6nEMJ
-         FniM5FVfu5k9h1Qx08pgjLML+C2I2OUbmvd0p1z+s5Y3mh5uO9SQYr2O3l9t/xru+UcT
-         2J8qqQTNLi74Nv7GiUXgNllpgJ2x0XNOgkVjrZoieeDitfewSLpdnIYcUQcH6BflLQXK
-         9feqia+8a+Eo79uHqXP3Jw+cFTqkfhjfTe6gaJ1XZTKM+GUjoAD3VR9CD62qpBPiNqz6
-         Thlg==
-X-Forwarded-Encrypted: i=1; AL+hErEjIG/Nhv+MtX5FvGENUvXtPYm7FiKaMBQM9+BhfX/H5YxAkz9/L3fxaKIqEi1zmY8GQ1su@lists.linux.dev
-X-Gm-Message-State: APuU4Z9xuiVgeFltSWIKcE4ghdH4hD6gwY9D2nGlkCx9P3BEcL3yJa8A
-	+SWmZHRMJCLqs/YPf+C74dqkrd4e2qZ1rlQ/mRQy48VxAArDaeiEL/2L
-X-Gm-Gg: AZFdTZd6TQ+hbNSfHfsWa/tIJkS+a+gwHHzppBYt64Yq90/xQfWqI41PGmabY2kuLl/
-	5WjY6fIo6POdZ76vGjFIFi5tHtEaeh0J3kluc1rPf5OCLYf645wttIuwzTBnw4BujQR0cRcpyIb
-	9dfgW1AYDBtP3umnhpjxlxymh+mxPZnzj8j0bsgFOejlcsItIZGjlq3iKrdqdzVQtnYlmnUg0qY
-	NKc7AArJ0s96vd3I+f+7SCJkw99dHcEwlQD3awMDEm9480TMmvaEcf+ooPdX4rqoZkjrVfunVAg
-	XH8Lhx22tJaM8KsdNAcIA0nAHQoi1Aizft3bN6YdqVpvdAWwOmMIlud+9ZF3QXv6+TRFWmEMSLc
-	x1Y/ihjs8XKYbgaW+dkev6f4tsoEMNSp2sO2sP7Eur7mgDMOCpKpM/nHqcq3tdSnxLyF0++5cIP
-	Fjuf7rFBBBJctxY1m6nmFPJ8X+JV6KHfskFtBY6u43/DEgC2EuTWPAWsBA0ttKg38LnYPxBa1DY
-	jtXyr7PGzBYHEeNcBxoBm3lNmCBzaomZqt345kX8lp57tBLa6ldLpwXIkrbKHvXZh7HiRe2+/6/
-	zV0Nse9fPzGNlIY21FxX6p0nYCUTr6ICEC39+jtRQwhIaqGGBaQUPtTKoRjNo70zduU=
-X-Received: by 2002:a05:6a00:a01:b0:886:ac28:3bd0 with SMTP id d2e1a72fcca58-8c87ce3298bmr38220244b3a.40.1796196290873;
-        Tue, 01 Dec 2026 23:24:50 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm21706602b3a.7.2026.12.01.23.24.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:24:50 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	syzbot@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: map a read past the end of the runlist as a hole
-Date: Wed,  2 Dec 2026 15:24:45 +0800
-Message-ID: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796207040; x=1796811840;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
+        b=PdSS3yCu3m7k8+wy2mAZ7ZFMaN1pDDXgqGSkDt8bPwe+3XfjNg+EMCBvvffiufSma0
+         sBIPwscewRgzE1GSVaSiF4MJicRF6YLRbF4b+MohcWvjlrUVfH//CCJdJ1Z9ae1LxW8F
+         6UwUyiBazNjDfKRUhZEqW5HumauPa+nUyxnWnA5V54WhU3dno4LZlbKgRoS1m8lOJjME
+         VklIfk5L7VNpacy7ZGJKXbaOm8J8my0EsIdRRIZQpIvsKqSrITH0nG88QbTX1fuIhC+t
+         vm6R670QaIDKxmyuGnj0x656XFYALe9tjKu1vnZX8rDnZRKIQkMSXbrgJA1RrrAgxxiv
+         qEMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYslxNxR2YYYe07ybD1rJsBxV3D4giT6D4mhcDm0Jppe7riA2Ge8kwGG7kseIUFpHM9h7V@lists.linux.dev
+X-Gm-Message-State: APuU4Z+1qJ7i4iLXYCl52HSnCn3akLIBCqus67HW1kEkwKVNzzmSbK4Y
+	EREkQYOSw4Fjx0RXp5ZCyMxT0q7MUX0WSepy5ONUbfp/SIcVeJ/7LIpICHXkgxMl14b+awCkldI
+	NoRPVc2/NAT/cK0sh+LvDoYb1ypwdI50MODyUCuRBA4qkN4BKaNAaI2wmXSQ=
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -100,70 +58,109 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:c211:b0:573:6ee8:23b0 with SMTP id
+ 5614622812f47-57a0ac32adbmr38884820b6e.34.1796207040577; Wed, 02 Dec 2026
+ 02:24:00 -0800 (PST)
+Date: Wed, 02 Dec 2026 02:24:00 -0800
+In-Reply-To: <20261126015731.3254689-1-zhanxusheng1024@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0ff1c0.8744ccba.1c9cf9.004e.GAE@google.com>
+Subject: [syzbot ci] Re: ntfs: trim the sizes after a short write
+From: syzbot ci <syzbot+ci479ec1d02aa4b42b@syzkaller.appspotmail.com>
+To: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
+	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+syzbot ci has tested the following series
 
-ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
-holding the offset.  At or past the allocated size,
-ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
-so the rest of the run comes out negative and is returned as the length
-of the mapping:
+[v11] ntfs: trim the sizes after a short write
+https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com
+* [PATCH v11] ntfs: trim the sizes after a short write
 
-  WARNING: fs/iomap/iter.c:39 at iomap_iter
-   iomap_readahead
-   ntfs_readahead
-   read_pages
-   page_cache_ra_unbounded
-   do_page_cache_ra
-   page_cache_ra_order
-   filemap_fault
+and found the following issue:
+WARNING in iomap_iter
 
-Readahead gets there when the file shrinks after the readahead window
-was sized from i_size.  "ntfs: trim the sizes after a short write"
-makes that easy to hit: a write that runs out of space is rolled back
-to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
-
-Map the range past the end of the runlist as a hole.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Tested-by: syzbot@syzkaller.appspotmail.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
-Found by syzbot ci on "ntfs: trim the sizes after a short write":
+Full report is available here:
 https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
 
-Tested in a VM on ntfs-next 329758f9d73b with the reproducer's image,
-the reproducer's mmap() and write() in a loop of 30 runs: the WARNING
-fires within 12 runs without the patch, in 5 of 5 boots, and not in 4
-boots of 30 runs with it.  The read mapping of 19cc08c1a6a6, the base
-syzbot ci tested, has the same code.  fsx (buffered and O_DIRECT), mmap,
-partial O_DIRECT, insert/collapse range and the short write cases give
-the same results with and without the patch.  No lockdep or KASAN
-reports.
+***
 
- fs/ntfs/iomap.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+WARNING in iomap_iter
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..8124c5f62700 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -248,7 +248,12 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 		return -EIO;
- 	}
- 
--	if (rl_length && length > rl_length - vcn_ofs)
-+	/*
-+	 * At or past the allocated size, ntfs_attr_vcn_to_rl() returns the
-+	 * end of the runlist and rl_length is not positive: map the rest as a
-+	 * hole.
-+	 */
-+	if (rl_length > 0 && length > rl_length - vcn_ofs)
- 		iomap->length = rl_length - vcn_ofs;
- 	else
- 		iomap->length = length;
--- 
-2.43.0
+tree:      torvalds
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+base:      19cc08c1a6a650f8e54c0461ff198be6448f425d
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/c617b8a1-6f04-404b-85b6-53eb0e161813/config
+syz repro: https://ci.syzbot.org/findings/5863f4a6-1cfa-469e-8697-d53ff6fdaaa3/syz_repro
 
+------------[ cut here ]------------
+iter->iomap.offset + iter->iomap.length <= iter->pos
+WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.1.18/5890
+WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.1.18/5890
+Modules linked in:
+CPU: 1 UID: 0 PID: 5890 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+Code: 0f 0b 90 e9 3b fb ff ff e8 1c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 0e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 00 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 f2 2b 4f ff 90 0f 0b 90 e9 fb fc ff ff
+RSP: 0018:ffffc90003e7efd8 EFLAGS: 00010293
+RAX: ffffffff827a33b0 RBX: ffffc90003e7f0c8 RCX: ffff88816a550000
+RDX: 0000000000000000 RSI: 0000000000390000 RDI: 000000000013e000
+RBP: 000000000013e000 R08: ffff8881a84e908f R09: 1ffff1103509d211
+R10: dffffc0000000000 R11: ffffed103509d212 R12: 1ffff920007cfe1f
+R13: 1ffff920007cfe19 R14: ffffc90003e7f0c0 R15: 0000000000390000
+FS:  00007f8c116016c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f5d4f7c8440 CR3: 0000000110226000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+ ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+ read_pages+0x193/0x5a0 mm/readahead.c:174
+ page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+ do_page_cache_ra mm/readahead.c:348 [inline]
+ page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+ do_async_mmap_readahead mm/filemap.c:3507 [inline]
+ filemap_fault+0x606/0x12c0 mm/filemap.c:3606
+ __do_fault+0x138/0x2a0 mm/memory.c:5693
+ do_cow_fault mm/memory.c:6174 [inline]
+ do_fault mm/memory.c:6280 [inline]
+ do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+ handle_pte_fault mm/memory.c:6697 [inline]
+ __handle_mm_fault mm/memory.c:6849 [inline]
+ handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+ faultin_page mm/gup.c:1140 [inline]
+ __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+ populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+ __mm_populate+0x25f/0x390 mm/gup.c:1981
+ mm_populate include/linux/mm.h:4513 [inline]
+ vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+ ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f8c107a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f8c11601028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+RAX: ffffffffffffffda RBX: 00007f8c10a35fa0 RCX: 00007f8c107a9b59
+RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+RBP: 00007f8c1083a18b R08: 0000000000000005 R09: 0000000000000000
+R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f8c10a36038 R14: 00007f8c10a35fa0 R15: 00007ffd0fb14638
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
