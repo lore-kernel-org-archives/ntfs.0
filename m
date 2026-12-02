@@ -1,95 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181351;
-	b=RhIV7wxqI7D1iSjbpa3cSY2PotqIzvSJZjinb3D9a22dOZFZciU+pq5HvXYWu0MVIqa5
-	 W2ppY099EKVlO1u8MwNgCNKRfD3qdj3FZV9SyWosqoFE2Pufv7txS8itTlDhRe+reUn8C
-	 3ezt/J11C6q1yiXgGXNrnCUM+Q00mdMoaNzbaKRuIMtVYAfnBjLftpeJcDm8JikuGO1Fg
-	 qEAGXYBmQzNwGxsXOvFtSHyx2gikU6TOnZLVklVrL58/3Enije6BqeCwxMDobJyjDTLDk
-	 hK3T7nATCB1iDPUpXbBTkNRlT3sIz0Rxr4hc3Ah4b8TThU7xw4eJL+FHUL1yIypk8nQ==
+	t=1796190087;
+	b=1bxDCHE7t9rwm6bos4z0qWvhcoMbV0X7EqZp9AkBzmrnj+gZygEFtxhYVYbUk/fF2MV6
+	 ot0BFQgkrYSrmms7r4ake0hqkvkFQjW8heF1KPg/BXnhq0dKN1nVoq4n2uzjX7r9wEG0i
+	 83cNtgK0I1BFd1jqLZAAivzExarBIu4C9+Xepjij3aDosc354xyaRKdpfNEP9VKUCFJA9
+	 Ncr6xScLgXky4Y0S/EeQzpZKxw7X0jf2L7GfRtSx2FA2GAqZ8PC1VtYgnKoiqSQF1zx4o
+	 65knKhCXg6kJv7qsCt3Z4r1GIN+aGrUy/GaWoXP3Wgw0WD2Cw+VOISjT4KIPObPkpHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181351;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=At7tvDXmVNHT4nQtwfNy7uub+yeJ6UWkCburROXmDtc=;
-	b=JDxVgWY15cUFXnqsLywYNFmPFYKQ1zNPVdP4rfZXy3Ms+u7U7/v9HVSRSwJUKd2tfJyC
-	 N30BHvAm+5zcAF2msuV1i5TsdIhtzuxkIfQm1hM3JWxoR618DuHhivrCGHxv2zf4SrGqs
-	 7bPaXoUNMcRGSCAyy0SNmLJwz3++4m9YNCjDS1ejIGbxbFFDc4h34YxNbuQC0Wqwv+ecp
-	 vu6J/0j0r0nWifc1Q9ecI9vujj+N2z3RFBIkHr9v0rZG6nOW7EUAfkqBhJrID0HnQZZkS
-	 Y9jsy5RXMRV6MT7b3EYGp95llZN9otJr+FVW84p21FB58Kynq+Xnq5UFNq+bZQaFt8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190087;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vRvINWLkyXHASt+PTyobEHByh7YmZft9JkQAZsfLwO0=;
+	b=NsP4epQdDEqhgFmkqKLJZaLScBkiTvWy0drHmIdzJ2tTB3c7k3HYzGHTTXlA8mTePpLF
+	 rvJC6iJqIRXHf1pTNKe3UFKahZDCmWtMz0+SGQyDV48IVLH0awntDa6cUAwCkJFdVex5w
+	 1phVM9OiJaZ/msCPImGiI2ecwmrsebRrDdEMpKkaivSA9tjgl4rrmMiEunz6gwg0s300X
+	 FMwnmnoIAFkqFl5NGinkPlqLGVmOKnXU1MaBPSv1CubZN/JupsPQOSKQHkQ5SzN4j5yJx
+	 SGMKzOnVSI0wT2t8qSrdHXNhmBLxP6cq7NYyERbvnhxH/mLlw3TrJututk3Y20O2xzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8xEnuu;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0242F606A331
-	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 03:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0242F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8xEnuu
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so6798801f8f.0
-        for <ntfs@lists.linux.dev>; Tue, 01 Dec 2026 19:15:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181349; x=1796786149; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=At7tvDXmVNHT4nQtwfNy7uub+yeJ6UWkCburROXmDtc=;
-        b=OU8xEnuuY1u+5sCFU9iENb/bfleq1i1cT35RUJNbReJtECX5vGs1luQwX3e8WcFapK
-         0noUrqEyblu5eSO3OupnOytpySC1Gc/nISl8RPgIRL3Sw4MiYxGd+9aZ3lieff3n7EBD
-         R78a/IjHBNcYi4BxDRQvAaA2gFzIEUx6VUMMEmVfmUt+hSu4KBoK4314v0m5KOBpBNlN
-         1eaxOUVAHvJKCji9XncPRTSqDOo4LUFs9J7T0K7+nR+1fPQ5D8dspvScHc56xE/7nmAO
-         lHwoLnQldnnDH1fumQNmtmvg0M37Hy1Lf8YrJ5qVsG+xbXacIN0doJqG6mqSqOKHRcaM
-         qRsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181349; x=1796786149;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=At7tvDXmVNHT4nQtwfNy7uub+yeJ6UWkCburROXmDtc=;
-        b=2UOGLTA9M207kFlu1g7kmNfQedGZrEOVcfAsolSKKxxOPhEDHCYMkT57w6AfiWb9gi
-         7TmELrbdz0Lu8iwrmJcBr3zwnX1rNquFCs0le+iBzKh8sc2ITZm7MJ/KZdBWLHOKyTlV
-         p4slHuJ5cxNr94GtMeq4oJdZDMNBgZA/c3ZGpfPTxUqBN8zpCR28EvdZLytuU7uqdhkj
-         dtnoV71mPBkC5lDGMp1KWfm0eOqwmDykAma5/ahUyTpkgILWx/NQTLG1Vo0QlOHjxoIB
-         60iQRED1Vd8tmZAav9FMNcI/eZGV7/hBAUQEIlXxis0HqHL/ZFK0Klhu3dtO4aS6QAan
-         4yUg==
-X-Forwarded-Encrypted: i=1; AL+hErEdeoowOwcs1iFsYsZsidBAE32cGl6kQJtdoky/73sRhqjvX8O7tbZTZ+oDYnLP9ImN9XcQ@lists.linux.dev
-X-Gm-Message-State: APuU4Z8tonXyvHfy3rhwLHyVf7Is9fvJ8+9JhooE2NOh/sonuMBNhm2O
-	60ALWNx47d0C/5icIpp4DW3ck85yohmbMoydmE/Wxip8iau+8R1+IIiYuDb5IfKGcMs6glds
-X-Gm-Gg: AZFdTZfYo16Nr2bmi8plZjjyB912T+1fK7Z3pkScyVjBYOKH6xgydtVnyRjq9RmFxkb
-	fR94F5GAse5kNP3QJJmr3T1TW17Rws0+yNAVly8EyA1UTEQCsfUoIr5LFf6rw4UnUfAgm/S7hs5
-	dHfxSd+lHyBKRhMy6e5ZjhjF84lDPJymCt8XA3jMgY9zJTm9V1j2/ET5rdradTSap7gPwp848Z5
-	VePlVQREeQ0oeqXqa/koGRDKRzVDuTLNAIAo672lPyPlJaOQa+Oft+BOJYPZk5Y/JMek4CjTI4F
-	WBun0MgvsYkwEUH+RVvXHEacyUdgnn8v51V/V8WKdbiA1YG1qzdX8TB+In8pIlgjEC0lzT2Y+9q
-	jjkO38BdhbxcE2E3Th/3izpqlPF8g0Pqw491DFE3xxOuKguxKd+6Q0aNh8a0u6GKfiM4doyDf9X
-	i7J7wgQE/F9YwChs49eX85Jnry6Bx/jdGFi7vb2zz1XgUICz0IVYosHxEXsBOQjaYMSYvYKeKmH
-	Oofqx0OoT2rw7YmwMvd2M+WfsSsjUP8WHwCJkCwGQZ5GeYQKP9BeY8fsUltHnhts0/OvWw6kfLt
-	9mRVbPGK0SisItu5yF1PjkfyGTEZftucPp/Cqw==
-X-Received: by 2002:a05:6000:4812:b0:4a4:f86e:d90 with SMTP id ffacd0b85a97d-4abb5db5c7fmr69821715f8f.52.1796181349335;
-        Tue, 01 Dec 2026 19:15:49 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:48 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	ntfs@lists.linux.dev
-Subject: [RFC PATCH v2 05/22] ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
-Date: Wed,  2 Dec 2026 03:15:08 +0000
-Message-ID: <20261202031533.1665444-6-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2095E606A327
+	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 05:41:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2095E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: ff10fd08ee1211f19a56ed5b684f684d-20261202
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:3c983a44-50f8-415b-986d-f7efc4b1d32d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:c2b067889a53fd41c2fbd86dc0071a90,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
+	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
+	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ff10fd08ee1211f19a56ed5b684f684d-20261202
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1567587991; Wed, 02 Dec 2026 13:41:18 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v6 2/6] ntfs: roll back the size update when the attribute lookup fails
+Date: Wed,  2 Dec 2026 13:41:08 +0800
+Message-Id: <20261202054112.1138977-3-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261202054112.1138977-1-zenghongling@kylinos.cn>
+References: <20261202054112.1138977-1-zenghongling@kylinos.cn>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -101,31 +76,221 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Curtin <eric.curtin@docker.com>
+ntfs_enlarge_attribute() truncates the attribute to the end of the
+write before looking it up again, because the truncation can move the
+attribute to a different mft record. If the lookup fails, the write
+fails but the attribute stays extended.
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, but NTFS_WOF_MAX_PAGES sizes the folios[] and pages[] arrays.
+Undo the truncation before returning the error. A resident resize
+shrinks the value in place without sleeping on a folio, so it is
+safe under mrec_lock. A non-resident shrink has to drop the folios
+beyond the old EOF, which cannot happen under mrec_lock: writeback
+locks a folio and waits for mrec_lock in
+ntfs_write_iomap_begin_non_resident(). Defer it to
+ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
+ntfs_setattr_size(): truncate_setsize() outside the lock, then the
+size update under it, after re-checking that no concurrent write
+took over the extension. Roll the sizes back with
+__ntfs_attr_truncate_vfs() and ntfs_attr_set_data_size(): only the
+clusters the write allocated are freed, and the allocation that
+predates the write is preserved. The old allocation is
+snapshotted only for a non-resident attribute, since a resident
+allocated_size counts bytes, not clusters. If the rollback fails, mark the
+volume and sync i_size with data_size.
 
-Compute NTFS_WOF_MAX_PAGES with PAGE_SIZE_MIN, since the smallest page
-size needs the most pages to hold a compression unit.
+Only the named streams can drop the folios in the deferred rollback:
+the stream ioctl holds the mapping invalidate lock across the write.
+The internal attributes reach it under the base mrec_lock their
+callers hold, and the folio locks would invert against it, since the
+writeback and the resident readers take mrec_lock with the folio
+locked. Their readers and writers serialize on the base mrec_lock,
+their mappings stay kernel only, and the failed write dirtied no
+folio, so the folios beyond the old EOF are left in place and i_size
+is synced by hand.
 
-No functional change for compile-time page sizes.
+Recompute the modified flag after the deferred rollback, so a failed
+write the rollback restored completely does not update the base file
+times of a named stream.
 
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+Fixes: af0db57d4293 ("ntfs: update inode operations")
+Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
- fs/ntfs/wof.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ntfs/inode.c | 109 +++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 104 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ntfs/wof.c b/fs/ntfs/wof.c
-index 294dbe5d711f..708a0b71895d 100644
---- a/fs/ntfs/wof.c
-+++ b/fs/ntfs/wof.c
-@@ -33,7 +33,7 @@ static const __le16 WOF_NAME[] = {
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 3aac1d7d310f..4938c5f0c356 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -3849,12 +3849,20 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
+ }
  
- #define NTFS_WOF_MAX_COMP_UNIT (1U << 15)
- #define NTFS_WOF_MAX_PAGES \
--	DIV_ROUND_UP(NTFS_WOF_MAX_COMP_UNIT + PAGE_SIZE - 1, PAGE_SIZE)
-+	DIV_ROUND_UP(NTFS_WOF_MAX_COMP_UNIT + PAGE_SIZE_MIN - 1, PAGE_SIZE_MIN)
+ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+-					 struct ntfs_attr_search_ctx *ctx)
++					 struct ntfs_attr_search_ctx *ctx,
++					 bool *deferred_rollback)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct super_block *sb = vi->i_sb;
++	unsigned long flags;
++	s64 old_data_size;
+ 	int ret;
  
- struct ntfs_wof_workspace {
- 	struct mutex *lock;
++	/* Snapshot the rollback target under size_lock. */
++	read_lock_irqsave(&ni->size_lock, flags);
++	old_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++
+ 	if (pos + count <= ni->initialized_size)
+ 		return 0;
+ 
+@@ -3864,7 +3872,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 	if (NInoCompressed(ni))
+ 		return -EOPNOTSUPP;
+ 
+-	if (pos + count > ni->data_size) {
++	if (pos + count > old_data_size) {
+ 		ret = ntfs_attr_truncate(ni, pos + count);
+ 		if (ret) {
+ 			ntfs_debug("Failed to truncate attribute");
+@@ -3876,7 +3884,37 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 				       CASE_SENSITIVE,
+ 				       0, NULL, 0, ctx);
+ 		if (ret) {
+-			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
++			int rollback_err;
++
++			/* A resident resize never sleeps on a folio under mrec_lock. */
++			if (NInoNonResident(ni)) {
++				/*
++				 * The shrink would drop folios under mrec_lock:
++				 * let the caller roll back once the lock is out.
++				 */
++				*deferred_rollback = true;
++				ntfs_error(sb, "Failed to look up attr %#x",
++					 ni->type);
++				return ret;
++			}
++			rollback_err = ntfs_attr_truncate(ni, old_data_size);
++			if (rollback_err) {
++				s64 current_data_size;
++
++				/* The sizes may be inconsistent now. */
++				read_lock_irqsave(&ni->size_lock, flags);
++				current_data_size = ni->data_size;
++				read_unlock_irqrestore(&ni->size_lock, flags);
++
++				i_size_write(vi, current_data_size);
++				NVolSetErrors(ni->vol);
++				ntfs_error(sb,
++					"Failed to look up attr %#x and roll back: %d",
++					ni->type, rollback_err);
++			} else {
++				ntfs_error(sb, "Failed to look up attr %#x",
++					ni->type);
++			}
+ 			return ret;
+ 		}
+ 	}
+@@ -4096,6 +4134,54 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
+ 	return ret ? ret : written;
+ }
+ 
++/* Undo the deferred size update like ntfs_write_rollback() does. */
++static void ntfs_inode_rollback_enlarge(struct inode *vi,
++		struct ntfs_inode *mrec_ni, s64 new_data_size,
++		s64 old_data_size, s64 old_alloc_size)
++{
++	struct ntfs_inode *ni = NTFS_I(vi);
++	bool stream = ntfs_inode_is_named_stream(ni);
++	unsigned long flags;
++	s64 current_data_size;
++	int rollback_err = 0;
++
++	if (stream)
++		truncate_setsize(vi, old_data_size);
++
++	mutex_lock(&mrec_ni->mrec_lock);
++	read_lock_irqsave(&ni->size_lock, flags);
++	current_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++	if (current_data_size == new_data_size) {
++		/* Free only what the write allocated. */
++		s64 keep = max(old_data_size, old_alloc_size);
++
++		if (ni->allocated_size > keep)
++			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
++					keep);
++		if (!rollback_err && ni->data_size != old_data_size)
++			rollback_err = ntfs_attr_set_data_size(ni,
++					old_data_size);
++	}
++	mutex_unlock(&mrec_ni->mrec_lock);
++	if (rollback_err) {
++		/* The sizes may be inconsistent now. */
++		read_lock_irqsave(&ni->size_lock, flags);
++		current_data_size = ni->data_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		i_size_write(vi, current_data_size);
++		NVolSetErrors(ni->vol);
++		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
++				rollback_err);
++	} else if (current_data_size != new_data_size) {
++		/* A concurrent write took over the extension. */
++		i_size_write(vi, current_data_size);
++	} else if (!stream) {
++		/* No folio was dropped. */
++		i_size_write(vi, old_data_size);
++	}
++}
++
+ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+@@ -4103,9 +4189,11 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
+ 			base_ni : ni;
+ 	struct ntfs_attr_search_ctx *ctx;
+-	loff_t old_data_size, old_init_size;
++	loff_t old_data_size, old_init_size, old_alloc_size;
++	unsigned long flags;
+ 	s64 ret;
+ 	bool modified = false;
++	bool deferred_rollback = false;
+ 
+ 	WARN_ON(!NInoAttr(ni));
+ 
+@@ -4152,7 +4240,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 
+ 	old_data_size = ni->data_size;
+ 	old_init_size = ni->initialized_size;
+-	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
++	old_alloc_size = NInoNonResident(ni) ? ni->allocated_size : 0;
++	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
++				      &deferred_rollback);
+ 	modified = ni->data_size != old_data_size ||
+ 		   ni->initialized_size != old_init_size;
+ 	if (ret)
+@@ -4195,6 +4285,15 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	ntfs_attr_put_search_ctx(ctx);
+ out_unlock:
+ 	mutex_unlock(&mrec_ni->mrec_lock);
++	if (deferred_rollback) {
++		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
++					    old_data_size, old_alloc_size);
++		/* The rollback may have restored the sizes. */
++		read_lock_irqsave(&ni->size_lock, flags);
++		modified = ni->data_size != old_data_size ||
++			   ni->initialized_size != old_init_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++	}
+ 	if (modified && ntfs_inode_is_named_stream(ni))
+ 		ntfs_stream_update_base_time(base_ni);
+ 	return ret;
+-- 
+2.25.1
+
