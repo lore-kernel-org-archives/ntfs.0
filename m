@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207949;
-	b=V8Wlnq0LTDQ+H2Z4g+SKokltuYROVt12bN7RTwJyL4aqg1TcS31StMIJyNUIYLqhuINR
-	 M4RGZobw6M18wwLBsaadnZjgKHz2F2DMMoyQhMZiRqF9x9XFvj6QOAXHw+3xngSFKAW7u
-	 xCbgLuEnAYgsuiuabd/wiTaTYXCn6XQAylXl4yTLsHjMiye+//BGK5Varos9WrJlm3vdY
-	 wJdRs8QdMN85LmPfZi7Tvu3Lyuq6Ox/yIM3I9k1y0JD1t1SBh+G7MxZRUEbJpIJs3e4DA
-	 VdyPoupfaaa589fB8QYMMBWAAinSQaRgkuGPbyfZiU8f4+giEikcmsez+NycUIZRnKQ==
+	t=1796210286;
+	b=q/ouZaC87vgm7iJ0TYu62mxaV+rapEUU62aVa6ql6GlIUjG+bi+b5MqyauoxoWSAhLKK
+	 wmYfjgB3y7c5DePyJIGLo4aZvI56ZlXo3Wcdn334eKa+6QXyKkxAbfsJ9FU+cva7wNaOJ
+	 9YBaS0dj470P/vY9wNsCf/B1mwHNm//NVFHymtGHaKtylUIMDBIuHh6fY+6XkVEHGUiux
+	 oEtxx4ROuIaB0zgyByFG1+aDBuBCx6ePVhxDXW8KmHkPYwbifC9qPPiXbIBPQ5saaLkvc
+	 3NIDKP+xZcAJNGkmXVHPxyIW6KISBms5yXeM4BncXX33sB1t/lRpyiQQjTd2AQ1Sd1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210286;
 	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YZZIBnrBWuIDrHaMoS0sacUFbF7rZGQmtyz9FB9k4as=;
-	b=MuvpeQhPguy5ovmENiUtovgz4ikp4l3aMYDL9KIMoP5m+MBBUk83YPVivnJGJ2Q4t0pq
-	 6xDoJltf7VIPY5/4n97lKCPcPJAq5/Mn5Bmd1fBvuyxs9wrfSwY32c5rrPfoQkPY+j684
-	 JDFrhMxXNcNlakG9+4yIULydQsKzS0G+Byps7NplEXwYcvYktm0XYHfT2P2OEDjvfqQfx
-	 +5BBelCAKeMAW3Net+t9V3YhAmOjDRJHDUqh+JGwjnvzIyQutqtrBttzfUOwrbRVjtJnx
-	 nh1ZKnreK6vDMKzLJnN3VA99MG+ze6VKMuBw6gjT6MphovbS4vOYVq487DGniMuzmEQ==
+	bh=gi/xjoAeVQdt7Ge1uMSGkJs6H+05GVpYiLuWfnVmQkQ=;
+	b=BO3GfDE6ARuNHlBPLQMVrHaXkh4/31LaqXBblzD7pakwq5A9/URK1S3SHfmp/5b9iwFX
+	 pfQj5LC3FjwviAu3pCsfm18hKTZ9Wj3P/cUhkCavbtSFcXk7e3PRcHfVHI3npxNSylcm0
+	 F+Dihr9ZJybZdv3wRRSnkWjQOmOSd7hfH0qDxNfdN6C0pinLmH4naNcIYBUe4cOZJk3P1
+	 Jr2QHB0x4ZDZYFG7RFSxCS3FPMvWpTGSJOriGxVrFGrNdbGm+eqlQS/qqRv0mmP7jqtPs
+	 +BemMMF3kJGrZbuKKO7RYDEBf1EPdF8tDcz49Efgue0Bkjchc1G7hZOsb8sG95GxDLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CRP0ZhEm;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V2CTF0fX;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139DC606A322
-	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 10:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139DC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935C7606A323
+	for <ntfs@lists.linux.dev>; Wed,  2 Dec 2026 11:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 935C7606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CRP0ZhEm
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V2CTF0fX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=YZZIBnrBWuIDrHaMoS0sacUFbF7rZGQmtyz9FB9k4as=;
-	b=CRP0ZhEmzvwKBR/SJ9ZiW5tDx39fdaKgN+OypgLg5dNVQ83BTubHJ97uU7XLC+
-	tsNA6lsBU/+bK4P3puUk2BhxMVmhGH74rxbqhAtug/QTLSB+HeJh5gdaUlrAW1oV
-	mWk21r0XHdsdjbLAVLjaa5uLegIk2kfrz/f8d+iyV3040=
-Message-ID: <3f3cad17-9430-4159-b2f3-58b0fd1d1706@163.com>
-Date: Wed, 2 Dec 2026 18:38:44 +0800
+	Content-Type; bh=gi/xjoAeVQdt7Ge1uMSGkJs6H+05GVpYiLuWfnVmQkQ=;
+	b=V2CTF0fXXXNO33dOSxz+5Ej8TnAEduSZZWX5RAZZO/A7KabDNbKlZd/n/OdcyV
+	imSsNtjBVl7e62tqmTLO9oeGV5dfGzJK06SC1uEMvvOru6kkO7gxssdfx4SHoGFu
+	bFORcrwYpBfw2gxXjauJQASm4+NyRTHamkZy2o5PdWRLc=
+Message-ID: <1115389a-15a0-4871-974e-9353b0f27af2@163.com>
+Date: Wed, 2 Dec 2026 19:17:46 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -64,12 +64,12 @@ From: liubaolin <liubaolin12138@163.com>
 In-Reply-To: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3f5w09Q9rcmHwJQ--.24108S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF15Ww4DCw1DJrWftF45GFg_yoW5Gr15p3
-	9akFy7Kw4vvryUurnrWF45tF40vr4fKFW5GrWkJw1a93sxt3W7KF10kayFq3srtryrAF1U
-	Ar90v347Ar4UZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UOF4iUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rgq9GsP9Tg-cAAA3J
+X-CM-TRANSID:QCgvCgCHjo5a_g9rL6G6JQ--.2726S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF15Ww4DCw1DJrWftF45GFg_yoW5Wr4kp3
+	9akFy7Kw4vqryDurn7WF45tFW0vr4FkFW5GrW8Jw1a9345J3W7KF10kayFq3srtr95CF1U
+	AFn0v347Ar4UZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UOqXdUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R11QGsP-l3PYgAA3r
 
 
 
@@ -137,8 +137,14 @@ X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rgq9GsP9Tg-cAAA3J
 >   	else
 >   		iomap->length = length;
 
+Hi Xusheng,
+    This patch looks good to me.
+    Since "ntfs: trim the sizes after a short write" makes this existing
+issue easier to trigger, would you consider submitting the two patches 
+together as a series, with this fix first?
+     That would make the intended merge order clear and allow CI to test 
+both changes together.
 
-Looks good to me.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Thanks,
+Baolin.
 
