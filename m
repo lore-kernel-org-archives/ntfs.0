@@ -1,92 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289270;
-	b=VXZT/Bc7mgUnVBW70oP1Xl2wJe/jRfrG5j7th8+3fWuz07E1fEGubzuGvcBAOY7BUoRj
-	 YdYSqjvrkVT5LnGdxjxiIwHNxVgvqQq78EnDjY2Z8UFLGyXA53tm9ZYyJtCIU4FeiWqy/
-	 SnPrtUCeaAwSXgInxaAFr0Aftj4DpSspGP9lMAi2irrt49WFLqDWniikPzksryb3OWI5u
-	 LkBvAcSYv/d69oTQLMmuni9wCTFgjsEHYomYFS3r9nja4+Wb/M+jInn/KbGVbUp9V/Fbe
-	 sIWQAdOIFsue7W5v2nC31v2xJ9Es7dIYXmNWhxprb3i0b0/6o8zDWuJFegSSkaRrLzg==
+	t=1796292642;
+	b=vz4iegyVRE6xDgSFUCGbTVLDtjys7KEGYJ9zzgGrfsXbAzGki8mZ0wd58o7/hle/06pZ
+	 bcK4/lqSnyZYYGmu4q+0qze8HpjTAIn9hBBGhKmgYGrlS+c/RUBZdwEKxO75iCilb7zfD
+	 uZ9X2oSsqZM6WEGzs3zt9pDXkQdmgKqR2qmN54lXNIM6yNMMLLQBTq18gvGgfjqQ0Vo2d
+	 9xPb5oREIUG6pAN6bG6E6pyUMKbYXz7bWZMASZI15cZSfs2K/AJFNoFPzJ1OUWZb/4UVx
+	 dfk5mZzztgtaebReMZXJ/AfpitOilH2MQGbHLRkY81D/Vv8nN49gFjUbH44zdZ+bDdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GQYV2YsCADb3lXAU6QV+ktf6FliyAOs50PdAZPkmIvQ=;
-	b=pyRsfqyPuAQyv3dxd9f7uKDuE0KoLiq1RQd0XAYAbiEwlDgVDM9nR+mdbXn2b8Ep3MF1
-	 OmT0r229sgVijTZiDTmXPR8s+ZX2NA607SMDowJP0hzSZX34oYfs+23+8Mo7GTV7vjmBL
-	 C1BbuYpgrSow84pzA1tNgGOdzejHrr13OJ670vlxVm0U1HvFMfxrNa7BrJug60KkFAcLH
-	 wwL+ulzmxAt1OuykQiMy6YaPwf7JCjBkoRNbNcFfLPIYCmQwvP2et0Gjj9usTIJMNBfgz
-	 prlFaCe9XCTEgNDPgTdaU3rnJ8iTkbsInt8F8/uEn8g0AfS+SoK1mI8ZRFWv6mecuTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292642;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=08KmAXkYWr6M5Yb2W2ZlRhxi99ebJg+ddzImZIWBvNQ=;
+	b=Rdh22sjUOd9gBG+x3WozK6OZr03d/4z2kVPJ4XQOdOCGVt3Er/9aG15s+DNC0uob15uN
+	 fDn4IFFgORrtr+1y/b3pWfdfgCiNdwEl2X0N4XsoLiinvniUU0rF/LgNPLewRfKsmB9dp
+	 hHLC/jX0Tpbjuen4P/qJIur9Yuxwlf/aqHzNGMSd1QPC+B1Hosy7w0MIa3OC5Vv7KOwaz
+	 I5pZj/+++PFM1DkH88k50JLuRZmiV35Vi3ksjBURITtxtMUJLWinHdG2fT/QwM0qF6fbr
+	 gHwUHUF3ecHKUfvxMmMohc0JOm6ZKr+J3PFp51vMOEpyiRn2pmejIi+QxSYaDyzsA2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/t5AA7x";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hQrEuc6Z;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DBE606A322
-	for <ntfs@lists.linux.dev>; Thu,  3 Dec 2026 09:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DBE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215DB606A32C
+	for <ntfs@lists.linux.dev>; Thu,  3 Dec 2026 10:10:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215DB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/t5AA7x
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2951001f8f.1
-        for <ntfs@lists.linux.dev>; Thu, 03 Dec 2026 01:14:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796289268; x=1796894068; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GQYV2YsCADb3lXAU6QV+ktf6FliyAOs50PdAZPkmIvQ=;
-        b=p/t5AA7xFj266faE+X6qHQybDT5IP1tDXVhiZXWpokXu76BQywjPDFuySRy4qn5JP/
-         ha4AAhGm8wAtlQTTiKsxDQn5gW8AVHqhtyCoLzm3YP5z5eBwpNYRhcT1D5yjGCJtKJ0B
-         u5zlzk7bkAZ2repFYK9kEemSPuetQMeHkudKH39ckR6IBlt3Ps4nAztQXTt9erKkD2qp
-         7EioJfel3zn59j6bL6lhw4X7//r1zyN+1f7ss0gt09LMN1omUJGPDaOsZl/ZiVmEjQjy
-         FmoKmwZNDgZA/wOB0q9OMwKXuevXlRv/FI4rx1LTfpaM+v8U5HHdAE+V4QcKhh67ty5C
-         wboQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289268; x=1796894068;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GQYV2YsCADb3lXAU6QV+ktf6FliyAOs50PdAZPkmIvQ=;
-        b=PQHwSb7vHk0ZyZd8mE3GCLuwt0pcCKqnziOKwCq47Lvd/iEHB+BlJNbboScdCiEy6G
-         U1BH7q+0nTK3DYuwmDbJGAceXzNewgJs4Xm6VWhMIolm8nm98eZ+ePUK9WRX+xJ61qw8
-         fD6TQoxH7dSfHv57pPZB4g4jFR3gqSrGiOFV8dxVh9fcEQ1OD6HMndQkmLxgJy0hMagH
-         7aUpspDj1h7lxPEYjPFNAqy894+MH2LDJNqffok7MXbj/wDG850YrG35AXW7OvP1kR23
-         TGzBoQ/X0EheNfuOOlItxI02HL2K/tuDNnapLiYQ+6vxKLb00IMGJ1y821FowLOPQVq4
-         xb/g==
-X-Forwarded-Encrypted: i=1; AL+hErHZfLz8ORFlG3Y4EFCt0fMNl04YApcDpFG0YmL9buQBIUhjNRaYKWnz6ZHzpcVrS3r251Ht@lists.linux.dev
-X-Gm-Message-State: APuU4Z+NV7XeasgH3OXRifzrXd4VcWQ7PKh3QMw5XfN6e1yCOWt0HG3T
-	gaHW7lzyjvyy3xbMcSflsFQjSV74dsmYeduZt3POwJeNdp0fbhSDxryi
-X-Gm-Gg: AZFdTZekCNOu1VmdttFuV29ieRrGTUUYBm5N+K5eO5rmj1LgMYqB0skdVqsdSoV46iw
-	7asJrdRkPqJ7cLnG6nook5URF/Iv7/BH31HaR7FfHq6W2cdI+eoEw0bwhCSHHmK90vBIzqcMT2S
-	uRMoxV9txCkGxKiYG2AlfnY60BQyXPkO1tnWDZ8Uzxcm0MgUwgMKla5Jde5MmDes+5VGHVNUtDs
-	f2gW/f1qZTAAhZhcyjDwbxD4DVhNN4SSHM4Nlf6fFCjQtDYgHeruaQjgrdSAY9VgHPr9w7sOSPM
-	dvGLgSBTdIvg+KNbpfrZ7iZWsn1mTeoegBeRz1Dlf6CJpFxt99ins46XxobZI3U1/bl5Cqge1+O
-	lx8yKUhInDULhN7JeICQKRA1OXyDEXeXC8p+RiZ0EHw1f2UUIb/Em7RRoF2f5ltjR6JkwDRrCFB
-	sEUh5MHVH2aWGv8NMcRM0+Z6fwCP9MiSbE4XXkgwzGkDUrhACWTbkkH0J3jTiz6qO/1+RkBEzMY
-	OX1yhXtNinGaVE7rq7AhsMtfDTIeIMEzkgmGgiVV6kcf6G6f1RzpD70vq5F8KsKK5pjzO/X9nkl
-	78iwm3xSamVjzEoJ0he4D2XzyQ==
-X-Received: by 2002:a05:600c:6749:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bb8880f283mr840563745e9.19.1796289267311;
-        Thu, 03 Dec 2026 01:14:27 -0800 (PST)
-Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm60601285e9.3.2026.12.03.01.14.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:14:26 -0800 (PST)
-From: koraynilay <koray.fra@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev,
-	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH] ntfs: fix negative timestamps corrupting stat output
-Date: Thu,  3 Dec 2026 10:14:16 +0100
-Message-ID: <20261203091416.158729-1-koray.fra@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hQrEuc6Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=08KmAXkYWr6M5Yb2W2ZlRhxi99ebJg+ddzImZIWBvNQ=;
+	b=hQrEuc6ZJvgH84j5uzbcauto82cCOLNJKQSgQF7+15Joev8D2z5RG3Zbk3tAd9
+	7HpOifkA9FSRCFqC07xc96aZx3KoGLJyShv4pu5QIW6q9/LfDiWnNLrb1L7Lvoh+
+	pC2X9TD5IHkxT7nQk0RjreY7DnuOxvHl18zvIkDiPxVGg=
+Received: from [IPV6:2409:8900:1ac1:a242:fb90:6458:4b25:9f5a] (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDnrzEQQBFr6eNeJA--.41606S2;
+	Thu, 03 Dec 2026 18:10:25 +0800 (CST)
+Message-ID: <809b4533-6213-4dc0-a330-dedd39df0f89@163.com>
+Date: Thu, 3 Dec 2026 18:10:24 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -96,62 +54,192 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 00/13] ntfs: add large folio support for ordinary files
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: hyc.lee@gmail.com, ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261203040352.1161120-1-liubaolin12138@163.com>
+ <91816f40-acd5-463f-9b01-de0ea4db871e@163.com>
+ <CAKYAXd-TUeCdOg8D1RxOwi830M-Sui8eBJGihWDcHgzyrLrJXA@mail.gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <CAKYAXd-TUeCdOg8D1RxOwi830M-Sui8eBJGihWDcHgzyrLrJXA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgDnrzEQQBFr6eNeJA--.41606S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKFWrAryrGF48tryDXF18Krg_yoW3ArWkpr
+	ZxKFnxKr18JryrA39Fyw1j93y0v3yfJa1UX3Z0gr1IqFnYyF1rtFWkK3W09FWkCr9Yg3Wj
+	vw4UG347WFyYyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UI1vfUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RMz-WsRQBMRmQAA3V
 
-When reading a timestamp before epoch with sub-second precision, fs/ntfs
-converts it from on-disk NT format to Unix format without normalizing
-it, leading to the nanoseconds field being used as a negative number.
-This leads to a garbled stat command output and violates a struct
-timespec64 invariant, as documented in the set_normalized_timespec64()
-kernel-doc:
-[...]
- * Note: The tv_nsec part is always in the range of 0 <= tv_nsec < NSEC_PER_SEC.
- * For negative values only the tv_sec field is negative !
- */
 
-To test, fstests' generic/815 can be used:
 
-  --- [...]/generic/815.out
-  +++ [...]/generic/815.out.bad
-  @ -1,3 +1,3 @
-   QA output created by 815
-   1960-01-01 01:01:01.123456700 +0000
-  -1960-01-01 01:01:01.123456700 +0000
-  +1960-01-01 01:01:02.()*+,--00 +0000
+在 2026/12/3 13:30, Namjae Jeon 写道:
+> On Thu, Dec 3, 2026 at 1:23 PM liubaolin <liubaolin12138@163.com> wrote:
+>>
+>>
+>>
+>> 在 2026/12/3 12:03, Baolin Liu 写道:
+>>> From: Baolin Liu <liubaolin@kylinos.cn>
+>>>
+>>> This series enables large page-cache folios for ordinary, unnamed NTFS
+>>> regular-file data streams through iomap. It applies to ntfs-next at
+>>> f674e4b6c315 ("ntfs: serialize export parent reconstruction"), fetched on
+>>> 26 November 2026, with no additional prerequisite patches.
+>>>
+>>> Large folios require CONFIG_TRANSPARENT_HUGEPAGE; order-0 fallback remains
+>>> available. The policy excludes metadata, SYSTEM-marked files, directories,
+>>> named/internal streams, MST-protected data, encrypted files and files
+>>> already using native or WOF compression when initialized. It covers new
+>>> files, O_TMPFILE files and resident files that grow nonresident.
+>>>
+>>> Empty files can change native compression while retaining their original
+>>> folio policy. Prepare compressed reads and writes for this case, including
+>>> folios spanning compression units. Retained VMAs can still read; writes
+>>> through retained shared writable VMAs fault with SIGBUS. New mmap requests
+>>> for compressed files remain unsupported.
+>>>
+>>> Patches 1-8 fix writeback, cache-coherency, locking and space-accounting
+>>> issues found during validation without large folios. Patch 8 keeps 2% of
+>>> the volume, capped at 4096 clusters, for MFT, MFT bitmap and attribute-list
+>>> growth. This reduces f_bavail and data capacity, including for root, and
+>>> is separate from MFT zone placement. Patches 9-12 handle compression
+>>> switching, folio I/O and EOF within a base page. Patch 13 enables large
+>>> folios and documents the scope.
+>>>
+>>> Performance measurements compare an order-0 kernel based on 8a27d1f43f1b
+>>> with a large-folio-enabled build of the same base. The setup was x86-64
+>>> KVM (2 vCPUs, 3 GiB RAM), NVMe-backed raw images on host ext4, 512-byte
+>>> NTFS clusters and 1 GiB files. fio 3.41 used one buffered psync worker,
+>>> 1 MiB sequential I/O and 4 KiB random reads. Tracing was disabled during
+>>> timing.
+>>>
+>>> The mixed workload used four VM boots in control/folio/folio/control
+>>> order, with five rounds per boot. Values are medians within each boot,
+>>> then medians across boots:
+>>>
+>>>     Metric                            Order-0   Large folios    Change
+>>>     Warm sequential read (MiB/s)         16012          18616    +16.3%
+>>>     Warm random read (MiB/s)              5098           6265    +22.9%
+>>>     Write + fsync (MiB/s)                 2449           2691     +9.9%
+>>>     mmap page-touch, 50 passes (s)       1.689          1.460    -13.6%
+>>>     Cold sequential read (MiB/s)          3489           3382     -3.1%
+>>>     Cold-read task CPU (s/GiB)         0.1295         0.0655    -49.4%
+>>>     Write task CPU (s/GiB)             0.1550         0.0655    -57.7%
+>>>
+>>> CPU figures are fio task user+system time per GiB, excluding host QEMU
+>>> CPU. A follow-up cold-read-only comparison reused the same read-only
+>>> image across eight boots (ABBA + BAAB, five rounds per boot). Throughput
+>>> was 3568 versus 3619 MiB/s (+1.4%, broadly unchanged), while task CPU
+>>> fell from 0.1260 to 0.0655 s/GiB (-48.0%). All boots, including one slow
+>>> control boot, are included. These measurements show lower task CPU cost
+>>> and gains in cached reads and writes under this VM-backed storage setup;
+>>> they do not establish a general cold-read throughput improvement.
+>>>
+>>> Offline consistency checks used ntfsck from ntfsprogs-plus. The x86
+>>> guests invoked it as fsck.ntfs -n after unmounting the test volumes.
+>>>
+>>> Functional and regression tests used the same source trees as this
+>>> series and its control:
+>>>
+>>>     - W=1 fs/ntfs builds at every patch boundary with debug and minimal
+>>>       configurations; full x86-64 and ARM64 64 KiB-page kernel builds.
+>>>     - x86-64 KVM: 111 data comparisons and ten offline consistency checks
+>>>       passed.
+>>>     - ARM64 TCG with 64 KiB base pages: 136 checks, ten compressed EOF
+>>>       cases and three offline consistency checks passed; observed folio
+>>>       orders 1-6.
+>>>     - Six complete x86-64 KVM xfstests auto runs with identical kernel
+>>>       configurations and xfstests v2025.11.04-10-gdf376ed02:
+>>>
+>>>       Cluster   Control pass/fail/notrun   Series pass/fail/notrun
+>>>       512 B     306 / 45 / 212             308 / 43 / 212
+>>>       4 KiB     309 / 45 / 209             309 / 45 / 209
+>>>       64 KiB    307 / 45 / 211             307 / 45 / 211
+>>>
+>>> The control includes patches 1-8, so the auto comparison isolates patches
+>>> 9-13. All 563 selected tests completed per run, retaining the appliance's
+>>> 210 default exclusions and adding none. There were no new failures or
+>>> notruns, and notrun reasons matched.
+>>>
+>>> Existing failures include consistency errors reported by ntfsck on the
+>>> scratch filesystem. ARM64 testing did not cover 512 MiB PMD collapse and
+>>> still reported the existing MFT extent-record diagnostic on 512-byte
+>>> clusters. Some x86 guests reported root ext4/vda I/O errors after
+>>> power-down.
+>>>
+>>> Baolin Liu (13):
+>>>     ntfs: limit writeback allocation to the dirty range
+>>>     ntfs: read compression units without the block device page cache
+>>>     ntfs: snapshot resident data for direct reads
+>>>     ntfs: allow vmalloc for large runlist backups
+>>>     ntfs: preserve delalloc reservations when allocating holes
+>>>     ntfs: serialize delalloc reservations with cluster allocation
+>>>     ntfs: respect space reservations when writing compressed data
+>>>     ntfs: keep space for MFT growth during delayed allocation
+>>>     ntfs: serialize compression changes with file access
+>>>     ntfs: complete compressed reads at folio granularity
+>>>     ntfs: stop compressed reads at EOF within a base page
+>>>     ntfs: preserve large folios during compressed writes
+>>>     ntfs: enable large folios for ordinary files
+>>>
+>>>    Documentation/filesystems/ntfs.rst |  34 ++++
+>>>    fs/ntfs/attrib.c                   |  15 +-
+>>>    fs/ntfs/attrlist.c                 |   2 +-
+>>>    fs/ntfs/compress.c                 | 317 +++++++++++++++--------------
+>>>    fs/ntfs/ea.c                       |   7 +
+>>>    fs/ntfs/file.c                     |  26 ++-
+>>>    fs/ntfs/inode.c                    |  10 +
+>>>    fs/ntfs/iomap.c                    |  43 +++-
+>>>    fs/ntfs/lcnalloc.c                 |  18 +-
+>>>    fs/ntfs/lcnalloc.h                 |  13 +-
+>>>    fs/ntfs/mft.c                      |   7 +-
+>>>    fs/ntfs/ntfs_codec.h               |   2 +-
+>>>    fs/ntfs/super.c                    |  18 +-
+>>>    fs/ntfs/volume.h                   |   2 +
+>>>    14 files changed, 317 insertions(+), 197 deletions(-)
+>>>
+>>>
+>>> base-commit: f674e4b6c315ebe742d08af80659386992d58ce9
+>>
+>> Hi Namjae and Hyunchul,
+>>      I've posted a 13-patch series adding large folio support for ordinary
+>> NTFS files. It covers buffered I/O and mmap for unnamed, uncompressed
+>> data streams, while keeping order-0 fallback:
+>> https://lore.kernel.org/all/20261203040352.1161120-1-liubaolin12138@163.com/
+> Okay, could you please check Sashiko's review comments ?
+> 
+> https://sashiko.dev/#/patchset/20261203040352.1161120-1-liubaolin12138%40163.com
 
-Fix this by using set_normalized_timespec64() in ntfs2utc().
-
-Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-Cc: stable@vger.kernel.org
-Signed-off-by: koraynilay <koray.fra@gmail.com>
----
-Small fix, which I forgot to do when I switched to fs/ntfs for the ptime
-patch.
-
-Note: generic/815 is currently in the patches-in-queue branch[1]
+Hi Namjae,
+    Sure, I'll go through Sashiko's comments, address any issues I find, 
+and send v2 as soon as I can.
 
 Thanks,
-koraynilay
-
-[1]: https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git/commit/?h=patches-in-queue&id=32ca1b0b01931ae9ce35733bea8bae1144d1fac4
-
- fs/ntfs/time.h | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/fs/ntfs/time.h b/fs/ntfs/time.h
-index aeed195bdcda..99eceaf7b90e 100644
---- a/fs/ntfs/time.h
-+++ b/fs/ntfs/time.h
-@@ -82,6 +82,7 @@ static inline struct timespec64 ntfs2utc(const __le64 time)
- 	 */
- 	ts.tv_sec = div_s64_rem(t, 10000000, &t32);
- 	ts.tv_nsec = t32 * 100;
-+	set_normalized_timespec64(&ts, ts.tv_sec, ts.tv_nsec);
- 	return ts;
- }
- #endif /* _LINUX_NTFS_TIME_H */
-
-base-commit: 329758f9d73b0ec537302c23c0507bbb2d495263
--- 
-2.56.0
+Baolin.
+> 
+>>
+>>      In my x86-64 KVM tests with NVMe-backed storage and 512-byte
+>> clusters, warm sequential reads improved by 16.3% and warm random reads
+>> by 22.9%. Buffered writes including fsync improved by 9.9%. fio task CPU
+>> time per GiB also fell by about 48% for cold reads and 57.7% for writes.
+>>      I also ran kvm-xfstests auto with 512-byte, 4 KiB and 64 KiB
+>> clusters. With the same baseline fixes in both kernels, we saw no new
+>> failures or skips after adding large folio support. The cover letter has
+>> the detailed results.
+> Thanks for the work and test:)
+>>
+>>      I also plan to work with some colleagues and friends to investigate
+>> the existing failures and the reasons for the skipped tests.
+> Sounds good.
+>>      When you have a chance, I'd appreciate your review and any suggestions.
+> Okay, I will check it.
+> 
+> Thanks!
+>>
+>> Thanks,
+>> Baolin.
+>>
 
