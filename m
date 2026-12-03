@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270780;
-	b=axTzenZhq5N3bB5wjJCGuUxxUDeeeiK5tDS9CxkqCUg+400yuuu/p0w/pcBJsr1DW3tY
-	 P13E2k1qbAPmpkbztvFZEGrEMsWEcXW1aZN3NW7es1ZOto0dEh9T2+bm4mhhRPyDHYuxQ
-	 WzjDEyW3YQgk0hzvgJr+xJ+HzLkXWvRKT49VQqH9vH4Axi5YD4YwMp2UaO5Cvh3aa1Lcn
-	 Sy4puVmKoo2t8FwsB+0Q8TvgBeWFHuwXJ5yTSM8E4kCBv5T07wHTqu8rB4mIi3HKGcAfE
-	 O51SkYp7DRSvz5Ar34AvpaNikXMLGWpbk254QjR6FAfDCo1eb8g6ldt85Jf1DmJcJyA==
+	t=1796270781;
+	b=YUbax1vLUm2D00iXEMA5mzV3FXjGcPxmgOewsOox0cKe2aL97h8UcrLQpk4iKi/gM8kM
+	 PotL+TdoS/azO2nsfhITPQpFUwFMKp1yMpOPHsceaTCI6r6oKXC0NNW06SYYd9wAWe1FX
+	 YyAVNBr/3VIOBNT82lypq/ov3exJLU4Z0/PAcAJBpOcCh5+m9Stua1zWnDYfRSwBPdXl5
+	 cvczzu/OkcGO2z64kDGQtxi0mcsByXzjV4QlDPMl+E6wj7AseIJvFVMqUDVHlV8hzO2f1
+	 uOG216PiSuhpgBRwDzpPitFnxaFs7EIX0P7/J9u8v61Dj8eYYc5dGrqBD6naW5vV3Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270781;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=W+EO0LuZPGNkyWDZope6s24/b67xXfUbusE4GKJZ1os=;
-	b=vooAzNGqSGvVtDVb7SBKiC0lfDnCrgqoPLbOZmrhK4YakV5x4ZYcKKLvVmEH6ebIxfCi
-	 KLfDrdayG9x3nTWqnwXxRpGeV+s4/1jRmV1nKYaHxV5ZszJSSIhnHfiHCsHR7ws0NkU77
-	 WjCSMMbC8GaJKL9RPqNACu4Ukr3ZztqZxKzEH6NuBTwZCqc6qX1Dn22BPr+E2Xk6paitU
-	 D9th90qDxSJopBi73KVULo7D1EkeDrOJm/Wi31dcZmACnIyhvrV6VAE5zk2D68qR4b08d
-	 ZN+ZbhTfkBsBOXg7SBjhPt/C5CVg/sdUhkW2N3R8naYVc1RDcFsDKz5OrPwBgMQT3QQ==
+	bh=Gbozs7LENXdyagxa71JulpyN50XR+e7yeMjMbb8SNjc=;
+	b=wsGJCFpGJXruQL3tZcNL84/ulmJ+rh0Mq3fgy2Yc24avQUuj80pef+EMwmkBaQ/v1b2W
+	 4UFYfPsi1K8F4oCmKRds9SUoPN7eEJ3kCuuc16BN4sNMQJdV7hrVkLY2DPT6VZIC9deKT
+	 FvyOhlxFCD1rvlZaoohrcFXP+yAbQynLKNqIydrfA+AevMZ/bHzJSnZq5BF6e0Q8Le0t3
+	 BYz4fD53ZZyukPMIbKdzcAngTD34nLZ99f6DEyNyuVISccVshox6ETwx9vbgiEAQezZge
+	 ZB0GdwPedg6WStvFJBRnvg2mJF9Ck/7kUT1F+iOodQRLREmPufu1IPI4idp1e3jLbDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FxuYd34J;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dDKabQXy;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C05606A330
-	for <ntfs@lists.linux.dev>; Thu,  3 Dec 2026 04:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C05606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFCB606A32C
+	for <ntfs@lists.linux.dev>; Thu,  3 Dec 2026 04:06:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFCB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FxuYd34J
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dDKabQXy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W+
-	EO0LuZPGNkyWDZope6s24/b67xXfUbusE4GKJZ1os=; b=FxuYd34J2hAe+ilsaO
-	rYy55LnKHCQssYeHIWManfJ4S0QIkKimLW9NnSpRPeT2L4kwiwJuNTvjdCMhbMaA
-	VVaGWyA0FalVt0i5G2acN0DAzlN/9iJlpG0xii/jHjo8rSBRGSHYEKc4y3ypKZ63
-	859qh3Jc0wLubefFIhxabM/FE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gb
+	ozs7LENXdyagxa71JulpyN50XR+e7yeMjMbb8SNjc=; b=dDKabQXy2oyROk6o0N
+	T+SOdzFTTmqA6AhvGdx4CHQK8/ip6nDJaBp08rdlb0wcrWNd3y1qD8zV3bC+zCcW
+	XKMeaeFUL56gRLE4zz71Yx9rV0pY4iWWKWsUrh7mKAtuNpHPKePW+LQSVvcjdbxC
+	Or7wM8dLp4QIBrJ99Imspuwxc=
 Received: from liubaolin-ROG-Strix-G713PV-G713PV (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgC3F7Cp6hBr4BFFJg--.15232S9;
-	Thu, 03 Dec 2026 12:06:08 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgC3F7Cp6hBr4BFFJg--.15232S4;
+	Thu, 03 Dec 2026 12:06:04 +0800 (CST)
 From: Baolin Liu <liubaolin12138@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v1 07/13] ntfs: respect space reservations when writing compressed data
-Date: Thu,  3 Dec 2026 12:03:46 +0800
-Message-ID: <20261203040352.1161120-8-liubaolin12138@163.com>
+Subject: [PATCH v1 02/13] ntfs: read compression units without the block device page cache
+Date: Thu,  3 Dec 2026 12:03:41 +0800
+Message-ID: <20261203040352.1161120-3-liubaolin12138@163.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203040352.1161120-1-liubaolin12138@163.com>
 References: <20261203040352.1161120-1-liubaolin12138@163.com>
@@ -65,44 +65,104 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgC3F7Cp6hBr4BFFJg--.15232S9
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF4kAry7tF4rAw15CF17ZFb_yoW8GF4Upr
-	Z2k34kJan7Xr1UJw4qka1q9ayfuayfWrWUGw4vqw17ZFnxXFn2gF1Dtr1vqrW8AFWxJa1q
-	vw4DCa47ua45ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jceOLUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RDFkGsQ6rBBiwAA3H
+X-CM-TRANSID:QCgvCgC3F7Cp6hBr4BFFJg--.15232S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrWUJryfKw1fKF47ZF45GFg_yoW5CrW8pF
+	ZIka4rtws3Ja12gwsFyF4DZryfG34rJa1UG343JF9293Z0yw1Ikr95KF9Y9ry8Gr97X3yv
+	y3yUG34UurZxZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jy-e5UUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Q3Ej2sQ6q1AmQAA3K
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-Compressed writes allocate clusters synchronously without reserving
-delayed-allocation space. Passing is_dealloc=true nevertheless bypasses
-the reservation check and releases dirty_clusters for space the writer
-never reserved. This can consume space promised to buffered writes.
+Native compression writes use BIOs, but reads use the block device page
+cache. After clusters are freed and reused, cached device pages can
+still contain old data. A file-cache miss can then return stale contents,
+as reproduced by rewriting compressed files and reusing their clusters
+on an order-0 kernel.
 
-Use a normal data allocation for compressed writes. This preserves
-outstanding reservations and will also respect the metadata reserve
-added next, without changing compression-unit placement or the
-contiguous-allocation requirement.
+Read compression units with ntfs_bdev_read(), bypassing the device page
+cache. Read contiguous clusters within a unit together and use a NOFS
+scope while holding the runlist and compression-buffer locks.
 
 Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/compress.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ntfs/compress.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
 diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-index 8a60f5e13202..01582f64d4c2 100644
+index 82c7c7d29073..8a60f5e13202 100644
 --- a/fs/ntfs/compress.c
 +++ b/fs/ntfs/compress.c
-@@ -1403,8 +1403,9 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+@@ -19,6 +19,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/vmalloc.h>
+ #include <linux/slab.h>
++#include <linux/sched/mm.h>
  
- 	new_length = ntfs_bytes_to_cluster(vol, round_up(bio_size, vol->cluster_size));
+ #include "attrib.h"
+ #include "ntfs_codec.h"
+@@ -495,13 +496,13 @@ int ntfs_read_compressed_block(struct folio *folio)
+ 	 * guarantees of start_vcn and end_vcn, no need to round up here.
+ 	 */
+ 	unsigned int nr_pages = ntfs_cluster_to_pidx(vol, end_vcn - start_vcn);
+-	unsigned int xpage, max_page, cur_page, cur_ofs, i, page_ofs, page_index;
++	unsigned int xpage, max_page, cur_page, cur_ofs, i;
+ 	unsigned int cb_clusters, cb_max_ofs;
+ 	int cb_max_page, err = 0;
+ 	struct page **pages;
+ 	int *completed_pages;
+ 	unsigned char xpage_done = 0;
+-	struct page *lpage;
++	unsigned int nofs_flags;
  
-+	/* Compressed writes allocate synchronously, without delalloc reservations. */
- 	rlc = ntfs_cluster_alloc(vol, new_vcn, new_length, -1, DATA_ZONE,
--			false, true, true);
-+				 false, true, false);
- 	if (IS_ERR(rlc)) {
- 		err = PTR_ERR(rlc);
- 		goto out;
+ 	ntfs_debug("Entering, page->index = 0x%lx, cb_size = 0x%x, nr_pages = %i.",
+ 			index, cb_size, nr_pages);
+@@ -597,9 +598,10 @@ do_next_cb:
+ 	cb_end = cb + cb_size;
+ 
+ 	rl = NULL;
+-	for (vcn = start_vcn, start_vcn += cb_clusters; vcn < start_vcn;
+-			vcn++) {
++	for (vcn = start_vcn, start_vcn += cb_clusters; vcn < start_vcn;) {
+ 		bool is_retry = false;
++		s64 clusters;
++		size_t bytes;
+ 
+ 		if (!rl) {
+ lock_retry_remap:
+@@ -639,22 +641,20 @@ lock_retry_remap:
+ 			goto map_rl_err;
+ 		}
+ 
+-		page_ofs = ntfs_cluster_to_poff(vol, lcn);
+-		page_index = ntfs_cluster_to_pidx(vol, lcn);
+-
+-		lpage = read_mapping_page(sb->s_bdev->bd_mapping,
+-					  page_index, NULL);
+-		if (IS_ERR(lpage)) {
+-			err = PTR_ERR(lpage);
++		clusters = min(rl->length - (vcn - rl->vcn), start_vcn - vcn);
++		bytes = ntfs_cluster_to_bytes(vol, clusters);
++		/* Compression writes use BIOs and do not update the bdev cache. */
++		nofs_flags = memalloc_nofs_save();
++		err = ntfs_bdev_read(sb->s_bdev, cb_pos,
++				     ntfs_cluster_to_bytes(vol, lcn),
++				     bytes);
++		memalloc_nofs_restore(nofs_flags);
++		if (err) {
+ 			mutex_unlock(&ntfs_cb_lock);
+ 			goto read_err;
+ 		}
+-
+-		lock_page(lpage);
+-		memcpy_from_page(cb_pos, lpage, page_ofs, vol->cluster_size);
+-		unlock_page(lpage);
+-		put_page(lpage);
+-		cb_pos += vol->cluster_size;
++		cb_pos += bytes;
++		vcn += clusters;
+ 	}
+ 
+ 	/* Release the lock if we took it. */
 
