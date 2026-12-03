@@ -1,94 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796260738;
-	b=vWk9mpDvZIJSJp6Jw8xUDLCWiM7B7B0G99idu6sbIUt5MPT3Y8thRcGx9Lic3seiu94N
-	 1Aj8gYp0Es560F17P8L2JmvIqFWSk9Q0/EW+4on4plQc/coAvxzd1hs06bM36YbG8CS0P
-	 oSgaviuQuLjyzcl24gnqgGjJXyNoBP0HTXbRxeV+kYTHNU+IFz8swKTdCKjU4meMZtKQV
-	 +10zaqVGsn2ciZ5Jgy3zfTL+OhhrBqrVtQYcKk7vohxlmcZVbP7QqgP0k2vRvZSbLWc8B
-	 ZakSp9UwWX53ctGpvup6nIthMFBeYBBQIWiQT7perkwVfDz27gWRd4DjvZEWgl9Kbng==
+	t=1796265535;
+	b=LBHt1X8lOns55+nEkCwiNq/s0kDvTrmoHdMYd3lb2aR4ivsfliC7JeE+h0KDjHvjlseu
+	 wxYM9NRoL58kHb5VZWccPHUFB72VIcq4nzwObBkdbnFj9VLXD3nG4W6aJOm0C6QQ4gga7
+	 oF9BNoTN+fV+2ClRAvOeJA2mBeryFGgUF9hc7lkAVo+GPhWbswslzekEr0H/zg/mzl/gj
+	 j1B9i+V7T5LKVJG78gMp8pb91hw6D1qkY9IiYTwWh/dqECuWn4wiW5aAeiP2VQpy5GiMJ
+	 QEBA25QgGvyXP62ru4hKcMWXyXf6/Eh8tom6AygE+/QGWP7zt5ruxs1Lw1DnQGjvHMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260738;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
-	b=FCvd7Uq7b5QNwCGhnB2ufsO3hHje1HWSiPKi1O5X4fdNafRwZkBFAvAI6ydnQQwSV65f
-	 rJ+xDp9kIu5UhKOXTiQWSZiA9OTs0W+TonXJa3A1/tI2x8bCqQP3wDiBmjbNfVvlbqs/9
-	 OtLiMn1XMdq4hutxDAs11r9rc0L0OJ/7R4/hq5Ts5gATOF09vDuNih4sB3oVHCMCLiRhx
-	 NA55186+4jy4FrwiQf9U6JlVhiogUeo3Rb8swrlycWnnup22dWEGd/VJIA0AmXd/WjFHi
-	 icUTuJCy7q2aPKhCSFCn9nwcX9eRmSjxwbjw0EqkJCaw1wO5UjfNkDjGW/R7F3iIotQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265535;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
+	b=hOu8MJijN6CZNtGCn/KoWC4mBM+0iunEdDGvkiV3o/QwGtmktZ5dyFctl6gpijNuKZHc
+	 KDpWEhUbEGpyNnphzbQW29X2xuQ0tkPugxPrsliG9t5lPXxVrz4r/c3IdTK7CALEtjQ73
+	 rY+c34B8+1qTDVPJarbmI8YEFHj5BlW/glYF1qARh/kV9c9s2J9seFtNZ3pZytRyNq9SY
+	 UUCXOMvRdU4T9L8p5mfCjTeqig+dSDLvn77wtndlmK5WpQMwPV+hUMR0Of+ZMF0hw3J4Q
+	 9X/q1ooyQjDVYNIzSBdGi2IDl3zIWDo8bWI1mWzdgigT6lDAo2HPBWlUnAUY5wAa72w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T/Z9tObe";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3522606A32C
-	for <ntfs@lists.linux.dev>; Thu,  3 Dec 2026 01:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3522606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89895606A332;
+	Thu,  3 Dec 2026 02:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89895606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/Z9tObe
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso19237215eec.1
-        for <ntfs@lists.linux.dev>; Wed, 02 Dec 2026 17:18:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796260737; x=1796865537; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
-        b=T/Z9tObe/Q220hIpLo/fqt/rYpiLx6I9o6896ZYh20BlLffUX+3nYJXDZg7GKAJMlM
-         rRpC2jKsUXJ/xi7YlGXUHLLsWaDPBAVNFFjwqTkEOqMd7muW52PX8QyIgIA+Gr9AHJgy
-         ycpQhd2b46kHhUF965C4ah/lkl+lsdzslzr2z3hrXfBdQ56YlLCqlB0aKgjk8bV6JXDy
-         aHZTtHGt2Vzyzz8M9OBKrUnk1k/U9BprLdU/p/dQXlUJRNfhWbWVnA52uJWoEk5x3lQ+
-         Eu4gaCtlz5twlA1uoUi2LKJJFlGad6ILXTwrG0HhNe0LnQ0JR2+nKSn5rNzNU1b2uIZ7
-         tYog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796260737; x=1796865537;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6uQlCZg3DytyUOX639zlc5+5OBwYw9RseSTf4UQFJf0=;
-        b=Ba9m+18MZuG2BM0SIn4ugnPmB6LXDfw6r+GoaijTr2vjd7xhSck4eDYOrBx/YO4wwn
-         dOZn39D5AkhEYv8SUSlwTTNRTbobRlmri2WHOQoGh4pH9tJsSykXNIbgfSrnTrZp3479
-         zbvFpxPpXbwfMiUFiw7sNk73xgg6ak7OqeSJBSzJVNZzm9lZagwYxjnBPluw03GoR5KA
-         NngROvfOFZhoJnCAXArLuKs7CvfysjEfCSueYLY4mRPJx4PpU3iI1Li/38gZBVITbyut
-         Ljd/kJ8CFevKaU4zcWq9C8NIiAnvn8cJ/ISuQK3RuQ6mMz16xPBkBjPQ0TEwyY2mYsoZ
-         mrsA==
-X-Forwarded-Encrypted: i=1; AL+hErEC5YXqzNbp8MA2PQaZrQrnAaClVwAmZWo6WbBzAevhXvCdf2T1VjdWzSoCHMsjTRAg2rTk@lists.linux.dev
-X-Gm-Message-State: APuU4Z+nZHdrgxvriCtHD5THFbSJ6ywbSNez6RG/9K+5BLZg+01RPW6O
-	XMfcYuZa/4N8v2Peufk8rJ7XtLS8EczfijMmJReRfMU0pyJFvb5PQIX6
-X-Gm-Gg: AZFdTZdEbk7u+xy86xCA5ePKhA/kC/Ny5xQSf9Xn5h/42CMfriugJaPbx07boFOSZdm
-	Te8db5e5adw5L7yQbFtBAMmQmaPHdtvvcOPNXrQgmvaN/GaG+B9NIWjR7g1lhW2uM7TO8fCjNIW
-	Oth8iYHMMkJQF5ZAOmtQbD99H2rn/V0MRcTVmim6db623452esvhMM6bFMfY+VO04wbxcxukDcG
-	SwkJjNY6vBr962+FnhZJiO7gx9Rz1CJJvdS7FU+2IFLGsBj69eMcK1CaEL9JswEbXo+p9f1rl7x
-	Jb2qwdJVL6vsIq2zeXAGkDdKNu7ctyiAPxfC1GFWuJv42cw/Iq4dRDYeZYL+QiT9/qiBeSS/HVf
-	ggMNKVsTrVD3dgbb9xA4eIK+aUHUOhJdD8nn+SDtXrn/MKx/WsKW5OgsigEM9EW+P6uSSBMsyJP
-	wM27ljfzJnJihBe3WDFDumEm3wZoWPhh8/8rDJj61LOCHuY/ICgNo7DgdVNBd+9EHB+LmbZaWLc
-	tA5oeNIO7cJfXq5H78Dz4LMmnkUyzWUwSA9X9pLecnxqwfbSRAgkAQ5hGOdtHOg1A3JR/QPoq2T
-	pSZm7N/HAqiQtn76WG8hq4ja4sd8qVIALYjck8E=
-X-Received: by 2002:a05:7300:d509:b0:385:ac93:91f4 with SMTP id 5a478bee46e88-385ac939fc3mr53264158eec.26.1796260736676;
-        Wed, 02 Dec 2026 17:18:56 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm128967690eec.6.2026.12.02.17.18.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 17:18:55 -0800 (PST)
-Date: Thu, 3 Dec 2026 10:18:53 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com,
-	ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com,
-	syzbot@syzkaller.appspotmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH] ntfs: map a read past the end of the runlist as a hole
-Message-ID: <axDDfVgUEmSoO1Te@hyunchul-PC02>
-References: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796265535; x=1827801535;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
+  b=ausCtpRaRzvfL23lbLVO3IOe89IBm3faattTqT5rByTuyUsm41ZRoXke
+   KoCQRdN+M7924+f8GOSsVUs+Xq1kpZ9cMg56H1LWtFjRkYoQ+2ruHfPXH
+   oAjamIoMvg7o0jXb82SCdX4n7Y/d/BatLNIxrec5P2vFQn1GFAedG2g64
+   dvuGfq8AvSSa9myB3gflUZ2aLgP1aQS46tkSOS5dOXkQjno4HNk/mfD6E
+   KUcC70AWoCa5M+nwX22v8kXTjk5xpHyLvloTaOEYseW9ksg8g2v6TKE5A
+   ZGrkRbc5As1PyaRykmYufjQQ6crGq8KnJivHf5zA+9u06iBz73GPTgkQY
+   w==;
+X-CSE-ConnectionGUID: 6RgJ+6QZRxmsJBQuRgKV2A==
+X-CSE-MsgGUID: 5gVsIs3cRoKR2dzk0SwWog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5127728"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5127728"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:38:54 -0800
+X-CSE-ConnectionGUID: RxJ6o7OfSpKiSP3zNCYfOg==
+X-CSE-MsgGUID: TTI9Lk2WTyCRENuOOCDRpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="15427293"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 18:38:48 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYwib-00000001gjn-4AnP;
+	Thu, 03 Dec 2026 02:38:45 +0000
+Date: Thu, 3 Dec 2026 10:38:36 +0800
+From: kernel test robot <lkp@intel.com>
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+	hyc.lee@gmail.com, liubaolin12138@163.com
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>, stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v6 2/6] ntfs: roll back the size update when the
+ attribute lookup fails
+Message-ID: <20261203102615.WgRQ2XEm-lkp@intel.com>
+References: <20261202054112.1138977-3-zenghongling@kylinos.cn>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -98,44 +86,94 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261202054112.1138977-3-zenghongling@kylinos.cn>
 
-On Wed, Dec 02, 2026 at 03:24:45PM +0800, Zhan Xusheng wrote:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> 
-> ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
-> holding the offset.  At or past the allocated size,
-> ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
-> so the rest of the run comes out negative and is returned as the length
-> of the mapping:
-> 
->   WARNING: fs/iomap/iter.c:39 at iomap_iter
->    iomap_readahead
->    ntfs_readahead
->    read_pages
->    page_cache_ra_unbounded
->    do_page_cache_ra
->    page_cache_ra_order
->    filemap_fault
-> 
-> Readahead gets there when the file shrinks after the readahead window
-> was sized from i_size.  "ntfs: trim the sizes after a short write"
-> makes that easy to hit: a write that runs out of space is rolled back
-> to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
-> 
-> Map the range past the end of the runlist as a hole.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Tested-by: syzbot@syzkaller.appspotmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Hi Hongling,
 
-Looks good to me.
+kernel test robot noticed the following build errors:
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
+[auto build test ERROR on next-20261130]
+[also build test ERROR on v7.4-rc5]
+[cannot apply to brauner-vfs/vfs.all linus/master v7.4-rc5 v7.4-rc4 v7.4-rc3]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongling-Zeng/ntfs-roll-back-the-size-update-when-the-attribute-lookup-fails/20261202-134108
+base:   next-20261130
+patch link:    https://lore.kernel.org/r/20261202054112.1138977-3-zenghongling%40kylinos.cn
+patch subject: [PATCH v6 2/6] ntfs: roll back the size update when the attribute lookup fails
+config: s390-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203102615.WgRQ2XEm-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> fs/ntfs/inode.c:4173:19: error: call to undeclared function 'ntfs_attr_set_data_size'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    4173 |                         rollback_err = ntfs_attr_set_data_size(ni,
+         |                                        ^
+   1 error generated.
+
+
+vim +/ntfs_attr_set_data_size +4173 fs/ntfs/inode.c
+
+  4146	
+  4147	/* Undo the deferred size update like ntfs_write_rollback() does. */
+  4148	static void ntfs_inode_rollback_enlarge(struct inode *vi,
+  4149			struct ntfs_inode *mrec_ni, s64 new_data_size,
+  4150			s64 old_data_size, s64 old_alloc_size)
+  4151	{
+  4152		struct ntfs_inode *ni = NTFS_I(vi);
+  4153		bool stream = ntfs_inode_is_named_stream(ni);
+  4154		unsigned long flags;
+  4155		s64 current_data_size;
+  4156		int rollback_err = 0;
+  4157	
+  4158		if (stream)
+  4159			truncate_setsize(vi, old_data_size);
+  4160	
+  4161		mutex_lock(&mrec_ni->mrec_lock);
+  4162		read_lock_irqsave(&ni->size_lock, flags);
+  4163		current_data_size = ni->data_size;
+  4164		read_unlock_irqrestore(&ni->size_lock, flags);
+  4165		if (current_data_size == new_data_size) {
+  4166			/* Free only what the write allocated. */
+  4167			s64 keep = max(old_data_size, old_alloc_size);
+  4168	
+  4169			if (ni->allocated_size > keep)
+  4170				rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
+  4171						keep);
+  4172			if (!rollback_err && ni->data_size != old_data_size)
+> 4173				rollback_err = ntfs_attr_set_data_size(ni,
+  4174						old_data_size);
+  4175		}
+  4176		mutex_unlock(&mrec_ni->mrec_lock);
+  4177		if (rollback_err) {
+  4178			/* The sizes may be inconsistent now. */
+  4179			read_lock_irqsave(&ni->size_lock, flags);
+  4180			current_data_size = ni->data_size;
+  4181			read_unlock_irqrestore(&ni->size_lock, flags);
+  4182			i_size_write(vi, current_data_size);
+  4183			NVolSetErrors(ni->vol);
+  4184			ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
+  4185					rollback_err);
+  4186		} else if (current_data_size != new_data_size) {
+  4187			/* A concurrent write took over the extension. */
+  4188			i_size_write(vi, current_data_size);
+  4189		} else if (!stream) {
+  4190			/* No folio was dropped. */
+  4191			i_size_write(vi, old_data_size);
+  4192		}
+  4193	}
+  4194	
+
 -- 
-Thanks,
-Hyunchul
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
