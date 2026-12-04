@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407580;
-	b=23+EJGz+zTDOza6b74pvlCvXXCSljadGYuYFWmJJtYVpcSxZ+Qq9vokQmAGrBYlp2gTH
-	 tlSD6iTuJn4gZ0jaVPJAURL3C7peH6QeW6y4eGr5J6Tw9lPSzhYhqbYU9O7dnDgRwlqSH
-	 u84awwXSD7Yifc6ytFmrENIGHfKEIrOcdx9pRCzP8/1vlt67aXDLpDQ8Llje2WwkMzpIN
-	 KXc1wLc/L8z2ZRBeo2t18ZHuZaWOKklzD7HWPNqxmCJZ8ajeiyEopRrHwf9//LpcYcgr5
-	 wwRwP5C2wCPw7p3l4X5kt9AirQDV3gkmDy7hg1pN123QD5RMNfwbyQ8TQOrUlBxFOIg==
+	t=1796408076;
+	b=3O/tQ5vKS6VFdQzlxYtopBwLM1bU1+aJGCcedo2zV+PDhVBA92Crif1zlbdQTAm6fChy
+	 kAMMGsE/kQlNRdiregdEyS/o6+To5F0mKbIPKXwW38xnucrPczyoeYGq6dAEaMK8JRJDP
+	 GjhWEkVLQzrUe54X47GQTICpiBHYDjucnvf5EIdtqQv5ovYlAxdLmiq17aCHnapt4GoP7
+	 eUgrnO1BQp1w0UiHitOtX1BGC9MXsPwbjDaWaN1ta7lkFPb7WG3Syt0lk79co71i/63IC
+	 tDD7uRiv0ToAzyAx2hFU0rn7s1XZu+gRJzujZcXevQ7w3imQvgDrx0VItSJRIJtm6lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408076;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Cf/QO0qpmXhuH4PZPJoYdZ5gdehPFWCAA08uhVHZ8LY=;
-	b=VPUjU4HR270ncxjPpWuaKGdL6qbNIPF1ffAnEG91PHOJKD54dfGg3dKEAcPRtpW2oqvN
-	 ySb9mBdtbSODBPg6zQE8/63P7li0gdvsi1OJMZNZyTVkvZbqfhjy8sobQMU2a+tR7WY5I
-	 cgc5EMZQWdO9InU+qRR839SH3x5104bisb+nTkhktWHYHVGgz4wC2C62Jn36s64vurlne
-	 AWqWGI4JnwGBo342nySg/YscIXVCCzgre9dRrnVe8TGD9LiGRaPujkMgWgPGm9PmCClDL
-	 5lhTr+Kgk0XsykACyn8yxfDvEfScdTuBfwcJMB8xHGpG+/gnZ6C19T336YkV+YH9z9g==
+	bh=XLIBCgvnVtRUgHFbY9f6IpaP4e2QNuqs+r5CngnRwo0=;
+	b=4pM/1b1kHp0zmOs8w7WGcA5EBmmwDdRNdxnJKorkQn0UhKPKVuY/38HM/vcQln39PdNJ
+	 WcVdMuuLWUv0YTlQepZUG701gZQO26535tSM5WlsBwzwHlveuqvV+PpZLHgdTnYCMzcWO
+	 5Ng8AwOlC7CrckeeVQ03ttk/xPAjdp/fkZHFSm9uY3qeBeFCpG38RZwPmgiZrD5Ahggxo
+	 paK3KfdHJEAvpXesXrPpGLE2GPTgaZiDJ37urV6T1o2+42qEBs6Y9yqsS0YZfe9XiHHit
+	 XD7MkoondomUK52B3WifHI8zN3/gGdexMhFou2J+KP+Zc1PW1NE7lrBk8qMxFdWgxcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VvU8Uxgg;
-	arc=none smtp.remote-ip=109.224.244.27
-Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=g1r0Unzh;
+	arc=none smtp.remote-ip=109.224.244.30
+Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2029606A6BC
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 18:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2029606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED37606A32F
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 18:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED37606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VvU8Uxgg
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=g1r0Unzh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796407575; x=1796666775;
-	bh=Cf/QO0qpmXhuH4PZPJoYdZ5gdehPFWCAA08uhVHZ8LY=;
+	s=protonmail2; t=1796408073; x=1796667273;
+	bh=XLIBCgvnVtRUgHFbY9f6IpaP4e2QNuqs+r5CngnRwo0=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=VvU8UxgglCVk59lSLNwUUwJnk9pKP4sjaRKh3pxGJDQ9iz8e+QJyGOj0qK9nj2bjV
-	 BZjeKwcdc12QoZU3e4hOBg2Sco5NdoO17O8Y4HyDAfo90kF5sxsBZjNLp8qO4jTTBf
-	 +ja5O3UuBUtVDDO2oeeY2nOqAuqNtuaDgxzUOf222M+mmfWvx614lAMnsSBcq114vC
-	 pZZNfHtQ4zV8Ppn3o0YjWyoKMKGaKNw+CHfvz72wWEakbXhgLQIj4y1N5mfgRLDt39
-	 2kw1fmzJucD2VWS9VSjKcNBArzKUrQDImMsQ/fXVQXFOx8wRHuOab5ygMA/8byLCgJ
-	 lgwqQNKG2EwQw==
-Date: Fri, 04 Dec 2026 18:06:06 +0000
-To: Namjae Jeon <linkinjeon@kernel.org>
+	b=g1r0UnzhNwQNFjo8nxb51mObUasoHtZPvpbH9x7+ALlC9dAnifn2AF695GTbBF9IW
+	 g/PfZAsD78SvEU3tejL1YdmqhPmfc9ZrEdCNm97RRCK3c4k5EIh0CZze5wyxhmwuo+
+	 Ny1dNGwn4ZQ9cyRu9LDUYhawNgD34Hrs0dAHpSbOuggBQB1UwksN5YpuR3VvWYic3K
+	 Pv8k3CH0TawJjbgdFUV8zvmmPEyFbn20VnMYApLCFQNb/LI1iIl8qWAxp216xMHWH5
+	 l3gE3bqe22oyEgb6mIL+fNztjnl7UYDSHBGHEMKs9zuybkb0bZ4gzmKyDb6/7sr+so
+	 T6T0KFpQcEsMw==
+Date: Fri, 04 Dec 2026 18:14:26 +0000
+To: Christoph Hellwig <hch@lst.de>
 From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, fstests@vger.kernel.org, Zorro Lang <zlang@kernel.org>, ntfs@lists.linux.dev, Hyunchul Lee <hyc.lee@gmail.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v4 4/4] generic: test a short copy into a hole of reused blocks
-Message-ID: <179640755631.48541.7235574515616380690.b4-reply@b4>
-In-Reply-To: <CAKYAXd9CvUJdELAW3cWaYLg31MKikLERpxLbqTAz6Nw=5sxAfw@mail.gmail.com>
-References: <20261201-ntfs-reproducers-v4-0-a4ba02e7444b@proton.me> <20261201-ntfs-reproducers-v4-4-a4ba02e7444b@proton.me> <CAKYAXd9CvUJdELAW3cWaYLg31MKikLERpxLbqTAz6Nw=5sxAfw@mail.gmail.com>
+Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 00/11] ntfs: delayed allocation accounting and stale data fixes, part 1
+Message-ID: <179640806075.66783.14674036985251620724.b4-reply@b4>
+In-Reply-To: <20261204093514.GA22717@lst.de>
+References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261204093514.GA22717@lst.de>
 Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 7ba99cc6b559d7a0d9627cf92b6ca4f72a84308c
+X-Pm-Message-ID: ad054b55cfc9d7f35a393bcb61cf64a964ca2bf7
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -67,56 +67,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-> With ntfs mount option "disable_sparse", this allocates blocks instead
-> of creating a hole. Skip the test if the target range isn't a hole.
+On Fri, Dec 04, 2026 at 10:35:14AM +0100, Christoph Hellwig wrote:
+> Can you please point tot a git tree for review?  I can't get this
+> applied against either master or linux-next.
 
-Done for v5. After the truncate to 0 and back, the test runs
-"xfs_io -c 'seek -d $off'" and calls _notrun when SEEK_DATA finds data
-before the end of the write range. It checks this in each of the three
-rounds, since each round truncates the file again. With disable_sparse
-on ntfs-next the test now says "not run: truncating a file up leaves no
-hole on ntfs", and the default sparse case still runs: it fails on
-ntfs-next with 512, 4096 and 65536 byte clusters and passes with the
-delalloc fixes v4 applied.
+Sorry, I should have said where it applies.  The series is based on the
+ntfs-next branch of
 
-> Have you tested generic/818 on other filesystems? I found that it fails
-> when run on btrfs. Could you check this failure?
+  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
 
-Before v4 I had run it only on ntfs, XFS (1k and 4k blocks) and ext4
-(1k and 4k, buffered_iomap). On btrfs the first round fails like this:
+at 329758f9d73b ("ntfs: trim the sizes after a short write").  ntfs-next
+has been rebased since, so that commit is no longer on the branch.  v4
+with its base is here:
 
-  copy 1024: write of 10240 bytes at 32768 returned -14
+  https://github.com/xerrni/linux.git ntfs-delalloc-fixes-v4
 
-btrfs faults in the source buffer for the whole folio it is about to
-copy into, before it copies anything, and returns EFAULT if any part of
-it cannot be read. So the write stores nothing when the readable part
-ends inside the first block. XFS, ext4 and ntfs copy the readable part
-and return a short count. In the other two rounds btrfs wrote only whole
-blocks (4096 and 8192 bytes for 5120 and 8704 readable bytes), and the
-file contents were right after the remount. I do not see a btrfs bug
-here, only a write that stops earlier, which the test did not expect.
-On a kernel with large folios, btrfs likely fails all three rounds with
-EFAULT; our CI kernel has no THP, so its btrfs folios are 4 KiB.
-
-btrfs never stops a copy inside a block, so the case the test is about
-cannot happen there. In v5 the test calls _notrun when the write fails
-with EFAULT: "a write from a partly unreadable buffer fails with
-EFAULT". btrfs also turns on discard=3Dasync on SSDs and loop devices, and
-the test does not run with online discard, so I mounted it with
-nodiscard to reach the write.
-
-CI runs, generic/818 only:
-- v4 test, btrfs 4k nodiscard: fails as above, XFS and ext4 pass
-  https://github.com/xerrni/linux-ntfs/actions/runs/47387627787
-- v5 test, btrfs 4k nodiscard: not run (EFAULT), XFS 1k/4k and ext4
-  1k/4k pass
-  https://github.com/xerrni/linux-ntfs/actions/runs/47387707915
-- v5 test, ntfs-next: fails with 512, 4k and 64k clusters, not run
-  with disable_sparse
-  https://github.com/xerrni/linux-ntfs/actions/runs/47383512680
-- v5 test, ntfs-next with the delalloc fixes v4: passes with 512, 4k
-  and 64k clusters, not run with disable_sparse
-  https://github.com/xerrni/linux-ntfs/actions/runs/47383519045
-
-Thanks for testing it on btrfs. I will send v5 with both changes.
+v5 will be based on the current ntfs-next, 94ebffe9b5d7, and its cover
+letter will name the tree and a branch.
 
