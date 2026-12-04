@@ -1,50 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369798;
-	b=5oW1//ON5ldfwt3iMC7ZKymMripufjGd1F++Hh3Li4ieMkNphiKt5N/pc7WJ7qwTEcDB
-	 XTvnWxC1fvU/+H3Mk3tbEb0mHywHvNGfBrfWNKsKKv4O9NaCv4XDAded/wg/r/kFJUG6E
-	 XsOPwdiI9rxeTJmrAep0mp6l9SwMVnsMgHHxrQWR5hnmEIRXfF7H/a+oYeNq2c3iNfWZc
-	 arJtb6fS/wFgYK5QWuecccG9D/GoEXSU8JnCYvzjxGKXfrwq+bkxx8kqq/SObPsZgSvNo
-	 CZPLzWAd8B1V1tQdSSb+FqXqMEifcQwXz+xMdCx3DZEW6tcGdspR40ziob3JWMfuzyg==
+	t=1796370597;
+	b=m/FLEoYfSDlFbIYbe70S6XbNGUR0/UoGNXzaDn96zJJ+wJn/OwwS3fcU1HIaqxQK8KdX
+	 5aHQCryuOb6hVRZud1jAvVEIcggF3tEu/DxHw5zeSiEcVTrCT4yXg9LgBFAL2px8A+ITa
+	 FixWbjIbQNHpIvIWHntNK7KQc82n58ZGksTPdn1SlPjsKKZ6LVqChhEX/TgzFheHDg4ru
+	 tEYc8TjMNh1BZz/QVEFzHN5P6/IHRvn+tiHnbs1jmBEtdx2C4xRjiJ7iDLBsfHFjr3vks
+	 OBkEi7yQGBqaEMefM26sADDDU+EGiPd0g+D/jOCbNuA4PraylmVb+3C3RBtwJL4NtPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369798;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=JdqgQ39uK6/a4EK2xHvsS1XyUwGHgRqdGcc43ri9kxg=;
-	b=ZY5Z69xsu65Xv3QMrmq6V+htLgzTGnxkR87hbzEoip7sEcnEZ25n+J2kcT2OjQaTB55e
-	 KRhDsclYYFB178sHXgFN5FkM1aHWyl5kvONZDfth0i7BXz1zNXB+ZJBjg0LKV58jJdcXU
-	 yNfaiauvCDijlIcHwuUcNLxO5HoSCw8RgkOP/1g/a24JFPEyoZPLFEXR9Wt8vEE/yAsCy
-	 dMZ3l5/KVFFXEje2xDrwBgMeT7f2R0b0G89jd14X0QOKfTUs7SFR1j8uy8VwYZOtcMyBa
-	 2YhZ1CiUsY1tfWo29UcQ5R8SNw9/70Z8A5ou4uys9uzd68B7HKmMpV5wL/OdCTWWVIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370597;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=TpYqqjzjFU3YiyTCKvTybUP2ATsFy0SKYp94r0qO1Lo=;
+	b=rOUr8nvARpnPBTatPE4ekTz9NIWizqghPLFzA93yXISa1IMPze2g0/vDelUPhKqGK8Mg
+	 Fl9RlKd7ZhLAGmAhnAb/PlTIXHQURdy06UNSdRbz/i46gkPMUdOwOQ2jGGmcdVY49nFRn
+	 lIDyy4P/HPYuY6MDWmIFpL5YoHw60HjU2MTAYzQCLXlVYmzqMuqU6yzuOjhaaEjG1NR6B
+	 qml6NCFyjTjzs2RwoLesyH+JOM//luDqjpWJAptffArj0oc2eNegYVw+E6MMwk7rY1n7h
+	 YDwXy9SeejMDcG6L4R5ylTZ1U3Jxzjg/5B5TMS5b/zhUqDz0eEvK6ig4Z18aIRxMZ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sv9yDOxt;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPwplVbZ;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FABC606A330
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FABC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4133606A335
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4133606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sv9yDOxt
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPwplVbZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=JdqgQ39uK6/a4EK2xHvsS1XyUwGHgRqdGcc43ri9kxg=;
-	b=Sv9yDOxtAZ8gl1lDAPIDvWwIxA0SU4GHX3Bj73291H5rYpk/5C5nToY9lSsoI+
-	6KWMBgBdngocXNEKXVfytC+3pI5fxe5XGsi1O3sXqlmcN9s+j8XJ5t2RDj633Z8B
-	B3P9l72amDi9TP4ardrwiOKG14zocU7oMIGS5eixH0ldE=
-Received: from [IPV6:2409:8900:1fc7:c434:7504:5cc7:aed1:e845] (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3b2hvbRJrjI79MQ--.33896S2;
-	Fri, 04 Dec 2026 15:36:17 +0800 (CST)
-Message-ID: <9a259a13-38f0-4e5d-a93e-af26120ed541@163.com>
-Date: Fri, 4 Dec 2026 15:36:15 +0800
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Tp
+	YqqjzjFU3YiyTCKvTybUP2ATsFy0SKYp94r0qO1Lo=; b=VPwplVbZ00WEDzWsjO
+	b2Ql1PhUZd/4/Vaq1EchoSu6y3Nfdqp1DsXNJAF/hlB7+M1z+OBRV6GRmLR1jLLz
+	H7ZZDnAaSwlBVzmxx/jTOynWB/YKcJJj9mAAbcfjyGw/mtaPW8QBJmB1m5IMvN/s
+	ZZh0D8yiEiQAnjmf0qROUWXC4=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHQ4GUcBJrYj1wJw--.8797S4;
+	Fri, 04 Dec 2026 15:49:42 +0800 (CST)
+From: Xuewen Wang <wangxuewen_ky@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Xuewen Wang <wangxuewen@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v7 02/31] ntfs: preserve compressed I/O preparation errors
+Date: Fri,  4 Dec 2026 15:48:55 +0800
+Message-Id: <20261204074924.3927421-3-wangxuewen_ky@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,75 +66,89 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: reject update sequence arrays ending at the record
- boundary
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev
-References: <179634588249.811561.2216961267966619066@skku.edu>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <179634588249.811561.2216961267966619066@skku.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3b2hvbRJrjI79MQ--.33896S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urWxXr1DAw4UKF1xKrWUXFb_yoW8CFyxpr
-	sxCF1Skwn3KrW2kwsF9w1rAFW8Zwn3Aa1YqFW8Jr17u3ZYqw1vvr4jya4rWFWftFZ5Jr1q
-	qrn2gFZ3CFyFvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uj4EiUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hHWoWsSbXG7nAAA3O
+X-CM-TRANSID:PygvCgDHQ4GUcBJrYj1wJw--.8797S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFy7uw1fCr1rGF4fuF47twb_yoW8ur4Up3
+	ya9rWkKw4xX3WUXws7ta1Y9F1xX3y8KayUGr4UK3W3AanxKrn2qF48tFn3ur40yry3Xa98
+	Za1DG3y7GrWjvaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pNsjUiUUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzhegiWsScJceUgAA3i
 
+From: Xuewen Wang <wangxuewen@kylinos.cn>
 
+Compressed reads discard compression-buffer allocation and runlist mapping
+errors at cleanup, returning EIO instead. Compressed writes also replace
+mapping-pairs update errors with EIO.
 
-在 2026/12/4 13:13, Kyuwon Cho 写道:
-> post_read_mst_fixup() decrements usa_count, then accepts an update sequence
-> array whose last element ends exactly at the record boundary.  The restore
-> loop advances the USA pointer before each access, so its final read starts
-> at the first byte beyond the record:
-> 
->    BUG: KASAN: slab-out-of-bounds in post_read_mst_fixup
->    Read of size 2 at addr ff11000013f98c00
->    Call Trace:
->     post_read_mst_fixup (fs/ntfs/mst.c:87)
->     map_mft_record_folio (fs/ntfs/mft.c:159)
->     ntfs_read_locked_inode (fs/ntfs/inode.c:794)
->     ntfs_fill_super
->       (fs/ntfs/super.c:1114 fs/ntfs/super.c:1742 fs/ntfs/super.c:2818)
-> 
-> Reject the equality case so every update sequence entry starts within the
-> record.
-> 
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> This issue was found by an LLM-guided test generator used in our research prototype.
-> A reproducer is available on request.
-> 
->   fs/ntfs/mst.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/mst.c b/fs/ntfs/mst.c
-> index cc6363413449..9d659ab45cc3 100644
-> --- a/fs/ntfs/mst.c
-> +++ b/fs/ntfs/mst.c
-> @@ -37,7 +37,7 @@ int post_read_mst_fixup(struct ntfs_record *b, const u32 size)
->   	usa_count = le16_to_cpu(b->usa_count) - 1;
->   	/* Size and alignment checks. */
->   	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
-> -	    usa_ofs + (usa_count * 2) > size ||
-> +	    usa_ofs + (usa_count * 2) >= size ||
+Save allocation and mapping results before cleanup and return the original
+errno. Keep EIO for an invalid runlist result with no more specific error,
+and preserve the result of updating mapping pairs after compressed writes.
 
-Hi Kyuwon,
-    Could we update the bounds check in pre_write_mst_fixup() as well?
-    It also decrements usa_count before the check, but still uses > size.
-    When usa_ofs + usa_count * 2 == size, the final *(++usa_pos) store 
-would write two bytes beyond the record.
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+---
+Changes in v7:
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
-Thanks,
-Baolin.
+ fs/ntfs/compress.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
->   	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
->   		return 0;
->   	/* Position of usn in update sequence array. */
+diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+index da6cfac13d3b..416d0fd8a0e2 100644
+--- a/fs/ntfs/compress.c
++++ b/fs/ntfs/compress.c
+@@ -595,11 +595,13 @@ do_next_cb:
+ 	nr_cbs--;
+ 
+ 	mutex_lock(&ntfs_cb_lock);
+-	if (!ntfs_compression_buffer)
+-		if (allocate_compression_buffers()) {
++	if (!ntfs_compression_buffer) {
++		err = allocate_compression_buffers();
++		if (err) {
+ 			mutex_unlock(&ntfs_cb_lock);
+ 			goto err_out;
+ 		}
++	}
+ 
+ 
+ 	cb = ntfs_compression_buffer;
+@@ -643,7 +645,8 @@ lock_retry_remap:
+ 			 * duration.
+ 			 */
+ 			up_read(&ni->runlist.lock);
+-			if (!ntfs_map_runlist(ni, vcn))
++			err = ntfs_map_runlist(ni, vcn);
++			if (!err)
+ 				goto lock_retry_remap;
+ 			mutex_unlock(&ntfs_cb_lock);
+ 			goto map_rl_err;
+@@ -854,6 +857,7 @@ map_rl_err:
+ 	goto err_out;
+ 
+ rl_err:
++	err = -EIO;
+ 	up_read(&ni->runlist.lock);
+ 	ntfs_error(vol->sb, "ntfs_rl_vcn_to_lcn() failed. Cannot read compression block.");
+ 	goto err_out;
+@@ -874,7 +878,7 @@ err_out:
+ 	}
+ 	kfree(pages);
+ 	kfree(completed_pages);
+-	return -EIO;
++	return err;
+ }
+ 
+ /*
+@@ -1467,8 +1471,6 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 
+ 	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+ 	up_write(&ni->runlist.lock);
+-	if (err)
+-		err = -EIO;
+ 	goto out;
+ 
+ free_rlc:
+-- 
+2.51.0
 
