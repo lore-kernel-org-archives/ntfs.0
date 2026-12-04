@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370796;
-	b=Ty1EaI1xvRmjBe9ZvIA0oB+ibZnmLM1YLY8RQuRxPdYO9TqGyxBaLm3Yj0NsZqDt9ITN
-	 iGn2iITCJ3vHiLexBHZfKXQdpgJzRM+Dthgf0HHtQ+t/rHRx9FtPA1xrhh//qt/NHOfAs
-	 GC4XRQMF9y2z+kVIEPibDBKOOw5xz/0HyH3DXGHQVlhywxz6P2uCWxh638izToWJgS2b2
-	 X41D3Uy2C/u4BYFpJTK/mZoF7bKZnmkAG9x5IzA4J52lGbW+GY3mn6uiIVqzx7yFyX3O0
-	 AWJ/MED+TefAPVhCX6lZyqlTy6exukHMxVyIq7tAo3Ud/QU1xZNra89xnEdTFjIWvjA==
+	t=1796370797;
+	b=lKZu5XXcHdmKmRdZxUY6bdup0izOOYjtu37CXGCJbzUZbaJcWDiXZoE149Op/mkUqQvZ
+	 3Td6wDrmid6cI/XmxKWn1eXCwxaqMc/qsNe5wbFlvQuowQz/vy07cCP6SxMU/BFU3D94k
+	 s4sPGXokSLFEu8asmynNQV24G5duJUvW8QQ2NmKzdUV9Wr6WhnPqpuyr6iJZLvWf3gbR/
+	 Q2/N8HW11NbwXmlMxE050fcGBUYL1l5RDglU2vnjn3Zc/M0gyAn0WmAfspSDKlOChUEzV
+	 +aaOs8NIEf8Oc2DBA15SvWLxGe5J1UdmCeZxPo/MUgmSs8QSEOuvefsQJbRFEY524pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370797;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=gls2rWLWI3KsFnL7UL7vF9l/uXGcpfWR0Fqm1ib8PZ4=;
-	b=yDjv4kmIJXB7D96SgTYdPrQUE3Bq4H12orpAu+6cfX+90rEDQj7MVigfnIhbFlDyRphy
-	 GanilSeqDu9uaIyqD/udg0SPGpPlsGhCYX4SjxgyG2dYE1th07NgIX+ghdvlR2bcvWXwr
-	 ED0golDwAW/lAlKiGmeYCjzgfQ4873DNGuwhl12IsZqwoPHhUJ5Aw/qwixa5EqvDGzFz4
-	 Lrpmsqh/pR8qjfGAhH3ObP/z4zFU1fTYr7M8QJklvZGnXDCQi9nVzLqrAd3PgC7dyl3bs
-	 Yahhfr6QvKHt2pahtJZDyWaQWB1sJpn2MSs2Vx/k4jrU7bfH/ytPAPLHeAGn+tOr9aw==
+	bh=2N0pZltkfLEn5svDpmvXHoqsAP8iXsRRzzq80lCrPqU=;
+	b=ix+dw9JjxUw+AYxzw1VPDHEbKCMKjcgzH84PXUo7hqZOIngruBcbq5aJuUM7swv6cVXz
+	 rgXfzgzZROCDuajcLoAx4HHxUNMaVir4COImsR42+D9Ht0A26ORtccioXrDf1I/wzEc1S
+	 c5DeHZlf9CHYXwG+Q/BUTdLg1u0cAWg899lZ4HYZOhL/rUZ//GOHrdBBfuVGlmYqOsqDo
+	 2k9g4uxS8d0GrRTFdmfOD+U6irO7vv9HtTqxJmd3udV2kgW+mH2226qS5wfVei3yLFQxD
+	 K+eSgill0m8ujm0OCRGPINa4lvXmMxLkMOJnn65sgkn8B6qkJMZGXqZzA0QhiDnWEtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QWSooHzw;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="VPzo44/v";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D435F606A32F
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D435F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9599606A330
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9599606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QWSooHzw
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPzo44/v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gl
-	s2rWLWI3KsFnL7UL7vF9l/uXGcpfWR0Fqm1ib8PZ4=; b=QWSooHzwOCdo4J30ZM
-	78QQxojQb/jSyUx5UPlAQnL/Q3yICOnngFp4Peciw1InfE3uwP9LEu4LteTIIIa9
-	D8ZRzDjSyo6Xx/O8WPHta8yTf+WUI6R19o32Bge3iIPMzmvRUAZALDYNfBDjX8UO
-	A7XyWXT6LuSmsqSUS0FHTYSUY=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=2N
+	0pZltkfLEn5svDpmvXHoqsAP8iXsRRzzq80lCrPqU=; b=VPzo44/vjDz1zsbTlA
+	M66VAAg1IUJE3iomzaN8PEyizjiV4AT/Y6fagxLEtMsFlHQD1kIbhN+nT/SMwKjg
+	/OjVCYhndJwoQhZuwpbN7q4s18uFTiDbgVFrlh/Sd8qqNt7LigYzXwoKCE4bM7Ld
+	A5ko8HlLHpHEb6XQRt+NCQXuM=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXN51dcRJr+AU0Jw--.45472S5;
-	Fri, 04 Dec 2026 15:53:04 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXN51dcRJr+AU0Jw--.45472S7;
+	Fri, 04 Dec 2026 15:53:05 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -51,9 +51,9 @@ Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Xuewen Wang <wangxuewen@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 27/31] ntfs: report EA metadata and restoration errors
-Date: Fri,  4 Dec 2026 15:49:20 +0800
-Message-Id: <20261204074924.3927421-28-wangxuewen_ky@163.com>
+Subject: [PATCH v7 29/31] ntfs: report reparse and object ID metadata errors
+Date: Fri,  4 Dec 2026 15:49:22 +0800
+Message-Id: <20261204074924.3927421-30-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,424 +67,395 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAXN51dcRJr+AU0Jw--.45472S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3KFWrtr4rKw1UXFy8KF4kZwb_yoWktFW7pF
-	yfG34DtaykJr9rGrn2ywnFq3WYkryIgrWUGryxK3Z2kwn8twn0qa4qvFWS9FWvkrZ5J34F
-	gF4Dtws8AF4UXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zihiSLUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7wDTvGsScWDUywAA33
+X-CM-TRANSID:QCgvCgAXN51dcRJr+AU0Jw--.45472S7
+X-Coremail-Antispam: 1Uf129KBjvAXoWfGw4kCFW3Zr1DJrW7WrykZrb_yoW8Jr15uo
+	Wayr4q9wn5Cw15CanYk3WxJa4UZayDC395Jr4rWFnru3ZrX34DGw1xA345W3y5Wa1rGrn8
+	Zw1xXrnYqF4xJryrn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RjNtaDUUUU
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8ALTvGsScWLhPgAA3o
 
 From: Xuewen Wang <wangxuewen@kylinos.cn>
 
-Report malformed EA chains, orphaned attributes and invalid Linux flag
-sizes. Check HasEA under mrec_lock in listxattr; when it is set, missing
-EA_INFORMATION or EA is corruption. Preserve read errors already reported
-below, ordinary missing keys and buffer-size errors. Report local setter
-validation failures once without repeating lower-level reports.
+Report missing required reparse/ObjectID indexes or entries, short stored
+values and missing reparse attributes. Use EFSCORRUPTED for corruption
+while preserving read errors. Keep new zero-tag reparse placeholders
+valid before index insertion.
 
-Convert invalid stored ACLs and inconsistent saved-ACL read lengths to
-EFSCORRUPTED. Keep unsupported ACL versions and allocation failures
-distinct. Preserve missing AttrDef errors and non-ENOENT flag lookup
-errors; report mapping-pairs sizing errors only for EFSCORRUPTED.
+Return error pointers from reparse-index lookup to preserve specific
+errors instead of replacing them with EINVAL. Retain best-effort handling
+of index-removal lookup failures.
 
-Report EA and EA_INFORMATION restoration failures separately, and failed
-ACL restoration after a WSL mode update. Preserve the initiating error
-and existing shutdown decisions, including on recovery-time ENOMEM.
+Report failed reparse writes when replacing existing data or after a
+partial write, and failures in the existing index-insertion rollback.
+Keep the initiating error separate from cleanup errors.
 
-Leave propagated EA corruption and I/O errors to their existing reports
-instead of reporting them again from the inode loader.
+Report locally detected reparse decoding errors and missing required
+attributes in the parser. Propagate already-reported read errors without
+repeating them in the inode loader.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 ---
 Changes in v7:
-Adapt to upstream inode ACL callbacks and stored-size ACL reads. Avoid
-repeating already-reported EA corruption and I/O errors in inode loading.
-Reconcile the upstream EA lookup comment without changing its errno contract.
+Report local reparse decoding errors in the parser. Do not repeat
+reported read failures in the inode loader; preserve reports for
+missing required reparse attributes and local validation failures.
 
- fs/ntfs/ea.c    | 161 +++++++++++++++++++++++++++++++-----------------
- fs/ntfs/inode.c |   4 +-
- 2 files changed, 106 insertions(+), 59 deletions(-)
+ fs/ntfs/inode.c     |   4 +-
+ fs/ntfs/object_id.c |  50 ++++++++++++++++-----
+ fs/ntfs/reparse.c   | 105 +++++++++++++++++++++++++++++++++++---------
+ 3 files changed, 126 insertions(+), 33 deletions(-)
 
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 08a053be3e30..ac67fbf58c5c 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -113,7 +113,7 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	const struct ea_attr *p_ea;
--	char *ea_buf;
-+	char *ea_buf = NULL;
- 	s64 ea_off, ea_size, all_ea_size, ea_info_size;
- 	int err;
- 	u32 ea_info_qlen;
-@@ -125,25 +125,28 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
- 
- 	p_ea_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
- 			&ea_info_size);
--	if (IS_ERR(p_ea_info))
--		return PTR_ERR(p_ea_info);
-+	if (IS_ERR(p_ea_info)) {
-+		err = PTR_ERR(p_ea_info);
-+		goto read_error;
-+	}
- 	if (ea_info_size != sizeof(struct ea_information)) {
- 		kvfree(p_ea_info);
--		return -EUCLEAN;
-+		goto corrupt;
- 	}
- 
- 	ea_info_qlen = le32_to_cpu(p_ea_info->ea_query_length);
- 	kvfree(p_ea_info);
- 
- 	ea_buf = ntfs_attr_readall(ni, AT_EA, NULL, 0, &all_ea_size);
--	if (IS_ERR(ea_buf))
--		return PTR_ERR(ea_buf);
--
--	if (ea_info_qlen > all_ea_size) {
--		err = -EUCLEAN;
--		goto free_ea_buf;
-+	if (IS_ERR(ea_buf)) {
-+		err = PTR_ERR(ea_buf);
-+		ea_buf = NULL;
-+		goto read_error;
- 	}
- 
-+	if (ea_info_qlen > all_ea_size)
-+		goto corrupt;
-+
- 	err = ntfs_ea_lookup(ea_buf, ea_info_qlen, name, name_len, &ea_off,
- 			&ea_size);
- 	if (!err) {
-@@ -165,11 +168,23 @@ static int ntfs_get_ea(struct inode *inode, const char *name, size_t name_len,
- 		return ea_value_len;
- 	}
- 
-+	if (err == -EUCLEAN)
-+		goto corrupt;
- 	if (err == -ENOENT)
- 		err = -ENODATA;
- free_ea_buf:
- 	kvfree(ea_buf);
- 	return err;
-+
-+read_error:
-+	/* I/O and decoding errors are already reported by the read path. */
-+	if (err != -ENOENT)
-+		goto free_ea_buf;
-+corrupt:
-+	/* With HasEA set, both NTFS EA attributes must exist. */
-+	err = -EUCLEAN;
-+	ntfs_report_file_metadata_error(inode, err);
-+	goto free_ea_buf;
- }
- 
- static inline int ea_packed_size(const struct ea_attr *p_ea)
-@@ -181,7 +196,7 @@ static inline int ea_packed_size(const struct ea_attr *p_ea)
- 	return 5 + p_ea->ea_name_length + le16_to_cpu(p_ea->ea_value_length);
- }
- 
--/* Return -ENOENT when the attribute is absent. */
-+/* Return the lookup errno, including -ENOENT for an absent attribute. */
- static int ntfs_ea_attr_lookup(struct ntfs_inode *ni, __le32 type)
- {
- 	struct ntfs_attr_search_ctx *ctx;
-@@ -254,17 +269,15 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 		return err;
- 	/* Do not silently discard an orphaned attribute. */
- 	if (exists != !err)
--		return -EUCLEAN;
-+		goto corrupt;
- 
- 	if (exists) {
- 		old_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
- 					     &info_size);
- 		if (IS_ERR(old_info))
- 			return PTR_ERR(old_info);
--		if (info_size != sizeof(*old_info)) {
--			err = -EUCLEAN;
--			goto out;
--		}
-+		if (info_size != sizeof(*old_info))
-+			goto corrupt;
- 		old_ea = ntfs_attr_readall(ni, AT_EA, NULL, 0, &old_size);
- 		if (IS_ERR(old_ea)) {
- 			err = PTR_ERR(old_ea);
-@@ -272,19 +285,17 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 			goto out;
- 		}
- 		size = le32_to_cpu(old_info->ea_query_length);
--		if (size > old_size) {
--			err = -EUCLEAN;
--			goto out;
--		}
-+		if (size > old_size)
-+			goto corrupt;
- 	}
- 
- 	/* Validate even the entries following the one being replaced. */
- 	err = ntfs_ea_lookup(old_ea, size, NULL, 0, &offset, &entry_size);
- 	if (err != -ENOENT)
--		goto out;
-+		goto corrupt;
- 	err = ntfs_ea_lookup(old_ea, size, name, name_len, &offset, &entry_size);
- 	if (err && err != -ENOENT)
--		goto out;
-+		goto corrupt;
- 	if (!err) {
- 		if (flags & XATTR_CREATE) {
- 			err = -EEXIST;
-@@ -307,9 +318,13 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 
- 	add_size = remove ? 0 : ALIGN(sizeof(*entry) + name_len + 1 + val_size, 4);
- 	new_size = size - entry_size + add_size;
--	if (new_size && ntfs_attr_size_bounds_check(ni->vol, AT_EA, new_size)) {
--		err = -EFBIG;
--		goto out;
-+	if (new_size) {
-+		err = ntfs_attr_size_bounds_check(ni->vol, AT_EA, new_size);
-+		if (err) {
-+			if (err == -ERANGE)
-+				err = -EFBIG;
-+			goto out;
-+		}
- 	}
- 	if (new_size) {
- 		ea = kvzalloc(new_size, GFP_NOFS);
-@@ -366,7 +381,10 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
- 		info_err = ntfs_ea_update_attr(ni, AT_EA_INFORMATION,
- 					       (char *)old_info, sizeof(info));
- 		if (ea_err || info_err) {
--			NVolSetErrors(ni->vol);
-+			if (ea_err)
-+				ntfs_report_file_metadata_error(inode, ea_err);
-+			if (info_err)
-+				ntfs_report_file_metadata_error(inode, info_err);
- 			NVolSetShutdown(ni->vol);
- 			ntfs_error(inode->i_sb,
- 				   "Failed to restore EAs of inode 0x%llx (%d, %d); shutting down.",
-@@ -389,6 +407,11 @@ out:
- 	kvfree(old_ea);
- 	kvfree(old_info);
- 	return err;
-+
-+corrupt:
-+	err = -EUCLEAN;
-+	ntfs_report_file_metadata_error(inode, err);
-+	goto out;
- }
- /*
-  * Check for the presence of an EA "$LXDEV" (used by WSL)
-@@ -492,10 +515,12 @@ int ntfs_ea_get_linuxflags(struct inode *inode)
- 			  &value, sizeof(value));
- 	if (err == -ENODATA)
- 		return 0;
--	if (err < 0)
--		return err == -ERANGE ? -EUCLEAN : err;
--	if (err != sizeof(value))
-+	if (err < 0 && err != -ERANGE)
-+		return err;
-+	if (err != sizeof(value)) {
-+		ntfs_report_file_metadata_error(inode, -EUCLEAN);
- 		return -EUCLEAN;
-+	}
- 
- 	ni->linuxflags = le32_to_cpu(value);
- 	if (ni->linuxflags & NTFS_LINUXFLAGS_IMMUTABLE)
-@@ -543,23 +568,21 @@ ssize_t ntfs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	u32 ea_info_qsize;
- 	char *ea_buf = NULL;
- 	ssize_t ret = 0;
--	struct ea_information *ea_info;
-+	struct ea_information *ea_info = NULL;
- 
-+	mutex_lock(&ni->mrec_lock);
-+	/* Recheck after locking: the last EA may have just been removed. */
- 	if (!NInoHasEA(ni))
--		return 0;
--
--	mutex_lock(&NTFS_I(inode)->mrec_lock);
-+		goto out;
- 	ea_info = ntfs_attr_readall(ni, AT_EA_INFORMATION, NULL, 0,
- 			&ea_info_size);
- 	if (IS_ERR(ea_info)) {
- 		err = PTR_ERR(ea_info);
- 		ea_info = NULL;
--		goto out;
--	}
--	if (ea_info_size != sizeof(struct ea_information)) {
--		err = -EUCLEAN;
--		goto out;
-+		goto read_error;
- 	}
-+	if (ea_info_size != sizeof(struct ea_information))
-+		goto corrupt;
- 
- 	ea_info_qsize = le32_to_cpu(ea_info->ea_query_length);
- 
-@@ -567,19 +590,17 @@ ssize_t ntfs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	if (IS_ERR(ea_buf)) {
- 		err = PTR_ERR(ea_buf);
- 		ea_buf = NULL;
--		goto out;
-+		goto read_error;
- 	}
- 
--	if (ea_info_qsize > ea_buf_size) {
--		err = -EUCLEAN;
--		goto out;
--	}
-+	if (ea_info_qsize > ea_buf_size)
-+		goto corrupt;
- 
- 	/* Validate the entire chain, including size-only queries. */
- 	err = ntfs_ea_lookup(ea_buf, ea_info_qsize, NULL, 0, &offset,
- 			     &ea_size);
- 	if (err != -ENOENT)
--		goto out;
-+		goto corrupt;
- 	err = 0;
- 	if (!ea_info_qsize)
- 		goto out;
-@@ -605,11 +626,21 @@ ssize_t ntfs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	} while (next > 0 && offset < ea_info_qsize);
- 
- out:
--	mutex_unlock(&NTFS_I(inode)->mrec_lock);
-+	mutex_unlock(&ni->mrec_lock);
- 	kvfree(ea_info);
- 	kvfree(ea_buf);
- 
- 	return err ? err : ret;
-+
-+read_error:
-+	/* I/O and decoding errors are already reported by the read path. */
-+	if (err != -ENOENT)
-+		goto out;
-+corrupt:
-+	/* HasEA was checked under mrec_lock; this is not an absent xattr. */
-+	err = -EUCLEAN;
-+	ntfs_report_file_metadata_error(inode, err);
-+	goto out;
- }
- 
- // clang-format off
-@@ -673,6 +704,7 @@ out:
- 
- static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- {
-+	int report_err = 0;
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct mft_record *m;
- 	struct attr_record *a;
-@@ -694,7 +726,8 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
- 			CASE_SENSITIVE, 0, NULL, 0, ctx);
- 	if (err) {
--		err = -EINVAL;
-+		if (err == -ENOENT)
-+			err = -EINVAL;
- 		goto err_out;
- 	}
- 
-@@ -749,7 +782,10 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 				CASE_SENSITIVE,
- 				0, NULL, 0, ctx);
- 		if (err) {
--			err = -EINVAL;
-+			if (err == -ENOENT) {
-+				err = -EFSCORRUPTED;
-+				report_err = -EFSCORRUPTED;
-+			}
- 			goto err_out;
- 		}
- 		a = ctx->attr;
-@@ -775,6 +811,8 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 	mp_size = ntfs_get_size_for_mapping_pairs(ni->vol, ni->runlist.rl, 0, -1, -1);
- 	if (unlikely(mp_size < 0)) {
- 		err = mp_size;
-+		if (err == -EFSCORRUPTED)
-+			report_err = err;
- 		ntfs_debug("Failed to get size for mapping pairs array, error code %i.\n", err);
- 		goto err_out;
- 	}
-@@ -883,6 +921,8 @@ err_out:
- 	if (ctx)
- 		ntfs_attr_put_search_ctx(ctx);
- 	unmap_mft_record(ni);
-+	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
- 	return err;
- }
- 
-@@ -1045,12 +1085,17 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
- 	mutex_unlock(&ni->mrec_lock);
- 
- 	/* Translate extended attribute to acl. */
--	if (err >= 0)
-+	if (err >= 0) {
- 		acl = posix_acl_from_xattr(&init_user_ns, buf, err);
--	else if (err == -ENODATA)
-+		if (IS_ERR(acl) && PTR_ERR(acl) == -EINVAL) {
-+			acl = ERR_PTR(-EFSCORRUPTED);
-+			ntfs_report_file_metadata_error(inode, -EFSCORRUPTED);
-+		}
-+	} else if (err == -ENODATA) {
- 		acl = NULL;
--	else
-+	} else {
- 		acl = ERR_PTR(err);
-+	}
- 
- 	kfree(buf);
- 
-@@ -1124,8 +1169,11 @@ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
- 			if (err != old_len) {
- 				kfree(old_value);
- 				old_value = NULL;
--				if (err >= 0)
--					err = -EIO;
-+				if (err >= 0) {
-+					err = -EFSCORRUPTED;
-+					ntfs_report_file_metadata_error(inode,
-+									-EFSCORRUPTED);
-+				}
- 				goto out_unlock;
- 			}
- 		} else if (old_len != -ENODATA) {
-@@ -1169,12 +1217,9 @@ out_unlock:
- 							XATTR_REPLACE, NULL);
- 				}
- 				if (undo_err) {
--					/*
--					 * Record a failed rollback so the next
--					 * persistence point marks the volume
--					 * dirty.  Run chkdsk.
--					 */
--					NVolSetErrors(NTFS_I(inode)->vol);
-+					/* The ACL and WSL mode may now disagree. */
-+					ntfs_report_file_metadata_error(inode,
-+									undo_err);
- 					ntfs_error(inode->i_sb,
- 						   "Failed to undo the ACL xattr: %d",
- 						   undo_err);
 diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9f4c88c83610..4df0b36070b0 100644
+index 4df0b36070b0..32ac5ef95e6f 100644
 --- a/fs/ntfs/inode.c
 +++ b/fs/ntfs/inode.c
-@@ -977,8 +977,10 @@ skip_attr_list_load:
- 		NInoSetHasEA(ni);
- 		ntfs_ea_get_wsl_inode(vi, &dev, flags, &has_lxmod);
- 		err = ntfs_ea_get_linuxflags(vi);
+@@ -999,8 +999,10 @@ skip_attr_list_load:
+ 		unsigned int mode;
+ 
+ 		err = ntfs_parse_reparse(ni, &mode);
 -		if (err)
 +		if (err) {
-+			vol_err = err != -EFSCORRUPTED && err != -EIO;
++			vol_err = false;
  			goto unm_err_out;
 +		}
- 	} else if (err != -ENOENT) {
- 		vol_err = false;
- 		goto unm_err_out;
+ 		if (mode)
+ 			vi->i_mode |= mode;
+ 		else {
+diff --git a/fs/ntfs/object_id.c b/fs/ntfs/object_id.c
+index 89002c3759df..557c58fc6d11 100644
+--- a/fs/ntfs/object_id.c
++++ b/fs/ntfs/object_id.c
+@@ -37,15 +37,16 @@ __le16 objid_index_name[] = {cpu_to_le16('$'), cpu_to_le16('O'), 0};
+ 
+ /*
+  * open_object_id_index - Open the $Extend/$ObjId file and its index
+- * @vol: NTFS volume structure
++ * @ni: NTFS inode with an existing object ID attribute
+  *
+  * Opens the $ObjId system file and retrieves its index context.
+  *
+  * Return: The index context if opened successfully, or NULL if an error
+  *	   occurred.
+  */
+-static struct ntfs_index_context *open_object_id_index(struct ntfs_volume *vol)
++static struct ntfs_index_context *open_object_id_index(struct ntfs_inode *ni)
+ {
++	struct ntfs_volume *vol = ni->vol;
+ 	struct inode *dir_vi, *vi;
+ 	struct ntfs_inode *dir_ni;
+ 	struct ntfs_index_context *xo = NULL;
+@@ -62,6 +63,8 @@ static struct ntfs_index_context *open_object_id_index(struct ntfs_volume *vol)
+ 	/* do not use path_name_to inode - could reopen root */
+ 	dir_vi = ntfs_iget(vol->sb, FILE_Extend);
+ 	if (IS_ERR(dir_vi)) {
++		if (vol->major_ver >= 3 && PTR_ERR(dir_vi) == -ENOENT)
++			ntfs_report_metadata_error(vol, -EFSCORRUPTED);
+ 		kmem_cache_free(ntfs_name_cache, uname);
+ 		return NULL;
+ 	}
+@@ -72,12 +75,19 @@ static struct ntfs_index_context *open_object_id_index(struct ntfs_volume *vol)
+ 	mutex_unlock(&dir_ni->mrec_lock);
+ 	kfree(name);
+ 	kmem_cache_free(ntfs_name_cache, uname);
+-	if (IS_ERR_MREF(mref))
++	if (IS_ERR_MREF(mref)) {
++		if (MREF_ERR(mref) == -ENOENT)
++			ntfs_report_file_metadata_error(VFS_I(ni),
++							-EFSCORRUPTED);
+ 		goto put_dir_vi;
++	}
+ 
+ 	vi = ntfs_iget(vol->sb, MREF(mref));
+-	if (IS_ERR(vi))
++	if (IS_ERR(vi)) {
++		if (PTR_ERR(vi) == -ENOENT)
++			ntfs_report_file_metadata_error(dir_vi, -EFSCORRUPTED);
+ 		goto put_dir_vi;
++	}
+ 
+ 	xo = ntfs_index_ctx_get(NTFS_I(vi), objid_index_name, 2);
+ 	if (!xo)
+@@ -99,22 +109,38 @@ put_dir_vi:
+  */
+ static int remove_object_id_index(struct ntfs_inode *ni, struct ntfs_index_context *xo)
+ {
++	int report_err = 0;
+ 	struct object_id_index_key key = {0};
+ 	s64 size;
++	int err;
+ 
+-	if (ni->data_size == 0)
+-		return -ENODATA;
++	if (ni->data_size == 0) {
++		report_err = -EFSCORRUPTED;
++		err = -EFSCORRUPTED;
++		goto out;
++	}
+ 
+ 	/* read the existing object id attribute */
+ 	size = ntfs_inode_attr_pread(VFS_I(ni), 0, sizeof(struct guid),
+ 				     (char *)&key);
+-	if (size != sizeof(struct guid))
+-		return -ENODATA;
++	if (size != sizeof(struct guid)) {
++		if (size >= 0 || size == -EIO)
++			report_err = size < 0 ? (int)size : -EFSCORRUPTED;
++		err = size < 0 ? size : -EFSCORRUPTED;
++		goto out;
++	}
+ 
+-	if (!ntfs_index_lookup(&key, sizeof(struct object_id_index_key), xo))
++	err = ntfs_index_lookup(&key, sizeof(struct object_id_index_key), xo);
++	if (!err)
+ 		return ntfs_index_rm(xo);
+-
+-	return 0;
++	if (err == -ENOENT)
++		report_err = -EFSCORRUPTED;
++
++	err = 0;
++out:
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
++	return err;
+ }
+ 
+ /*
+@@ -139,7 +165,7 @@ int ntfs_delete_object_id_index(struct ntfs_inode *ni)
+ 	/*
+ 	 * read the existing object id and un-index it
+ 	 */
+-	xo = open_object_id_index(ni->vol);
++	xo = open_object_id_index(ni);
+ 	if (xo) {
+ 		xoni = xo->idx_ni;
+ 		mutex_lock_nested(&xoni->mrec_lock, NTFS_EXTEND_MUTEX_PARENT);
+diff --git a/fs/ntfs/reparse.c b/fs/ntfs/reparse.c
+index f6cac20081e1..e1117d568d53 100644
+--- a/fs/ntfs/reparse.c
++++ b/fs/ntfs/reparse.c
+@@ -285,7 +285,13 @@ int ntfs_parse_reparse(struct ntfs_inode *ni, unsigned int *mode)
+ 		err = PTR_ERR(reparse_attr);
+ 		ntfs_error(ni->vol->sb,
+ 			   "Failed to read reparse point: %d.", err);
+-		return err;
++		/* Read and lookup failures have already been reported. */
++		if (err == -EFSCORRUPTED || err == -EIO)
++			return err;
++		/* The inode flags require a reparse point attribute. */
++		if (err == -ENOENT)
++			err = -EFSCORRUPTED;
++		goto report_error;
+ 	}
+ 	if (!valid_reparse_data(ni, reparse_attr, attr_size)) {
+ 		ntfs_error(ni->vol->sb, "Invalid reparse point.");
+@@ -392,7 +398,9 @@ int ntfs_parse_reparse(struct ntfs_inode *ni, unsigned int *mode)
+ 
+ out:
+ 	kvfree(reparse_attr);
+-
++report_error:
++	if (err && err != -ENOMEM && err != -EOPNOTSUPP)
++		ntfs_report_file_metadata_error(VFS_I(ni), err);
+ 	return err;
+ }
+ 
+@@ -586,6 +594,7 @@ static int set_reparse_index(struct ntfs_inode *ni, struct ntfs_index_context *x
+ static int remove_reparse_index(struct inode *rp, struct ntfs_index_context *xr,
+ 				__le32 *preparse_tag)
+ {
++	int report_err = 0;
+ 	struct reparse_index_key key;
+ 	u64 file_id_cpu;
+ 	__le64 file_id;
+@@ -598,26 +607,39 @@ static int remove_reparse_index(struct inode *rp, struct ntfs_index_context *xr,
+ 
+ 	/* read the existing reparse_tag */
+ 	size = ntfs_inode_attr_pread(rp, 0, 4, (char *)preparse_tag);
+-	if (size != 4)
+-		return -ENODATA;
++	if (size != 4) {
++		if (size >= 0 || size == -EIO)
++			report_err = size < 0 ? (int)size : -EFSCORRUPTED;
++		ret = size < 0 ? size : -EFSCORRUPTED;
++		goto out;
++	}
+ 
+ 	file_id_cpu = MK_MREF(ni->mft_no, ni->seq_no);
+ 	file_id = cpu_to_le64(file_id_cpu);
+ 	key.reparse_tag = *preparse_tag;
+ 	/* danger on processors which require proper alignment! */
+ 	memcpy(&key.file_id, &file_id, 8);
+-	if (!ntfs_index_lookup(&key, sizeof(struct reparse_index_key), xr)) {
++	err = ntfs_index_lookup(&key, sizeof(struct reparse_index_key), xr);
++	if (!err) {
+ 		err = ntfs_index_rm(xr);
+ 		if (err)
+ 			ret = err;
++	} else if (err == -ENOENT && *preparse_tag) {
++		/* A newly created attribute has a zero tag and is not indexed yet. */
++		report_err = -EFSCORRUPTED;
+ 	}
++out:
++	if (report_err)
++		ntfs_report_file_metadata_error(rp, report_err);
+ 	return ret;
+ }
+ 
+ /*
+  * Open the $Extend/$Reparse file and its index
++ * @inode is non-NULL when existing reparse metadata requires the index.
+  */
+-static struct ntfs_index_context *open_reparse_index(struct ntfs_volume *vol)
++static struct ntfs_index_context *open_reparse_index(struct ntfs_volume *vol,
++						     struct inode *inode)
+ {
+ 	struct ntfs_index_context *xr = NULL;
+ 	u64 mref;
+@@ -628,14 +650,19 @@ static struct ntfs_index_context *open_reparse_index(struct ntfs_volume *vol)
+ 
+ 	/* do not use path_name_to inode - could reopen root */
+ 	dir_vi = ntfs_iget(vol->sb, FILE_Extend);
+-	if (IS_ERR(dir_vi))
+-		return NULL;
++	if (IS_ERR(dir_vi)) {
++		if (vol->major_ver >= 3 && PTR_ERR(dir_vi) == -ENOENT) {
++			ntfs_report_metadata_error(vol, -EFSCORRUPTED);
++			dir_vi = ERR_PTR(-EFSCORRUPTED);
++		}
++		return ERR_CAST(dir_vi);
++	}
+ 
+ 	uname_len = ntfs_nlstoucs(vol, "$Reparse", 8, &uname,
+ 				  NTFS_MAX_NAME_LEN);
+ 	if (uname_len < 0) {
+ 		iput(dir_vi);
+-		return NULL;
++		return ERR_PTR(uname_len);
+ 	}
+ 
+ 	mutex_lock_nested(&NTFS_I(dir_vi)->mrec_lock, NTFS_EXTEND_MUTEX_PARENT);
+@@ -644,16 +671,30 @@ static struct ntfs_index_context *open_reparse_index(struct ntfs_volume *vol)
+ 	mutex_unlock(&NTFS_I(dir_vi)->mrec_lock);
+ 	kfree(name);
+ 	kmem_cache_free(ntfs_name_cache, uname);
+-	if (IS_ERR_MREF(mref))
++	if (IS_ERR_MREF(mref)) {
++		if (MREF_ERR(mref) == -ENOENT && inode) {
++			ntfs_report_file_metadata_error(inode, -EFSCORRUPTED);
++			mref = ERR_MREF(-EFSCORRUPTED);
++		}
++		xr = ERR_PTR(MREF_ERR(mref));
+ 		goto put_dir_vi;
++	}
+ 
+ 	vi = ntfs_iget(vol->sb, MREF(mref));
+-	if (IS_ERR(vi))
++	if (IS_ERR(vi)) {
++		if (PTR_ERR(vi) == -ENOENT) {
++			ntfs_report_file_metadata_error(dir_vi, -EFSCORRUPTED);
++			vi = ERR_PTR(-EFSCORRUPTED);
++		}
++		xr = ERR_CAST(vi);
+ 		goto put_dir_vi;
++	}
+ 
+ 	xr = ntfs_index_ctx_get(NTFS_I(vi), reparse_index_name, 2);
+-	if (!xr)
++	if (!xr) {
+ 		iput(vi);
++		xr = ERR_PTR(-ENOMEM);
++	}
+ put_dir_vi:
+ 	iput(dir_vi);
+ 	return xr;
+@@ -678,8 +719,14 @@ static int update_reparse_data(struct ntfs_inode *ni, struct ntfs_index_context
+ 	struct ntfs_inode *rp_ni;
+ 
+ 	rp_inode = ntfs_attr_iget(VFS_I(ni), AT_REPARSE_POINT, AT_UNNAMED, 0);
+-	if (IS_ERR(rp_inode))
++	if (IS_ERR(rp_inode)) {
++		if (PTR_ERR(rp_inode) == -ENOENT) {
++			ntfs_report_file_metadata_error(VFS_I(ni),
++							-EFSCORRUPTED);
++			rp_inode = ERR_PTR(-EFSCORRUPTED);
++		}
+ 		return PTR_ERR(rp_inode);
++	}
+ 	rp_ni = NTFS_I(rp_inode);
+ 
+ 	/* remove the existing reparse data */
+@@ -693,19 +740,26 @@ static int update_reparse_data(struct ntfs_inode *ni, struct ntfs_index_context
+ 	written = ntfs_inode_attr_pwrite(rp_inode, 0, size, value, false);
+ 	if (written != size) {
+ 		ntfs_error(ni->vol->sb, "Failed to update reparse data\n");
+-		err = -EIO;
++		if (oldsize > 0 || written > 0)
++			ntfs_report_file_metadata_error(VFS_I(ni),
++							written < 0 ? (int)written : -EIO);
++		err = written < 0 ? written : -EIO;
+ 		goto put_rp_inode;
+ 	}
+ 
+ 	err = set_reparse_index(ni, xr,
+ 				((const struct reparse_point *)value)->reparse_tag);
+ 	if (err && oldsize > 0) {
++		int rollback_err;
++
+ 		/*
+ 		 * If cannot index, try to remove the reparse
+ 		 * data and log the error. There will be an
+ 		 * inconsistency if removal fails.
+ 		 */
+-		ntfs_attr_rm(rp_ni);
++		rollback_err = ntfs_attr_rm(rp_ni);
++		if (rollback_err)
++			ntfs_report_file_metadata_error(VFS_I(ni), rollback_err);
+ 		ntfs_error(ni->vol->sb,
+ 			   "Failed to index reparse data. Possible corruption.\n");
+ 	}
+@@ -732,14 +786,24 @@ int ntfs_delete_reparse_index(struct ntfs_inode *ni)
+ 		return 0;
+ 
+ 	vi = ntfs_attr_iget(VFS_I(ni), AT_REPARSE_POINT, AT_UNNAMED, 0);
+-	if (IS_ERR(vi))
++	if (IS_ERR(vi)) {
++		if (PTR_ERR(vi) == -ENOENT) {
++			ntfs_report_file_metadata_error(VFS_I(ni),
++							-EFSCORRUPTED);
++			vi = ERR_PTR(-EFSCORRUPTED);
++		}
+ 		return PTR_ERR(vi);
++	}
+ 
+ 	/*
+ 	 * read the existing reparse data (the tag is enough)
+ 	 * and un-index it
+ 	 */
+-	xr = open_reparse_index(ni->vol);
++	xr = open_reparse_index(ni->vol, VFS_I(ni));
++	if (IS_ERR(xr)) {
++		err = PTR_ERR(xr);
++		goto out;
++	}
+ 	if (xr) {
+ 		xrni = xr->idx_ni;
+ 		mutex_lock_nested(&xrni->mrec_lock, NTFS_EXTEND_MUTEX_PARENT);
+@@ -785,9 +849,10 @@ static int ntfs_set_ntfs_reparse_data(struct ntfs_inode *ni, char *value, size_t
+ 	if (valid_reparse_data(ni, (const struct reparse_point *)value, size) == false)
+ 		return -EINVAL;
+ 
+-	xr = open_reparse_index(ni->vol);
+-	if (!xr)
+-		return -EINVAL;
++	xr = open_reparse_index(ni->vol,
++				ni->flags & FILE_ATTR_REPARSE_POINT ? VFS_I(ni) : NULL);
++	if (IS_ERR(xr))
++		return PTR_ERR(xr);
+ 	xrni = xr->idx_ni;
+ 
+ 	err = ntfs_attr_exist(ni, AT_REPARSE_POINT, AT_UNNAMED, 0);
 -- 
 2.51.0
 
