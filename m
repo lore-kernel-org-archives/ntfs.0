@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796370731;
-	b=jrK1FNcGY8xYF8SPmlEhtogk5QOcfke2lCGZwXIBh5XqQd9lIp5inrQQQeLy1eFuPM5T
-	 oJRUFEiA4u7MHeYyAKBsfe5pvawEN7ERxQCwF2WW4yFTwsXD47k2481UU9lWhfyxU7Ugq
-	 PUiXrLQ6ck5HLdtGGO069oU51fH1iWTkA6OKF33vzUbPDVZRGsv5Z8XrGDoLu40ZfqQW2
-	 fLYuHVEZdkqus35+GW/HntH5NgEJJ3CWVRhhf3eQHTJECkgxr7uxuBYKrpWuHWbi+cPUf
-	 6zDBp3b3liaUTZUz9PfBawAuHoVNF5Qse0l630EOQUj1lMNWfcw1614+bihwXKkePEg==
+	b=MZ8nqn4zKIKWrsmLCuWruvJIfjgketO5RhBKMWye2P5kzEu5l12x2AZGd3weV92bXCYo
+	 KUXpA8+Ho8as2AGy4bp3frrvdmFlyF941ul+YIK4DduLE6ZIsJVmR/WSoCbo4IYKgSyKE
+	 fgVdTypQ8iq54Qr2Vdnm5P1GKFQz1G4QcNUUA0rgqK4p1tuU+piqj1sj7tID/piW1hzIG
+	 C4/AnF2K8KPIjuBrM2WHxnWu3oifxYyFIrPiXiSt4v4jfICsmbsWy7+ikinkWpB8d650P
+	 6wLTx86lkrbxt2Y0vaUXLGjanIoChuAqt+E4ZDIlEzjfGsq7wUf9M3DrXyOqB4zihMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796370731;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=WweJZrrDZYSW4hPzTS+LCC4fAwYa1r2ZqAYoTw5v/aE=;
-	b=CKidT3FdeimlZGcr19RuIoZASXVvZejPC1rXd6J095r90zgIdvAJZvd0b5RMlYFCa4Lr
-	 6DlCHilBmcCnmGnd0sNaR1JKpUl0WfZjgXCV+crhpppiO35IvfbsnjptyIYZ7GSJtfo2+
-	 AImmW1WcScuJ9AanOTsuqDoq+cfL8oZBZMKmXG5jAkgjsQn3JHhT+4hVN39sYFxP1E/8r
-	 BCbRn3dhvZHWSJYe5sfULI1SPc4uiXoefK+a1SM/1iH5mDnO+3KIJQLVP213lJQsd76S1
-	 UoCixbjOvS5GNcUJrMmmL8ZhhHtm8wHwF7dKZjtQ6UUoTsu4/yQUVx90hHn8JPNAEfg==
+	bh=oTuTgaFFniRXJBBWMNHcFgUQvrTaCzEnTUPhC7giYX0=;
+	b=tqYpQ4mvVtFkbZtfHjVuclAyuoUHt4Pq6ZvROnIan/L4/cGbBwrkPUObNLHl8gTkv88d
+	 6VbQH+3IwpAUTtrdwUNuuPiHc9KemXvzl64VFzXdbEwhDk9Qhjo91wZSidN3BOkeMJByt
+	 aAM4E9v5AVFaxKN2T8eOA5r+QeDSLaRYC28Tbh5jwh4w6eMVmCo0lFVHxKXpBvLerDoWx
+	 QiC8zPWrl6+OEmVRbRkieTqP3IgapIGkmCL9Ig6x25dkfN7IlXvONK+myrb5Gwh/7TeL3
+	 oKu2ggn4Gt0OM5wruGN4BNVxgnAPeOx/I3Z+FydHdh3scnekfrabWxpDKnOa/bIB3/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KxmOEz3E;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dWixCW7D;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C81606A32D
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C81606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A37606A32F
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A37606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KxmOEz3E
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dWixCW7D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ww
-	eJZrrDZYSW4hPzTS+LCC4fAwYa1r2ZqAYoTw5v/aE=; b=KxmOEz3EzFXqZEfX2q
-	3+MJqZA4N1BTnxz8zjS6sOi9XhHLWnDKdtGnWgS2Hz7gQ8GRcGBo4ZNVohQpZQX1
-	1Gy2XG18ocAxNlPNc+6oww+rxky0GDZsKSM2TLRbfpmFk9LhNsDZvdh8460ZU1AM
-	geXMycLvyyiac/YCsQM2hrfjc=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=oT
+	uTgaFFniRXJBBWMNHcFgUQvrTaCzEnTUPhC7giYX0=; b=dWixCW7DfZusjjxEcZ
+	wN9a1Covopw1GsRZg5yW0LtZFq4bFfy6v0SfoCfARgGgi+hgUN+XqhomqvSx0jjJ
+	43Ckfx2Gqw3b9yu29J2bKTsALcIzqVM4PxLKvl7Dq2iVwK9Eg4eMLULpPqIUi5uF
+	v6h0eMWZwLUh8joLHTIE1mJYs=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV08acRJrRs_IJw--.14810S2;
-	Fri, 04 Dec 2026 15:51:55 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV08acRJrRs_IJw--.14810S7;
+	Fri, 04 Dec 2026 15:51:59 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -51,9 +51,9 @@ Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 16/31] ntfs: report incomplete attribute range updates
-Date: Fri,  4 Dec 2026 15:49:09 +0800
-Message-Id: <20261204074924.3927421-17-wangxuewen_ky@163.com>
+Subject: [PATCH v7 21/31] ntfs: report index update and recovery failures
+Date: Fri,  4 Dec 2026 15:49:14 +0800
+Message-Id: <20261204074924.3927421-22-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,32 +67,26 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCnV08acRJrRs_IJw--.14810S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3KF48trW8GrWUtw1fGF17KFg_yoWDCw18pa
-	4fG39xKw4rX3s7Wwnrtws09w4ak34Ig348GrW7G3ZFyanYyw1xtF1agF4qga1ftrWkGry5
-	XrW2g3y3ZF47Za7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_iSHtUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8BzCq2sScRzaQgAA3J
+X-CM-TRANSID:PigvCgCnV08acRJrRs_IJw--.14810S7
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Xw4xCrykCw1fXw45ZFW7CFg_yoWxXrWDpF
+	W7G393K3y8JF1xArn3tF10v3Wakw4xKw1DKr4xG3WxA3Zxtw1IkF10qF1YqrZ3KrZ5X3y3
+	JF4DJ39rCF4UZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_eHq9UUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8B-Cq2sScR-apAAA3v
 
 From: Dandan Wu <wudandan@kylinos.cn>
 
-Range insertion, collapse, hole punching and preallocation can fail
-after changing runlists or allocation without reporting the unfinished
-metadata update. Report mapping-update and cluster-release failures
-against the affected file.
+Index bitmap updates, root relocation and entry deletion can fail
+after metadata has changed without reporting the incomplete update.
+Report failed cleanup and restoration against the index owner,
+including ENOMEM that leaves an unfinished deletion.
 
-Use EFSCORRUPTED for missing required attributes and invalid runlist
-state. Report context and lookup failures after a range update, including
-ENOMEM, while keeping ordinary early allocation failures unreported.
+Report malformed bitmap and tree state as EFSCORRUPTED. Preserve
+independent recovery errors and keep early allocation failures distinct.
 
-After validating the requested range, treat EINVAL from the runlist
-editing helpers as corruption and report it. Reject negative starts
-and nonpositive lengths separately, preserving EINVAL for bad input
-and ENOMEM for allocation failures.
-
-Track whether insertion split or merged an existing run before its
-runlist allocation failed. Report that unfinished update while leaving
-ENOMEM before any mutation unreported; do not change rollback behavior.
+Report bitmap failures at the modifier's shared exit, without repeating
+propagated read corruption during allocation. A failed clear still
+reports the unfinished cleanup.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
@@ -100,301 +94,208 @@ Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 Changes in v7:
 Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
- fs/ntfs/attrib.c  | 84 +++++++++++++++++++++++++++++++++++++++--------
- fs/ntfs/runlist.c |  7 +++-
- fs/ntfs/runlist.h |  3 +-
- 3 files changed, 79 insertions(+), 15 deletions(-)
+ fs/ntfs/index.c | 83 +++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 67 insertions(+), 16 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 86c56575c546..9ab530d711a0 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -6176,9 +6176,12 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 	struct ntfs_attr_search_ctx *ctx;
- 	int ret;
- 	size_t new_rl_count;
-+	bool modified;
+diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
+index e2b9f3cf75c6..54fdd374d297 100644
+--- a/fs/ntfs/index.c
++++ b/fs/ntfs/index.c
+@@ -1170,6 +1170,7 @@ static int ntfs_ibm_add(struct ntfs_index_context *icx)
  
- 	if (ni->type != AT_DATA)
- 		return -EOPNOTSUPP;
-+	if (start_vcn < 0 || len <= 0)
-+		return -EINVAL;
- 	if (start_vcn > ntfs_bytes_to_cluster(vol, ni->allocated_size))
- 		return -EINVAL;
- 
-@@ -6204,15 +6207,24 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 	if (!rl) {
- 		up_write(&ni->runlist.lock);
- 		kfree(hole_rl);
--		return -EIO;
-+		ret = -EFSCORRUPTED;
-+		goto report_error;
- 	}
- 
- 	rl = ntfs_rl_insert_range(ni->runlist.rl, (int)ni->runlist.count,
--				  hole_rl, 1, &new_rl_count);
-+				  hole_rl, 1, &new_rl_count, &modified);
- 	if (IS_ERR(rl)) {
- 		up_write(&ni->runlist.lock);
- 		kfree(hole_rl);
--		return PTR_ERR(rl);
-+		ret = PTR_ERR(rl);
-+		/* Splitting or merging a run can precede allocation failure. */
-+		if (modified)
-+			goto report_error;
-+		if (ret != -EINVAL)
-+			return ret;
-+		/* A valid range must be covered by the fully mapped runlist. */
-+		ret = -EFSCORRUPTED;
-+		goto report_error;
- 	}
- 	ni->runlist.rl =  rl;
- 	ni->runlist.count = new_rl_count;
-@@ -6224,19 +6236,20 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
- 	up_write(&ni->runlist.lock);
- 	if (ret)
--		return ret;
-+		goto report_error;
- 
- 	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
- 	if (IS_ERR(ctx)) {
- 		ret = PTR_ERR(ctx);
--		return ret;
-+		ctx = NULL;
-+		goto report_error;
- 	}
- 
- 	ret = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
- 			       CASE_SENSITIVE, 0, NULL, 0, ctx);
- 	if (ret) {
- 		ntfs_attr_put_search_ctx(ctx);
--		return ret;
-+		goto report_error;
- 	}
- 
- 	ctx->attr->data.non_resident.data_size = cpu_to_le64(ni->data_size);
-@@ -6246,6 +6259,13 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 	mark_mft_record_dirty(ctx->ntfs_ino);
- 	ntfs_attr_put_search_ctx(ctx);
- 	return ret;
-+
-+report_error:
-+	if (ret == -ENOENT)
-+		ret = -EFSCORRUPTED;
-+	/* Corruption or an unfinished update requires a report. */
-+	ntfs_report_file_metadata_error(VFS_I(base_ni), ret);
-+	return ret;
- }
- 
- int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn, s64 len)
-@@ -6261,6 +6281,8 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 
- 	if (ni->type != AT_DATA)
- 		return -EOPNOTSUPP;
-+	if (start_vcn < 0 || len <= 0)
-+		return -EINVAL;
- 
- 	end_vcn = ntfs_bytes_to_cluster(vol, ni->allocated_size);
- 	if (start_vcn >= end_vcn)
-@@ -6279,14 +6301,20 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, start_vcn);
- 	if (!rl) {
- 		up_write(&ni->runlist.lock);
--		return -EIO;
-+		ret = -EFSCORRUPTED;
-+		goto report_error;
- 	}
- 
- 	rl = ntfs_rl_collapse_range(ni->runlist.rl, dst_cnt + 1,
- 				    start_vcn, len, &punch_rl, &new_rl_cnt);
- 	if (IS_ERR(rl)) {
- 		up_write(&ni->runlist.lock);
--		return PTR_ERR(rl);
-+		ret = PTR_ERR(rl);
-+		if (ret != -EINVAL)
-+			return ret;
-+		/* A valid range must be covered by the fully mapped runlist. */
-+		ret = -EFSCORRUPTED;
-+		goto report_error;
- 	}
- 	ni->runlist.rl = rl;
- 	ni->runlist.count = new_rl_cnt;
-@@ -6340,8 +6368,14 @@ out_ctx:
- 	if (ctx)
- 		ntfs_attr_put_search_ctx(ctx);
- out_rl:
-+	if (ret == -ENOENT)
-+		ret = -EFSCORRUPTED;
- 	kvfree(punch_rl);
- 	mark_mft_record_dirty(base_ni);
-+
-+report_error:
-+	if (ret)
-+		ntfs_report_file_metadata_error(VFS_I(base_ni), ret);
- 	return ret;
- }
- 
-@@ -6357,6 +6391,8 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
- 
- 	if (ni->type != AT_DATA)
- 		return -EOPNOTSUPP;
-+	if (start_vcn < 0 || len <= 0)
-+		return -EINVAL;
- 
- 	end_vcn = ntfs_bytes_to_cluster(vol, ni->allocated_size);
- 	if (start_vcn >= end_vcn)
-@@ -6375,14 +6411,20 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
- 	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, start_vcn);
- 	if (!rl) {
- 		up_write(&ni->runlist.lock);
--		return -EIO;
-+		ret = -EFSCORRUPTED;
-+		goto report_error;
- 	}
- 
- 	rl = ntfs_rl_punch_hole(ni->runlist.rl, dst_cnt + 1,
- 				start_vcn, len, &punch_rl, &new_rl_count);
- 	if (IS_ERR(rl)) {
- 		up_write(&ni->runlist.lock);
--		return PTR_ERR(rl);
-+		ret = PTR_ERR(rl);
-+		if (ret != -EINVAL)
-+			return ret;
-+		/* A valid range must be covered by the fully mapped runlist. */
-+		ret = -EFSCORRUPTED;
-+		goto report_error;
- 	}
- 	ni->runlist.rl = rl;
- 	ni->runlist.count = new_rl_count;
-@@ -6391,7 +6433,7 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
- 	up_write(&ni->runlist.lock);
- 	if (ret) {
- 		kvfree(punch_rl);
--		return ret;
-+		goto report_error;
- 	}
- 
- 	ret = ntfs_cluster_free_from_rl(vol, punch_rl);
-@@ -6400,11 +6442,16 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
- 
- 	kvfree(punch_rl);
- 	mark_mft_record_dirty(base_ni);
-+
-+report_error:
-+	if (ret)
-+		ntfs_report_file_metadata_error(VFS_I(base_ni), ret);
- 	return ret;
- }
- 
- int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bool keep_size)
+ static int ntfs_ibm_modify(struct ntfs_index_context *icx, s64 vcn, int set)
  {
 +	int report_err = 0;
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	struct ntfs_volume *vol = ni->vol;
- 	struct mft_record *mrec;
-@@ -6445,7 +6492,10 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
- 			CASE_SENSITIVE, 0, NULL, 0, ctx);
- 	if (err) {
--		err = -EIO;
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
+ 	u8 byte;
+ 	u64 pos = ntfs_ibm_vcn_to_pos(icx, vcn);
+ 	u32 bpos = pos / 8;
+@@ -1182,8 +1183,13 @@ static int ntfs_ibm_modify(struct ntfs_index_context *icx, s64 vcn, int set)
+ 
+ 	bmp_vi = ntfs_attr_iget(VFS_I(icx->idx_ni), AT_BITMAP, icx->name, icx->name_len);
+ 	if (IS_ERR(bmp_vi)) {
++		if (PTR_ERR(bmp_vi) == -ENOENT) {
 +			report_err = -EFSCORRUPTED;
++			bmp_vi = ERR_PTR(-EFSCORRUPTED);
 +		}
- 		goto out_unmap;
+ 		ntfs_error(icx->idx_ni->vol->sb, "Failed to open $BITMAP attribute");
+-		return PTR_ERR(bmp_vi);
++		ret = PTR_ERR(bmp_vi);
++		goto out;
  	}
  
-@@ -6460,7 +6510,9 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 					CASE_SENSITIVE, 0, NULL, 0,
- 					ctx);
- 			if (err) {
--				err = -EIO;
-+				if (err == -ENOENT)
-+					err = -EFSCORRUPTED;
-+				report_err = err;
- 				goto out_unmap;
- 			}
- 			ni->data_size = old_data_size;
-@@ -6546,6 +6598,10 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 			}
- 		} else {
- 			err = -EIO;
-+			if (rl_lcn < LCN_HOLE) {
-+				err = -EFSCORRUPTED;
-+				report_err = err;
-+			}
- 			goto out;
+ 	bmp_ni = NTFS_I(bmp_vi);
+@@ -1199,8 +1205,14 @@ static int ntfs_ibm_modify(struct ntfs_index_context *icx, s64 vcn, int set)
  		}
  	}
-@@ -6585,6 +6641,8 @@ out_unmap:
- 	unmap_mft_record(base_ni);
- 	mutex_unlock(&base_ni->mrec_lock);
- out:
+ 
+-	if (ntfs_inode_attr_pread(bmp_vi, bpos, 1, &byte) != 1) {
+-		ret = -EIO;
++	ret = ntfs_inode_attr_pread(bmp_vi, bpos, 1, &byte);
++	if (ret != 1) {
++		if (ret >= 0 || ret == -EINVAL) {
++			ret = -EFSCORRUPTED;
++			report_err = ret;
++		} else if (ret == -EIO) {
++			report_err = ret;
++		}
+ 		ntfs_error(icx->idx_ni->vol->sb, "Failed to read $BITMAP");
+ 		goto err;
+ 	}
+@@ -1210,14 +1222,24 @@ static int ntfs_ibm_modify(struct ntfs_index_context *icx, s64 vcn, int set)
+ 	else
+ 		byte &= ~bit;
+ 
+-	if (ntfs_inode_attr_pwrite(bmp_vi, bpos, 1, &byte, false) != 1) {
+-		ret = -EIO;
++	ret = ntfs_inode_attr_pwrite(bmp_vi, bpos, 1, &byte, false);
++	if (ret != 1) {
++		if (ret >= 0)
++			ret = -EIO;
++		report_err = ret;
+ 		ntfs_error(icx->idx_ni->vol->sb, "Failed to write $Bitmap");
+ 		goto err;
+ 	}
++	ret = 0;
+ 
+ err:
+ 	iput(bmp_vi);
++out:
++	/* A failed clear leaves a block allocated, including during rollback. */
++	if (!set && ret)
++		report_err = ret;
 +	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
- 	return err >= 0 ? 0 : err;
- signal_out:
- 	if (!err)
-diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
-index 606a30ab9fa7..088a9e03e79b 100644
---- a/fs/ntfs/runlist.c
-+++ b/fs/ntfs/runlist.c
-@@ -1790,13 +1790,15 @@ static inline bool ntfs_rle_contain(struct runlist_element *rle, s64 vcn)
++		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), report_err);
+ 	return ret;
+ }
  
- struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int dst_cnt,
- 				      struct runlist_element *src_rl, int src_cnt,
--				      size_t *new_rl_cnt)
-+				      size_t *new_rl_cnt, bool *modified)
- {
- 	struct runlist_element *i_rl, *new_rl, *src_rl_origin = src_rl;
- 	struct runlist_element dst_rl_split;
- 	s64 start_vcn;
- 	int new_1st_cnt, new_2nd_cnt, new_3rd_cnt, new_cnt;
+@@ -1242,8 +1264,14 @@ static s64 ntfs_ibm_get_free(struct ntfs_index_context *icx)
  
-+	/* Tell the caller if an error leaves the original runlist changed. */
-+	*modified = false;
- 	if (!dst_rl || !src_rl || !new_rl_cnt)
- 		return ERR_PTR(-EINVAL);
- 	if (dst_cnt <= 0 || src_cnt <= 0)
-@@ -1833,6 +1835,7 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
- 		i_rl[0].vcn = start_vcn;
- 		i_rl[0].length -= dst_rl_split.length;
- 		i_rl[0].lcn += dst_rl_split.length;
-+		*modified = true;
- 	} else {
- 		struct runlist_element *dst_rle, *src_rle;
- merge_src_rle:
-@@ -1846,6 +1849,7 @@ merge_src_rle:
- 		if (new_1st_cnt > 0 && ntfs_rle_lcn_contiguous(dst_rle, src_rle)) {
- 			WARN_ON(dst_rle->vcn + dst_rle->length != src_rle->vcn);
- 			dst_rle->length += src_rle->length;
-+			*modified = true;
- 			src_rl++;
- 			src_cnt--;
- 		} else {
-@@ -1855,6 +1859,7 @@ merge_src_rle:
+ 	bm = ntfs_attr_readall(icx->idx_ni, AT_BITMAP,  icx->name, icx->name_len,
+ 			&size);
+-	if (IS_ERR(bm))
++	if (IS_ERR(bm)) {
++		if (PTR_ERR(bm) == -ENOENT) {
++			ntfs_report_file_metadata_error(VFS_I(icx->idx_ni),
++							-EFSCORRUPTED);
++			bm = ERR_PTR(-EFSCORRUPTED);
++		}
+ 		return PTR_ERR(bm);
++	}
  
- 			if (ntfs_rle_lcn_contiguous(dst_rle, src_rle)) {
- 				dst_rle->length += src_rle->length;
-+				*modified = true;
- 				src_cnt--;
- 			}
+ 	for (byte = 0; byte < size; byte++) {
+ 		if (bm[byte] == 255)
+@@ -1549,10 +1577,13 @@ resize_failed:
+ 			ntfs_attr_put_search_ctx(ctx);
+ 			ctx = NULL;
+ 			rollback_ret = ntfs_ir_move_to_base(icx);
+-			if (rollback_ret)
++			if (rollback_ret) {
++				ntfs_report_file_metadata_error(VFS_I(icx->idx_ni),
++								rollback_ret);
+ 				ntfs_error(icx->idx_ni->vol->sb,
+ 					   "Failed to roll back INDEX_ROOT relocation: %d",
+ 					   rollback_ret);
++			}
+ 			goto clear_bmp;
  		}
-diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
-index 85073f9fb6ec..14a2a626ba56 100644
---- a/fs/ntfs/runlist.h
-+++ b/fs/ntfs/runlist.h
-@@ -89,7 +89,8 @@ int ntfs_rl_truncate_nolock(const struct ntfs_volume *vol,
- int ntfs_rl_sparse(struct runlist_element *rl);
- s64 ntfs_rl_get_compressed_size(struct ntfs_volume *vol, struct runlist_element *rl);
- struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int dst_cnt,
--		struct runlist_element *src_rl, int src_cnt, size_t *new_cnt);
-+		struct runlist_element *src_rl, int src_cnt, size_t *new_cnt,
-+		bool *modified);
- struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
- 		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
- 		size_t *new_rl_cnt);
+ 
+@@ -2020,8 +2051,11 @@ static int ntfs_ih_reparent_end(struct ntfs_index_context *icx, struct index_hea
+ 
+ 	ie = ntfs_ie_get_by_pos(ih, ntfs_icx_parent_pos(icx));
+ 	ie_prev = ntfs_ie_prev(ih, ie);
+-	if (!ie_prev)
+-		return -EIO;
++	if (!ie_prev) {
++		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni),
++						-EFSCORRUPTED);
++		return -EFSCORRUPTED;
++	}
+ 	ntfs_ie_set_vcn(ie, ntfs_ie_get_vcn(ie_prev));
+ 
+ 	return ntfs_ih_takeout(icx, ih, ie_prev, ib);
+@@ -2048,8 +2082,10 @@ static int ntfs_index_rm_leaf(struct ntfs_index_context *icx)
+ 		parent_ih = &icx->ir->index;
+ 	else {
+ 		ib = kvzalloc(icx->block_size, GFP_NOFS);
+-		if (!ib)
+-			return -ENOMEM;
++		if (!ib) {
++			ret = -ENOMEM;
++			goto out;
++		}
+ 
+ 		ret = ntfs_ib_read(icx, ntfs_icx_parent_vcn(icx), ib);
+ 		if (ret)
+@@ -2076,12 +2112,16 @@ static int ntfs_index_rm_leaf(struct ntfs_index_context *icx)
+ 
+ 	ret = ntfs_ih_reparent_end(icx, parent_ih, ib);
+ out:
++	/* The allocation bit is clear, but the parent update did not finish. */
++	if (ret)
++		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), ret);
+ 	kvfree(ib);
+ 	return ret;
+ }
+ 
+ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
+ {
++	int report_err = 0;
+ 	int entry_pos, pindex;
+ 	s64 vcn;
+ 	struct index_block *ib = NULL;
+@@ -2127,7 +2167,8 @@ descend:
+ 		goto descend;
+ 
+ 	if (ntfs_ih_zero_entry(&ib->index)) {
+-		ret = -EIO;
++		report_err = -EFSCORRUPTED;
++		ret = -EFSCORRUPTED;
+ 		ntfs_error(icx->idx_ni->vol->sb, "Empty index block");
+ 		goto out;
+ 	}
+@@ -2172,10 +2213,14 @@ descend:
+ 	ntfs_ie_delete(ih, entry);
+ 	ntfs_ie_insert(ih, ie, entry);
+ 
+-	if (icx->is_in_root)
++	if (icx->is_in_root) {
+ 		ret = ntfs_ir_truncate(icx, new_size);
+-	else
++		/* The old key has been replaced without removing its successor. */
++		if (ret)
++			report_err = ret;
++	} else {
+ 		ret = ntfs_icx_ib_write(icx);
++	}
+ 	if (ret)
+ 		goto out2;
+ 
+@@ -2190,6 +2235,8 @@ out2:
+ 	kfree(ie);
+ out:
+ 	kvfree(ib);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), report_err);
+ 	return ret;
+ }
+ 
+@@ -2224,10 +2271,14 @@ int ntfs_index_rm(struct ntfs_index_context *icx)
+ 	} else if (icx->is_in_root || !ntfs_ih_one_entry(ih)) {
+ 		ntfs_ie_delete(ih, icx->entry);
+ 
+-		if (icx->is_in_root)
++		if (icx->is_in_root) {
+ 			ret = ntfs_ir_truncate(icx, le32_to_cpu(ih->index_length));
+-		else
++			/* The entry is already removed and will not be restored. */
++			if (ret)
++				ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), ret);
++		} else {
+ 			ret = ntfs_icx_ib_write(icx);
++		}
+ 		if (ret)
+ 			goto err_out;
+ 	} else {
 -- 
 2.51.0
 
