@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796370796;
-	b=LgFmOY5m0RdZnzLPmjc2nY/i8lZHjii3CMVHh666MsZwaY7Ad2rgs+KN0PvsfHdfe5BM
-	 4EwsOloRlc+jFZkjjWexSQN5vSZ2uLmhrROqM95rBCjwtzTI7auOIA2jxFLX+iiqHW/XB
-	 jYPIF9x8xlWGtnjwJkY5L6yRcxwPqrggboQPnaRGPSPvuGFbrOHbcgWlblqCHQ1EXcCKi
-	 j3L4El/kGxa/7DjlVHQxTiOUYQtBhW5EARxkg14Sxn40dr3nEaikDv8Bt/P4q3neSIXaA
-	 qvlajP/sP3umM2bqbIp2UzzAUjs7HZuiTc1mnFBMFAcgaBc3mC1fmTUkSTxP6iJ8d8w==
+	b=0tX/5gdD7kV7vsOITZzEy8tElmDa5CxhjHZbzuRh2bL5w1N+HJvP873dJE8n7vFQvNrO
+	 BgLrRL1ZqMKzkzJE6WGDiu7yjJfSvhgMGyhpat+ny/TgHGxRAuc2IFK3ZtVCVR9U0WGRc
+	 Ez7ejt0e0g6YWFnFIfYh6wsq15TzP17PCy/qWbEnA9bSU9aVX88Uv83Psm/cLb1FLYGjs
+	 vbon1LxCZWB7WSTvWCgRFT9p1eSbzsiR7E8iH40TwBwMdZ3R6MsdOlVPihdtvI+XLvlX6
+	 V79HNJ76M6/OXYArtN+9MmAT3iWeTVDjyWuD8WOggXkP6kwPaRb9FzlVcZzTC9gWG9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796370796;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=omn00NYA6DBfTexNHRcX5u+Er6cRvbzv50So1fEyZCQ=;
-	b=UnJh05ciRSWLwh7/96vMR/ggly1D5YgrUtjOpLe0nMlmofXWLc2m8iFu/CPNmd12u9gL
-	 iul/RDIq+7BESnT5tRmdwyp9I/0rIybpEKE5ayNQHM+81PPP2WVQel7Uq8UHmQ4aveH0V
-	 3wuN8Hth25Ox9djqJyHQJjoZWj3al1GFladXVzuyzNH9vHhJ3P0IrBy2G1Ea3xPHY2/yl
-	 Q8Ba4U1JDn+NuCavFRhYPtjvXhA+6cqIrMsttDAF1AoxmiFBweeDvz9NYZJeOyeR7Oc3q
-	 4K8aGGVIUQJZZ+ns/I63eriMD0ATv0Nq7gNs50dudFetPA0xE590WkS++r2xHfRxJRA==
+	bh=A0zwrP9ONDkCZNEGUSHk14SeGvHutY6cEejye8PcIRI=;
+	b=pcFRiJPN8BvdsX2gsdchrXLLN6XEl6B1hJWLyd3bFZu+vz6pcZYcgxScl5ifaUKIO9zI
+	 monjZaUqu5btUeL5bT+nlUuoDXlMqUjnbUbvV5QTlkEn4ttycn/9hIrVIGHB9bXRRcor5
+	 ff/b34fPyqMHm57+OGSpZOJ39PFiVguNKW0SQG39k1wKSC5GZac6ODNxunHkiEpvH4ehf
+	 iBxSF8aJZNz+I6iXsOLHgBaz9yc+RxdhRiRopFU6BNit/rBOX5C88stNKrnxjuaFHq+4b
+	 ckcL95yiLAj4D6MlPBkutVg312XmSigePL0az4PRPs2p8nXjkSIfDKetVfn+QoWz0xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XptRfkTG;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qfK9q9eW;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3ADD606A32D
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3ADD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AD0606A322
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04AD0606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XptRfkTG
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qfK9q9eW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=om
-	n00NYA6DBfTexNHRcX5u+Er6cRvbzv50So1fEyZCQ=; b=XptRfkTG+5emlfH2EN
-	ww4W1yhm1KlvjkigHkScD+bjiwuKmChyYZoye3FEmzp5+ZP7f3ctGOTwwdGdSuL4
-	t4AB9EXNksDbtf+7Bs2WV3gq/QqpgjJ49bXDXpwH9ENlm6EXDgWSOkT1TlhXSmVN
-	eNrJlffMHZJbg2RUUpHrn6DC4=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=A0
+	zwrP9ONDkCZNEGUSHk14SeGvHutY6cEejye8PcIRI=; b=qfK9q9eWUyDM8ipRDT
+	iR7BR2etTAxJdImGRo+aA+AdDKPoYf19bBgsURwWEnzsvDdZGwz5WJ536eVlfX1g
+	mG4sSWIjLIFDNd3Dtoyh+vP84nQgpEoHwtpBgmjqQ+qSoKoZx+NcAE4bE85hsSiz
+	hYx2xmXjULIvhBCjKskrq/uU4=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXN51dcRJr+AU0Jw--.45472S6;
-	Fri, 04 Dec 2026 15:53:05 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXN51dcRJr+AU0Jw--.45472S4;
+	Fri, 04 Dec 2026 15:53:03 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Xuewen Wang <wangxuewen@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 28/31] ntfs: report named stream metadata and recovery errors
-Date: Fri,  4 Dec 2026 15:49:21 +0800
-Message-Id: <20261204074924.3927421-29-wangxuewen_ky@163.com>
+Subject: [PATCH v7 26/31] ntfs: report MFT writeback errors to fsnotify
+Date: Fri,  4 Dec 2026 15:49:19 +0800
+Message-Id: <20261204074924.3927421-27-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,207 +66,260 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAXN51dcRJr+AU0Jw--.45472S6
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Xw13JF1ruw47CF18ArW5Wrg_yoWxKrW5pF
-	WxC393K3s3JF1xKwn3tws0934S9Fn7Kw42kr4UJ3W7ArsYqr15tF4jkF1I9FWFyryrWan0
-	qF4jqwsxur17Z37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_eHq9UUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzQHTvGsScWHtFAAA3z
+X-CM-TRANSID:QCgvCgAXN51dcRJr+AU0Jw--.45472S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtFW8tFW5XF15GFyrAryxXwb_yoW3XF4UpF
+	9xG3s3GrWktrW7Kwn3tF4jva4ay34xK3yUGryxG3Wxuwn5Kr1qqF4jyana9FyFkr93J3yr
+	Jw4DCrZ8uF1UZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR01v3UUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8B-Su2sScV-g9gAA3H
 
-From: Xuewen Wang <wangxuewen@kylinos.cn>
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-Report missing or stale MFT references after a successful base-name
-lookup as EFSCORRUPTED only when the caller holds the directory i_rwsem.
-Pass that locking state through the helper and its callers. Unlocked
-revalidation can race with unlink or record reuse and must not report
-those races as corruption.
+MFT write failures mark the volume without notifying error listeners.
+Report device failures from the existing BIO completion callback for
+both synchronous and asynchronous writes. Use blk_status_to_errno(),
+matching the error recorded in the address_space.
 
-Also report missing required stream attributes and cleanup failures.
-For rollback failures that trigger shutdown, report the cleanup errno
-and retain the EIO operation result. Preserve the existing ENOMEM
-exception, and keep ordinary missing streams silent.
+Also report mirror and write-preparation failures. Use EFSCORRUPTED for
+invalid record geometry, mappings and MST preparation, preserving the
+errno through the affected error exits and mapping_set_error(). Keep
+ENOMEM redirty and retry behavior.
 
-Report non-root directory self-references from locked stream lookups as
-corruption. Keep the root self-entry absent and unlocked revalidation
-silent.
+Use the generic deferred reporter for completion-context notifications.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+Do not report a synchronous MFT write failure again from inode
+writeback. Extend report ownership tracking to the selected write error,
+including extent writes, while retaining reports for other writeback
+failures. Preserve the existing lookup, mapping-pairs and MFT
+block-mapping deduplication when extending the selected-error tracking.
+
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
 Changes in v7:
-Remove unreachable signal exceptions from metadata-only rollback.
-Preserve ENOMEM handling and interruptible named-stream payload I/O.
-Preserve the upstream self-reference guard. Report confirmed non-root
-self-references from locked lookups, while keeping the root exception and
-unlocked revalidation silent.
+Rebase onto ntfs-next 660cb7022966. Avoid repeating a reported synchronous
+MFT write error in inode writeback, including extent writes. Preserve
+report ownership when the selected error changes, extending the
+tracking already introduced for standard-information lookup and MFT
+block-mapping failures. Do not reclaim an already reported mapper error.
+
+Preserve mapping-pairs corruption ownership introduced in patch 17.
 
 Validation:
-- QEMU: a non-root directory self-reference returns EUCLEAN and reports
-  once; the root self-entry returns ENOENT without an event.
+- A single injected MFT BIO failure returns EIO from fsync with one
+  error count; the healthy control emits no event.
 
- fs/ntfs/named_stream.c | 56 +++++++++++++++++++++++++++++++-----------
- fs/ntfs/stream.h       |  2 +-
- 2 files changed, 42 insertions(+), 16 deletions(-)
+ fs/ntfs/inode.c | 13 +++++++++---
+ fs/ntfs/mft.c   | 56 ++++++++++++++++++++++++++++++++-----------------
+ 2 files changed, 47 insertions(+), 22 deletions(-)
 
-diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-index 8d5c8a32741d..bf6a3e235899 100644
---- a/fs/ntfs/named_stream.c
-+++ b/fs/ntfs/named_stream.c
-@@ -280,6 +280,7 @@ int ntfs_stream_path_check(struct ntfs_volume *vol,
-  * @dir_ino: directory containing the base file or directory
-  * @uname: UTF-16LE base name
-  * @uname_len: Length of @uname in UTF-16 code units
-+ * @dir_locked: caller holds the directory i_rwsem against namespace changes
-  *
-  * Resolve the directory entry and verify its MFT reference before returning
-  * the inode.
-@@ -287,8 +288,9 @@ int ntfs_stream_path_check(struct ntfs_volume *vol,
-  * Return: Referenced inode on success, or ERR_PTR() on failure.
-  */
- struct inode *ntfs_stream_lookup_inode_by_name(struct inode *dir_ino,
--		__le16 *uname, int uname_len)
-+		__le16 *uname, int uname_len, bool dir_locked)
- {
-+	int report_err = 0;
- 	struct ntfs_volume *vol = NTFS_SB(dir_ino->i_sb);
- 	struct ntfs_name *name = NULL;
- 	struct inode *inode;
-@@ -304,19 +306,35 @@ struct inode *ntfs_stream_lookup_inode_by_name(struct inode *dir_ino,
- 		return ERR_PTR(MREF_ERR(mref));
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 4abf90206ed6..9f4c88c83610 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -3104,8 +3104,11 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 		}
  
- 	inode = ntfs_iget(vol->sb, MREF(mref));
--	if (IS_ERR(inode))
--		return inode;
-+	if (IS_ERR(inode)) {
-+		if (dir_locked && PTR_ERR(inode) == -ENOENT) {
-+			report_err = -EFSCORRUPTED;
-+			inode = ERR_PTR(-EFSCORRUPTED);
-+		}
-+		goto out;
-+	}
- 	if (MSEQNO(mref) != NTFS_I(inode)->seq_no &&
- 	    MREF(mref) != FILE_MFT) {
-+		/* Unlocked dentry revalidation can race with unlink and reuse. */
-+		if (dir_locked)
-+			report_err = -EFSCORRUPTED;
- 		iput(inode);
--		return ERR_PTR(-EIO);
-+		inode = ERR_PTR(dir_locked ? -EFSCORRUPTED : -EIO);
-+		goto out;
- 	}
- 	if (inode == dir_ino) {
- 		iput(inode);
--		if (NTFS_I(dir_ino)->mft_no == FILE_root)
--			return ERR_PTR(-ENOENT);
--		return ERR_PTR(-EIO);
-+		if (NTFS_I(dir_ino)->mft_no == FILE_root) {
-+			inode = ERR_PTR(-ENOENT);
-+		} else {
-+			if (dir_locked)
-+				report_err = -EFSCORRUPTED;
-+			inode = ERR_PTR(dir_locked ? -EFSCORRUPTED : -EIO);
+ 		err = write_mft_record(ni, m, sync);
+-		if (err)
++		if (err) {
++			/* MFT writeback reports its own failures. */
++			report_error = false;
+ 			ntfs_error(vi->i_sb, "write_mft_record failed, err : %d\n", err);
 +		}
  	}
-+out:
-+	if (report_err)
-+		ntfs_report_file_metadata_error(dir_ino, report_err);
- 	return inode;
- }
+ 	unmap_mft_record(ni);
  
-@@ -367,7 +385,7 @@ static int ntfs_stream_d_revalidate(struct inode *dir,
- 			ni->vol->upcase_len))
- 		goto out;
- 
--	base_vi = ntfs_stream_lookup_inode_by_name(dir, base_name, base_len);
-+	base_vi = ntfs_stream_lookup_inode_by_name(dir, base_name, base_len, false);
- 	if (IS_ERR(base_vi))
- 		goto out;
- 	if (NTFS_I(base_vi) != ni->ext.base_ntfs_ino) {
-@@ -475,7 +493,7 @@ struct dentry *ntfs_lookup_stream(struct inode *dir_ino,
- 	}
- 
- 	base_vi = ntfs_stream_lookup_inode_by_name(dir_ino, base_uname,
--			base_len);
-+			base_len, true);
- 	kmem_cache_free(ntfs_name_cache, base_uname);
- 	if (IS_ERR(base_vi)) {
- 		err = PTR_ERR(base_vi);
-@@ -598,7 +616,7 @@ struct inode *ntfs_create_named_stream(const struct mnt_idmap *idmap,
- 	bool stream_created = false;
- 	int err, rollback_err;
- 
--	base_vi = ntfs_stream_lookup_inode_by_name(dir, base_name, base_len);
-+	base_vi = ntfs_stream_lookup_inode_by_name(dir, base_name, base_len, true);
- 	if (IS_ERR(base_vi))
- 		return base_vi;
- 	if (!S_ISREG(base_vi->i_mode) && !S_ISDIR(base_vi->i_mode)) {
-@@ -669,18 +687,21 @@ struct inode *ntfs_create_named_stream(const struct mnt_idmap *idmap,
- 	else
- 		err = PTR_ERR(stream_vi);
- 	if (err) {
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
-+			ntfs_report_file_metadata_error(base_vi, -EFSCORRUPTED);
-+		}
- 		if (stream_created) {
- 			rollback_err = ntfs_attr_remove(base_ni, AT_DATA,
- 					stream_name, stream_len, &rollback_vi);
- 			if (rollback_err) {
- 				ntfs_error(base_ni->vol->sb,
- 					"Failed to roll back named stream creation.\n");
--				if (rollback_err == -ENOMEM ||
--				    rollback_err == -EINTR ||
--				    rollback_err == -ERESTARTSYS) {
-+				if (rollback_err == -ENOMEM) {
- 					err = rollback_err;
- 				} else {
--					NVolSetErrors(base_ni->vol);
-+					ntfs_report_file_metadata_error(base_vi,
-+									rollback_err);
- 					NVolSetShutdown(base_ni->vol);
- 					err = -EIO;
+@@ -3148,8 +3151,10 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 				tm = map_mft_record(tni);
+ 				if (IS_ERR(tm)) {
+ 					mutex_unlock(&tni->mrec_lock);
+-					if (!err || err == -ENOMEM)
++					if (!err || err == -ENOMEM) {
+ 						err = PTR_ERR(tm);
++						report_error = true;
++					}
+ 					continue;
  				}
-@@ -732,7 +753,7 @@ int ntfs_unlink_named_stream(struct inode *dir, struct dentry *dentry)
- 	if (!path_result)
- 		return -EINVAL;
  
--	base_vi = ntfs_stream_lookup_inode_by_name(dir, base_name, base_len);
-+	base_vi = ntfs_stream_lookup_inode_by_name(dir, base_name, base_len, true);
- 	if (IS_ERR(base_vi)) {
- 		err = PTR_ERR(base_vi);
- 		goto out_free;
-@@ -1078,6 +1099,7 @@ static int ntfs_stream_finish_remove(struct inode *attr_vi)
- 		remove_inode_hash(attr_vi);
- 	} else {
- 		NInoSetBeingDeleted(attr_ni);
-+		ntfs_report_file_metadata_error(VFS_I(ni), err);
- 		remove_inode_hash(attr_vi);
+@@ -3158,8 +3163,10 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 				mutex_unlock(&tni->mrec_lock);
+ 
+ 				if (unlikely(ret)) {
+-					if (!err || err == -ENOMEM)
++					if (!err || err == -ENOMEM) {
+ 						err = ret;
++						report_error = false;
++					}
+ 				}
+ 			}
+ 		}
+diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+index 545b73314c70..00cc0e2cbec0 100644
+--- a/fs/ntfs/mft.c
++++ b/fs/ntfs/mft.c
+@@ -478,9 +478,11 @@ static void ntfs_mft_end_io(struct bio *bio)
+ 		err = blk_status_to_errno(bio->bi_status);
+ 	else
+ 		err = ctx->error;
++	/* Report device errors from both synchronous and asynchronous writes. */
++	if (bio->bi_status)
++		ntfs_report_file_metadata_error(ctx->mapping->host, err);
+ 	if (err) {
+ 		mapping_set_error(ctx->mapping, err);
+-		NVolSetErrors(ctx->vol);
+ 		ntfs_error(ctx->vol->sb, "I/O error while writing MFT: %d",
+ 			   err);
  	}
+@@ -541,29 +543,31 @@ static int ntfs_sync_mft_mirror_unit(struct ntfs_volume *vol,
+ 	u64 mirror_size;
+ 	unsigned int mirror_ofs;
+ 	u8 *src, *dst;
+-	int err;
++	int err = -EFSCORRUPTED;
  
-@@ -1315,6 +1337,10 @@ static int ntfs_stream_ioctl_get_inode(struct inode *base_vi, __le16 *sname,
- 	attr_vi = ntfs_attr_iget(base_vi, AT_DATA, sname, sname_len);
- 	if (IS_ERR(attr_vi)) {
- 		err = PTR_ERR(attr_vi);
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
-+			ntfs_report_file_metadata_error(base_vi, -EFSCORRUPTED);
-+		}
- 		attr_vi = NULL;
+ 	if (unlikely(!vol->mftmirr_ino))
+-		return -EIO;
++		goto out_report;
+ 
+ 	mirror_size = (u64)vol->mftmirr_size * vol->mft_record_size;
+ 	if (mirror_file_ofs >= mirror_size ||
+ 	    unit->len > mirror_size - mirror_file_ofs)
+-		return -EIO;
++		goto out_report;
+ 	if (unit->folio_ofs + unit->len > folio_size(source))
+-		return -EIO;
++		goto out_report;
+ 
+ 	mirror = ntfs_read_metadata_folio(vol->mftmirr_ino->i_mapping,
+-					  mirror_file_ofs >> PAGE_SHIFT);
+-	if (IS_ERR(mirror))
+-		return PTR_ERR(mirror);
++				    mirror_file_ofs >> PAGE_SHIFT);
++	if (IS_ERR(mirror)) {
++		err = PTR_ERR(mirror);
++		goto out_report;
++	}
+ 
+ 	folio_lock(mirror);
+ 	if (folio_test_writeback(mirror))
+ 		folio_wait_writeback(mirror);
+ 	mirror_ofs = mirror_file_ofs - folio_pos(mirror);
+ 	if (mirror_ofs + unit->len > folio_size(mirror)) {
+-		err = -EIO;
++		err = -EFSCORRUPTED;
  		goto out_unlock;
  	}
-diff --git a/fs/ntfs/stream.h b/fs/ntfs/stream.h
-index 18b20e7d7ff4..2df6422d102f 100644
---- a/fs/ntfs/stream.h
-+++ b/fs/ntfs/stream.h
-@@ -29,7 +29,7 @@ int ntfs_stream_path_names(struct ntfs_volume *vol,
- 		__le16 **stream_name, int *stream_len);
  
- struct inode *ntfs_stream_lookup_inode_by_name(struct inode *dir,
--		__le16 *name, int name_len);
-+		__le16 *name, int name_len, bool dir_locked);
- struct dentry *ntfs_lookup_stream(struct inode *dir, struct dentry *dentry,
- 		const struct ntfs_stream_path *path);
- struct inode *ntfs_create_named_stream(const struct mnt_idmap *idmap,
+@@ -595,6 +599,9 @@ static int ntfs_sync_mft_mirror_unit(struct ntfs_volume *vol,
+ out_unlock:
+ 	folio_unlock(mirror);
+ 	folio_put(mirror);
++out_report:
++	if (err)
++		ntfs_report_metadata_error(vol, err);
+ 	return err;
+ }
+ 
+@@ -626,10 +633,10 @@ static int ntfs_prepare_mft_record_io_units(struct ntfs_inode *ni,
+ 	unsigned int i;
+ 
+ 	if (!nr_units || nr_units > ARRAY_SIZE(ni->mft_lcn))
+-		return -EIO;
++		return -EFSCORRUPTED;
+ 	for (i = 0; i < nr_units; i++)
+ 		if (ni->mft_lcn[i] < 0)
+-			return -EIO;
++			return -EFSCORRUPTED;
+ 
+ 	cluster_ofs = ntfs_bytes_to_cluster_off(vol, record_byte);
+ 	if (vol->mft_io_unit_size > vol->mft_record_size) {
+@@ -714,8 +721,10 @@ int write_mft_record_nolock(struct ntfs_inode *ni, struct mft_record *m, int syn
+ 		goto done;
+ 
+ 	err = ntfs_prepare_mft_record_io_units(ni, units);
+-	if (err < 0)
++	if (err < 0) {
++		err = -EFSCORRUPTED;
+ 		goto err_out;
++	}
+ 	nr_units = err;
+ 
+ 	kaddr = kmap_local_folio(folio, 0);
+@@ -726,6 +735,7 @@ int write_mft_record_nolock(struct ntfs_inode *ni, struct mft_record *m, int syn
+ 	err = pre_write_mst_fixup((struct ntfs_record *)fixup_m, vol->mft_record_size);
+ 	if (err) {
+ 		ntfs_error(vol->sb, "Failed to apply mst fixups!");
++		err = -EFSCORRUPTED;
+ 		goto unmap_err_out;
+ 	}
+ 
+@@ -812,8 +822,13 @@ err_out:
+ 		mark_mft_record_dirty(ni);
+ 		if (!sync)
+ 			err = 0;
+-	} else
+-		NVolSetErrors(vol);
++	} else {
++		struct ntfs_inode *base_ni = ntfs_inode_base(ni);
++
++		mapping_set_error(folio->mapping, err);
++		ntfs_report_file_metadata_error(VFS_I(base_ni),
++						err);
++	}
+ 	return err;
+ }
+ 
+@@ -3179,7 +3194,7 @@ static int ntfs_map_mft_io_locked(struct ntfs_inode *ni, u64 folio_byte,
+ 
+ 	lockdep_assert_held(&ni->runlist.lock);
+ 	if (!ni->runlist.rl)
+-		return -EIO;
++		return -EFSCORRUPTED;
+ 
+ 	vcn = ntfs_bytes_to_cluster(vol, file_ofs);
+ 	/*
+@@ -3191,10 +3206,10 @@ static int ntfs_map_mft_io_locked(struct ntfs_inode *ni, u64 folio_byte,
+ 	if (lcn == LCN_RL_NOT_MAPPED)
+ 		return -EAGAIN;
+ 	if (lcn < 0)
+-		return -EIO;
++		return -EFSCORRUPTED;
+ 	if (ntfs_bytes_to_cluster_off(vol, file_ofs) + unit->len >
+ 	    vol->cluster_size)
+-		return -EIO;
++		return -EFSCORRUPTED;
+ 
+ 	unit->sector = ntfs_bytes_to_bio_sector(
+ 		NTFS_CLU_TO_B(vol, lcn) +
+@@ -3285,7 +3300,7 @@ static void ntfs_mft_write_error(struct ntfs_volume *vol,
+ 				 struct address_space *mapping, int err)
+ {
+ 	mapping_set_error(mapping, err);
+-	NVolSetErrors(vol);
++	ntfs_report_file_metadata_error(mapping->host, err);
+ 	ntfs_error(vol->sb, "Error while writing MFT folio: %d", err);
+ }
+ 
+@@ -3389,8 +3404,10 @@ static int ntfs_write_mft_block(struct folio *folio, struct writeback_control *w
+ 	err = ntfs_prepare_mft_folio_units(ni, folio_byte, file_limit,
+ 					   record_selected, units, &nr_units,
+ 					   max_units, &defer);
+-	if (err)
++	if (err) {
++		err = -EFSCORRUPTED;
+ 		goto out_noio;
++	}
+ 	if (!nr_units) {
+ 		if (defer)
+ 			goto out_noio;
+@@ -3443,6 +3460,7 @@ static int ntfs_write_mft_block(struct folio *folio, struct writeback_control *w
+ 						ctx->error = -EIO;
+ 					redirty = true;
+ 					err = -EIO;
++					ntfs_mft_write_error(vol, mapping, err);
+ 					break;
+ 				}
+ 			}
 -- 
 2.51.0
 
