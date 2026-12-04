@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370667;
-	b=mrPZfxcjgBASOsOlPQBCvLqKq4NEQgyEWjq3vdpx+39pS2wGLrJafJu4DllGwM0IWkUi
-	 ozG3Gjjbbcx9LP8X0gyiEHfo2fE7qGnQTnumkTnvGeoJvbQjHcfVxTNgQEpWcsEidjfzv
-	 hBZwlkMPu0FAvbVqwxN6jL19tpBfJjDdpn9Hw4yeikxCsZ8BV6dBGCcPVq3X2jMS5rRuG
-	 3BfzpnO3siWJt6IpWGm+WqStdxSIyXJzLuZn0gCUscKvQl5b7DfscnzSLWoYBRyhQrcj6
-	 /ZCkvLDF2mnYKwvjr8X9QyBPbmsEYqk+uuP4XirjFiMaAQDgYbiZxf4O70dgwJQ45og==
+	t=1796370663;
+	b=x3bFXLeMdIc//qmF/yqEHcI7iBkgB/wSRbqPILo3JwXmplGhyoiClH+3R0Ds8f09T4hg
+	 JE/nl7McU4iddF6VvGsxq95juXFE8HPaTjwdGxmRrZt+GSQ2gKUNAYz0IQ3XtqBzHnecx
+	 2V3TM9sPd1vyJRLNeq1zVRDRkuu4GIVKCjcRFFxYtbC7mE1TvAVYAgEe4QqurJpECrKbX
+	 1NR8AkgsWBpf5Vp2Sdw81OandJIFS4FQSnXt/wGXoGGga7bGX8cyHPgrv9AuvpJeXvXNV
+	 f4Czpol07jfHEKdi/m5JUkDvO7LOQAC2A85GNVfpMOahVoLwp4INNpsilPzLZG3Bkbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370663;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=RywaVOfXbURlbKAzC81hbOrqjWPUaD76RXHUlaU66lQ=;
-	b=FFkv3bKwS4fzCcgGfjtgm36rJXsEBcVIMkmDB/sYxJai9FB/7vNZgPi33YJ68jYIVDjW
-	 NPKLGJP3buJy/U5DSKAAgrxUZ0xTH7IaP2DnPCgWbd42AyrtreGo2ZQzTH4tYbdw81n+3
-	 RpuyuhqO0d+r+sfoBFKvKjkYt6rHLcGTc1eGbpEY9GvpjDXegAOxqkguw8FC7haj9EkHN
-	 p5b4Df+veTxhuAkAvtGu9zIHJs7y6BV+JtWc7uwABH20//TyQ1nFKgDShjEZtjTrG2HkV
-	 TgWeP0kSwgwbs/9VROo7PUVs0Q4et8x38ii6zIXrwIfsC3ll/vxLZTrenr49gnC6XHA==
+	bh=KMxCZo2wMkHnkPJ9pF0wlnoC+znkwoKC0/qYEOBDAh0=;
+	b=sWmKP7BpdQ6Wi9VIKqOT7TIgn/YlFiHCT+FgBn2T9L1xzXsa5FL13dYDGhSvrFrzlI9v
+	 usmT/3EPTm2zEJoFtw6dVVgY94dY02clzBnIiMbP2FytX+Xiasr7Y+gvlS6Kp/6Ch0AZJ
+	 T74G5IoeM7zJviW2ExZDZpNhsLNn6n/aPeIHo6nzodzvnFbFoMPO/Ql1K9/X0Wza2NGQw
+	 E9poR0Oy5UlHGQmg5ecZUqSNiIu0Scf2XOuyRe35RHQz0kuo1n7Gds2twA6rHFunl85yo
+	 EUlodfFo4t3kykjBxzN9z3MDpkuRZOqMyNnkCeIhvEiXb/tSrWDQlenty0F87sIfrVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P7dt7F0G;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cDYSKXRf;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371E9606A686
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 371E9606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1CF606A322
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1CF606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P7dt7F0G
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cDYSKXRf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ry
-	waVOfXbURlbKAzC81hbOrqjWPUaD76RXHUlaU66lQ=; b=P7dt7F0GPEAZwqfaKk
-	+MoRx3w8ZypjC2QIUaPmWay+zxETKqfmK/DdzUvy8T4cFiQVIXJctKC+fuz9+iY4
-	2c7S1Akeona8NcMjw+SuoazZHrxpOTP7rUv7LqDirDfSBCX2bwzVCTxs4ZfJQomv
-	dtG3fGUbC72GlvKHwdHa7pWHg=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=KM
+	xCZo2wMkHnkPJ9pF0wlnoC+znkwoKC0/qYEOBDAh0=; b=cDYSKXRfYqTRsoytM2
+	CADp5znyQ6ZVfm7gROO6+bjRfAS3dKXWzUsiK/4SJ+IPP/qAcxeA5Hlccd98UYIX
+	KLFvCgWyZO2+fQYQ+qe9MUkxQ8zsubtRLljCewMQWpBqsXzzl1bToH8dKa1aSWK9
+	pbtjvjafWqMAJMONwo/+mJP0I=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S5;
-	Fri, 04 Dec 2026 15:50:50 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S2;
+	Fri, 04 Dec 2026 15:50:48 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -50,9 +50,9 @@ To: linkinjeon@kernel.org,
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 11/31] ntfs: report attribute lookup and validation errors
-Date: Fri,  4 Dec 2026 15:49:04 +0800
-Message-Id: <20261204074924.3927421-12-wangxuewen_ky@163.com>
+Subject: [PATCH v7 08/31] ntfs: report runlist and cluster allocation metadata errors
+Date: Fri,  4 Dec 2026 15:49:01 +0800
+Message-Id: <20261204074924.3927421-9-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -66,350 +66,510 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ZF18GryrZFyDGr13Wr17Jrb_yoWktw45pF
-	9xG3sxKw43Jr17Gws2yrW7Z3WSvry8Wr1UXryxJw12van8tw12yFWUtFy0vryfKry8G3s5
-	Xr4Ut3y7Cw47ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRW5lnUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRqxmmsScNrfZwAA3X
+X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3ZFy8Zr1DXw47Ww48Jr1kXwb_yoW8Wr4DWo
+	Zxur4Fvw4vgryYy34Ykw1fXas8ua9xC34DJF4rCr1qkF92qw4DKa4xJw13Way3u3yFgFn0
+	vr17Jw4FyF1vyF9xn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRgIDFDUUUU
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7xixmmsScNjGrwAA3k
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-Attribute lookup and reading can detect malformed records and lists,
-invalid stored flags or sizes, and short metadata reads without reporting
-them. Report corruption against the base file and use EFSCORRUPTED.
+Runlist mapping and cluster cleanup can detect invalid mappings or
+failed recovery without reporting them. Report malformed mapping pairs,
+missing extents within allocated_size, and failed bitmap or allocation
+recovery. Preserve valid sparse holes and EOF.
 
-Report missing required attributes and missing AttrDef definitions while
-preserving underlying errors and ordinary lookup misses. Use EFBIG for
-the readall size limit so it is not mistaken for an I/O failure. Combine
-local reports at shared exits while retaining lower-level reporting.
+Use EFSCORRUPTED for corruption and propagate it through mapping callers
+and an LCN_EFSCORRUPTED sentinel. Keep allocation and underlying I/O
+errors distinct, including when freeing clusters. Do not interpret a
+failed extent lookup as proof that the remaining extents are missing.
 
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
 Changes in v7:
-Remove the obsolete signal-error exception in external attribute lookup.
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
- fs/ntfs/attrib.c | 98 ++++++++++++++++++++++++++++++++++--------------
- fs/ntfs/attrib.h |  4 +-
- 2 files changed, 71 insertions(+), 31 deletions(-)
+ fs/ntfs/aops.c     |   2 +-
+ fs/ntfs/attrib.c   | 123 +++++++++++++++++++++++++++++++++++----------
+ fs/ntfs/bitmap.c   |   2 +-
+ fs/ntfs/lcnalloc.c |  17 +++++--
+ fs/ntfs/runlist.c  |  16 +++---
+ fs/ntfs/runlist.h  |   1 +
+ 6 files changed, 121 insertions(+), 40 deletions(-)
 
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d02d8dde833e..72cc0f706372 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -190,7 +190,7 @@ static sector_t ntfs_bmap(struct address_space *mapping, sector_t block)
+ 		/*
+ 		 * Step down to an integer to avoid gcc doing a long long
+ 		 * comparision in the switch when we know @lcn is between
+-		 * LCN_HOLE and LCN_EIO (i.e. -1 to -5).
++		 * LCN_HOLE and LCN_EFSCORRUPTED (i.e. -2 to -8).
+ 		 *
+ 		 * Otherwise older gcc (at least on some architectures) will
+ 		 * try to use __cmpdi2() which is of course not available in
 diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index f5949ec8c346..3e3705a4dcf7 100644
+index c192333be83c..f5949ec8c346 100644
 --- a/fs/ntfs/attrib.c
 +++ b/fs/ntfs/attrib.c
-@@ -898,7 +898,7 @@ corrupt:
-  * @ctx->attr will point to the attribute before which the attribute being
-  * searched for would need to be inserted if such an action were to be desired.
-  *
-- * On actual error, ntfs_attr_find() returns -EIO.  In this case @ctx->attr is
-+ * On actual error, ntfs_attr_find() returns -EFSCORRUPTED.  In this case @ctx->attr is
-  * undefined and in particular do not rely on it not changing.
-  *
-  * If @ctx->is_first is 'true', the search begins with @ctx->attr itself.  If it
-@@ -936,6 +936,7 @@ static int ntfs_attr_find(const __le32 type, const __le16 *name,
- 		const u8 *val, const u32 val_len, struct ntfs_attr_search_ctx *ctx)
- {
- 	struct attr_record *a;
-+	struct ntfs_inode *base_ni;
- 	struct ntfs_volume *vol = ctx->ntfs_ino->vol;
- 	__le16 *upcase = vol->upcase;
- 	u32 upcase_len = vol->upcase_len;
-@@ -1062,8 +1063,9 @@ static int ntfs_attr_find(const __le32 type, const __le16 *name,
- 	}
- 	ntfs_error(vol->sb, "mft %#llx, type %#x is corrupt. Run chkdsk.",
- 		   (long long)ctx->ntfs_ino->mft_no, le32_to_cpu(type));
--	NVolSetErrors(vol);
--	return -EIO;
-+	base_ni = ntfs_inode_base(ctx->ntfs_ino);
-+	ntfs_report_file_metadata_error(VFS_I(base_ni), -EFSCORRUPTED);
-+	return -EFSCORRUPTED;
- }
- 
- void ntfs_attr_name_free(unsigned char **name)
-@@ -1160,34 +1162,52 @@ bool ntfs_attr_list_is_valid(const u8 *al_start, s64 size)
- 
- int load_attribute_list(struct ntfs_inode *base_ni, u8 *al_start, const s64 size)
+@@ -86,6 +86,7 @@ __le16 AT_UNNAMED[] = { cpu_to_le16('\0') };
+  */
+ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_search_ctx *ctx)
  {
 +	int report_err = 0;
- 	struct inode *attr_vi = NULL;
-+	s64 read;
-+	int err;
- 
- 	if (!al_start || size <= 0)
- 		return -EINVAL;
- 
- 	attr_vi = ntfs_attr_iget(VFS_I(base_ni), AT_ATTRIBUTE_LIST, AT_UNNAMED, 0);
- 	if (IS_ERR(attr_vi)) {
-+		if (PTR_ERR(attr_vi) == -ENOENT) {
-+			report_err = -EFSCORRUPTED;
-+			attr_vi = ERR_PTR(-EFSCORRUPTED);
-+		}
- 		ntfs_error(base_ni->vol->sb,
- 			   "Failed to open an inode for Attribute list, mft = %llu",
- 			   base_ni->mft_no);
--		return PTR_ERR(attr_vi);
-+		err = PTR_ERR(attr_vi);
-+		goto out;
- 	}
- 
--	if (ntfs_inode_attr_pread(attr_vi, 0, size, al_start) != size) {
-+	read = ntfs_inode_attr_pread(attr_vi, 0, size, al_start);
-+	if (read != size) {
-+		if (read >= 0)
-+			report_err = -EFSCORRUPTED;
- 		iput(attr_vi);
- 		ntfs_error(base_ni->vol->sb,
- 			   "Failed to read attribute list, mft = %llu",
- 			   base_ni->mft_no);
+ 	s64 end_vcn;
+ 	unsigned long flags;
+ 	struct ntfs_inode *base_ni;
+@@ -113,7 +114,7 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 		     base_ni == NTFS_I(ni->vol->mft_ino))) {
+ 		ntfs_error(ni->vol->sb,
+ 			   "$MFT needs its own extent records to describe itself; cannot mount.");
 -		return -EIO;
-+		err = read < 0 ? read : -EFSCORRUPTED;
-+		goto out;
++		return -EFSCORRUPTED;
  	}
- 	iput(attr_vi);
- 
- 	if (!ntfs_attr_list_is_valid(al_start, size)) {
-+		report_err = -EFSCORRUPTED;
- 		ntfs_error(base_ni->vol->sb, "Corrupt attribute list, mft = %llu",
- 			   base_ni->mft_no);
--		return -EIO;
-+		err = -EFSCORRUPTED;
-+		goto out;
+ 	if (!ctx) {
+ 		ctx_is_temporary = ctx_needs_reset = true;
+@@ -132,7 +133,8 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 		WARN_ON(IS_ERR(ctx->mrec));
+ 		a = ctx->attr;
+ 		if (!a->non_resident) {
+-			err = -EIO;
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
+ 			goto err_out;
+ 		}
+ 		end_vcn = le64_to_cpu(a->data.non_resident.highest_vcn);
+@@ -184,12 +186,15 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+ 				CASE_SENSITIVE, vcn, NULL, 0, ctx);
+ 		if (unlikely(err)) {
+-			if (err == -ENOENT)
+-				err = -EIO;
++			if (err == -ENOENT) {
++				err = -EFSCORRUPTED;
++				report_err = -EFSCORRUPTED;
++			}
+ 			goto err_out;
+ 		}
+ 		if (unlikely(!ctx->attr->non_resident)) {
+-			err = -EIO;
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
+ 			goto err_out;
+ 		}
  	}
--	return 0;
-+	err = 0;
-+out:
+@@ -202,13 +207,23 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 	 */
+ 	end_vcn = le64_to_cpu(a->data.non_resident.highest_vcn) + 1;
+ 	if (unlikely(vcn && vcn >= end_vcn)) {
++		/* Report missing extents inside the allocation to direct callers. */
+ 		err = -ENOENT;
++		read_lock_irqsave(&ni->size_lock, flags);
++		if (vcn >= 0 && vcn < ntfs_bytes_to_cluster(ni->vol,
++							    ni->allocated_size))
++			err = -EFSCORRUPTED;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (err == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 		goto err_out;
+ 	}
+ 	rl = ntfs_mapping_pairs_decompress(ni->vol, a, &ni->runlist, &new_rl_count);
+-	if (IS_ERR(rl))
++	if (IS_ERR(rl)) {
+ 		err = PTR_ERR(rl);
+-	else {
++		if (err != -ENOMEM)
++			report_err = -EFSCORRUPTED;
++	} else {
+ 		ni->runlist.rl = rl;
+ 		ni->runlist.count = new_rl_count;
+ 	}
+@@ -296,6 +311,8 @@ retry_map:
+ 		if (put_this_folio)
+ 			folio_put(put_this_folio);
+ 	}
 +	if (report_err)
 +		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
-+	return err;
+ 	return err;
+ }
+ 
+@@ -336,7 +353,7 @@ struct runlist_element *ntfs_attr_vcn_to_rl(struct ntfs_inode *ni, s64 vcn, s64
+ 	if (!rl) {
+ 		err = ntfs_attr_map_whole_runlist(ni);
+ 		if (err)
+-			return ERR_PTR(-ENOENT);
++			return ERR_PTR(err);
+ 		rl = ni->runlist.rl;
+ 	}
+ 
+@@ -358,12 +375,11 @@ remap_rl:
+ 	/*
+ 	 * Neither the runlist nor the retry mapped @vcn, e.g. because the
+ 	 * extent mft record holding it is corrupt or because the mapping
+-	 * pairs end too soon.  ntfs_map_runlist_nolock() reports the latter
+-	 * as -ENOENT, as @vcn lies past the extent it found.  Below the
+-	 * allocated size, callers would treat LCN_RL_NOT_MAPPED or LCN_ENOENT
+-	 * as a hole, so fail instead.  At or beyond it nothing is mapped: the
+-	 * runlist ends there with LCN_ENOENT, or with LCN_RL_NOT_MAPPED if
+-	 * only a later extent has been mapped, so return that end as it is.
++	 * pairs end too soon.  Below the allocated size, callers would treat
++	 * LCN_RL_NOT_MAPPED or LCN_ENOENT as a hole, so fail instead.  At or
++	 * beyond it nothing is mapped: the runlist ends there with LCN_ENOENT,
++	 * or with LCN_RL_NOT_MAPPED if only a later extent has been mapped,
++	 * so return that end as it is.
+ 	 */
+ 	if (*lcn <= LCN_RL_NOT_MAPPED) {
+ 		unsigned long flags;
+@@ -372,8 +388,12 @@ remap_rl:
+ 		read_lock_irqsave(&ni->size_lock, flags);
+ 		allocated_size = ni->allocated_size;
+ 		read_unlock_irqrestore(&ni->size_lock, flags);
+-		if ((s64)ntfs_cluster_to_bytes(ni->vol, vcn) < allocated_size)
+-			return ERR_PTR(err == -ENOMEM ? -ENOMEM : -EIO);
++		if ((s64)ntfs_cluster_to_bytes(ni->vol, vcn) < allocated_size) {
++			if (!err || err == -ENOENT)
++				ntfs_report_file_metadata_error(VFS_I(ni),
++								-EFSCORRUPTED);
++			return ERR_PTR(!err || err == -ENOENT ? -EFSCORRUPTED : err);
++		}
+ 	}
+ 
+ 	return rl;
+@@ -402,7 +422,8 @@ remap_rl:
+  *  LCN_HOLE	Hole / not allocated on disk.
+  *  LCN_ENOENT	There is no such vcn in the runlist, i.e. @vcn is out of bounds.
+  *  LCN_ENOMEM	Not enough memory to map runlist.
+- *  LCN_EIO	Critical error (runlist/file is corrupt, i/o error, etc).
++ *  LCN_EIO	I/O or other mapping failure.
++ *  LCN_EFSCORRUPTED	Corrupt runlist or file metadata.
+  *
+  * Locking: - The runlist must be locked on entry and is left locked on return.
+  *	    - If @write_locked is 'false', i.e. the runlist is locked for reading,
+@@ -412,6 +433,7 @@ remap_rl:
+ s64 ntfs_attr_vcn_to_lcn_nolock(struct ntfs_inode *ni, const s64 vcn,
+ 		const bool write_locked)
+ {
++	int report_err = 0;
+ 	s64 lcn;
+ 	unsigned long flags;
+ 	bool is_retry = false;
+@@ -435,8 +457,10 @@ retry_remap:
+ 		return lcn;
+ 	}
+ 	if (lcn != LCN_RL_NOT_MAPPED) {
+-		if (lcn != LCN_ENOENT)
+-			lcn = LCN_EIO;
++		if (lcn != LCN_ENOENT) {
++			report_err = -EFSCORRUPTED;
++			lcn = LCN_EFSCORRUPTED;
++		}
+ 	} else if (!is_retry) {
+ 		int err;
+ 
+@@ -463,12 +487,28 @@ retry_remap:
+ 			lcn = LCN_ENOENT;
+ 		else if (err == -ENOMEM)
+ 			lcn = LCN_ENOMEM;
++		else if (err == -EFSCORRUPTED)
++			lcn = LCN_EFSCORRUPTED;
+ 		else
+ 			lcn = LCN_EIO;
++	} else {
++		lcn = LCN_EFSCORRUPTED;
++		report_err = -EFSCORRUPTED;
++	}
++	if (lcn == LCN_ENOENT) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		if (vcn >= 0 && vcn < ntfs_bytes_to_cluster(ni->vol,
++							    ni->allocated_size))
++			lcn = LCN_EFSCORRUPTED;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (lcn == LCN_EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 	}
+ 	if (lcn != LCN_ENOENT)
+ 		ntfs_error(ni->vol->sb, "Failed with error code %lli.",
+ 				(long long)lcn);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
+ 	return lcn;
+ }
+ 
+@@ -562,6 +602,7 @@ struct runlist_element *__ntfs_attr_find_vcn_nolock(struct runlist *runlist, con
+ struct runlist_element *ntfs_attr_find_vcn_nolock(struct ntfs_inode *ni, const s64 vcn,
+ 		struct ntfs_attr_search_ctx *ctx)
+ {
++	int report_err = 0;
+ 	unsigned long flags;
+ 	struct runlist_element *rl;
+ 	int err = 0;
+@@ -586,8 +627,10 @@ retry_remap:
+ 			err = PTR_ERR(rl);
+ 		else if (rl->lcn >= LCN_HOLE)
+ 			return rl;
+-		else if (rl->lcn <= LCN_ENOENT)
+-			err = -EIO;
++		else if (rl->lcn <= LCN_ENOENT) {
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
++		}
+ 	}
+ 	if (!err && !is_retry) {
+ 		/*
+@@ -609,10 +652,23 @@ retry_remap:
+ 		}
+ 		if (err == -EINVAL)
+ 			err = -EIO;
+-	} else if (!err)
+-		err = -EIO;
++	} else if (!err) {
++		report_err = -EFSCORRUPTED;
++		err = -EFSCORRUPTED;
++	}
++	if (err == -ENOENT) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		if (vcn >= 0 && vcn < ntfs_bytes_to_cluster(ni->vol,
++							    ni->allocated_size))
++			err = -EFSCORRUPTED;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (err == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
++	}
+ 	if (err != -ENOENT)
+ 		ntfs_error(ni->vol->sb, "Failed with error code %i.", err);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
+ 	return ERR_PTR(err);
+ }
+ 
+@@ -3437,6 +3493,7 @@ void ntfs_attr_close(struct ntfs_inode *ni)
+  */
+ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ {
++	int report_err = 0;
+ 	s64 next_vcn, last_vcn, highest_vcn;
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct ntfs_volume *vol = ni->vol;
+@@ -3488,6 +3545,8 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 							   &new_rl_count);
+ 			if (IS_ERR(rl)) {
+ 				err = PTR_ERR(rl);
++				if (err != -ENOMEM)
++					report_err = -EFSCORRUPTED;
+ 				goto err_out;
+ 			}
+ 			ni->runlist.rl = rl;
+@@ -3497,7 +3556,8 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 		/* Are we in the first extent? */
+ 		if (!next_vcn) {
+ 			if (a->data.non_resident.lowest_vcn) {
+-				err = -EIO;
++				report_err = -EFSCORRUPTED;
++				err = -EFSCORRUPTED;
+ 				ntfs_error(sb,
+ 					"First extent of inode %llu attribute has non-zero lowest_vcn",
+ 					(unsigned long long)ni->mft_no);
+@@ -3520,18 +3580,27 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 
+ 		/* Avoid endless loops due to corruption. */
+ 		if (next_vcn < le64_to_cpu(a->data.non_resident.lowest_vcn)) {
+-			err = -EIO;
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
+ 			ntfs_error(sb, "Inode %llu has corrupt attribute list",
+ 					(unsigned long long)ni->mft_no);
+ 			goto err_out;
+ 		}
+ 	}
+ 	if (!a) {
++		if (err == -ENOENT) {
++			err = -EFSCORRUPTED;
++			report_err = -EFSCORRUPTED;
++		}
+ 		ntfs_error(sb, "Couldn't find attribute for runlist mapping");
+ 		goto err_out;
+ 	}
++	/* Only a lookup miss can establish that an extent is missing. */
++	if (err != -ENOENT)
++		goto err_out;
+ 	if (not_mapped && highest_vcn && highest_vcn != last_vcn - 1) {
+-		err = -EIO;
++		report_err = -EFSCORRUPTED;
++		err = -EFSCORRUPTED;
+ 		ntfs_error(sb,
+ 			"Failed to load full runlist: inode: %llu highest_vcn: 0x%llx last_vcn: 0x%llx",
+ 			(unsigned long long)ni->mft_no,
+@@ -3548,6 +3617,8 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 
+ err_out:
+ 	ntfs_attr_put_search_ctx(ctx);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
+ 	return err;
+ }
+ 
+diff --git a/fs/ntfs/bitmap.c b/fs/ntfs/bitmap.c
+index 0ad80255d622..686bd8648724 100644
+--- a/fs/ntfs/bitmap.c
++++ b/fs/ntfs/bitmap.c
+@@ -339,7 +339,7 @@ rollback:
+ 		ntfs_error(vi->i_sb,
+ 			"Failed to map subsequent page (error %i) and rollback failed (error %i). Aborting and leaving inconsistent metadata. Unmount and run chkdsk.",
+ 			err, pos);
+-		NVolSetErrors(NTFS_SB(vi->i_sb));
++		ntfs_report_file_metadata_error(vi, pos);
+ 	}
+ 	return err;
+ }
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 7e00016f42ad..870f5e39ad21 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -792,7 +792,7 @@ out:
+ 			ntfs_error(vol->sb,
+ 				"Failed to rollback (error %i). Leaving inconsistent metadata! Unmount and run chkdsk.",
+ 				err2);
+-			NVolSetErrors(vol);
++			ntfs_report_metadata_error(vol, err2);
+ 		}
+ 		/* Free the runlist. */
+ 		kvfree(rl);
+@@ -921,9 +921,11 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 		goto err_out;
+ 	}
+ 	if (unlikely(rl->lcn < LCN_HOLE)) {
++		ntfs_report_file_metadata_error(VFS_I(ntfs_inode_base(ni)),
++						-EFSCORRUPTED);
+ 		if (!is_rollback)
+ 			ntfs_error(vol->sb, "First runlist element has invalid lcn, aborting.");
+-		err = -EIO;
++		err = -EFSCORRUPTED;
+ 		goto err_out;
+ 	}
+ 	/* Find the starting cluster inside the run that needs freeing. */
+@@ -968,17 +970,24 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 			rl = ntfs_attr_find_vcn_nolock(ni, vcn, ctx);
+ 			if (IS_ERR(rl)) {
+ 				err = PTR_ERR(rl);
++				if (err == -ENOENT) {
++					err = -EFSCORRUPTED;
++					ntfs_report_file_metadata_error(VFS_I(ni),
++									-EFSCORRUPTED);
++				}
+ 				if (!is_rollback)
+ 					ntfs_error(vol->sb,
+ 						"Failed to map runlist fragment or failed to find subsequent runlist element.");
+ 				goto err_out;
+ 			}
+ 			if (unlikely(rl->lcn < LCN_HOLE)) {
++				ntfs_report_file_metadata_error(VFS_I(ntfs_inode_base(ni)),
++								-EFSCORRUPTED);
+ 				if (!is_rollback)
+ 					ntfs_error(vol->sb,
+ 						"Runlist element has invalid lcn (0x%llx).",
+ 						rl->lcn);
+-				err = -EIO;
++				err = -EFSCORRUPTED;
+ 				goto err_out;
+ 			}
+ 		}
+@@ -1073,7 +1082,7 @@ err_out:
+ 		ntfs_error(vol->sb,
+ 			"Failed to rollback (error %i).  Leaving inconsistent metadata!  Unmount and run chkdsk.",
+ 			(int)delta);
+-		NVolSetErrors(vol);
++		ntfs_report_metadata_error(vol, delta);
+ 	} else {
+ 		ntfs_dec_free_clusters(vol, delta);
+ 	}
+diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+index 76ba6ab72b8a..606a30ab9fa7 100644
+--- a/fs/ntfs/runlist.c
++++ b/fs/ntfs/runlist.c
+@@ -817,7 +817,7 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+ 	/* Validate lowest_vcn from on-disk metadata to ensure it is sane. */
+ 	if (overflows_type(lowest_vcn, vcn)) {
+ 		ntfs_error(vol->sb, "Invalid lowest_vcn in mapping pairs.");
+-		return ERR_PTR(-EIO);
++		return ERR_PTR(-EFSCORRUPTED);
+ 	}
+ 	/* Start at vcn = lowest_vcn and lcn 0. */
+ 	vcn = lowest_vcn;
+@@ -828,7 +828,7 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+ 	attr_end = (u8 *)attr + le32_to_cpu(attr->length);
+ 	if (unlikely(buf < (u8 *)attr || buf >= attr_end)) {
+ 		ntfs_error(vol->sb, "Corrupt attribute.");
+-		return ERR_PTR(-EIO);
++		return ERR_PTR(-EFSCORRUPTED);
+ 	}
+ 
+ 	/*
+@@ -843,7 +843,7 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+ 	     le64_to_cpu(attr->data.non_resident.data_size) ||
+ 	     le64_to_cpu(attr->data.non_resident.initialized_size))) {
+ 		ntfs_error(vol->sb, "Invalid empty mapping pairs array.");
+-		return ERR_PTR(-EIO);
++		return ERR_PTR(-EFSCORRUPTED);
+ 	}
+ 	if (!vcn && !*buf && old_runlist && old_runlist->rl) {
+ 		*new_rl_count = old_runlist->count;
+@@ -1079,12 +1079,12 @@ mpa_err:
+ 		return new_rl;
+ 	kvfree(rl);
+ 	ntfs_error(vol->sb, "Failed to merge runlists.");
+-	return new_rl;
++	return PTR_ERR(new_rl) == -ENOMEM ? new_rl : ERR_PTR(-EFSCORRUPTED);
+ io_error:
+ 	ntfs_error(vol->sb, "Corrupt attribute.");
+ err_out:
+ 	kvfree(rl);
+-	return ERR_PTR(-EIO);
++	return ERR_PTR(-EFSCORRUPTED);
  }
  
  /*
-@@ -1237,7 +1257,7 @@ int load_attribute_list(struct ntfs_inode *base_ni, u8 *al_start, const s64 size
-  * attribute list entry for the inserted attribute should be inserted in the
-  * attribute list attribute at @ctx->al_entry.
-  *
-- * On actual error, ntfs_external_attr_find() returns -EIO.  In this case
-+ * On actual error, ntfs_external_attr_find() returns -EFSCORRUPTED.  In this case
-  * @ctx->attr is undefined and in particular do not rely on it not changing.
-  */
- static int ntfs_external_attr_find(const __le32 type,
-@@ -1359,7 +1379,8 @@ find_attr_list_attr:
- 
- 			/* Not found?!? Absurd! */
- 			ntfs_error(ctx->ntfs_ino->vol->sb, "Attribute list wasn't found");
--			return -EIO;
-+			err = -EFSCORRUPTED;
-+			goto report_error;
- 		}
- 	}
- 	for (;; al_entry = next_al_entry) {
-@@ -1458,7 +1479,8 @@ is_enumeration:
- 				ntfs_error(vol->sb,
- 					"Found stale mft reference in attribute list of base inode 0x%llx.%s",
- 					base_ni->mft_no, es);
--				err = -EIO;
-+
-+				err = -EFSCORRUPTED;
- 				break;
- 			}
- 		} else { /* Mft references do not match. */
-@@ -1483,7 +1505,7 @@ is_enumeration:
- 							base_ni->mft_no, es);
- 					err = PTR_ERR(ctx->mrec);
- 					if (err == -ENOENT)
--						err = -EIO;
-+						err = -EFSCORRUPTED;
- 					/* Cause @ctx to be sanitized below. */
- 					ni = NULL;
- 					break;
-@@ -1537,7 +1559,7 @@ do_next_attr_loop:
- 		/*
- 		 * If the type and/or the name are mismatched between the
- 		 * attribute list entry and the attribute record, there is
--		 * corruption so we break and return error EIO.
-+		 * corruption so we break and return error EFSCORRUPTED.
- 		 */
- 		if (al_entry->type != a->type)
- 			break;
-@@ -1596,11 +1618,13 @@ corrupt:
- 			"Base inode 0x%llx contains corrupt attribute, mft %#llx, type %#x. %s",
- 			(long long)base_ni->mft_no, (long long)mft_no, type,
- 			"Unmount and run chkdsk.");
--		err = -EIO;
-+
-+		err = -EFSCORRUPTED;
- 	}
- 
-+report_error:
- 	if (err != -ENOMEM)
--		NVolSetErrors(vol);
-+		ntfs_report_file_metadata_error(VFS_I(base_ni), err);
- 	return err;
- not_found:
- 	/*
-@@ -1828,8 +1852,8 @@ void ntfs_attr_put_search_ctx(struct ntfs_attr_search_ctx *ctx)
-  *
-  * Return the attribute type definition record if found and NULL if not found.
-  */
--static struct attr_def *ntfs_attr_find_in_attrdef(const struct ntfs_volume *vol,
--		const __le32 type)
-+static struct attr_def *ntfs_attr_find_in_attrdef(struct ntfs_volume *vol,
-+						  const __le32 type)
- {
- 	struct attr_def *ad;
- 
-@@ -1845,7 +1869,8 @@ static struct attr_def *ntfs_attr_find_in_attrdef(const struct ntfs_volume *vol,
- 		/* We have gone too far already.  No point in continuing. */
- 		break;
- 	}
--	/* Attribute not found. */
-+	/* The requested attribute type must have a definition on this volume. */
-+	ntfs_report_metadata_error(vol, -EFSCORRUPTED);
- 	ntfs_debug("Attribute type 0x%x not found in $AttrDef.",
- 			le32_to_cpu(type));
- 	return NULL;
-@@ -1860,8 +1885,8 @@ static struct attr_def *ntfs_attr_find_in_attrdef(const struct ntfs_volume *vol,
-  * Check whether the @size in bytes is valid for an attribute of @type on the
-  * ntfs volume @vol.  This information is obtained from $AttrDef system file.
-  */
--int ntfs_attr_size_bounds_check(const struct ntfs_volume *vol, const __le32 type,
--		const s64 size)
-+int ntfs_attr_size_bounds_check(struct ntfs_volume *vol, const __le32 type,
-+				const s64 size)
- {
- 	struct attr_def *ad;
- 
-@@ -1877,7 +1902,7 @@ int ntfs_attr_size_bounds_check(const struct ntfs_volume *vol, const __le32 type
- 	/* Get the $AttrDef entry for the attribute @type. */
- 	ad = ntfs_attr_find_in_attrdef(vol, type);
- 	if (unlikely(!ad))
--		return -ENOENT;
-+		return -EFSCORRUPTED;
- 	/* Do the bounds check. */
- 	if (((le64_to_cpu(ad->min_size) > 0) &&
- 			size < le64_to_cpu(ad->min_size)) ||
-@@ -1895,15 +1920,15 @@ int ntfs_attr_size_bounds_check(const struct ntfs_volume *vol, const __le32 type
-  * Check whether the attribute of @type on the ntfs volume @vol is allowed to
-  * be non-resident.  This information is obtained from $AttrDef system file.
-  */
--static int ntfs_attr_can_be_non_resident(const struct ntfs_volume *vol,
--		const __le32 type)
-+static int ntfs_attr_can_be_non_resident(struct ntfs_volume *vol,
-+					 const __le32 type)
- {
- 	struct attr_def *ad;
- 
- 	/* Find the attribute definition record in $AttrDef. */
- 	ad = ntfs_attr_find_in_attrdef(vol, type);
- 	if (unlikely(!ad))
--		return -ENOENT;
-+		return -EFSCORRUPTED;
- 	/* Check the flags and return the result. */
- 	if (ad->flags & ATTR_DEF_RESIDENT)
- 		return -EPERM;
-@@ -3312,6 +3337,7 @@ static void ntfs_attr_init(struct ntfs_inode *ni, const bool non_resident,
- int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
- 		__le16 *name, u32 name_len)
- {
-+	int report_err = 0;
- 	struct ntfs_attr_search_ctx *ctx;
- 	__le16 *newname = NULL;
- 	struct attr_record *a;
-@@ -3404,10 +3430,11 @@ int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
- 	    ((!(a->flags & ATTR_IS_COMPRESSED) != !NInoCompressed(ni)) ||
- 	     (!(a->flags & ATTR_IS_SPARSE)     != !NInoSparse(ni)) ||
- 	     (!(a->flags & ATTR_IS_ENCRYPTED)  != !NInoEncrypted(ni)))) {
--		err = -EIO;
-+		err = -EFSCORRUPTED;
- 		pr_err("Inode %lld has corrupt attribute flags (0x%x <> 0x%x)\n",
- 				(unsigned long long)ni->mft_no,
- 				a->flags, ni->flags);
-+		report_err = -EFSCORRUPTED;
- 		goto put_err_out;
- 	}
- 
-@@ -3423,7 +3450,8 @@ int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
- 		}
- 
- 		if ((a->flags & ATTR_IS_COMPRESSED) && !a->data.non_resident.compression_unit) {
--			err = -EIO;
-+			err = -EFSCORRUPTED;
-+			report_err = -EFSCORRUPTED;
- 			pr_err("Compressed inode %lld attr 0x%x has no compression unit\n",
- 					(unsigned long long)ni->mft_no, type);
- 			goto put_err_out;
-@@ -3456,6 +3484,8 @@ int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
- 	ntfs_attr_put_search_ctx(ctx);
- out:
- 	ntfs_debug("\n");
-+	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
- 	return err;
- 
- put_err_out:
-@@ -5841,6 +5871,7 @@ int ntfs_attr_remove(struct ntfs_inode *ni, const __le32 type, __le16 *name,
- void *ntfs_attr_readall(struct ntfs_inode *ni, const __le32 type,
- 		__le16 *name, u32 name_len, s64 *data_size)
- {
-+	int report_err = 0;
- 	struct ntfs_inode *bmp_ni;
- 	struct inode *bmp_vi;
- 	void *data, *ret = NULL;
-@@ -5857,11 +5888,16 @@ void *ntfs_attr_readall(struct ntfs_inode *ni, const __le32 type,
- 	}
- 	bmp_ni = NTFS_I(bmp_vi);
- 
-+	if (bmp_ni->data_size < 0) {
-+		report_err = -EFSCORRUPTED;
-+		ret = ERR_PTR(-EFSCORRUPTED);
-+		goto out;
-+	}
- 	if (bmp_ni->data_size > NTFS_ATTR_READALL_MAX_SIZE &&
- 		(bmp_ni->type != AT_BITMAP ||
- 		bmp_ni->data_size > ((ni->vol->nr_clusters + 7) >> 3))) {
--		ntfs_error(sb, "Invalid attribute data size");
--		ret = ERR_PTR(-EIO);
-+		ntfs_error(sb, "Attribute data exceeds readall size limit");
-+		ret = ERR_PTR(-EFBIG);
- 		goto out;
- 	}
- 
-@@ -5874,8 +5910,10 @@ void *ntfs_attr_readall(struct ntfs_inode *ni, const __le32 type,
- 	size = ntfs_inode_attr_pread(VFS_I(bmp_ni), 0, bmp_ni->data_size,
- 			(u8 *)data);
- 	if (size != bmp_ni->data_size) {
-+		if (size >= 0 || size == -EIO)
-+			report_err = size < 0 ? (int)size : -EFSCORRUPTED;
- 		ntfs_error(sb, "ntfs_attr_pread failed");
--		ret = size < 0 ? ERR_PTR((int)size) : ERR_PTR(-EIO);
-+		ret = size < 0 ? ERR_PTR((int)size) : ERR_PTR(-EFSCORRUPTED);
- 		kvfree(data);
- 		goto out;
- 	}
-@@ -5886,6 +5924,8 @@ out:
- 	iput(bmp_vi);
- err_exit:
- 	ntfs_debug("\n");
-+	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
- 	return ret;
+@@ -1337,7 +1337,7 @@ err_out:
+ 	if (rl->lcn == LCN_RL_NOT_MAPPED)
+ 		rls = -EINVAL;
+ 	else
+-		rls = -EIO;
++		rls = -EFSCORRUPTED;
+ 	return rls;
  }
  
-diff --git a/fs/ntfs/attrib.h b/fs/ntfs/attrib.h
-index 0415f817dcf5..0f35802c9947 100644
---- a/fs/ntfs/attrib.h
-+++ b/fs/ntfs/attrib.h
-@@ -89,8 +89,8 @@ void ntfs_attr_reinit_search_ctx(struct ntfs_attr_search_ctx *ctx);
- struct ntfs_attr_search_ctx *ntfs_attr_get_search_ctx(struct ntfs_inode *ni,
- 		struct mft_record *mrec);
- void ntfs_attr_put_search_ctx(struct ntfs_attr_search_ctx *ctx);
--int ntfs_attr_size_bounds_check(const struct ntfs_volume *vol,
--		const __le32 type, const s64 size);
-+int ntfs_attr_size_bounds_check(struct ntfs_volume *vol,
-+				const __le32 type, const s64 size);
- int ntfs_attr_can_be_resident(const struct ntfs_volume *vol,
- 		const __le32 type);
- int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+@@ -1426,7 +1426,7 @@ err_out:
+  * defined:
+  *	-EINVAL	- Run list contains unmapped elements.  Make sure to only pass
+  *		  fully mapped runlists to this function.
+- *	-EIO	- The runlist is corrupt.
++ *	-EFSCORRUPTED - The runlist is corrupt.
+  *	-ENOSPC	- The destination buffer is too small.
+  *
+  * Locking: @rl must be locked on entry (either for reading or writing), it
+@@ -1585,7 +1585,7 @@ err_out:
+ 	if (rl->lcn == LCN_RL_NOT_MAPPED)
+ 		err = -EINVAL;
+ 	else
+-		err = -EIO;
++		err = -EFSCORRUPTED;
+ 	return err;
+ }
+ 
+diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
+index 0d4c32b1a338..85073f9fb6ec 100644
+--- a/fs/ntfs/runlist.h
++++ b/fs/ntfs/runlist.h
+@@ -63,6 +63,7 @@ enum {
+ 	LCN_ENOMEM		= -5,
+ 	LCN_EIO			= -6,
+ 	LCN_EINVAL		= -7,
++	LCN_EFSCORRUPTED	= -8,
+ };
+ 
+ struct runlist_element *ntfs_runlists_merge(struct runlist *d_runlist,
 -- 
 2.51.0
 
