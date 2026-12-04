@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368779;
-	b=CGfFNRxU2fSfEAuHdKwZ0eI21QeRrj7rayd82rO0/F7tgZYQCbzKRTqkEoX743l4WUUP
-	 zy+AHzMscvyfBn1AdYv+BIycisjswAoA4CNxFylec2LeKJogmveWWpn99MVk6A+zHFCgQ
-	 Q/wfqcgKDUCAQTRTVe87YbNubgUUPVak/G+2HbWWkWoifIOtcC9BXL4RROjgo+8Z7Mmjl
-	 4YM/JTwwyAshl9ULJbESnYdtUTBg4vzKMf1WJsf73s8fH9d+QDNuF5zec0qN0z8B3T8MU
-	 rVVokWZvhBj1/+u5zZM1oeZbupFpSdKxE6C8nSwKkFzlAjC/muZSyX4QYZPsCeA94Qw==
+	t=1796369798;
+	b=5oW1//ON5ldfwt3iMC7ZKymMripufjGd1F++Hh3Li4ieMkNphiKt5N/pc7WJ7qwTEcDB
+	 XTvnWxC1fvU/+H3Mk3tbEb0mHywHvNGfBrfWNKsKKv4O9NaCv4XDAded/wg/r/kFJUG6E
+	 XsOPwdiI9rxeTJmrAep0mp6l9SwMVnsMgHHxrQWR5hnmEIRXfF7H/a+oYeNq2c3iNfWZc
+	 arJtb6fS/wFgYK5QWuecccG9D/GoEXSU8JnCYvzjxGKXfrwq+bkxx8kqq/SObPsZgSvNo
+	 CZPLzWAd8B1V1tQdSSb+FqXqMEifcQwXz+xMdCx3DZEW6tcGdspR40ziob3JWMfuzyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369798;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=QH/5I4ZpoB6pBhN6zPqvMropJCwGqLe3LbgZK3SzStM=;
-	b=GJz3oroMINqoF2cEJ4FQHyxCpMwSwIkEF3U5gyCx98gXn2GLuvKkMnFGIGKJGAUtDyYT
-	 s6goKskgt8CcUaH6t2CeLAwpbObSBu6YeHrLTh1uwDNYhuYD22cKKdDn9IUCSi4aDW850
-	 zcn1zx5aZ/pmGB8LCj+OfGJpzWwi0X5812cApDQ+hJujwF8Z39/u9hlyf7kmhEhzbVOqi
-	 lfAWpTa/uKGClvEexdgbyI3dwoDyRCIBYW1Dopbssg1PKOX1utkJAoSMczgvBnP7H/VFr
-	 EbMdNtjxzUiDW0WnCEFAS9kMd3YRoHBLLMWK2lzss2Gys9Etzh1AsT2tUM6pMhteRTw==
+	bh=JdqgQ39uK6/a4EK2xHvsS1XyUwGHgRqdGcc43ri9kxg=;
+	b=ZY5Z69xsu65Xv3QMrmq6V+htLgzTGnxkR87hbzEoip7sEcnEZ25n+J2kcT2OjQaTB55e
+	 KRhDsclYYFB178sHXgFN5FkM1aHWyl5kvONZDfth0i7BXz1zNXB+ZJBjg0LKV58jJdcXU
+	 yNfaiauvCDijlIcHwuUcNLxO5HoSCw8RgkOP/1g/a24JFPEyoZPLFEXR9Wt8vEE/yAsCy
+	 dMZ3l5/KVFFXEje2xDrwBgMeT7f2R0b0G89jd14X0QOKfTUs7SFR1j8uy8VwYZOtcMyBa
+	 2YhZ1CiUsY1tfWo29UcQ5R8SNw9/70Z8A5ou4uys9uzd68B7HKmMpV5wL/OdCTWWVIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ivdd6OYd;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sv9yDOxt;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2B8606A332
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2B8606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FABC606A330
+	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 07:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FABC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ivdd6OYd
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sv9yDOxt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=QH/5I4ZpoB6pBhN6zPqvMropJCwGqLe3LbgZK3SzStM=;
-	b=ivdd6OYdjAPfladJb7CrBQ6xu1vx/soiXa0sEPEDMleE/2TSe7o4eOnvRdbC8F
-	NCTb7Cz+Usk/w4SaPjd8sTuwfRul/FsEuO8BhEzxt8c8Oe8LdW9g9W7jgv0XysPa
-	oXmnC/YxMsBdwXslZ3KSoCgxgIyDeI51TFwPQ5Czfj4u0=
+	Content-Type; bh=JdqgQ39uK6/a4EK2xHvsS1XyUwGHgRqdGcc43ri9kxg=;
+	b=Sv9yDOxtAZ8gl1lDAPIDvWwIxA0SU4GHX3Bj73291H5rYpk/5C5nToY9lSsoI+
+	6KWMBgBdngocXNEKXVfytC+3pI5fxe5XGsi1O3sXqlmcN9s+j8XJ5t2RDj633Z8B
+	B3P9l72amDi9TP4ardrwiOKG14zocU7oMIGS5eixH0ldE=
 Received: from [IPV6:2409:8900:1fc7:c434:7504:5cc7:aed1:e845] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wCXcyB3aRJrR2BdMQ--.56383S2;
-	Fri, 04 Dec 2026 15:19:21 +0800 (CST)
-Message-ID: <e48e1d4b-4606-44c4-bd59-8fa1955b8115@163.com>
-Date: Fri, 4 Dec 2026 15:19:19 +0800
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3b2hvbRJrjI79MQ--.33896S2;
+	Fri, 04 Dec 2026 15:36:17 +0800 (CST)
+Message-ID: <9a259a13-38f0-4e5d-a93e-af26120ed541@163.com>
+Date: Fri, 4 Dec 2026 15:36:15 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -55,176 +55,74 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ntfs: zero up to a page that a shared mapping makes
- writable
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, zhanxusheng@xiaomi.com
-References: <20261204035543.2835520-1-zhanxusheng1024@gmail.com>
+Subject: Re: [PATCH] ntfs: reject update sequence arrays ending at the record
+ boundary
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev
+References: <179634588249.811561.2216961267966619066@skku.edu>
 Content-Language: en-US
 From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261204035543.2835520-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <179634588249.811561.2216961267966619066@skku.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXcyB3aRJrR2BdMQ--.56383S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Jw13CFW5KFWxZryDJFWDJwb_yoWxJr1Upr
-	Zag3ZxGrZ2q3yUCwnIg3ZYqF1F9w1fGF4UCry5C3W7ZwnYkrnYgFWDKFs5Wr4ktrsYv3WU
-	tF40v3y7GF1UZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U3xhJUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RvXomsSaXveZQAA3X
+X-CM-TRANSID:_____wD3b2hvbRJrjI79MQ--.33896S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7urWxXr1DAw4UKF1xKrWUXFb_yoW8CFyxpr
+	sxCF1Skwn3KrW2kwsF9w1rAFW8Zwn3Aa1YqFW8Jr17u3ZYqw1vvr4jya4rWFWftFZ5Jr1q
+	qrn2gFZ3CFyFvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uj4EiUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hHWoWsSbXG7nAAA3O
 
 
 
-在 2026/12/4 11:55, Zhan Xusheng 写道:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+在 2026/12/4 13:13, Kyuwon Cho 写道:
+> post_read_mst_fixup() decrements usa_count, then accepts an update sequence
+> array whose last element ends exactly at the record boundary.  The restore
+> loop advances the USA pointer before each access, so its final read starts
+> at the first byte beyond the record:
 > 
-> A page fault that makes a page of a shared mapping writable moves the
-> initialized size to the end of that page.  If the page starts past the
-> initialized size, nothing zeroes the range in between, and the
-> allocated tail of the cluster holding the old initialized size becomes
-> readable with whatever the disk held before.  This needs clusters larger
-> than a page.
+>    BUG: KASAN: slab-out-of-bounds in post_read_mst_fixup
+>    Read of size 2 at addr ff11000013f98c00
+>    Call Trace:
+>     post_read_mst_fixup (fs/ntfs/mst.c:87)
+>     map_mft_record_folio (fs/ntfs/mft.c:159)
+>     ntfs_read_locked_inode (fs/ntfs/inode.c:794)
+>     ntfs_fill_super
+>       (fs/ntfs/super.c:1114 fs/ntfs/super.c:1742 fs/ntfs/super.c:2818)
 > 
-> For example, with 64K clusters, write 4K to a new file, map it 4M
-> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-> through the mapping.  After msync() and a remount, [4K, 64K) reads back
-> the old contents of the cluster.
+> Reject the equality case so every update sequence entry starts within the
+> record.
 > 
-> Zero the gap with ntfs_extend_initialized_size() before the fault takes
-> the invalidate lock, as a write past the initialized size does, and
-> write the zeroes back before the initialized size covers them, or an
-> O_DIRECT read that has already flushed the page cache reads the gap
-> from disk.  A truncate can shrink the file between the fault and the
-> zeroing, so have ntfs_extend_initialized_size() check the file size
-> under that lock, or the initialized size ends up past the end of the
-> file.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 > ---
-> v3:
-> - Write the zeroes back before the initialized size covers them; a
->    direct read that flushed the page cache before the zeroing read the
->    gap from disk (Namjae).
-> - Fail the fault on a shut-down volume before zeroing (Sashiko).
-> - Not changed: truncate_pagecache_range() in
->    __ntfs_extend_initialized_size() drops the faulting folio, so the
->    fault is retried once (Sashiko).  The retry reads the page again and
->    finds the initialized size at the page, so it does not extend again.
-> - Not changed either: a direct read of the faulting page itself can
->    still see disk contents, as iomap_page_mkwrite() moves the
->    initialized size to the end of the page in ->iomap_begin() before it
->    dirties the folio.  This is the same without the patch.
-> - Baolin's Reviewed-by on v2 is dropped, as the code changed.
+> This issue was found by an LLM-guided test generator used in our research prototype.
+> A reproducer is available on request.
 > 
-> v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
-> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+>   fs/ntfs/mst.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Tested in a VM on ntfs-next 660cb7022966 with 64K clusters, all free
-> space filled with a known pattern first.  Bytes of old data read:
-> 
->                                              ntfs-next  v3
->    the example above, [0, 64K) after remount  61440      0
->    direct read of [4K, 64K) racing the store  61440      0
->    direct read of [2M, 2M + 4K) racing it     4096       4096
-> 
-> The races use a test-only 300ms sleep in ->iomap_begin() of the direct
-> read, 3 runs each; v2 reads the same 61440 bytes as ntfs-next from
-> [4K, 64K).  With 4K clusters the example reads 0 in both.  The
-> truncate race of v2 still leaves 65536 for both sizes.  mmap, fsx
-> (buffered and O_DIRECT), insert/collapse range, aio, partial O_DIRECT
-> and the short write cases give the same results with and without the
-> patch.  No lockdep or KASAN reports.
-> 
->   fs/ntfs/file.c  | 17 +++++++++++++++++
->   fs/ntfs/inode.c | 19 +++++++++++++++++--
->   2 files changed, 34 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 31ff35176e05..1289fc9a18e2 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   	struct inode *inode = file_inode(vmf->vma->vm_file);
->   	struct address_space *mapping = inode->i_mapping;
->   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-> +	loff_t pos;
->   	int err;
->   	vm_fault_t ret;
->   
-> @@ -1195,6 +1196,22 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   		file_update_time(vmf->vma->vm_file);
->   	}
->   
-> +	/*
-> +	 * Making the page writable moves the initialized size up to its end.
-> +	 * If the page starts past the initialized size, zero what lies between
-> +	 * first, as a write there would, or the tail of the last initialized
-> +	 * cluster becomes readable with whatever the disk held.
-> +	 */
-> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-> +	if (NInoNonResident(NTFS_I(inode)) &&
-> +	    pos > NTFS_I(inode)->initialized_size) {
-> +		err = -EIO;
-> +		if (!NVolShutdown(NTFS_I(inode)->vol))
-> +			err = ntfs_extend_initialized_size(inode, pos, pos);
-> +		if (err)
-> +			goto out_error;
-> +	}
-> +
->   	/*
->   	 * Serialize against truncate/fallocate which hold the lock
->   	 * exclusively while invalidating pagecache and changing extents.
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 3aac1d7d310f..209f340f6dfb 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -2634,6 +2634,16 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
->   					       &ntfs_iomap_folio_ops, NULL);
->   			if (err)
->   				goto out;
-> +			/*
-> +			 * A direct read that has already flushed the page cache
-> +			 * would read the gap from disk once the initialized size
-> +			 * covers it: write the zeroes back first.
-> +			 */
-> +			err = filemap_write_and_wait_range(vi->i_mapping,
-> +							   old_init_size,
-> +							   offset - 1);
-> +			if (err)
-> +				goto out;
+> diff --git a/fs/ntfs/mst.c b/fs/ntfs/mst.c
+> index cc6363413449..9d659ab45cc3 100644
+> --- a/fs/ntfs/mst.c
+> +++ b/fs/ntfs/mst.c
+> @@ -37,7 +37,7 @@ int post_read_mst_fixup(struct ntfs_record *b, const u32 size)
+>   	usa_count = le16_to_cpu(b->usa_count) - 1;
+>   	/* Size and alignment checks. */
+>   	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
+> -	    usa_ofs + (usa_count * 2) > size ||
+> +	    usa_ofs + (usa_count * 2) >= size ||
 
-Hi,
-    Thanks for the update.
-    This looks like it addresses the gap race discussed on v2 when 
-writeback succeeds.
+Hi Kyuwon,
+    Could we update the bounds check in pre_write_mst_fixup() as well?
+    It also decrements usa_count before the check, but still uses > size.
+    When usa_ofs + usa_count * 2 == size, the final *(++usa_pos) store 
+would write two bytes beyond the record.
 
 Thanks,
 Baolin.
 
->   		}
->   	}
->   
-> @@ -2647,10 +2657,15 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
->   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
->   				 const loff_t new_size)
->   {
-> -	int err;
-> +	int err = 0;
->   
->   	filemap_invalidate_lock(vi->i_mapping);
-> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-> +	/*
-> +	 * A page fault or mmap() looks at the file size without the lock, so
-> +	 * a truncate may have shrunk the file since: don't initialize past it.
-> +	 */
-> +	if (new_size <= i_size_read(vi))
-> +		err = __ntfs_extend_initialized_size(vi, offset, new_size);
->   	filemap_invalidate_unlock(vi->i_mapping);
->   	return err;
->   }
-> 
-> base-commit: 660cb70229665c241b4ea5537491d7cd01c25ad8
+>   	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
+>   		return 0;
+>   	/* Position of usn in update sequence array. */
 
