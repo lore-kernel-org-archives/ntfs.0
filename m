@@ -1,100 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346359;
-	b=P+xebIz15Tt2EMwu7yF6FXlxEdezcPKkdpoquw+uoZGM+0xyUWFr/AfkBgInj0WKJUjZ
-	 rkrwcKt0BD6y1HPUZUqBWOUXc/lR9x+TaVu04Zutr6uSCgynqxW3yhAuqGhVhrjfpaZc/
-	 eDp9Ro7APN9/0dubGcyy7h7hwjpVZI3cQKRW+b6MxMfp3fiuDgIAGTi2Gj/49+m6cupGT
-	 6jJV8JiCvn5qiLSYutFcwR2PpL7DtF/oD2gpiVE0+ONdvnf92L9LS6neteQdeLDiGviGa
-	 1ct99vSLkVHpXxgy1GU1oLLL8p2GMEnVaCw6kwK25Cia4jt6tOXoTenBaa2tN6uNpxQ==
+	t=1796349761;
+	b=UHvncAuwpPGL3Sd6KBr5ykw4ZHg9ocdg19MS8xUBmI6GrC1mTCuPVl/gqOBXvn4NeMOH
+	 fDX9lhyQGzLxihd2Kys+OJ5CwvE0omLmTAgddzDrnCf7pywyvPBLUGf/rW+K396fNt/u2
+	 38GL0UUUoAzXw6mFPnTNTygXehLuedRq0pSAydF/u+Pt8dY3shtN4iypxQuncl1YIZTPR
+	 VQx+s+sKXlUOyyhKSFNhLyYJj1Eoc8T0EeKXw6rP2vYRW60V6B74MUNcSyyFIb6hwhoUS
+	 WgRwNBexldjdiG7Oz32PbSpSI1C3KG6tCOJCwYL9iZVs0YpVQm/Lqfe4J0zM1piobXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-	b=DZn0EZPkG4x2KS6gqrz5RFi9+C9kkhRqQxEiODXJuurml5bQxV780jvaZoa5zqmsMSdn
-	 uQ3zhmTr8QTut7E05iQf3rw9P7tSzzNJW8aQeqWGfjeCJ55DuZfnDZFYvXCqfOlogEIKi
-	 iacGtscKUqxdu/N6l6m2C/c+/6IPr6N4h+bAZAIdXfdWapp9nR9C+dtH8S7pK0VdwmNSf
-	 ARbGqT/vH7p9oJPQEbu/TJtTYB2FK54WBTNtvC4U6EnLekhUXvzKmgDbSZubUIjeNwgD+
-	 7KhUGC6J0fS1zafaq8Wcjv7mFtUeko5BVi1GCuKF6jamd+D81inoeeBWmPfgxlTHj4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349761;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=RFppuEq/38z4tDXvIn0MqhTNrkrzSwyeImmJDHEk1AM=;
+	b=L7kygruByUAVFaYwRREPjAF5f8gRfdjqsM9wnH9l7yaeOgc0csgk/0R8aCsN5ilE5ARm
+	 Byzjwgl1rVsaq7V8HOEEVHV33QOyG+stcVB4g4wFG77GAn7wcGFBTx0aCETf1m5EIs8o7
+	 7glmDGJgOGYpqudJCB1VAWwTMPbHm0MoB/Ox+erbwvF8Gtb6uFQKNsLMnMUnyaj5EKZKS
+	 3c6GoC1KMAAgWFPdeZjK0N8JZpNjId0OLP58tKPArXw8RU2T9Hy7HVMKmvTEMsNFHTkZf
+	 Hp/7pyhFLt2LF2b0HZxsjkIQceizwRlBWtD0ymo3OgFFzJesd6SHxuSWofiA5NBMCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GuMY+F8e;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cO51gYmC;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55403606A32C
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 01:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55403606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F2A606A32C;
+	Fri,  4 Dec 2026 02:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F2A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GuMY+F8e
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a594d313a3so68983b3a.1
-        for <ntfs@lists.linux.dev>; Thu, 03 Dec 2026 17:05:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346359; x=1796951159; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=GuMY+F8ecuckv76Zkse3KdsRuzl7JeALRV8Pt4NvRJn1N6wq7+wuBJ+LMVMYQExhJA
-         Dr4N7fVnzlMABcQsHXpK2j0td9ZGXM6bxoB31GuUzBhGXoVcV2UJR5FLf9OOaK0ZiEPb
-         CBdpkxiOA4Qpw6VTmqWgBwFvh1YT+CUhiv4e1cvhngSpepasTdiqHOnq/VzHb+A0rWgu
-         MIGJ1w0EdJm3NbYhqvkI/ZY7T937fMM3bnNg/Fc/KoDMoIOpUxlA0y6QAfzvqNIQ76f0
-         Sd1XpPtcckX3FPOifZ2Sn9BAm9NZZYATHtMlXQZe3BqWdF+A0f1ybR1H1Ss16ybP/bkG
-         gSjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346359; x=1796951159;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=Hr9a+SvcuSqEN6nLa7uJ4OTsl7vzSHg1tmqoBhvjElc5bTBBCfP1BqvOL+OuhFWic3
-         QObCR2TkQVRfWoHscQLC0JtmzBvJubkvJEHR8K/iX4lEBSt54gbXKkBxoDNo/bNK3gyQ
-         EQE0GuNi2qqYTEVzkkAZ8elbfO0Wdh1O2nPXxtsHnyXUsAq6qO6mmiSIZfs70acxT2TB
-         dxYR2iqrXHZLUorA0fsFkmOINdHxpZsCriE2ErUtJ/clbdoNC2LyUD4+WZx9MOeOtNA2
-         9115vPn0MEdbvyL3HimK9sD927MoU5ivoPuiRaz2IJwafE7Uh+wX7DPWTtlTe52bT/25
-         Cyyw==
-X-Forwarded-Encrypted: i=1; AL+hErGpwBxAYK8QHs7vSER2ik5Doup2WSJAhmpQU13IEo1r0D/gulD0PllbezlSPF1lFsIePsnO@lists.linux.dev
-X-Gm-Message-State: APuU4Z8KqppMe+RN1kuxpoyHlFGzpHViy+exXXqupFvMczS426AlKxqp
-	dEzRGyK8cdpJZyznt9C4IYdN2uL1frG+T+HWivC1gKBDsk8i8UbA/dZw
-X-Gm-Gg: AZFdTZea/psD3L+RZ19ibJDHPFpSfXyzoG3zPgKZyzoU+FltrqLVcjdH0kiavZXW4ro
-	ck/GmeBeVwyYuWQbBbZFaI/qcCas1baBn7xdOLlDyV8/Q3Yg++/AKEEbakzYlh8cexNqyD37CX5
-	QJnQYAfmjP0TApoE6NxlMElSZGIzps+Ps4KRA1j/5BCM7d2AIKEG9DPAKux7bacWKOSw4C40cbV
-	zzJwHLYZWOvx6RZ9kf2t3d8PGrZfQRx9ssXTkbwTS+/d2r13FAB9AbnAgSLmQ1SmJBANiBiJPp9
-	CaypwEUBgAsboidD8QNlf/BxsYX3f4gGtIqBA8eFOmxhkBdIFCBRvFaCnkH4CQOi+bDjcZGKXIW
-	xOvthMhP9CnKh+Vj7LipE4xSGxeS7I3lWmeWnEAoJ/iVEUFIqOJSZT2QSQuIX1wV37+BL1Lia2M
-	8Mi91cuAcUTGMAjVGhjarxJ9KDXxobdHhRmoE0ZQPJL920M92bqRFhPWjcxJqbDwCrl+Uq/OnIT
-	YC+TbugS2WzwdlqhiuCeGR2KPcAtlXIrmETIHyHYF8pIyv3Gi3K8CogPAklwscv9+k7+YFGyuGt
-	XDQlBIlfiPh/ycWXVw==
-X-Received: by 2002:a17:90b:57ce:b0:3b3:fe22:2745 with SMTP id 98e67ed59e1d1-3b5e0684d50mr290407a91.45.1796346358575;
-        Thu, 03 Dec 2026 17:05:58 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm6836735a91.13.2026.12.03.17.05.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:05:57 -0800 (PST)
-Date: Fri, 4 Dec 2026 10:05:55 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a
- short buffered write
-Message-ID: <axIR80g42pw0ZB7C@hyunchul-PC02>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
- <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cO51gYmC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=RFppuEq/38z4tDXvIn0MqhTNrkrzSwyeImmJDHEk1AM=;
+	b=cO51gYmCRRnhv4bQIMJd+8F/M6jykrIkPJt0ZfTtpGth/8e3vqayNyJBtrHW6p
+	CtcsYchgM/aIUsq4CPxAc3HjjeWQSnIOLjkmOnqqX7/W1Gh0KnzDdduwFCxpXoOt
+	u5ixOadL6hQcKjOLllrGImqyXWt1n1flIAkZpCQ0rDDoA=
+Received: from [IPV6:2409:8900:1a93:161a:c60e:f498:b167:bbb2] (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXf4opHxJrCPOzMQ--.17266S2;
+	Fri, 04 Dec 2026 10:02:20 +0800 (CST)
+Message-ID: <07466062-2bc6-4cad-9acf-694b851998ef@163.com>
+Date: Fri, 4 Dec 2026 10:02:17 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -104,79 +54,124 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
-
-Hi Ernest,
-
-> +/*
-> + * Make writeback write all of [start, end), the rest of a cluster that was a
-> + * hole and that a short buffered write filled only in part.  Folios in the
-> + * page cache keep their contents (the zeroes __iomap_write_begin() put
-> + * there, or data an mmap write added meanwhile), and only their blocks in
-> + * the range are dirtied: other clean blocks of the folio may be holes, or
-> + * delalloc clusters the write did not reach, which the caller punches out.
-> + * The rest of the range is zeroed only while the cluster is still delalloc:
-> + * once a write fault or writeback has allocated it, what an mmap write put
-> + * there since may be on the disk only, and zeroing the page cache would
-> + * overwrite it.  The caller holds the invalidate lock.
-> + */
-> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
-> +				   loff_t end)
-> +{
-> +	struct folio *folio;
-> +	loff_t next;
-> +	int err = 0;
-> +
-> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-> +	while (!err && start < end) {
-> +		folio = filemap_lock_folio(inode->i_mapping,
-> +					   start >> PAGE_SHIFT);
-> +		if (IS_ERR(folio)) {
-> +			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
-> +				     end);
-> +			if (ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		} else {
-> +			bool uptodate = folio_test_uptodate(folio);
-> +			size_t off = offset_in_folio(folio, start);
-> +
-> +			next = min_t(loff_t, folio_pos(folio) +
-> +				     folio_size(folio), end);
-> +			if (uptodate)
-> +				iomap_dirty_folio_range(folio, off,
-> +							next - start);
-
-Instead of marking this range dirty directly, how about zeroing it with
-iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
-dirty.
-
-    if (ntfs_pos_is_delalloc(inode, start)) {
-        ntfs_zero_range_unkillable(...)
-	continue;
-    }
-
-    folio = filemap_lock_folio(...)
-    if (IS_ERR(folio))
-        continue;
-    if (folio_test_uptodate(folio))
-        folio_mark_dirty(folio);
-    ...
+User-Agent: Mozilla Thunderbird
+Subject: Re: [syzbot ci] Re: ntfs: trim the sizes after a short write
+To: syzbot ci <syzbot+ci21b2d842c5457359@syzkaller.appspotmail.com>,
+ ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org,
+ linux-kernel@vger.kernel.org, ntfs@lists.linux.dev, stable@vger.kernel.org,
+ zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+References: <6b11712d.3ba11d86.1c9c77.004c.GAE@google.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <6b11712d.3ba11d86.1c9c77.004c.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXf4opHxJrCPOzMQ--.17266S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXrWkXFyfAr4kCr1kCFyxAFb_yoW7Jr4rpr
+	y3KF4DGr4IqFn8AFW7Gr1UAr48ur4Yya1UWrWxGr1fZ3WUXrnrJrykGFWUArWDJ34UZa4a
+	yF1q9w18tF15ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UoVb9UUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Q4y-GsSHy6yugAA3p
 
 
-> +			folio_unlock(folio);
-> +			folio_put(folio);
-> +			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		}
-> +		start = next;
-> +	}
-> +	return err;
-> +}
-> +
--- 
+
+在 2026/12/3 21:39, syzbot ci 写道:
+> syzbot ci has tested the following series
+> 
+> [v12] ntfs: trim the sizes after a short write
+> https://lore.kernel.org/all/20261127031053.3695758-1-zhanxusheng1024@gmail.com
+> * [PATCH v12] ntfs: trim the sizes after a short write
+> 
+> and found the following issue:
+> WARNING in iomap_iter
+> 
+> Full report is available here:
+> https://ci.syzbot.org/series/e9a896ef-5d0c-4800-ab40-719f4503c10a
+> 
+> ***
+> 
+> WARNING in iomap_iter
+> 
+> tree:      torvalds
+> URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+> base:      0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+> arch:      amd64
+> compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> config:    https://ci.syzbot.org/builds/a1ab6509-642b-4ccb-aaa7-76aab177bec7/config
+> syz repro: https://ci.syzbot.org/findings/87f90618-fd87-4cea-9211-3e100f96a1bd/syz_repro
+> 
+> ------------[ cut here ]------------
+> iter->iomap.offset + iter->iomap.length <= iter->pos
+> WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.0.20/6344
+> WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.0.20/6344
+> Modules linked in:
+> CPU: 1 UID: 0 PID: 6344 Comm: syz.0.20 Not tainted syzkaller #0 PREEMPT(full)
+> Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+> RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+> RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+> Code: 0f 0b 90 e9 3b fb ff ff e8 2c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 1e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 10 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 02 2c 4f ff 90 0f 0b 90 e9 fb fc ff ff
+> RSP: 0018:ffffc9000380eeb8 EFLAGS: 00010293
+> RAX: ffffffff827a33a0 RBX: ffffc9000380efa8 RCX: ffff888171c50000
+> RDX: 0000000000000000 RSI: 0000000000150000 RDI: 000000000013e000
+> RBP: 000000000013e000 R08: ffff88811d6f788f R09: 1ffff11023adef11
+> R10: dffffc0000000000 R11: ffffed1023adef12 R12: 1ffff92000701dfb
+> R13: 1ffff92000701df5 R14: ffffc9000380efa0 R15: 0000000000150000
+> FS:  00007fd630c3f6c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
+> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> CR2: 00007fbdec814440 CR3: 000000011f964000 CR4: 00000000000006f0
+> Call Trace:
+>   <TASK>
+>   iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+>   ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+>   read_pages+0x193/0x5a0 mm/readahead.c:174
+>   page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+>   do_page_cache_ra mm/readahead.c:348 [inline]
+>   page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+>   do_sync_mmap_readahead+0x74b/0x960 mm/filemap.c:3466
+>   filemap_fault+0x73d/0x12c0 mm/filemap.c:3620
+>   __do_fault+0x138/0x2a0 mm/memory.c:5693
+>   do_cow_fault mm/memory.c:6174 [inline]
+>   do_fault mm/memory.c:6280 [inline]
+>   do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+>   handle_pte_fault mm/memory.c:6697 [inline]
+>   __handle_mm_fault mm/memory.c:6849 [inline]
+>   handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+>   faultin_page mm/gup.c:1140 [inline]
+>   __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+>   populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+>   __mm_populate+0x25f/0x390 mm/gup.c:1981
+>   mm_populate include/linux/mm.h:4513 [inline]
+>   vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+>   ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+>   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>   do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> RIP: 0033:0x7fd62fda9b59
+> Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+> RSP: 002b:00007fd630c3f028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+> RAX: ffffffffffffffda RBX: 00007fd630035fa0 RCX: 00007fd62fda9b59
+> RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+> RBP: 00007fd62fe3a18b R08: 0000000000000005 R09: 0000000000000000
+> R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+> R13: 00007fd630036038 R14: 00007fd630035fa0 R15: 00007ffd16543888
+>   </TASK>
+> 
+> 
+> ***
+> 
+> If these findings have caused you to resend the series or submit a
+> separate fix, please add the following tag to your commit message:
+>    Tested-by: syzbot@syzkaller.appspotmail.com
+> 
+> ---
+> This report is generated by a bot. It may contain errors.
+> syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+
+Hi,
+    This should be fixed by 660cb7022966 ("ntfs: map a read past the end 
+of the runlist as a hole"), which is in ntfs-next now.
+
 Thanks,
-Hyunchul
+Baolin.
+
