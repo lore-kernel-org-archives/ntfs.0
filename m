@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480709;
-	b=27u5zkAD/JrZyIM6T+Tngd9EiaJyscPc0rZV2sQw6WzD2hPtOFo9pnyXkTWlKk7eIqGt
-	 Cgr0gInLAWQKdMQb7PDtaW8cKxtc9R7XCLCW8uqMJVIhPGma5SWg85hOYKB1Xtl5154Ka
-	 MU9IeVXWnyICzo0dSZvYXGl9rb8fjNza8LVqqlOAZqni/qICZweuYxk0LMF9bXoUcFD5X
-	 +Nb+ihsJ90y0WJ+S6SHMo1pS9IF0Xifdxop10kGfN+1o3oWnm9rkQ/XZWlgLiCPkOinzo
-	 w2NSt8gkRABK/yN3PnKLpA/d4k6R7TMY5PheJ314pxdR7n/yipEecInuTeQOaKymWAQ==
+	t=1796480710;
+	b=MXQNkZkXSCiydKKTjAhamBcnRR1Wl0GOwu7bjW1Jp2zJbNn++OXjx16Kzb6vcl70nwfa
+	 LXwOyCA1J6W9TIYXnsUkbzJR7XHpFAM//42ebbbM6vqLo6hgqsRqlz2DN/Urrq2Tp5/nx
+	 a5tS04QLFFCYa4fBNmbVO6nazKyRh3wNHwqBU3zjpQOFw8LRt+sB+Uqa+aUo/2cvcy8PZ
+	 sk1fHCDj3FiLpDcXqAES3T1o3a0WPNMSbBDWR3KiiY+DVTD4W2OmI8B9ypzwVib3qS7Hg
+	 bDJYCgbSBYA5gkLJ/Pgf1JHNd8sh0sa8mcZISzdP0VcGk5QRyYc8PoNvim+BwIhcatw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8iOPPzkuwU1A190popXXo43PAEj8Gvh3YHiUiKLp9L8=;
-	b=1/DoKnlwkoCWyK7byEeql0BE7VqTovGrBW44qvAcaqjO8mMU453MNGyPi7OMUrif0+70
-	 AUDK5uhpHZQeDHzcKfsLUnEWF0VUSvS5zrl0T4tL+RQbVyt6dSGB9dUens3PotKb5K7nY
-	 G+3WjbpAyco7aU1Iwq3uFW7hTWyd6KBomCUlnxawqdPY76TwKbTri2NSEtBpy/iR4GoCO
-	 zItp1Dir6ijuMMhRs6MrrqT/YGg1XAheP7nV9FhqucwybErMnCDycKiGNA/i0dSG4/pfD
-	 O/heMVKvpBCGU5g4VhHL8GYWLYPl0naLCjrpKcx5Eom4ST3VyBKfpg+au84SRceoPWQ==
+	bh=R6G5MP4TNY3aNjpg9J9gijvOXQ68NlXMKju5CCtOQns=;
+	b=wwhtGvntpqSaMfewJ3v7RRKfyNtXuKeAyxoVoqXnxqBy6qq5w7LG8/HitsURp/N6A33m
+	 SrZEln+BqvLcjVjhg9S6Hu6Xw92bNHXYLM1GFq/TWDQQm4zWHdRC7Kf7NP2XzMBMSojY+
+	 J3RvGjAAoB0+5N17sT8niGQUrVwI8t8JC9J2dAmc/I6FblppSGenvaBYOHO5JYaFRSMEW
+	 u2qN+BWFiU+jUFCo5FPbbLLJhjcK/V8r7zB/GBOdC58iKVqDOOkMirBaLCmvir458zkKP
+	 ZAa9cfeOY5jw67Hu2RZwKTM6WXmaPegHKlRs5+vJ6Qqwwh9l+CGQra7JSFuflV8S3Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFBCia0g;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQZbgAAH;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAD3606D04C
-	for <ntfs@lists.linux.dev>; Sat,  5 Dec 2026 14:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AAD3606D04C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A676606B3D4
+	for <ntfs@lists.linux.dev>; Sat,  5 Dec 2026 14:25:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A676606B3D4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFBCia0g
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso16963905e9.1
-        for <ntfs@lists.linux.dev>; Sat, 05 Dec 2026 06:25:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQZbgAAH
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so12492545e9.3
+        for <ntfs@lists.linux.dev>; Sat, 05 Dec 2026 06:25:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796480707; x=1797085507; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796480709; x=1797085509; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8iOPPzkuwU1A190popXXo43PAEj8Gvh3YHiUiKLp9L8=;
-        b=bFBCia0gML6JhSfhnz8GTjNi5kwzgAUO1ad1h0UaROE2/b+w7FRxg8M/SuwpwF/OKk
-         2QudgWzDhIRverGeJ0d6Up7gtufPjFNaRQllMB/lrd2l3de9zGqBLpzXj/0MxVEuqlHA
-         oeYOUVbpnnW0qrKF1Frwkghy3IIlF5m14/6jHGbz1mBEUiQcAyMu2lZRfOG5TC3G00C2
-         6taxji+EDU5P9mXv610UySZzzangWh9NDZUuBLWRb3zIbGQH7/cswD4qYxqFjp1DKSYW
-         gDm+4WxM5w8srkaE0Oyyqs6VXdzaYY5Cql4NXJglGv0NlihNi7QOge9O7v65oKNt+/zY
-         kJgg==
+        bh=R6G5MP4TNY3aNjpg9J9gijvOXQ68NlXMKju5CCtOQns=;
+        b=VQZbgAAHxFmr8NWsWVQcTpHqJS58+JNOZ9Z4USL+hJXLdKoxyjli0RoYRgXq03fSX6
+         A7fL1Cym44bBY0pTaRvbMdh8u0ab532znWPh1eFsWhiKBM8arGxm+JN0S9YpZtF0/SAL
+         PuDBh4CZwj+XedCUlUiSGy2J86Az+MTGUOc/0HWG8cvZA7jZIJfcwFrBnKgYpqLdaKG6
+         1jkTo0Bd/Il3dC7YbzHusVJNlW40n2NyXMZevfRAqL7mn26Mcqm13Htnp82uCEwwlAEV
+         2XkC8QXK7CHfFYp9F/auNInYj3pFfx81sVtKXWl5iWNxMbYs+xH0/+9GHYO+l9ss7eYW
+         L65A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796480707; x=1797085507;
+        d=1e100.net; s=20260707; t=1796480709; x=1797085509;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8iOPPzkuwU1A190popXXo43PAEj8Gvh3YHiUiKLp9L8=;
-        b=j0hdsMAjnEssTcvj9dBR+CViSwN2YsrrVPyVQ3rae/BaSOHM0+bnpGOThWbqwGAzBR
-         gv4myPHQM6/rTQoiMnwtHK7aJXwmMLtGE0rRfeCdrEqfkUGtXTCNXTq8GdN53r/pCTw0
-         H7ZYbzhnA0vruXZBkDOMP4OPt8YXhdr+yapMjISRuuw90OG3z4FWrRaTtrQe1YpLsHdr
-         8svPd1ojjXFWdCFARcZXKyOfQx00W6Sw38SgIaoBQ7jE74eH4pTx7RUqoUfsv7gDyRXM
-         48jWGTGRn0zu6Q/z91U1A0N1SrM9al0YdOXCwpQva7qdWVywdJPqdWzYw08q2Yz4ecnx
-         oKIg==
-X-Forwarded-Encrypted: i=1; AL+hErEwCd6g1TADdjbWar3hg1gVxHtnSpYgkmFd6LUyvM1YG942o6nDS3+/84pGrueefxKc/ak3@lists.linux.dev
-X-Gm-Message-State: APuU4Z/slMo5ZcWbUJUG8IYIfU3EWLuU+iLQgIej3HS+ZOPDAojFjZ89
-	5G6JVfcFfByVJRZFTlwDTStL585yKHjRob+kKlOJVCxuLM0mhd1YtkwR
-X-Gm-Gg: AZFdTZd5OA5PO5MmURbsHoqKE8O3jQheKyjeG/i4gj3ReOJuzDusmz2RfHnL7Di4qqA
-	SxkRbaHhgqtuerjdNDIAd7GMN8ZDnNn8b6u6Bsw0R3eZnIfy436bspHZ037q19lS1U6AwQSc2sB
-	J5Ji0h8twJylPXzCIkmvVX+Em8zubLuHUe8NvDZBSjV/1lbAfMA5UXDC6c+RHq8lJc5mrec+a79
-	roEhiKMZQOYHUeN7ryzPBZR037qH6xiAMlbMuJWfRF0P60DZfCqNhi6Sao2yuHOOhLQhN3b1IZ3
-	57wrwZa2oXQag7FUjyu8QwRFkzsXLKrlVdJy+Od549FaKY4HTC75Zjfbc4Gnr+J+k0y98sg51pJ
-	S1hAvmQEUAbd8/bJ4m/sDEY3b+lPqcDxSJo62htwRjv0hQgu5hCXCs69qoxGY47ZnBJia87gNcU
-	A4MelKVWoPx161UWCR9tf9AUp2o+ObvERriPJRNwWXh+HYeBCdANso9k3CYd6LZo7LO/9JDVvtu
-	pJobwBpFvipFpK/QC28R5YflQ3hsLdqPwatTks9dwuyNgnekvHmf3VhqDAShJ2lkpfBrwQlesoJ
-	bSS82gN9yyQQPtB+EYdyUQEo
-X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr104240185e9.20.1796480706882;
-        Sat, 05 Dec 2026 06:25:06 -0800 (PST)
+        bh=R6G5MP4TNY3aNjpg9J9gijvOXQ68NlXMKju5CCtOQns=;
+        b=BT0eTtg3WtyN43B9xGAKVLPvphzs3fgTu7DxDn0ri/WR44oU2RHT6nt5uVROBBms+z
+         ZhS2GbqYe3AxwCOphR57wfvK2l6PrAyZqufwuroVn+8SDG/lUJzjeO8M5aM+vxXSFAyU
+         JGLfni8/0f0gGO2H9ziT35njqWaL1hbtouoc3oAkh/FHTNUxNoj0NHzOoWmff6IeJioz
+         y7gj3UigNh501hxphs4ELlnd+ulrlryh5XGsL8vlz0IO8fS8+/xjqSYre6wqhuktse3g
+         aAhOqDuMY0d/21d3s5Qd5h1KPjCMwVVq5RCJGLcrwCPp/t0a6LOtjdFz2kG6zYULNp1R
+         YUWg==
+X-Forwarded-Encrypted: i=1; AL+hErHrDO76Gb1QBgplFZA6uSpPM3i7DuTwSDp/n7VkX9wgGYvmb1ts2rcc3Fw0vm7tkgzuAXKe@lists.linux.dev
+X-Gm-Message-State: APuU4Z8tWJ71l3DqG9KIOWYxW7W+qSRXoRjS+gPuxC7g+Nrt640RUbSe
+	w0JfpcV4RqfolYDJMb2Y376tDRmHGK9PElVel9vxUH+S4ROupwVeQkL1
+X-Gm-Gg: AZFdTZfKNsaUWN4QQsH2RHcr3wYP0oCQysDd+uRP73L0qAsyM7hmvOpWept+/DsC/8c
+	tDTle33eziOAQEeXyce9reyPHv2GsJO8OiwIdvAdR1WQUelacuE+mOXRZHvCDF+bTDOtBzIA8TN
+	JvbLmYvbstqD6Kpx+0VHFNaXZa+ock240NK08gfBm2iwZS9X8Bb3vFN6l+qmDmS1iNuOG53atq7
+	SaEyENmNNk+80fxuOVMEhpKiCnqMraxY2LN6k13k4R07tPHfFwJL1spCeZKk/d3JKJPbpIhqoR4
+	JWbX6O9hTVmthIpQQ2vGhzQMdYog19P+B5wyjgUHj3m+GiAXnvuni3KnovyUTjpO/bmfAdKq6S7
+	OFJv6xaHZ/kFeIc0SIglfSPE9j602qo8V7nzDHwSZA2Dxd2Y/pkyPLEJ6XDWpOd6lPZtnJDHC64
+	Dagc5+TC7KTgk0nCcgdU7JZHkKoRzxL6uGgXswS7ZLTcNn7onYbleZZ/vMtpIe48/sGBisWKMAa
+	9OIk8nhWRP0xFIxfOjkrHcZ0iznAG4S40RLLs3cEyv8p4GaE4Rap8W/+uRql4wyhlzxeLwZPs0C
+	Y3ABZDh6vxrtkPXTIpW0LSaY
+X-Received: by 2002:a05:600c:1f95:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bbeb8f8b57mr101930845e9.27.1796480708577;
+        Sat, 05 Dec 2026 06:25:08 -0800 (PST)
 Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm10776969f8f.55.2026.12.05.06.25.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm10776969f8f.55.2026.12.05.06.25.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:25:06 -0800 (PST)
+        Sat, 05 Dec 2026 06:25:08 -0800 (PST)
 From: koraynilay <koray.fra@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
@@ -111,9 +111,9 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	linux-doc@vger.kernel.org,
 	linux-unionfs@vger.kernel.org,
 	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v5 10/12] ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
-Date: Sat,  5 Dec 2026 15:24:09 +0100
-Message-ID: <20261205142411.164484-11-koray.fra@gmail.com>
+Subject: [PATCH v5 11/12] ntfs: support the fileattr API masks in ntfs_fileattr_get/set()
+Date: Sat,  5 Dec 2026 15:24:10 +0100
+Message-ID: <20261205142411.164484-12-koray.fra@gmail.com>
 X-Mailer: git-send-email 2.56.1.dirty
 In-Reply-To: <20261205142411.164484-1-koray.fra@gmail.com>
 References: <20261205142411.164484-1-koray.fra@gmail.com>
@@ -128,178 +128,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch ntfs_fileattr_get() and ntfs_fileattr_set() to use FS_XFLAG_*
-xflags instead of FS_*_FL flags.
+Add support for the new fileattr API with masks in ntfs_fileattr_get()
+and ntfs_fileattr_set().
 
-Add macros for NTFS specific RW and RO xflags.
-
-Add fileattr_fsx_ok() helper to let filesystems that support xflags
-check for unsupported xflags and value fields being passed.
+To check for unsupported xflags in the masks, add fileattr_fsx_masks_ok()
+helper and use it in place of the previous checks in ntfs_fileattr_set().
 
 Signed-off-by: koraynilay <koray.fra@gmail.com>
 ---
-
-The robot suggested the _ok suffix and it works very well IMO.
-
-
- fs/ntfs/file.c           | 48 ++++++++++++++++++++++------------------
- include/linux/fileattr.h | 30 +++++++++++++++++++++++++
- 2 files changed, 56 insertions(+), 22 deletions(-)
+ fs/ntfs/file.c           | 67 +++++++++++++++++++++-------------------
+ include/linux/fileattr.h | 31 +++++++++++++++++++
+ 2 files changed, 67 insertions(+), 31 deletions(-)
 
 diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 7882e256133e..68e66e7912ca 100644
+index 68e66e7912ca..f20fa46c0d61 100644
 --- a/fs/ntfs/file.c
 +++ b/fs/ntfs/file.c
-@@ -150,6 +150,11 @@ int ntfs_file_release(struct inode *vi, struct file *filp)
+@@ -185,6 +185,9 @@ int ntfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
+ 		xflags |= FS_XFLAG_CASEFOLD;
+ 
+ 	fileattr_fill_xflags(fa, xflags);
++	fa->fsx_xflags_ro_mask = NTFS_RO_XFLAGS;
++	fa->fsx_xflags_rw_mask = NTFS_RW_XFLAGS;
++	fa->has_masks = true;
  	return 0;
  }
  
-+#define NTFS_RO_XFLAGS (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT | \
-+			FS_XFLAG_CASEFOLD)
-+#define NTFS_RW_XFLAGS (FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
-+			FS_XFLAG_NOATIME | FS_XFLAG_NODUMP)
-+
- /*
-  * ntfs_fileattr_get - inode_operations::fileattr_get
-  * @dentry: dentry to report the flags of
-@@ -159,27 +164,27 @@ int ntfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
+@@ -212,65 +215,67 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
  {
  	struct inode *vi = d_inode(dentry);
  	struct ntfs_inode *ni = NTFS_I(vi);
--	u32 flags = 0;
-+	u32 xflags = 0;
+-	u32 allowed = NTFS_RW_XFLAGS;
+-	u32 readonly = 0;
+-	u32 linuxflags = ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
+-	unsigned int new_fl = 0;
+-	bool forced_immutable;
++	u32 linuxflags = ni->linuxflags;
++	u32 rw_user_mask = fa->fsx_xflags_rw_mask;
++	unsigned int new_fl = 0, mask_fl = 0;
++	unsigned int new_linuxflags = 0, mask_linuxflags = 0;
++	bool forced_immutable = false;
+ 	int err;
  
- 	if (NVolShutdown(ni->vol))
- 		return -EIO;
- 
- 	if (NInoCompressed(ni) || NInoWofCompressed(ni))
--		flags |= FS_COMPR_FL;
-+		xflags |= FS_XFLAG_COMPR;
- 	if (NInoEncrypted(ni))
--		flags |= FS_ENCRYPT_FL;
-+		xflags |= FS_XFLAG_ENCRYPT;
- 	if (vi->i_flags & S_IMMUTABLE)
--		flags |= FS_IMMUTABLE_FL;
-+		xflags |= FS_XFLAG_IMMUTABLE;
- 	if (vi->i_flags & S_APPEND)
--		flags |= FS_APPEND_FL;
-+		xflags |= FS_XFLAG_APPEND;
- 	if (vi->i_flags & S_NOATIME)
--		flags |= FS_NOATIME_FL;
-+		xflags |= FS_XFLAG_NOATIME;
- 	if (ni->linuxflags & NTFS_LINUXFLAGS_NODUMP)
--		flags |= FS_NODUMP_FL;
-+		xflags |= FS_XFLAG_NODUMP;
- 	if (!NVolCaseSensitive(ni->vol))
--		flags |= FS_CASEFOLD_FL;
-+		xflags |= FS_XFLAG_CASEFOLD;
- 
--	fileattr_fill_flags(fa, flags);
-+	fileattr_fill_xflags(fa, xflags);
- 	return 0;
- }
- 
-@@ -207,8 +212,7 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- {
- 	struct inode *vi = d_inode(dentry);
- 	struct ntfs_inode *ni = NTFS_I(vi);
--	u32 allowed = FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL |
--		      FS_NOATIME_FL;
-+	u32 allowed = NTFS_RW_XFLAGS;
- 	u32 readonly = 0;
- 	u32 linuxflags = ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
- 	unsigned int new_fl = 0;
-@@ -219,43 +223,43 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	err = ntfs_emergency_state(ni->vol);
  	if (err)
  		return err;
  
--	if (fileattr_has_fsx(fa))
-+	if (!fileattr_fsx_ok(fa, NTFS_RW_XFLAGS | NTFS_RO_XFLAGS))
+-	if (!fileattr_fsx_ok(fa, NTFS_RW_XFLAGS | NTFS_RO_XFLAGS))
++	if (!fileattr_fsx_masks_ok(fa, NTFS_RW_XFLAGS, NTFS_RO_XFLAGS))
  		return -EOPNOTSUPP;
  
- 	/* chattr passes the unchanged read-only flags back to us too. */
- 	if (NInoCompressed(ni) || NInoWofCompressed(ni))
--		readonly |= FS_COMPR_FL;
-+		readonly |= FS_XFLAG_COMPR;
- 	if (NInoEncrypted(ni))
--		readonly |= FS_ENCRYPT_FL;
-+		readonly |= FS_XFLAG_ENCRYPT;
- 	if (fa->flags_valid &&
--	    ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
-+	    ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT)))
- 		return -EOPNOTSUPP;
- 	allowed |= readonly;
+-	/* chattr passes the unchanged read-only flags back to us too. */
+-	if (NInoCompressed(ni) || NInoWofCompressed(ni))
+-		readonly |= FS_XFLAG_COMPR;
+-	if (NInoEncrypted(ni))
+-		readonly |= FS_XFLAG_ENCRYPT;
+-	if (fa->flags_valid &&
+-	    ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT)))
+-		return -EOPNOTSUPP;
+-	allowed |= readonly;
+-
+-	/* Case folding is a read-only, mount-wide property. */
+-	if (!NVolCaseSensitive(ni->vol))
+-		allowed |= FS_XFLAG_CASEFOLD;
+-	if (fa->fsx_xflags & ~allowed)
+-		return -EOPNOTSUPP;
+-
+-	forced_immutable = ntfs_is_forced_immutable(vi);
+-	if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immutable)
+-		return -EPERM;
++	if (rw_user_mask & FS_XFLAG_IMMUTABLE) {
++		forced_immutable = ntfs_is_forced_immutable(vi);
++		if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immutable)
++			return -EPERM;
  
- 	/* Case folding is a read-only, mount-wide property. */
- 	if (!NVolCaseSensitive(ni->vol))
--		allowed |= FS_CASEFOLD_FL;
--	if (fa->flags & ~allowed)
-+		allowed |= FS_XFLAG_CASEFOLD;
-+	if (fa->fsx_xflags & ~allowed)
- 		return -EOPNOTSUPP;
- 
- 	forced_immutable = ntfs_is_forced_immutable(vi);
--	if (!(fa->flags & FS_IMMUTABLE_FL) && forced_immutable)
-+	if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immutable)
- 		return -EPERM;
- 
--	if (fa->flags & FS_IMMUTABLE_FL) {
-+	if (fa->fsx_xflags & FS_XFLAG_IMMUTABLE) {
++		mask_fl |= S_IMMUTABLE;
++		mask_linuxflags |= NTFS_LINUXFLAGS_IMMUTABLE;
++	}
+ 	if (fa->fsx_xflags & FS_XFLAG_IMMUTABLE) {
  		new_fl |= S_IMMUTABLE;
  		/* Do not persist an immutable bit derived from the mount. */
  		if (!forced_immutable ||
  		    (ni->linuxflags & NTFS_LINUXFLAGS_IMMUTABLE))
- 			linuxflags |= NTFS_LINUXFLAGS_IMMUTABLE;
+-			linuxflags |= NTFS_LINUXFLAGS_IMMUTABLE;
++			new_linuxflags |= NTFS_LINUXFLAGS_IMMUTABLE;
++	}
++
++	if (rw_user_mask & FS_XFLAG_APPEND) {
++		mask_fl |= S_APPEND;
++		mask_linuxflags |= NTFS_LINUXFLAGS_APPEND;
  	}
--	if (fa->flags & FS_APPEND_FL) {
-+	if (fa->fsx_xflags & FS_XFLAG_APPEND) {
+ 	if (fa->fsx_xflags & FS_XFLAG_APPEND) {
  		new_fl |= S_APPEND;
- 		linuxflags |= NTFS_LINUXFLAGS_APPEND;
+-		linuxflags |= NTFS_LINUXFLAGS_APPEND;
++		new_linuxflags |= NTFS_LINUXFLAGS_APPEND;
  	}
--	if (fa->flags & FS_NODUMP_FL)
-+	if (fa->fsx_xflags & FS_XFLAG_NODUMP)
- 		linuxflags |= NTFS_LINUXFLAGS_NODUMP;
--	if (fa->flags & FS_NOATIME_FL) {
-+	if (fa->fsx_xflags & FS_XFLAG_NOATIME) {
++
++	if (rw_user_mask & FS_XFLAG_NODUMP)
++		mask_linuxflags |= NTFS_LINUXFLAGS_NODUMP;
+ 	if (fa->fsx_xflags & FS_XFLAG_NODUMP)
+-		linuxflags |= NTFS_LINUXFLAGS_NODUMP;
++		new_linuxflags |= NTFS_LINUXFLAGS_NODUMP;
++
++	if (rw_user_mask & FS_XFLAG_NOATIME) {
++		mask_fl |= S_NOATIME;
++		mask_linuxflags |= NTFS_LINUXFLAGS_NOATIME;
++	}
+ 	if (fa->fsx_xflags & FS_XFLAG_NOATIME) {
  		new_fl |= S_NOATIME;
- 		linuxflags |= NTFS_LINUXFLAGS_NOATIME;
+-		linuxflags |= NTFS_LINUXFLAGS_NOATIME;
++		new_linuxflags |= NTFS_LINUXFLAGS_NOATIME;
  	}
+ 
+ 	mutex_lock(&ni->mrec_lock);
+-	err = ntfs_ea_set_linuxflags(vi, linuxflags);
++	new_linuxflags |= linuxflags & ~mask_linuxflags;
++	err = ntfs_ea_set_linuxflags(vi, new_linuxflags);
+ 	mutex_unlock(&ni->mrec_lock);
+ 	if (err)
+ 		return err;
+ 
+-	inode_set_flags(vi, new_fl, S_IMMUTABLE | S_APPEND | S_NOATIME);
++	inode_set_flags(vi, new_fl, mask_fl);
+ 	inode_set_ctime_current(vi);
+ 	mark_inode_dirty(vi);
+ 	return 0;
 diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-index 4779aaf81b9f..d62b1cafea84 100644
+index d62b1cafea84..d237465153ac 100644
 --- a/include/linux/fileattr.h
 +++ b/include/linux/fileattr.h
-@@ -99,6 +99,36 @@ int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __user *ufa
- void fileattr_fill_xflags(struct file_kattr *fa, u32 xflags);
- void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
+@@ -129,6 +129,37 @@ static inline bool fileattr_fsx_ok(const struct file_kattr *fa,
+ 	return true;
+ }
  
 +/**
-+ * fileattr_fsx_ok - check if fileattr flags and values are supported
++ * fileattr_fsx_masks_ok - check if fileattr masks and values are valid and
++ * supported
 + * @fa:		pointer to the input request
-+ * @supported:	bitmask of supported FS_XFLAG_* xflags
++ * @allowed_rw:	bitmask of supported writable FS_XFLAG_* flags
++ * @allowed_ro:	bitmask of supported read-only FS_XFLAG_* flags
 + *
-+ * Used in ->fileattr_set() by filesystems that support setting xflags but do
-+ * not support masks.
++ * Used in ->fileattr_set() by filesystems that support masks on set, instead
++ * of fileattr_fsx_ok().
++ * See Documentation/filesystems/fileattr.rst for the full filesystem contract.
 + *
-+ * Return: false if @fa contains xflags not present in @supported or if any
-+ * value field is non-zero while its xflag is not in @supported, true
-+ * otherwise.
++ * Return: true if @fa satisfies mask invariants, only requests modifying flags
++ * in @allowed_rw and only contains supported xflags/values, false otherwise.
 + */
-+static inline bool fileattr_fsx_ok(const struct file_kattr *fa,
-+				   const u32 supported)
++static inline bool fileattr_fsx_masks_ok(const struct file_kattr *fa,
++					 const u32 allowed_rw,
++					 const u32 allowed_ro)
 +{
-+	if (fa->fsx_xflags & ~supported)
++	if (WARN_ON_ONCE(!fa->fsx_valid || !fa->has_masks))
 +		return false;
 +
-+	if (fa->fsx_extsize && !(supported & FSX_EXTSIZE_MASK))
++	if (WARN_ON_ONCE((fa->fsx_xflags & allowed_rw) &
++			 ~fa->fsx_xflags_rw_mask))
 +		return false;
 +
-+	if (fa->fsx_projid && !(supported & FS_XFLAG_PROJID))
++	if (fa->fsx_xflags_rw_mask & ~allowed_rw)
 +		return false;
 +
-+	if (fa->fsx_cowextsize && !(supported & FS_XFLAG_COWEXTSIZE))
-+		return false;
-+
-+	return true;
++	return fileattr_fsx_ok(fa, allowed_rw | allowed_ro);
 +}
 +
  /**
