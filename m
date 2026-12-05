@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409955;
-	b=JRfyOt5eZ0EAp6FVhU349kAi/9D6z/UfHV5izWnrn/z0vqp2yhR1fJKQfDdpggl5ck8c
-	 aznArUbUWh4BB8noZj/ZowPp+9Rzv6PvPbezMxnIQ/gOPhdvkB7kCX0lMaTuVs0wyp/9K
-	 07Rp6X1EdX/MJsGVTYKR9j/FvAIrJAfqP6RtL6ezD0/Qx3gYhmX1p9Q671Tw3Y5OJGyNQ
-	 OSytvGesYcbPXE+b6Zux3Ht5XVibuuUh6UCLbuQHCKEffWaeXSnbBgpjq9x1vF8AhjbpA
-	 hnWIh/NPoJMuLa5EkkkqH6rvUv/F9bHVb/g4hMNpHAZRnjnQoMkGYlcaRsMIxMUhfug==
+	t=1796435438;
+	b=qUsvfNtPrFP2whgKtIm6vyrH7pFYdqEEnjPUg0u1hsxwci80s5vm03D6TP457Jy2YwQ2
+	 DdDCGEHhSW6pAxdny9rOChHNs9ylWlFLZkyObU4vRYWKRZlWdHo7rQM0PRW552kU7msNi
+	 2C3if2M21FeYnFVbEOzbyK3uR0C5b1Lrcu3HV3n0wpHDwX1wcyN5dzId03ZREUMAPjglS
+	 puzaiydDr8L4DNFHslB2iV+h6xNMn6g0qiVXe+rcNuK/1vYTEKpu5dqf1qvNS5vv3Sb/W
+	 vYnVRCKY1H+0jMqXa8VkqsjZSCHT3dJ59aR5Wr5A2h+wMfloreSs6S8DvcAkM/uN0qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409955;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RJd9ADiJnGIH2/KoPJ+a9mIS6JYdX78OMEOwNFxeH7w=;
-	b=iC11EDVemJt3uEsKyCDYZop9NHdjg5cxh25hjqDkasLLIcsjtQdR6Km8GotRBCHPfFI2
-	 qP8J4RK8k78v0ZPSYsO9NZbV+hqr/QyHH0j6/x2u41fkQuUHY62E076wHPvhxmPvyQcdQ
-	 xAc760HhbKmPc3RlN8DQNXw42sCoVDLGDiEqDBfSHFF6+6qDo+nKJ+ERkVYoRubmQWw4z
-	 oB8H0YN6d+9OEl6/iMczkOyyYzQ3Kpqa0+412W0To9Zgo8Gk9nXLktd7x0bSRPxIe/xVW
-	 e+IW/J1eiMXwcjKZ2q7F53lWZO9pQgjx/zZIhg9kalM2IsjNC5LtkOUAf8MZpRlCj/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435438;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
+	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=9jRonqfz/79KvIdI/gQzX/UMymde5JmMjBcObKEZXmQ=;
+	b=z8lLSQUTC+w1iqgTitYqMfQadN0+NXEo6rFTr8D9lGcMONKeo/fmNjnTtyxIVfDa8J4i
+	 CM8qOT3vNfsa1awu7Za733SNvq4wHAEQdu5MMZPll+/G/oTyLLtSwWQOlLjDzNiszkYBU
+	 ISfvcgKAbzWWQd+9B8Mr3r1ICotMFXfdEDA49Y7bQ39Gtwp7WEOVA7WXQ0500pg4zChSw
+	 kIq++BkQGdvR6kRNEWI/8vH1+Fq+Wv/xW/o06rAN8pdR7ynW57ypYanLgPNUXr8XCgkqZ
+	 ZCx5wBkUDGJRP2BpGLMDKIXAHWGWSeo1kBXJrtbXJB9wusLUjoTrDlw8fVoDDBE2hZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=h+J1S1VS;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=gJq4h27V;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="m6jB/3f9";
+	arc=none smtp.remote-ip=125.209.209.78
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E672606A32C
-	for <ntfs@lists.linux.dev>; Fri,  4 Dec 2026 18:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E672606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7233606A322
+	for <ntfs@lists.linux.dev>; Sat,  5 Dec 2026 01:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7233606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=h+J1S1VS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796409953; x=1796669153;
-	bh=RJd9ADiJnGIH2/KoPJ+a9mIS6JYdX78OMEOwNFxeH7w=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=h+J1S1VSJUGQblM1hh/kDlBE7NWqTxJlBGGjcCnsYZZz9GrLGPbzp3wZj+H/fopwg
-	 eedTNuDZ1NZb36j/vhdMq+1qFt6L5EbUVz4hzOKJFJfOdUVMjkY9z8zNVu+RnxpTYe
-	 OUEWa1dD/WdHBY+mpDMw37z/FjnT+rtq4avWFtqTiz/6tyJweDx21zpE/HnTy87yhO
-	 XtEcbXKVMfJCMEVnaxErE7DNZzrEaKKm523EbdYKDrR0HoLyqRPBtSF6tNLmuBr16N
-	 a2DQyEIuNQm54nF8I2qKjr8+uogHcPg9Qgo0rGlrTm/S1N6DEq9GlwSjx6K2bu45qQ
-	 SQlYc94mddOlg==
-Date: Fri, 04 Dec 2026 18:45:47 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=gJq4h27V;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=m6jB/3f9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796435435;
+	bh=9jRonqfz/79KvIdI/gQzX/UMymde5JmMjBcObKEZXmQ=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=gJq4h27VvlhbtaHXCSfwc5Abrf2GigsGlUIMZtF/mz+Vccn2jQKnsJg4Jhq5wFr6I
+	 lc7Ucu8ZlyDSOgj2nv9jBCMiVr/H1MwW1FuqKpb9GUt5fJ2pnoREzfMIOA74f/8B0T
+	 PMMMkRHBfrV41v/B8OntHJ4RJfMGZY8oAUwMEAAH/Aq0zO21mfksdAdy+Yb2/+qlpC
+	 aIR9lIhNU+Kd9sTCOj4Dkk3uV2VLzBaNbsLgmQ7tA8rPU7dZ4YW7cRU6Pwf0A92R+t
+	 DEj7le6P/bu3biAgGcnW2O+k9XC+CiEEWGWkf3sE0D4yVCUf+zaXWeQO+VIKs0Tb7v
+	 9FyDftTpl3rVg==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id NL4MivMYR+e+UMqo5G00kA
+  for <ntfs@lists.linux.dev>;
+  Sat, 05 Dec 2026 01:50:35 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796435435; bh=9jRonqfz/79KvIdI/gQzX/UMymde5JmMjBcObKEZXmQ=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=m6jB/3f9DEhM8upJ/ufghDn/Xtga99+S2sXmKJpKLxdigfbJpoOX0cYNaYcdBuhU6
+	 1gtRbwD7bOzHdhImmtno8QAZk3e1/RlOgvNNbMAcbZX5Ck3UPEeM8TcM8ZEg1KIcgr
+	 aAYWAojU1nkxzSn0LXqa9rKV2n70VtZGAT6mTUlzZT9ARhHaPx4rBGZI04OvmLL7NP
+	 qYoSDPXHpkFlV1DTFMIOsVCr6ZAtb2cPCOI/g3Hgaxoh3r3JqlX3hrX2B8wTrezi3O
+	 sSuym1eJEUhnUGFiZd6KobgN1IMnLsPBRrGh3EoPVKqsvu8nm6zq9SZaVplnqlSxQS
+	 Y+LDp4TmfuoJg==
+X-Session-ID: M5WtbhslRdi0sIzGaRtnrw
+X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
+Date: Sat, 05 Dec 2026 10:50:34 +0900
+X-Works-Smtp-Source: swnmFAMlFqJZ+HmdKqgq+6E=
+Received: from [172.21.0.2] ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id M5WtbhslRdi0sIzGaRtnrw
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 01:50:34 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Baolin Liu <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: linkinjeon@kernel.org, hyc.lee@gmail.com, ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v1 01/13] ntfs: limit writeback allocation to the dirty range
-Message-ID: <179640993906.154108.3521906504217124720.b4-reply@b4>
-In-Reply-To: <20261203040352.1161120-2-liubaolin12138@163.com>
-References: <20261203040352.1161120-1-liubaolin12138@163.com> <20261203040352.1161120-2-liubaolin12138@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: de7d933e0a3bdf9c7c9bcc4196ae659bcd95ae5b
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+ ntfs@lists.linux.dev
+Subject:
+ Re: [PATCH] ntfs: reject update sequence arrays ending at the record boundary
+In-Reply-To: <9a259a13-38f0-4e5d-a93e-af26120ed541@163.com>
+References: <179634588249.811561.2216961267966619066@skku.edu>
+ <9a259a13-38f0-4e5d-a93e-af26120ed541@163.com>
+Message-ID: <179643157806.1720723.17881170362290712561@skku.edu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -64,54 +92,11 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Hi Baolin,
+On Fri, Dec 04, 2026 at 03:36:15PM +0800, Baolin Liu wrote:
+> Could we update the bounds check in pre_write_mst_fixup() as well?
+> It also decrements usa_count before the check, but still uses > size.
 
-On Thu, Dec 03, 2026 at 12:03:40PM +0800, Baolin Liu wrote:
-> A buffered write into a hole reserves space before copying user data.
-> If the copy faults partway through, writeback can allocate the clean
-> remainder of the reservation because it maps up to allocated_size.
-> After fsync and cache eviction, reads can expose old disk contents
-> instead of zeros.
-
-Patch 13 of my delalloc series v5 [1] fixes the same bug in a different
-way: writeback maps up to the end of the dirty folios that follow the
-one being written, and zeroes a cluster larger than a page on the disk
-only when some of its folios below initialized_size are not dirty.  I
-ran your patch, ported onto patches 1-12 of v5, through our reproducers
-on the current ntfs-next.  It passes the same ones as patch 13
-(killed_short_write_wb, hole_fill_stale, stale_wb_race and the others).
-
-Mapping one dirty range at a time costs time with clusters larger than
-a page, because every new cluster is zeroed on the disk before its
-first folio is written.  fsync() of 384 MiB written into new space, 3
-runs each, on a kernel without debug options:
-
-  cluster size     your patch       patch 13         ntfs-next
-  512 B, 4 KiB     98-113 ms        111-140 ms       172-204 ms
-  64 KiB           242-260 ms       110-120 ms       170-177 ms
-
-Your patch also makes mkwrite_past_init pass, which patch 13 does not.
-That test stores through a shared mapping 2 MiB into a file whose
-initialized size is 4 KiB, and then reads the tail of the first cluster.
-Your patch zeroes the whole first cluster when the first 4 KiB are
-written back, so the tail happens to be zero.  From reading the code, a
-cluster allocated another way, for example by fallocate(), would still
-show old data there; I have not tested that.  Zhan's "ntfs: zero up to a
-page that a shared mapping makes writable" [2] fixes that case where it
-starts, when the write fault moves the initialized size.
-
-Would you be fine with dropping 1/13 from the large folio series and
-basing it on the delalloc series instead?  I have not tested the large
-folio patches on top of v5.
-
-[1] https://lore.kernel.org/all/20261204-b4-ntfs-delalloc-fixes-v5-0-1cd026=
-7df2cd@proton.me/
-[2] https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gm=
-ail.com/
-
-Thanks,
-Ernest
-
+Yes. I checked that path and its pre-incremented store has the same equality
+case. I will update both post_read_mst_fixup() and pre_write_mst_fixup() in
+v2 and add coverage for the write-side bound.
