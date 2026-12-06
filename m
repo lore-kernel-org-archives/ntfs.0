@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525674;
-	b=PVS+8IATUQNEMenFwbjZu8AIcobz5vGicQsqjLh0Tf51lFSkhCcp0JfsJKElv5xjuT7x
-	 KyLiYz1zWewFx3Kjvdn1pdnBjTIWTW11IKryUbMKG4HTIFwtrvf4gnz7sTqzm+auQweRr
-	 imuRYEbfJM1BYXId3ayk+HR5UID9/u3yJ9xm3hVbsDyx7ZVDCRZA5Wkvtv7mnSHv3IPlk
-	 3z9Tnd3h4u2nHVgwkCgolAaOntFISoyA6tjJ5K/jHXFILvkYt6z13+gg6cy3OMd7a9Xl7
-	 UhdWkK6yfBjj0qTAhg0PJ8qiYCVU9WGDMZXQm0223/ZZgKMDLhhKAynzy85+xQFQqhA==
+	t=1796544228;
+	b=2kIFwkcjptqTayk4TS0oxRoIHZN5fuyarmVQ1uQEFmol7Xn4Iu1kma8bHj2Kfd/RZhJk
+	 PgvRSpR3i70ZcqBb6i5eqk53ZfpkGdWYRP5H54BKLUwfCOGEnu6UZvTroBZ0RspGB236Y
+	 gTeSkbQTU/xo/akFdfmH9AEUWzYxrnTBwbO+w4aMTDGb6dsuD8pwBHLLJQyqsQ8cFjCAk
+	 rJk/GIRICPvogptgSG5h+LMWN7twxBGJLia02Z/aHcBIfztflAgeKrbPR+c5xQ2A7ESwD
+	 5NMiMHbR2RdHbnfsEYp4xKcPYg6aPGmIvvxF7zl1+wilODtFmYqjheLk5t7AeUEZ70A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525674;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VzujnIyHLUHSaod4S4FgKLfzQFj2UXQJbG7YCungiT8=;
-	b=VP2ry3nZHn+A4aJdun7uWaGcmEnOEa0vKYYjAOw2A3WsYvOreVZn1mW9dS/FJZ9P16KX
-	 UlXZ0D8cKbDfb6PkMQMttUqqMLICZgOuXsp3b2Q9nT9z/he7BkLDqrW7O4JN8m65Z4wSA
-	 +0+6O2xoU/XEPCbkjq5bZVnCJ1kfbMaF26aSNhD+CyBe1x02brvTqHalC5FuZVpAjDQVl
-	 Cb/ztrmgMaiFsFrHTPUuBL2YkEO0ZDiY0tmpzQjSL7YLrjX/EBt94TlGwtXBp+qjFL7MD
-	 c94XU/vItNOumkEzRzJ3Am1LptoOha31cy1er6wGO+efLRKNUEzeAMlvO9wtlLCxFpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544228;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bRHolIxkGv2t/kZQp5c81SP8K4S07B7hKp59YQxcNbs=;
+	b=qaaCetrSaSAc02NyupXJFzLEBhfWLp9qRIaOSFJHQ4Q/hQKvorg/3BOsoJfpY7phe1K0
+	 /55MWIn2l4ZeoeWKhh1rhcbtEPts+9Dvk9tE+c07v7lYre6nFF2g4YrQpB6mGK10T6e0x
+	 xsag0sIo/EsRUAVEoI8FBI0sr+SxJOwn+wezQyX1HQWH+FW68r6WZ6qa04JpEEGMB3dE8
+	 Ms6gtShLx0Jr4hKis90IOaY/MfBb2+jMWA5SGCAjPgVrCprF2v/ree6Wqr47CqTHZIEJy
+	 xv+RlWhkD/4zGg583zq4YkcqL0aKiyVXroehczbdpbQC5aYoZOeJaGjW9ttrpFxcihw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NRbgvTVQ;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=rD3uGRAl;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TeqMsDd5;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1258606A31F
-	for <ntfs@lists.linux.dev>; Sun,  6 Dec 2026 02:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1258606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41DB606A31F
+	for <ntfs@lists.linux.dev>; Sun,  6 Dec 2026 08:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F41DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NRbgvTVQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=VzujnIyHLUHSaod4S4FgKLfzQFj2UXQJbG7YCungiT8=;
-	b=NRbgvTVQYsG4oej8pD3MGx5PgiU7bsmZ/GEc2bKsn0F12d3l9Tj66GT2OWZn9E
-	+Wga+cXN8/rXio4MvijyTkWR/G6CwAwDSZ3LGROIJ6Gt3u9SiEdbUgCwnnfQmEVY
-	tvVCznH10hKIPk9QqBIhYoTQIm5IVlFxM+WlQPK1Jornw=
-Message-ID: <fbb93b2d-960c-4759-aebd-1265e4338974@163.com>
-Date: Sun, 6 Dec 2026 10:53:52 +0800
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=rD3uGRAl;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TeqMsDd5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796544226;
+	bh=PakdvwJzNUlIjXi87q6davJnzZp3Huc4t1X+rqF4/3s=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=rD3uGRAlJaYrkIxJqxOpnpywL6gvJ/+yWCUNWkZvc4hZUg3k01dlzD6EmVqI0Zy0H
+	 kFJ8UFySlAGAwMHu0HgCv1Mx1ESjnvItmqxqB8Ghu9mpLHOQJts1IuI57L4fotcF2K
+	 6StN9fIlDhpYScoBo3qYeSkTp/lscSjz4/yugF/SPb79Qe2m2F7c4jrWKhnOzDgry4
+	 UZEWgJu5whL13fYdqPRO4X9kzbrUpDPp69xcqEZEKhCExKmjX/uvC+fAFI4vUrTmII
+	 EmEX7/UwTHAlQ/LcyzbJJtS4c9QQPL3rd4++iLWI1gkTOv/WxiQ0o0dmGF2jPymGHI
+	 2YAXxNcLxMTiA==
+Received: from kr1-hmac-real-5 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id j2QwBMEZRUedmSDX4Qumyw
+  for <ntfs@lists.linux.dev>;
+  Sun, 06 Dec 2026 08:03:46 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796544226; bh=PakdvwJzNUlIjXi87q6davJnzZp3Huc4t1X+rqF4/3s=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=TeqMsDd5GV+FDYz1OkZ2Cj0X5PPc23+oUzLap8Mdf4oLexSM7bE4TTiopqHhnUr/o
+	 +EmSe+5Sf34if1aCIcPS3TGwvoDsjcBmrQha4nWHsr8rKLqFz9GdIYmI0JpA81xGLU
+	 OjYZmPXZIE0D1JwPNKD9mmQpwGDrLk1K5jdO4Vhqu6Dyp1VjRNJcgywz15OMiDkYZY
+	 vmulrVXnC1Yj51/jvUzYEFnQrNahQ4OIeMIhWl2EIoPMlgk7d6kdr5h1yNn5C2/Tca
+	 JvLtFeBU7om06XsZRq3u/UGNJNLeUNrit/55h8CFzH+1Qc9vxa1S2Y+m9XFflyI5+t
+	 XKlnPkftqE9Kw==
+X-Session-ID: VLJbrIXfRdSvOUhFumZm5w
+X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqKwFxMlFqJZ+Hm9Ko2w+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id VLJbrIXfRdSvOUhFumZm5w
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 06 Dec 2026 08:03:45 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev
+Subject: [PATCH v2] ntfs: reject update sequence arrays ending at the record boundary
+Date: Sun,  6 Dec 2026 17:03:45 +0900
+Message-ID: <179653694340.214440.17561939068271018302@skku.edu>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -51,124 +86,61 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/6] ntfs: synchronize the in-memory size handling
-To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261202054112.1138977-1-zenghongling@kylinos.cn>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261202054112.1138977-1-zenghongling@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDnU5dAzhRrjS3EKA--.48851S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFyxJr15Kw17Xw4DZrWkWFg_yoWrJFWkpr
-	W2gF9xKr4qv347Krnakr18JFWFgw4rJFyUXry3KF1xAwn3KF13XFWUt340qrWkArZ3tryq
-	yr4DZ34fCr98ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR373PUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QGjbmsUzkEozgAA3z
 
+post_read_mst_fixup() and pre_write_mst_fixup() decrement usa_count, then
+accept an update sequence array whose last element ends exactly at the
+record boundary. Their loops advance the USA pointer before each access, so
+the final read or write starts at the first byte beyond the record.
 
+Reject the equality case in both paths so every update sequence entry
+starts within the record.
 
-在 2026/12/2 13:41, Hongling Zeng 写道:
-> The in-memory size fields of an ntfs inode - data_size,
-> initialized_size, allocated_size and the compressed size - are
-> meant to be protected by size_lock, but the iomap readers and the
-> runtime writers reach them without the lock in several paths, and
-> the mmap write fault path extends initialized_size without the MFT
-> record lock every other caller of ntfs_attr_set_initialized_size()
-> holds.
-> 
-> The first two patches fix bugs found while auditing those paths: a
-> resident write whose data can land in an extent record that is
-> never marked dirty, and a failed write that leaves the attribute
-> extended. The remaining four close the races: the iomap paths
-> take a coherent snapshot of initialized_size, the writers publish
-> the sizes under size_lock, the fault path is serialized with the
-> MFT record lock, and the mmap prepare path reads initialized_size
-> under the size lock.
-> 
-> This series is based on ntfs-next.
-> 
-> Compile-tested on x86_64.
-> 
-> Changes in v6:
-> 
-> - 1/6: trim the comments (Hyunchul Lee).
-> 
-> - 2/6: snapshot the old allocation only for a non-resident attribute;
->    a resident allocated_size counts bytes, not clusters. The whole
->    series carries Hyunchul's reviewed-by.
-> 
-> Changes in v5:
-> 
-> - 0002: roll the sizes back with __ntfs_attr_truncate_vfs() and
->    ntfs_attr_set_data_size(): only the clusters the failed write
->    allocated are freed, the allocation that predates the write is
->    preserved (Hyunchul Lee).
-> 
-> - 0001: carry the inode of the record the lookup found in
->    iomap->private, and mark that record dirty in iomap_end, after
->    the data is copied, so a write that failed before copying
->    anything leaves an unchanged record alone. Point the Fixes tag
->    at 5aec1efb11ab, the commit that dropped the extent record
->    dirtying (Hyunchul Lee).
-> 
-> - Trim the comments across the series (Hyunchul Lee).
-> 
-> Changes in v4:
-> 
-> - 0002: leave the folios beyond the old EOF in place when rolling
->    back an internal attribute: its callers hold the base mft record
->    lock there, which the folio locks of truncate_setsize() would
->    invert against. Recompute the modified flag after the rollback,
->    so a failed write the rollback restored completely does not
->    update the base file times of a named stream.
-> 
-> Changes in v3:
-> 
-> - Rebased onto the rewritten ntfs-next tip.
-> 
-> - 0004: merge the i_size_write() upstream added to
->    ntfs_ir_reparent(), kept outside size_lock like the other
->    i_size_write() calls.
-> 
-> Changes in v2:
-> 
-> - 0002: defer the non-resident rollback to
->    ntfs_inode_attr_pwrite(), which truncates without mrec_lock held,
->    avoiding a deadlock with writeback.
-> 
-> - 0003: reuse the first initialized_size snapshot in the length
->    adjustment, and take size_lock in ntfs_iomap_read_end_io()
->    (Hyunchul Lee).
-> 
-> - 0004: hold size_lock across the index root size updates in
->    ntfs_ir_reparent().
-> 
-> Hongling Zeng (6):
->    ntfs: mark the record dirtied by a resident write in iomap_end
->    ntfs: roll back the size update when the attribute lookup fails
->    ntfs: read initialized_size under size_lock in the iomap paths
->    ntfs: update the in-memory sizes under the size lock
->    ntfs: serialize the mmap write fault initialized size update
->    ntfs: read initialized_size under size_lock in the mmap prepare path
-> 
->   fs/ntfs/aops.c   |   3 +
->   fs/ntfs/attrib.c |  49 ++++++++++++++--
->   fs/ntfs/file.c   |  11 +++-
->   fs/ntfs/index.c  |   5 ++
->   fs/ntfs/inode.c  | 143 ++++++++++++++++++++++++++++++++++++++++++-----
->   fs/ntfs/iomap.c  |  67 +++++++++++++++++-----
->   6 files changed, 244 insertions(+), 34 deletions(-)
-> 
+Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+Suggested-by: Baolin Liu <liubaolin12138@163.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v2:
+- Apply the equality-case bound to pre_write_mst_fixup() too and add
+  write-side coverage, as suggested by Baolin Liu.
 
-This series looks good to me. Thanks for the work. 
-  
+The write-side test passes a 1024-byte record with usa_ofs 1020 and
+usa_count 3 to pre_write_mst_fixup().  The unpatched kernel reports a
+KASAN out-of-bounds access; the patched kernel returns -EINVAL cleanly.
 
-  
-  
+v1: https://lore.kernel.org/all/179634588249.811561.2216961267966619066@skku.edu/
+Review reply: https://lore.kernel.org/all/179643157806.1720723.17881170362290712561@skku.edu/
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ fs/ntfs/mst.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ntfs/mst.c b/fs/ntfs/mst.c
+index cc6363413449..64a671ea3bbc 100644
+--- a/fs/ntfs/mst.c
++++ b/fs/ntfs/mst.c
+@@ -37,7 +37,7 @@ int post_read_mst_fixup(struct ntfs_record *b, const u32 size)
+ 	usa_count = le16_to_cpu(b->usa_count) - 1;
+ 	/* Size and alignment checks. */
+ 	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
+-	    usa_ofs + (usa_count * 2) > size ||
++	    usa_ofs + (usa_count * 2) >= size ||
+ 	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
+ 		return 0;
+ 	/* Position of usn in update sequence array. */
+@@ -128,7 +128,7 @@ int pre_write_mst_fixup(struct ntfs_record *b, const u32 size)
+ 	usa_count = le16_to_cpu(b->usa_count) - 1;
+ 	/* Size and alignment checks. */
+ 	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
+-	    usa_ofs + (usa_count * 2) > size ||
++	    usa_ofs + (usa_count * 2) >= size ||
+ 	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
+ 		return -EINVAL;
+ 	/* Position of usn in update sequence array. */
+-- 
+2.43.0
 
