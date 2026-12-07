@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601146;
-	b=qTXimKPa0ILhQ31a6A54lDdCwRkifP+4ZW9WMkRldqiy7/BCD+rvUTy8DbnG9FoaH66I
-	 R2TaiJ8uzPdCIPEQm2qIDq5uLn26NxdsVKlxODq7Jw9fI7zTxk6JH81PuIEd62EF8CP74
-	 9NK1gcpJlt5BGj1bjL5QAAKdNuXviuYLmCxGogKsWXtF9ZanDWK+MWjOzThB4m3xXoqZi
-	 Ro9jnRZELxr9FbKi4s14cOZQJM95mHsjViYkTH1OSehNoNQT4/RBR1/DMlWiqRimwZLD9
-	 Oa5flaIawDd8hIXIO9cl0fn87duCWnreGM2XY5RHunRg585Dpu/nv8kX6JNLQ//fdZQ==
+	t=1796609333;
+	b=XCfTtfzws8HuMD/3jPoLCSCX2DMssK1HOYsoUYOTii0eofGmEMGiipxx3nyo0DAKKIFi
+	 tifOsTnIzwP6ys+TVL6iMvIMJ0CkAsz0AdfEmNh6BPlJPcQI4/ZO8MHkPpHTXRRkj11dg
+	 9XLvMf0/RB60/eIo77wlsdu1/doAEejiCAdbph0H43S+Fvwcyfc2YZJQa70KpO8YwJ2uK
+	 15W/G4t1pdrpfsoN14RYr22QdqIO6ETEZk0A4BxQpO+swRy/tmXlwhiJDPsuyOFrKRndu
+	 UrVLt0chW/6A0W7+XOWfHbYFOU+VlKNb+/xvIg4MHdNZBFyIy4n5kuimmWU32V32Rjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=piGPyxW0ZgQrV3A/ZI3/u7WrPlsn+ZfuJcYDsZepykM=;
-	b=xjVok2NmvDdWE5ZzEshhI4MbE3IHDCtpz1qshHMJ0jrsbLdElwCH8iuHaoVYqEAbGeG/
-	 Mu+Ju29vB0t+xPrMgSkq37ym32wwhpCEvSU0Yr5FZj/w2+hy3+yoVA81ryYCXmxA5fXWh
-	 0f6v0GiYR+5h0Oqwu3w24uO6nXGq7fyULn76ugIVmZZIEeiVJvY6/OTcpJVcrjfttN2tz
-	 sEi5keHKyrvqkTC5c2OCTUXzzWkIZU/ahCAAAdSr1ZeNZqspQHmr3dgNq/beRAyu2ksnP
-	 PxJ1EIQEAQtnHggKJkjEfFAQQrxH3/yEtQISsBepZBuyUJ12aYl0Lk9Hx+uW2IhCU8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609333;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=30xVCm6pozpERl0pYdfSu+SvtbkTT2jgXknV+9RsN+I=;
+	b=QusJRaXxc5RCjUXD5sHz6BQDxd1djRas7zzh8px1WxkQKfzyVOTkIHAQ9eBKPL7ukhA8
+	 qdwIMv7iVEZO4OiPRF+5YaTus+qnFY948FIDn/VEAkpC+g5pj283jsCGFVhrka+EPd3aa
+	 yhIbhNkldYlw6OMPB6citcjAsK4t9qT+fPxFNYeZGP6G2XmBLwlXknYoVcd6oiBTsRcRR
+	 H3tmN4lsfJBPNTKV2QhDobphbnAx9dLiKtEZNw0GSIbFR87vZYoWQRdPdVAwVAfKZvNsC
+	 NEdzHXrXeBJ1/oT4109tkCc/Tyx76ncq23NllZv9Y2uoBxIjkAQZZmmnHVKBH1nc8Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VZPE/AqO";
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ObiM+E6N;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8871606A321
-	for <ntfs@lists.linux.dev>; Sun,  6 Dec 2026 23:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8871606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C8F606A31F
+	for <ntfs@lists.linux.dev>; Mon,  7 Dec 2026 02:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C8F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZPE/AqO
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ccca948203aso1307231a12.3
-        for <ntfs@lists.linux.dev>; Sun, 06 Dec 2026 15:52:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796601145; x=1797205945; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=piGPyxW0ZgQrV3A/ZI3/u7WrPlsn+ZfuJcYDsZepykM=;
-        b=VZPE/AqOmnmKOlMHYWpiL6ITaA6wHEJ6rhm+KfQFL3sfIjWtKGvvvix3JvAzZAD1TI
-         dagVxK828t7JwzYyyBdj3eIahWf1Hg/iqtXx0aY0qmpw+0kE274zi2xbd3Jpl7LSv+qv
-         jmRpqPipOBBj2Jl35eO7sZ5UeNX+CpgG7s6Q3zCmzE4YLKNxmD9Nh3deJOSU91fV16Pc
-         OyiIJLSheWCn5xO83wMiWFDXmSHnLLwN1FNd5D6enL5ItYbk+0HVBsvwtHmoeg+kLTed
-         0NL9dpErXqZIknXimK0vhlzxx2KKnNgs9UO/fNnoetmyxvJ7L9Jf704O1RujgeXYhW+d
-         4xbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796601145; x=1797205945;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=piGPyxW0ZgQrV3A/ZI3/u7WrPlsn+ZfuJcYDsZepykM=;
-        b=sgmBEQ0TBjgXGWcoWpXB+Z7qZa3kfKaRyO+4n7taMsFsSD+PHLtIeTFS/CnaaD9jxW
-         aNpsfgLJkbtZEgDcZ2mtOWm5tzxiwYWxxpxYKfqGB9/Dzl0Uurp2Pz5/9Zm3aTfzP/59
-         JGNvJYwbEQZDx1LCT26CWj5HHgfz4+lO9VucG5ri0sAZxvxNhm3xM2ChyUq1ZAnp9KD3
-         b/3siCUDddCDXN8DE/l5MTeE/yyov0CzWm88mdroTjqjbeUFE9eIaoKFEDeY7I50nJyw
-         HMFn06AFEv42B8WzMeiV4krVyN9Uv1Ty9WUqZNUAvxC1dzGGoR0zDweFFkaIABprAgGv
-         hknA==
-X-Forwarded-Encrypted: i=1; AL+hErHHtFzHujtWqarr4r0lpGIbSDk0EPBQDrA0Ww6DwcwIZ8r3qiUt8TDxgygnPd+ll18F5NpF@lists.linux.dev
-X-Gm-Message-State: AB4q+uEUD3stiP8O4CWOAn/kJHs0BoI7hMiynEmblE1/K20Kuiq9ayb2
-	tt8lmXNKZsII4TBQsw3OsuKYHYiL5Yq6dgbJlPBGI7o/Gwb8blxFFziW
-X-Gm-Gg: AZFdTZfaRMe9qZutBr3OSn/4BNZIAsFfR1Uhji0vxCPmU3BE7tKvpP7mzSHaiYSA1Hp
-	7udVrqovCg7vluXXVdflTeTI1f7NrbQL3mI/qjFyEMswVDUngoGqDfUzJv0iTfX+l3NmdcfT1Cd
-	Vqvp0Da/7Y/ez21xvjSS5uHDPWHxw5puUBLYU6zCfeWn3y48jywBU/bGVlwcC01nBljkCnVYMgP
-	D8bUndnRE60bk4aB6fQTqXyNaga89gD7vahTEahcswEWG66PRdVeR2s/yDi2ppSb2ueJ/OVeoDl
-	O0iQuWJmrNZ3RTEjoVuhdWy1Hhmto7151OVNoLOz5B41fcjS2XSnh6Gxcn9fE7Q4zq+aaXAl70S
-	JBxrZ1X57i8aZYZR7+7KpTCdloRgfZ3W9oPU0GU9R16yOTZtz3wX2i5m3zMFx6sANZDvKNlXyTV
-	27ArsXZWj0+2Dg7zSIcfslJE7IaD9YcRQk20i8PMynQvj/CsbApBcVdZBL+XyqVcNOABvKe8T51
-	piVjjp+hxfcsZI5jvekHa+FiyX3eEVyTl+9YSyAv50SsZLvs5r4ny9PqPcKJYL1rfO9QN9JxqT8
-	D1HgX8XAyWwn/Ejlm7+ONX6gQa1Wdi1PNW7PaLFZrnrSbhKDHGOdHA==
-X-Received: by 2002:a17:90a:d607:b0:3b4:7cf:5e5b with SMTP id 98e67ed59e1d1-3b5e0652b3emr6613096a91.31.1796601144956;
-        Sun, 06 Dec 2026 15:52:24 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm19049497a91.16.2026.12.06.15.52.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:52:24 -0800 (PST)
-Date: Mon, 7 Dec 2026 08:52:21 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: liubaolin12138@163.com, liubaolin@kylinos.cn, ntfs@lists.linux.dev,
-	kernel test robot <lkp@intel.com>
-Subject: Re: [PATCH 1/2] ntfs: fix truncation of the attribute compression
- mask
-Message-ID: <axX1NWuHQOFSa6cL@hyunchul-PC02>
-References: <20261206225007.21604-1-linkinjeon@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ObiM+E6N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=30xVCm6pozpERl0pYdfSu+SvtbkTT2jgXknV+9RsN+I=;
+	b=ObiM+E6NzLGDDFhiBzV9R2d40PAAcWhJ5TpIs79eKVF3Ss6tkMmWYxecU4W8lf
+	ocic1onGMKA6GQRs1T5Mo4LQOmbXo4Q20ubnPi+l56BA8zEBoeDS+JEw5plMKP/l
+	llLNTjJWTxFZoAI7yq7Y4kBj0Bs7T+Kfq3su9npQ6MOgk=
+Received: from [IPV6:2409:8900:1ec9:162c:f79b:adf2:1f80:e4] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3v18fFRZrEZ52Mg--.34709S2;
+	Mon, 07 Dec 2026 10:08:33 +0800 (CST)
+Message-ID: <2adbb918-6893-4fb0-94b8-3295785f2650@163.com>
+Date: Mon, 7 Dec 2026 10:08:30 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -97,28 +54,114 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261206225007.21604-1-linkinjeon@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback
+ only for dirty folios
+To: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+ Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
+ stable@vger.kernel.org
+References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
+ <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me>
+ <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
+ <179659250917.314560.10343915917186372645.b4-reply@b4>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <179659250917.314560.10343915917186372645.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v18fFRZrEZ52Mg--.34709S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxurW3AryfGr4DKF4xKFWrGrg_yoW5uw13pr
+	W3tr98Jr4DKrsrAFs7Cr1DW34ruryfAr4UJa48Jr47Crn09r40yr9Ygr909w17urWfCwn7
+	AF47C34xuF98A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QGteGsWFSEHiQAA36
 
-On Mon, Dec 07, 2026 at 07:50:06AM +0900, Namjae Jeon wrote:
-> ntfs_attr_open() clears the compression bits in the 16-bit attribute
-> flags. On big-endian builds, ATTR_COMPRESSION_MASK is 0xff00. The ~
-> operator promotes the mask to int and produces 0xffff00ff. Sparse warns
-> when this value is truncated to 0x00ff.
+
+
+在 2026/12/7 05:28, Ernest Borowski 写道:
+> Hi Baolin,
 > 
-> XOR the compression mask with a little-endian 16-bit all-ones value to
-> clear the compression bits while preserving the other attribute flags.
+> On Sat, Dec 05, 2026 at 09:42:06PM +0800, liubaolin wrote:
+>> Could you help check whether this can actually happen?
 > 
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261204200749.M5KLEwCb-lkp@intel.com/
-> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+> Yes, it can, at every cluster size larger than the block size, which is
+> the sector size.  For clusters up to a page, ntfs_writeback_cluster_end()
+> does not zero at all.  For larger clusters it checks the dirty tags of
+> whole folios, so a folio with one dirty block counts as dirty.  With
+> clusters smaller than a folio, ntfs_writeback_run_end() stops the
+> mapping at the dirty blocks, but ntfs_attr_map_cluster() still allocates
+> the whole cluster.
+> 
+> I tested it with a debug patch that pauses ->iomap_end() after a short
+> copy, while another process runs sync_file_range() and fadvise(DONTNEED)
+> on the range.  The copy stops 512 bytes into the last page of the first
+> cluster, or 512 bytes into the cluster with 2 KiB clusters.  On v5, once
+> the write returns, fsync and drop_caches show the rest of that cluster
+> with its old contents: 1536 bytes at 2 KiB clusters, 3584 bytes at 4, 16
+> and 64 KiB.  512-byte clusters pass.
+> 
+> There is a second window.  iomap marks a folio dirty before
+> ->put_folio() moves uncopied_start past the copied bytes.  If writeback
+> of the previous folio runs in between, it sees this folio dirty and maps
+> its cluster too.  When the copy into this folio is short, that cluster
+> is not zeroed.  The debug patch also pauses ->put_folio() to hit this.
+> The test is in [1] and the debug patch in [2].
+> 
+>> If it can, maybe the zeroing could be decided for clusters up to a
+>> page as well, from the dirty blocks of the cluster instead of whole
+>> folios.
+>> The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
+>> like a good place for that.
+> 
+> Agreed on the zeroing in ntfs_attr_map_cluster().  I would decide it from
+> the uncopied range that patch 13 already records, though.  iomap does not
+> show a filesystem the dirty blocks of other folios, and the range also
+> closes the second window.  ->put_folio() already moves uncopied_start
+> past the copied bytes, and ->iomap_end() clears the range only after
+> patch 10's zeroing.  ntfs_writeback_run_end() would check the range at
+> every cluster size, not only below the folio size:
+> 
+> - a mapping that starts before the cluster holding uncopied_start stops
+>    at that cluster;
+> - if uncopied_start is inside that cluster, past its start, a mapping
+>    that starts in that cluster covers only that cluster.  It sets
+>    NTFS_IOMAP_FLAGS_ZERO_NEW when the cluster is larger than a block and
+>    starts below initialized_size.
+> 
+> Without the first rule, the second window still fails at 4 KiB clusters.
+> 
+> After a copy of whole folios, uncopied_start is on a folio boundary.  So
+> with clusters up to a page, writeback zeroes a cluster only while the
+> copy is inside it.  That happens after a short copy, or before the first
+> copy of a write that starts inside a cluster.  With the change, the test
+> passes at all five cluster sizes in both windows.  I'll fold it into
+> patch 13 for v6.
+> 
+> Thanks for finding this.
+> 
+> Ernest
+> 
+> [1] https://github.com/xerrni/linux-ntfs/blob/master/tests/short_copy_wb_drop.c
+> [2] https://github.com/xerrni/linux-ntfs/blob/master/patches/debug-short-copy-delay.diff
 
-This series looks good to me.
+Hi Ernest, 
+  
+  
+  
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
--- 
-Thanks,
-Hyunchul
+    Thanks for confirming this.
+    I will take another look when you send v6. 
+  
+
+  
+  
+
+Thanks, 
+  
+
+Baolin.
+
