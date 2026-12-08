@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713269;
-	b=jv5bMBzM8cArhtQruzkzTsdxpnxTcy92ayDKHwS511eC5l2zglZqNHQkBQTOQXbHC2nA
-	 cgm1/HSSoYsvgKhGJtF/Af701wwjfSkYIxUwGlj18ukUh9sfhlpr1jOkUuG+O47PtjDBE
-	 nOe5DfERfyx8yQ6WEkdhTtikw2KA7AURYurlqRJGSy1XikO2nmPz3omfVokxfChL1t9rG
-	 WWBmS72g8nu59nqGqOYHk89Keu4TGlBTCoF6QxS1TYfKHojJeApYo7dCzDjzi8H6B2Zfv
-	 kbGb7B9LzVoV1tjqdQmbEbAGsMaGMah+1ft00FbiHizS2ED0eHpbgGmXjTuIR+IQO2g==
+	t=1796718163;
+	b=lXVJZKb5OFWYtEnJ47mYU4PIDeFoQIFoko5Y1ZEWRc4Hli9sQPmw5xgV2nNMkH/Fxyxj
+	 aATPf4HDR1AriXT9brQkDSOT+UUV0O/W3AdgCiPnouTgUqqkzj3CrblI71YXT1E2bFaIN
+	 5ZUjYU7rHZTaSTDzBCvdt5AxGV0Sx20cAx5oG+EFtaTp8lav3dBcMYBbiW3BEgSB2vIG3
+	 tA1FRY4hD7Cmhjcx7/haSRX8m4KuejhblJWtjWrVIax+TGXEZ2PxJz8h+hnbPCdE7Jt59
+	 IVbNfcLpiKqSGacBWJ4v0rIl9bJxpLmH0Ho9SV8wQh1PG2L6HHcSjwz5vdb5ket2TPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713269;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718163;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=s5BUnKsOeR4nOtR7guHRmdS9mRFUWWrGZ/SGFBjuWjU=;
-	b=H1s8ckf9akRpPU5v17xL+r1+ds3XD32RMxQso6WscUnmyKCtQD5raGzApqWFn1TDjp74
-	 7vwnU9XU1TYWbEZKmf/VOAN4KYghwfle2iWOdjhHuMQc6wnylWHMKicK6IBT/DcfG2i6V
-	 y+kkjZ238kTukLTgqC5ra/H96HtGx/QgdtVtecfO0v5AMrDDdi+oWxRI2+P2nXupbfdkI
-	 WWq6F7zYAh0s6fcdaEmEjG2M9tR0ZfUhrYHqoPZOXs1d61Oj9oVt1i6TjsHU4wYg/WoYA
-	 I1wrgzXYfdYr4miuL4csk88QomFswL476gt2m9yxW5XWYxwqrogJ3q+/HxtEpIVesWQ==
+	bh=jFDe54f/HaqB3wb+oZj2pWqBPmLvQg6sX25ZrcIFtNk=;
+	b=slYNqrI4KS2sjqLpWH+YeloVaDyUfsUhoHi5jAlzj/Ri6SD1cvN/G2dROEItBEGFfSL3
+	 j/njBqBuAYIOrvlXJyvtDj1slTYRuq94X0KCbjhU503Gs8etGMpHh1tKfWmg3mKXmaO0w
+	 vqDjKuP/aUkqeYBaS3fhjoDSfxpHEHQj+UHpr+UaxFB3w8h+VxvtWbzszSaYi5eZatnaV
+	 jLxRGvHhTbFdjFzFkivzSlqRw+mayGi2QqZWDPyQnZds89TXHpY+Hid8VVz3cntd1URs4
+	 QHIxjeS/fMDs7HtcI8YosOk+szO2ene5EGS1Ka/OelDuZDqMzkuKhmQ93unIWFZOK7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gbUmV9HH;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gY7ZmOGq;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A0F606A330
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 07:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A0F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0496F606A31D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 08:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0496F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gbUmV9HH
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gY7ZmOGq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=s5BUnKsOeR4nOtR7guHRmdS9mRFUWWrGZ/SGFBjuWjU=;
-	b=gbUmV9HHQ0f7rB79BaAzTbgha7DoEGsd1nAqUUfQL6uEPzCDkVrL6KAe6EJM+a
-	oeFe5bWkRFEgSdkNtQFF/Kkqgv2TlttbJBodUs0MOcONUURZtv+mClwLzELptLHL
-	v9G1CVgQ2qGv27cSa9ceOyALRkHlBrARCxtr7sEGZ+BHo=
-Message-ID: <5dbffefa-b08b-429e-b3a3-746146dcf72f@163.com>
-Date: Tue, 8 Dec 2026 15:00:36 +0800
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=jF
+	De54f/HaqB3wb+oZj2pWqBPmLvQg6sX25ZrcIFtNk=; b=gY7ZmOGqW3OqxB/i42
+	v67UhvT5JKsMcx+SI1Q56W6bi/t5D+aSvDWIdA6kMFIxm3K+WFeZigA1gQDVu7Ne
+	edCKcOHwQfPkiKHK0BcRKc8BjZYsaMTGkHjyxOG9mD7Z+vljSvbpk0H64I/z9pP2
+	qosSvfPnj/ii24+nSmRoeFkv8=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgCX13BDvhdr3_H6JQ--.55990S2;
+	Tue, 08 Dec 2026 16:22:28 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev
+Subject: [PATCH v2] ntfs: enforce the immutable flag on writes through open files
+Date: Tue,  8 Dec 2026 08:22:27 +0000
+Message-Id: <ae0d2c4a624b152c3062da0173cc1f3ecbe6c89e.1796703929.git.shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <f994094a-ea7c-432e-9d2b-154ec5348e0e@163.com>
+References: <20261207144346.4092768-1-shawnq1@163.com> <f994094a-ea7c-432e-9d2b-154ec5348e0e@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -51,243 +63,167 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/31] Report NTFS metadata errors and shutdown through
- FAN_FS_ERROR
-To: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, Xuewen Wang <wangxuewen@kylinos.cn>
-References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
- <axeT7QtrmO6RnY5D@hyunchul-PC02>
-From: Xuewen Wang <wangxuewen_ky@163.com>
-In-Reply-To: <axeT7QtrmO6RnY5D@hyunchul-PC02>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X7sUqxdr1RC6Mw--.35424S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Cw13uF1rAryxZr48AF4Utwb_yoWkCry8pF
-	93G395t397tryIvrsrt3y2ya4F93Z3Ga1Utw15Gw17urn8KF1FqFWFg3Wv9FZ5uryFq3yq
-	qw4jq39rCryUAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUructUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRaQeWsXqxb0vwAA34
+X-CM-TRANSID:PCgvCgCX13BDvhdr3_H6JQ--.55990S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKF1Dtr1DZr4kuF4kJrWfAFb_yoWxGw48pF
+	9xK3y5KrZ2qFyjkr93Kan0gr1F9Fn7GrW7WrykG3Z5Z3Z7Gw15tF4UKr1FgF4rJry8Gw43
+	ZFWYkay8ury8ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piUGYdUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwRhb2sXvkS0VwAA3g
 
+Writable file descriptions opened before FS_IMMUTABLE_FL is set can
+still modify a legacy NTFS file. Check the base inode before
+generic_write_checks() so zero-length writes and writes limited by
+RLIMIT_FSIZE are rejected with -EPERM.
 
+Named streams use separate inodes while their immutable state belongs to
+the base inode. Check the base inode for stream mutations, including
+fallocate(). Reject shared writable mappings before mmap preparation
+can extend initialized_size, and keep the page-fault check for mappings
+created before the flag is set.
 
-在 2026/12/8 13:21, Hyunchul Lee 写道:
-> Hi Xuenwen,
-> 
-> On Fri, Dec 04, 2026 at 03:48:53PM +0800, Xuewen Wang wrote:
->> From: Xuewen Wang <wangxuewen@kylinos.cn>
->>
->> Report NTFS metadata corruption, failed recovery and shutdown through
->> FAN_FS_ERROR. File events identify the affected base file; volume events
->> cover errors without a safe file reference. Preserve the volume error bit
->> and errors= policy. Before SB_ACTIVE, metadata reporting helpers record
->> the volume error state without queuing an event.
->>
->> Use -EFSCORRUPTED (-EUCLEAN) for confirmed corruption in the updated error
->> paths, both in reports and in failing NTFS operations. Preserve genuine
->> I/O, allocation and unsupported-format errors. Ordinary EOF and missing
->> names or streams are not corruption. Partial-I/O and best-effort
->> operations retain their return semantics; independent recovery failures
->> can report a different errno from the initiating operation.
->>
->> Based on ntfs-next commit 660cb7022966 ("ntfs: map a read past the end
->> of the runlist as a hole").
->>
->> Changes in this refreshed v7:
->> - Rebase onto the updated ntfs-next, preserving the upstream short-write,
->>    LZNT1 input-boundary, directory-size, case-insensitive lookup and
->>    named-stream locking fixes.
->> - Adapt both extended-system-file checks to carry lower-level report
->>    ownership. Preserve the upstream protection of $Extend metadata.
->> - Report non-root directory self-references from locked named-stream
->>    lookups as EUCLEAN. Keep the root self-entry and unlocked revalidation
->>    from generating corruption reports.
->> - Cover missing required metadata in the new data-size setter. Move
->>    failed size-restoration reports to the short-write cleanup exit, and
->>    avoid repeating corruption already reported below. Keep notifications
->>    for other recovery failures, including ENOMEM and ENOSPC.
->> - Drop six patches already merged into ntfs-next: mapping-pairs writeback
->>    error propagation, cluster-free count handling, source-record removal
->>    failure handling, search-context error propagation, buffered fallback
->>    writeback errors, and export-parent locking. The series now contains
->>    31 patches. Keep the maintainer's versions of these changes.
->> - Adapt EA creation-cleanup reporting to the upstream tri-state lookup
->>    code, preserving its errno diagnostics and deferring our reports until
->>    after cleanup and unlocking. Reconcile the EA lookup comment.
->> - Preserve upstream's system-record-only MFT mirror comparison, index
->>    buffer kvfree(), and FILE_NAME flexible-array allocation changes.
->> - Retain the v6 review fix for obsolete EINTR/ERESTARTSYS handling after
->>    upstream commit 136760737a76 ("ntfs: don't let a fatal signal interrupt
->>    metadata reads"). Keep valid signal handling for named-stream payload
->>    I/O, preallocation and other interruptible data paths.
->> - Retain single-report handling for inode/attribute/index loading,
->>    external extent lookup, attribute-list reads, EA and reparse decoding.
->>    Missing required metadata and locally detected corruption still report.
->> - Avoid reporting STANDARD_INFORMATION lookup failures again from inode
->>    writeback. Keep the local report for a missing required attribute,
->>    preserve fsync errno and ENOMEM redirty behavior, and introduce the
->>    ownership tracking in patch 17 before extending it in patch 26.
->> - Leave missing MFT runlist reports to the block mapper. Base-record
->>    and extent-record writeback propagate its error without repeating
->>    the volume report at the inode writeback exit.
->> - Avoid repeating mapping-pairs corruption at the inode writeback exit.
->>    Keep the original errno, dirty-runlist state and ENOMEM retry behavior.
->> - Propagate already-reported corruption through attribute-list updates and
->>    avoid reporting it again after attribute writes. Preserve notifications
->>    for unreported failures after metadata changes and independent recovery
->>    failures. Fold these corrections into patches 13 and 14.
->> - Retain the MFT writeback correction: report a failed synchronous write
->>    in the lower writeback path, without repeating it at the inode writeback
->>    exit. Preserve fsync errno and ENOMEM redirty behavior.
->>
->> Earlier review changes retained:
->> - The standalone Fixes-tagged fixes and search-context changes are now
->>    upstream; they do not depend on this series' new reporting helpers.
->>    Keep reporting integration for the attribute-move fix in the last patch.
->> - Cover the directory lookup, index-block read and nonresident iomap
->>    corruption paths identified in v3. Use ntfs_inode_base() for base-file
->>    attribution and test_and_set_bit() for each shutdown transition.
->> - ntfs_attr_exist() preserves lookup failures instead of reporting them
->>    as absence. Preserve the inner ntfs_read_inode_mount() errno instead
->>    of returning -1. Keep local reports at the affected cleanup exits.
->> - Distinguish malformed or missing required EA metadata from lower-level
->>    read failures, and recheck HasEA under mrec_lock in listxattr().
->> - Preserve ntfs_icx_ia_ensure() errors, clear failed allocation pointers
->>    before cleanup, and report missing required INDEX_ALLOCATION metadata.
->>    Treat invalid child VCNs as corruption in lookup and readdir.
->>
->> Series organization:
->> - 1-3: remaining read/compression/readdir error propagation.
->> - 4: file and volume metadata reporting helpers.
->> - 5-10: boot/system metadata, logfile, runlists, iomap and compression.
->> - 11-17: attribute metadata, failed updates and inode cleanup.
->> - 18-23: index/directory operations, namespace recovery and exportfs.
->> - 24-29: MFT, EA/ACL, named-stream and reparse/ObjectID reporting.
->> - 30: atomic shutdown reporting.
->> - 31: reporting integration for the upstream attribute-move fix.
->>
->> Validation on the refreshed base:
->> - Built NTFS with W=1 at all 31 intermediate stages and checked all 31
->>    NTFS translation units with Sparse C=2, without NTFS diagnostics.
->> - Passed 18 QEMU runtime cases covering normal file/namespace/stream
->>    operations, corruption reports, readdir, shutdown, ustat selftests,
->>    fsync/remount/data verification, O_TMPFILE, ACL inheritance and large EAs.
->> - Passed 24 focused QEMU cases checking exact event counts for malformed
->>    or missing inode, attribute, index, extent, EA and reparse metadata.
->>    Required-metadata corruption reports once; absent streams and healthy
->>    operations remain silent. These include directory self-reference checks
->>    and a healthy short write with preallocated space.
->> - Injected missing attributes during initialized-size and data-size
->>    restoration each report EUCLEAN once. EIO, ENOMEM and ENOSPC recovery
->>    failures each report once; the write retains its positive short count.
->> - A single injected synchronous MFT BIO failure returns EIO from fsync
->>    and reports one error. The healthy control succeeds without an event.
->> - A single malformed STANDARD_INFORMATION value returns EUCLEAN from
->>    fsync and reports one error. Missing required metadata still reports
->>    once, and the healthy control succeeds without an event.
->> - A one-shot failure of MFT block mapping returns EUCLEAN from fsync
->>    with one error count; the healthy control succeeds without an event.
->> - A one-shot malformed nonresident DATA attribute during mapping-pairs
->>    writeback returns EUCLEAN from fsync and reports once. Missing required
->>    DATA metadata still reports once; healthy buffered writes remain silent.
->> - Runtime configurations enable non-strict KCSAN and lockdep. No KCSAN
->>    or lockdep diagnostics were detected in the checked runtime logs.
->>
->> The v7 patches are available at:
->> https://github.com/liubaolin-murphy/liubaolin-ntfs/tree/main/ntfs_notify/ntfs_notify_patch_v7
->>
->> Thanks to Hyunchul and Namjae for reviewing the earlier versions.
->>
->> Baolin Liu (8):
->>    ntfs: add filesystem metadata error reporting helpers
->>    ntfs: report runlist and cluster allocation metadata errors
->>    ntfs: report attribute lookup and validation errors
->>    ntfs: report attribute list update and recovery failures
->>    ntfs: report MFT record validation and lifecycle errors
->>    ntfs: report MFT bitmap and data growth recovery failures
->>    ntfs: report MFT writeback errors to fsnotify
->>    ntfs: report each shutdown transition once
->>
->> Dandan Wu (9):
->>    ntfs: report required system file and volume metadata errors
->>    ntfs: report logfile metadata and emptying errors
->>    ntfs: report LZNT1 and WOF compressed stream errors
->>    ntfs: report attribute resize and relocation recovery failures
->>    ntfs: report incomplete attribute range updates
->>    ntfs: report index validation and block I/O errors
->>    ntfs: preserve and report index traversal errors
->>    ntfs: report directory lookup and metadata corruption
->>    ntfs: report index update and recovery failures
->>
->> Xuewen Wang (14):
->>    ntfs: preserve synchronous buffered read errors
->>    ntfs: preserve compressed I/O preparation errors
->>    ntfs: retain directory iteration state after errors
->>    ntfs: report boot geometry and MFT bootstrap errors
->>    ntfs: report iomap metadata corruption
->>    ntfs: report attribute record update and cleanup failures
->>    ntfs: report attribute conversion and mapping update failures
->>    ntfs: report inode metadata and eviction cleanup errors
->>    ntfs: report namespace and file recovery errors
->>    ntfs: report export parent reconstruction errors
->>    ntfs: report EA metadata and restoration errors
->>    ntfs: report named stream metadata and recovery errors
->>    ntfs: report reparse and object ID metadata errors
->>    ntfs: report attribute move removal and cleanup failures
->>
->>   fs/ntfs/aops.c         |  20 +-
->>   fs/ntfs/attrib.c       | 754 +++++++++++++++++++++++++++++++----------
->>   fs/ntfs/attrib.h       |   4 +-
->>   fs/ntfs/attrlist.c     |  79 +++--
->>   fs/ntfs/attrlist.h     |   4 +-
->>   fs/ntfs/bitmap.c       |   2 +-
->>   fs/ntfs/compress.c     |  35 +-
->>   fs/ntfs/dir.c          |  97 ++++--
->>   fs/ntfs/ea.c           | 163 +++++----
->>   fs/ntfs/file.c         |  25 +-
->>   fs/ntfs/index.c        | 356 ++++++++++++-------
->>   fs/ntfs/inode.c        | 302 ++++++++++++-----
->>   fs/ntfs/inode.h        |  10 +-
->>   fs/ntfs/iomap.c        |  56 ++-
->>   fs/ntfs/lcnalloc.c     |  17 +-
->>   fs/ntfs/logfile.c      |  58 ++--
->>   fs/ntfs/mft.c          | 333 +++++++++++-------
->>   fs/ntfs/named_stream.c |  58 +++-
->>   fs/ntfs/namei.c        | 165 ++++++---
->>   fs/ntfs/object_id.c    |  50 ++-
->>   fs/ntfs/reparse.c      | 114 +++++--
->>   fs/ntfs/reparse.h      |   2 +-
->>   fs/ntfs/runlist.c      |  23 +-
->>   fs/ntfs/runlist.h      |   4 +-
->>   fs/ntfs/stream.h       |   2 +-
->>   fs/ntfs/super.c        | 296 +++++++++++-----
->>   fs/ntfs/volume.h       |   4 +
->>   fs/ntfs/wof.c          |  39 ++-
->>   28 files changed, 2219 insertions(+), 853 deletions(-)
->>
->>
->> base-commit: 660cb70229665c241b4ea5537491d7cd01c25ad8
->> -- 
->> 2.51.0
->>
-> 
-> Logging and reporting appears to be handled by separated calls, even
-> though many sites call both one after the other.
-> 
->    ntfs_error(...);
->    ...
->    ntfs_report_file_metadata_error(...);
-> 
-> How about combining the two calls into a single helper that handles
-> the ratelimited logging, the fserror report, NVolSetErrors, and the
-> errors policy in one place?
-> 
-Hi Hyunchul,
+Fixes: f09c78bd6242 ("ntfs: persist immutable in the $LINUXFLAGS EA")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
 
-Thank you for your suggestion. I will check it and address it in v8 if 
-changes are needed.
+Changes in v2:
+- Rebase on ntfs-next commit dfefdcb22d581ba4606caf43720efbca72d6dd59.
+- Check immutability before generic_write_checks(), covering zero-length
+  writes and RLIMIT_FSIZE failures.
+- Check base-inode immutability on stream mutations and reject shared
+  writable mappings before mmap preparation extends initialized_size.
 
-Regards,
-Xuewen
+Testing on x86-64 QEMU TCG, ntfs-next commit
+`dfefdcb22d581ba4606caf43720efbca72d6dd59`:
+- Baseline: pre-opened base and stream writes changed data; stream
+  fallocate() succeeded; zero-length write returned 0; a write at
+  RLIMIT_FSIZE returned -EFBIG; and a new shared writable mmap succeeded.
+  The changed data remained after remount.
+- Patched: base and stream writes, stream fallocate(), zero-length write,
+  and the RLIMIT_FSIZE write returned -EPERM; new shared writable mappings
+  were rejected with -EPERM; remount confirmed unchanged data.
+- A mapping established before FS_IMMUTABLE_FL faulted with SIGBUS on the
+  patched kernel; the baseline mapping modified the file.
+- The ext4 control rejected the pre-opened write with -EPERM. The complete
+  kernel build succeeded, and patched QEMU runs completed without warnings
+  or panic.
+
+Baolin, I rebased this on the requested ntfs-next tree. The stream mutation
+helper checks the base inode while holding its MFT-record lock; fallocate()
+checks it before setup and again under the inode lock. Shared writable
+mappings are rejected during mmap preparation, before initialized_size can
+be extended.
+
+The immutable check now precedes generic_write_checks(), so zero-length
+writes and writes rejected by RLIMIT_FSIZE return -EPERM.
+
+Gist: https://gist.github.com/shaos26/ed3e34eb4d6fafc7018f75109a3b9a53
+Console output: https://gist.githubusercontent.com/shaos26/ed3e34eb4d6fafc7018f75109a3b9a53/raw/0321230837bf66c6e0e3f010eef6c350e5a1bf71/console-output-v2.txt
+Kernel config: https://gist.githubusercontent.com/shaos26/ed3e34eb4d6fafc7018f75109a3b9a53/raw/380a7c90a15243d91801d9939a9e987b0b81c3b2/kernel-config-v2.txt
+
+The PoCs are not included in the public Gist; I can provide them privately
+for review.
+
+Thanks for the review.
+---
+ fs/ntfs/file.c         | 25 +++++++++++++++++++++++--
+ fs/ntfs/named_stream.c |  5 ++++-
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 31ff35176..d9deae995 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1054,6 +1054,7 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	struct file *file = iocb->ki_filp;
+ 	struct inode *vi = file->f_mapping->host;
+ 	struct ntfs_inode *ni = NTFS_I(vi);
++	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+ 	struct ntfs_volume *vol = ni->vol;
+ 	ssize_t ret;
+ 	ssize_t count;
+@@ -1082,6 +1083,12 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	} else
+ 		inode_lock(vi);
+ 
++	/* An already-open file must not bypass a later immutable flag. */
++	if (IS_IMMUTABLE(VFS_I(base_ni))) {
++		ret = -EPERM;
++		goto out_lock;
++	}
++
+ 	ret = generic_write_checks(iocb, from);
+ 	if (ret <= 0)
+ 		goto out_lock;
+@@ -1175,11 +1182,15 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ {
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
++	struct ntfs_inode *ni = NTFS_I(inode);
+ 	struct address_space *mapping = inode->i_mapping;
+-	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
++	bool stream = ntfs_inode_is_named_stream(ni);
+ 	int err;
+ 	vm_fault_t ret;
+ 
++	if (IS_IMMUTABLE(VFS_I(ntfs_base_inode(ni))))
++		return VM_FAULT_SIGBUS;
++
+ 	if (NInoWofCompressed(NTFS_I(inode)))
+ 		return VM_FAULT_SIGBUS;
+ 
+@@ -1228,10 +1239,14 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+-		struct inode *inode = file_inode(file);
++		struct ntfs_inode *ni = NTFS_I(inode);
+ 		loff_t from, to;
+ 		int err;
+ 
++		/* page_mkwrite runs too late for initialized-size extension. */
++		if (IS_IMMUTABLE(VFS_I(ntfs_base_inode(ni))))
++			return -EPERM;
++
+ 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+ 		to = min_t(loff_t, i_size_read(inode),
+ 			   from + desc->end - desc->start);
+@@ -1660,6 +1675,8 @@ long ntfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ 
+ 	if (mode & ~(NTFS_FALLOC_FL_SUPPORTED))
+ 		return -EOPNOTSUPP;
++	if (IS_IMMUTABLE(VFS_I(base_ni)))
++		return -EPERM;
+ 
+ 	if (NInoCompressed(ni) || NInoEncrypted(ni) || NInoWofCompressed(ni))
+ 		return -EOPNOTSUPP;
+@@ -1680,6 +1697,10 @@ long ntfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ 		return err;
+ 
+ 	inode_lock(vi);
++	if (IS_IMMUTABLE(VFS_I(base_ni))) {
++		inode_unlock(vi);
++		return -EPERM;
++	}
+ 	if (NInoCompressed(ni) || NInoEncrypted(ni) || NInoWofCompressed(ni)) {
+ 		inode_unlock(vi);
+ 		return -EOPNOTSUPP;
+diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
+index 8d5c8a327..8788c6c44 100644
+--- a/fs/ntfs/named_stream.c
++++ b/fs/ntfs/named_stream.c
+@@ -799,7 +799,10 @@ int ntfs_stream_validate_for_mutation(struct inode *inode, bool nowait)
+ 	} else {
+ 		mutex_lock(&base_ni->mrec_lock);
+ 	}
+-	err = ntfs_stream_inode_validate(inode);
++	if (IS_IMMUTABLE(VFS_I(base_ni)))
++		err = -EPERM;
++	else
++		err = ntfs_stream_inode_validate(inode);
+ 	mutex_unlock(&base_ni->mrec_lock);
+ 	return err;
+ }
+-- 
+2.34.1
 
