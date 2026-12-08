@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757440;
-	b=Y8l3FF/S2CuriRg22tINyrJ4W+VUBLo0dhcP9X7O+cfxhvXO0JB/8V7M9RQgWSMfsZg+
-	 eTv7hx7pKZRRfcmU3L0CyEG29i7REB7D8u8AlIgAiLUWxnMTbkbun3m5ZRhRKqYe6KMAR
-	 T81FjwnI89QAqvrXytKemkmrXIYCqXsmeD0E9RSiZNul4yw1o21AgezRxhD0tP1X1wtVr
-	 cSJNBwDuhAfQmU1c5sPbRmW914HUv02f4XaDqC6e6nP86o/9WZAXW064J/Jz5Kifzvwfr
-	 7iA7eX8jkeAEJh9yIYiCCx26QknBoli8IL8zwfAp0TwM5a8PLUXmFNVZ0ene783Dgrw==
+	t=1796757654;
+	b=mUpu5/H0Bz97zw1C4XCWomdjUgIUlcrr+CD8jKjVSON9F03pRBVnrl+P9fqoydIcR+cY
+	 1yLPMHD0EbxGS24HcbXAs+Cgq+fakL08Nbew/EXyj/HNPdLGunRObOXlzP0vbPUi5gAPF
+	 QsxNeCuOMG/NjoqoMXG4bRm8jhCsvJ96s1fxgTE9GgZDrHd/dVKYNqoLwIwx2+n6VugDd
+	 /ErALm262LCysZRlmwNXkc3K5pVwTnEJNo/HJKt9SgeqTGPwTQnfRYuLnHVgpzglw217J
+	 Z/yT2vUSzwca6x2ZOPh0Lcu75Kdm9LtXM4dlu8bZxAt3Fr1fwONPq9rkRCnhrLsGgUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757654;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JgXtx7BPvv3HtlOKqJOhX1DHdyVRt2Lftbzu8AI8by0=;
-	b=Wwwb31IwLsaYLHX0BV0dHktW6818sGQN2BvrtkGt662kOk8fNwz33Ad6XYLMx1xYP7uM
-	 1BQeRbov57O+HdzHqsc8SH5Cl/DzV4YPnrc2mOn8wXvG58QXPtuWKrKk3IFg64K3wRXyY
-	 Rhy8b0TQ+K7iIL2ohNQKPFEXzxk8cfhEOPxT4LeaOMV9MBZTYpOTYvYz9Hizrpoip2S7l
-	 T7NjY+aYHcV7R7fu49x0Z9siWqsGAA7MS1CgxO4G5xnXl8nut8plFGjZbh0B9ZfntHkuO
-	 sGcE/3KR1ONJmjnh+GpFn1/dnEb76v5bNxEnVg2Z2xqVm02kREDhkND2fNy0AXtzkyg==
+	bh=6b6PiHKOS7hWwS+Z7BuBscA85tCwgjCZmqNI5OIqssk=;
+	b=TFMK0vGYEondG/gUqkRV2kXwuWEaLtfxVGA+jPRx8PcexrcJ5sYCv5T3mLPFbHr9LFJG
+	 epzwpO5JY3ksikI9Z/asijicQVL2d2fcXf5vAPKbr0vJues++XJqufgQ8ryy1ek2Zh2GP
+	 WgJVey7V74ADvI2K+VCG6rXJQBjTnkxj/LDqtdCKltmjrCpCC4oJho0EHdzceQN9HuOff
+	 gYZB1LjLl72G46X4tGeMjwNJ5eCzA/8C6RKOJeuUEBYr8Uo99slP/daIbgfoN6VKYRPgW
+	 DQmDzEtVaNaAsdr7y3utP4UkOdnlEePx+vpnEEVvG0BmhxPMdh7DNQj7eBBRNhaGHkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ntn9w/sH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="htL/e57y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AAE606A32D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF704606A31D;
+	Tue,  8 Dec 2026 19:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntn9w/sH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8942E1F0092B;
-	Tue,  8 Dec 2026 19:17:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htL/e57y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A121F00A12;
+	Tue,  8 Dec 2026 19:20:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757440;
-	bh=JgXtx7BPvv3HtlOKqJOhX1DHdyVRt2Lftbzu8AI8by0=;
+	s=k20260515; t=1796757654;
+	bh=6b6PiHKOS7hWwS+Z7BuBscA85tCwgjCZmqNI5OIqssk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ntn9w/sHT7S0ewlKb9v9kyEw1mq0lKCB7fvImrU2Kj80FTYUYTc02nifZFUIbgKFW
-	 LrtudrFNoSJBSOLJxIBneEk2eqJ3FvWj+wu5VnMC9N6jNIKx526jY6gjcrRJppI7zh
-	 1+CwnRF9kqd48LuKC4sLzUdgvA2Uj+oaaL8ULLAEkLWMoQFIMrKMC68x8uuul9hc/t
-	 1/cX2j3yMKJgRE0p9SsENoa5CAZBr2GsKEy6j/APlZPw4ooL8YJFYxkVo/3S9WtoS1
-	 8H0j0kMut+mIeDx+zOReNsTlwJuQ7mJmpc+xebv0TZSOPAjhuU6F/hRKqeiRVJqxWg
-	 2fqnjC37CBZdQ==
-Message-ID: <sashiko-outbox-257306@kernel.org>
+	b=htL/e57ywAyPRlQa/gI8ZRXx1AMNlZ9BDjkyIMV9kQBsr50uQi0mCLP88dP0jsVz6
+	 Mm87RUBz2mPuggJpFLGeqfIUQrUYbBxzBU5swGk15c3f8qR3RjSjzIdrz5L54Gg7vb
+	 S+sfGxfM8DYQ7gn1WvX5YKUh1uRvsPlotU/zsLW9M+yQ4TGQqINAvD3zXoZKlfPfBC
+	 6sA0ejV/Tl2a1iPxkza9MeFi+7cJeCheDyJPpXWnwx0fS3L64rxy06J5eCh1Y2pITu
+	 G95gVo1Ow9tZ+qNGx8f63EAnjIK8RW8gDW1/wy3QM1YmdSPgCioYrFM5lXtDCJPr3q
+	 JzgXepFvUr7Bg==
+Message-ID: <sashiko-outbox-257311@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 01/17] iomap: punch out a run of clean blocks in one
- call
+Subject: Re: [PATCH v7 08/12] fs: let filesystems report fileattr masks on
+ get only
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-1-10746df5a0fa@proton.me>
-References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v7-1-10746df5a0fa@proton.me>
+To: koraynilay <koray.fra@gmail.com>
+Cc: ntfs@lists.linux.dev, linux-cifs@vger.kernel.org, dsterba@suse.cz, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20261208174557.468649-9-koray.fra@gmail.com>
+References: <20261208174557.468649-1-koray.fra@gmail.com>
+ <20261208174557.468649-9-koray.fra@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,49 +63,69 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:17:18 +0000
+Date: Tue, 08 Dec 2026 19:20:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] iomap: missing Fixes trailer for commit 4ce02c679722
+- [Medium] fs: 32-bit ~FSX_FILEATTR_MASK misses upper 32 bits of
+  fa_xflags_rw_mask
 --
 
-commit d51dadca6fd56b23daa6e86c363a41b7ea5cf11d
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
+commit 58c559b7cdc5976e2a5d24fe58c3c6880a526a2c
+Author: koraynilay <koray.fra@gmail.com>
 
-> iomap: punch out a run of clean blocks in one call
->
-> iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
-> block of a dirty folio. A file system that reserves delayed allocation
-> space in units larger than a block can release a unit only when one call
-> covers it whole. ntfs reserves whole clusters and uses 512 byte blocks,
-> so with 1 KiB clusters a buffered write into a hole that fails after
-> zeroing the first cluster of a 4 KiB folio leaves the other three
-> clusters of that folio reserved, and writeback later allocates them.
->
-> Pass each range of contiguous clean blocks to ->punch() in one call.
-> The clean blocks at the start of a dirty folio join the range that ends
-> there, and the clean blocks at the end of the part of the folio being
-> scanned are left to the next punch, which also covers what follows
-> them: the next folio, the gap to the next cached data, or the range past
-> the end of the scan. Otherwise a clean 1 KiB cluster that straddles
-> the end of the scan, which stops at the block that holds EOF, still goes
-> to ->punch() in two parts and stays reserved. The blocks left over
-> are punched after their folio is unlocked, as the range past the end
-> of the scan always was. XFS and ext4 punch any range they are given,
-> so for them this only means fewer calls.
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+fs: let filesystems report fileattr masks on get only
 
-[Severity: Low]
-This fixes the per-block delalloc punching introduced in
-iomap_write_delalloc_ifs_punch() and is tagged for stable.  Should this
-include:
+This commit adds a transitional get_only_masks selector to struct
+file_kattr so filesystems can report xflags masks on get while still
+receiving converted unmasked requests on set.
 
-  Fixes: 4ce02c679722 ("iomap: Add per-block dirty state tracking to improv=
-e performance")
+Link: https://lore.kernel.org/DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com
+
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index 1f335dec37c59..1ae4cf0bdea8e 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -405,7 +405,7 @@ static int fileattr_set_from_masks(struct file_kattr =
+*fa,
+>  static int fileattr_set_convert(struct file_kattr *fa,
+>  				const struct file_kattr *old_ma)
+>  {
+> -	bool fs_has_masks =3D old_ma->has_masks;
+> +	bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_masks;
+> =20
+>  	/* Pass a masked request as-is if the filesystem supports masks. */
+>  	if (fa->has_masks && fs_has_masks)
+
+[Severity: Medium]
+In file_attr_to_fileattr() (added earlier in this series in commit "fs: add
+UAPI implementation of xflags masks to fileattr API"), does
+~FSX_FILEATTR_MASK fail to reject unknown bits in the upper 32 bits of
+fa_xflags_rw_mask?
+
+fs/file_attr.c:file_attr_to_fileattr() {
+    ...
+	u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
+	u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
+    ...
+	if (!rw_user_mask || rw_user_mask & ~FSX_FILEATTR_MASK)
+		return -EINVAL;
+    ...
+	fa->fsx_xflags_rw_mask =3D rw_user_mask;
+    ...
+}
+
+FSX_FILEATTR_MASK is a 32-bit unsigned int, so ~FSX_FILEATTR_MASK is
+evaluated in 32 bits and zero-extended to u64, leaving bits 32..63 clear.
+
+If userspace calls file_setattr() with AT_FILEATTR_MASKS and sets an
+unknown upper bit in fa_xflags_rw_mask alongside a valid lower bit, the
+check passes and the upper bits are silently truncated on assignment to
+fa->fsx_xflags_rw_mask, returning 0 instead of -EINVAL.
+
+Using ~mask instead of ~FSX_FILEATTR_MASK (since mask is already u64
+FSX_FILEATTR_MASK when use_masks is true) would check all 64 bits.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174557.4686=
+49-1-koray.fra@gmail.com?part=3D8
