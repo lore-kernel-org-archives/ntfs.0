@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751975;
-	b=M567qzm0NmJ4S4w0eRkQEGS71i8McpgoyV61yMoDnilHRDyIK0m88bS9l731HMGVN9wj
-	 opZa7P/vIin+VlFfpcQZ+E3R8QZpV4YzvCVdJs7JanIPPWriIuPVDEYVsNG5CHY6bbcDd
-	 7YqmriYy08FNCNLt0GQG+TfA1eDcSGAW5cJMLgD97GeqUx8owadRGhQAwRhml9W1ckZKo
-	 8uulngB7rMQXYOtuPjHoAOOCJhuuwA71Vhe3nAM3/7aP+dZC2dPiwy8rRz/rhCkoQDHsH
-	 PbJaaNMoxCnrzC3iklGnrQYUsyXWMTG+ddS3kunVxloK6TwdVZnXzaFdUSuHHJWsuKA==
+	t=1796751977;
+	b=MF8dMfaFr4inoWQkEUmORB3R4pDrYzGmf2Bbdd7vw0gu/mXdzN6clYbzsVrQLzzS4n0/
+	 fohLEYXqPgkUsmEVryWY+dfNw2X8A1tVru6UfV6GmjJoStGwMR31PD9zD8CqCVS+f7j6q
+	 PPVuQF2n8T2MYGXFMR8msmiS2rtRK4Ku0gXoqTbl/HopZMpaSTy39SvgvLXbd2Lkhc983
+	 6jUUzfXfgZFtxroRdAVylk9aQO6xotPjjClSjImzFxybnvJT9uFUO5xaRJJftyfO6e4FY
+	 V3eJRFRgMpOxuMwbiq38Vta7KkO5q6LedZE0RahiqXe45CTLb6T26kP6A4n7tjFIF+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OqL5hHi6hLVGFT6Aacr7KUBhC39/yvl2ReiuHuJJAwE=;
-	b=llyVvyWQmXRYf0Lf0wvXAKg89Q/uDFcXblqSM6to8LuzdDO9K8PGVfjTYX0BbN2CktPp
-	 s2n2JAJEUHKuKF5aSnQeE3crAjLeQOn+3rrnPJ/rSpKl34Vqy+QmaKWI+juTi8MtrIzhu
-	 PjLMqip9CYUNTjwGHe68h9LPB+qbq97cTWCGYfVaQStVC+mTCh9kagRuyRXyeesnQtDn2
-	 xrHhXrgDdO0raIaERj71y/azfQ1MzfHUa4KOL9y70vQspi+QQavnhDbD+/rmbbIN9lRs1
-	 eKZVXdRXoeEdgdojq98wbIw/4U3b9OGtehvH9NM41UYAkJ5JDFmM+7i104dYgAOoKqA==
+	bh=GLeMZIEDfwG4y1ZpRYkp3N1CgE6VdB2stsb/JaCoCwM=;
+	b=godqHvyF3DWeWD66jsLu5N9k+V7jfgO+R+gWVhm5g05WjZ7DtXLDc5g7VUvl3862tx9H
+	 2Ll1jfEAOrSyWmHtaqYBbF6PxjuYLYpXQp2koDtX7HO/64orN1N0NCN/WoTtiqESWDipN
+	 RV749+nTTAkT2D35+bNYOPyEbiNbM0SP7Ry0VF/JRIh9xhXV8VzRlGVfpRh7WHPdURUUa
+	 BO3C1rGW3DkZ3bkZ+WefxKcqpt0v72sXjtmys/+cO1siJ87uExu370XdGDuz4Fj9iPCTP
+	 WOfCZzJIVrnHPKXrDPDThYTZRGxM+n7ne7yLyPsSv1FQQZilWUKB0VZ0urXDGDbz8Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJIpa5JH;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZ8D1BsO;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0249E60A2630
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 17:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0249E60A2630
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5ECB60A3813
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 17:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5ECB60A3813
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJIpa5JH
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso70496f8f.3
-        for <ntfs@lists.linux.dev>; Tue, 08 Dec 2026 09:46:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZ8D1BsO
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so81276f8f.1
+        for <ntfs@lists.linux.dev>; Tue, 08 Dec 2026 09:46:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796751973; x=1797356773; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796751975; x=1797356775; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OqL5hHi6hLVGFT6Aacr7KUBhC39/yvl2ReiuHuJJAwE=;
-        b=GJIpa5JHmIEaHs/A2SiXdLcsVstgvbm5SIubGu28LwynTb6wfmcPehXiWvnY/zVX8I
-         LZDrLLeqeekxdPoWAX77bHAPo25cVE29R2VbOn8p2JTt6iFrZ4ujblB599c3ygSXdp2a
-         HTOCvbsBdlOt4frdPyr9krCC85gl9Bk6/b5QuQTpaFQ91wxwxEPkG2ZJOyAqcrBednlU
-         8KCM1Gvib+kG3jwq7KbazbKMsxVw2ApJz7LXHpGHEy4GnoSrjCuHHhq5t46k8YNdnBbw
-         s7c37XR8ShT5+1QcQQ+8xQI+rcKPRX8Cqt3X5xUbFbRvomfdiTse1b6tEItp7Ja28hl6
-         DHqg==
+        bh=GLeMZIEDfwG4y1ZpRYkp3N1CgE6VdB2stsb/JaCoCwM=;
+        b=SZ8D1BsO9XHkUDyMJ3H4XeYRMhyHYAknWm0pHd9NOdem1g94CLtpalNWxYCy0BGCfq
+         i7bO1rhQUU+r0e3kBh4OtCgP8E281nMLSMjQdIEMrsN+QxqsadnDllwkAT8Dzp8pmxhH
+         f53o6p9wZAU0lFDqpON+FjZoOeWcfCTSI4Fpx8qy/v/uh0e0huVYlLyi9qP7o/kAV2a/
+         VZh/IRYpPNKFHnRB2N1Lg0bQ0JSRj/lB2/7u7TcR8NadpI8fep4+UHW7UMTjTUyhSwk9
+         SpgiKAEjs9G8I/gKJgTRxgAYX5i5VQiaBVLLVzzpx0IWh/oswXKEum22mjp66rd21p+l
+         BF0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751973; x=1797356773;
+        d=1e100.net; s=20260707; t=1796751975; x=1797356775;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OqL5hHi6hLVGFT6Aacr7KUBhC39/yvl2ReiuHuJJAwE=;
-        b=o4/FZKq+6Ix+TiN0feNQI1C0oHMTkanGWmH699D0JwESToe/QJ87b2nB822yF0+HW7
-         yOvD0iGAsmHVKCQyxhDt0BwgT/Wq7o9sA3hmc3QL5B/xRVwTMpbSVABdKFOhv5lDvAA+
-         4xPcR9T5SMMMMHqe2+5d6Tiza6nrSwla9b0GxKCsOfiwX/wvhoji9Vx47LEHjDluWBJN
-         8mLTZdV/0b5N+bR0lhoK9DUenv5sb+YyMi4cn3dPecCLz8u4MVpQhm0YAjXNpdnjfiSH
-         aeTXCiFyjWa7gBX3JosSTxjVsMqLDV+TmQQVhpa8vgRy75/j/b1PZTGmaPtZkR18xpg1
-         fl3w==
-X-Forwarded-Encrypted: i=1; AL+hErH/8LTjvah19dVlyJ2eNOXWLZrAifLgFBy0a5IwX8cnhaZMsoLqi9GXilGMzvM0Hl8W+d/x@lists.linux.dev
-X-Gm-Message-State: AB4q+uF6Mlg/mOtwMku/c0Ne26g1suFSMy/W+n/fLf1OCOSLRFJWvDmB
-	XsrIcXdv6lPJcRwtzzP1M/mdxslUXDWxGhCk1SpG96tnbI8aV2dE3Kug
-X-Gm-Gg: AZFdTZeZi+sX8TQvcPyZi0NBVL2m085Z0r7rZAecBEEmtTZJTf5ASWNVMzmpTsmAFIS
-	DOvuPovT4x4mZJXFpMrJ9+xNKLvWMQBD3KVfl788jtsVSkmVEO/Xe7qaTg31hcjmTjnZyF9qxZa
-	psGliX19YTpc3p56O+3X96Fn+XnUV1swLWLlknrvQuHsiUdE48n8qdVXnFEvHsUh4nUVAxOv7Cs
-	JovAGJv2BcmkbtDlJalG8pn0iTsXhETOBQVcbAQVK6w+2RjZ/A1nlK6J/bWigStDizQMzqNR7Ic
-	JiKhOoEzkSb0A8Mkg12KmsypdxrrR/Y7KXsUmgmiEwtKNwSOK+f0OF2rvT04lWKsVsNc05mEITF
-	aIFSe+8VX+wPX5AMJZchBq/Y4U6pjVNTg8sn+5zCZ8HyMcOt72u1B/53BuvisJRZaLYrqqOH+Nl
-	Isifzn1sjwNXGtYpXTwuAkvC/F3V08b/wkTNNtsf5uEJINYxptnyiAybieJqPZSxihB6g3pB3dY
-	mqbZoFRaxTS/aYmL/swpk+e0qaUS2R58xZExmOh+e/YTgBxkgQly2FyQaGDCbi3q8wNTg6+TFok
-	chVnM3fVkWdq7RUSw+fGPCqG8GoO/MMCNNBcIT/g1kc36g==
-X-Received: by 2002:a05:6000:290c:b0:4aa:874c:a1c7 with SMTP id ffacd0b85a97d-4e04aa15cafmr105722f8f.43.1796751973383;
-        Tue, 08 Dec 2026 09:46:13 -0800 (PST)
+        bh=GLeMZIEDfwG4y1ZpRYkp3N1CgE6VdB2stsb/JaCoCwM=;
+        b=tRS58bA5jZlHZkS2bk1L5ntbC9KFafy4hlylIzuz/uNwAfwKogMYhAWSnuL5m3BbmM
+         7qfeEJft7pSW17vIPp/h4d1K3BjrVQdOweYW/l2hdm0gpFx4Lj5+z2XpeH1LQGiBwVgr
+         DAB71t3AnI51nM2NABGtpbvoeKyAw4UI51uRHHBir7kqTibcab4HnsF56OLQK1EU3bKC
+         gX/c7gHE1lz08RSl4TYWZJGfFJ2MD5M8O3tQFnWUsZWCRk8973/SvIyZoLYXn/9VwnEb
+         vnkrjFW2//+5UZDUE3A8gJSUrNvYGuDTIwEHcugTVFunRbf7tUl8I2EX5PWsNSnIwhL9
+         NVHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEheZCwqD4ZZvq+GT9/eldVq1dC46F+38vY+yOTy1vbb3cTd2LyY8L62wkjVXZ6RvWGsldX@lists.linux.dev
+X-Gm-Message-State: AB4q+uHFsWHa4/+QpsHXQKKhNVU/z+uyYdA2M12iUckTYsM0Fh4kOZ7K
+	9AqHPLdDIhnL8fNUZkDdgIIc6r2vSfdeZHIIfSb2kKKPiGFUKOWN85VK
+X-Gm-Gg: AZFdTZfus8nibm4qfTIuu2wcHzKaJx0trPN3+5WCzI4QO6i4erXRx07kve+ew0dwdH4
+	8FWnOQvWgT6t49WW9kAqhUE/tuN2nIMbLKWkGAmPq9bswKZj15mrcu/y6zpvTcP5yLoncx7kqLY
+	iNPRO/GCfwWRok7F4rMLtCBtf3DPRBIn2c33eL+isEfyP+nvQOwxRLQrX7VkvWbW+1VN5IR+zJJ
+	6rVhXLUI6+8wtyUdJpXQ0MLpXUtggo380sLinq0p6qgNUmuSZ950KIFv3UHB8wKEc14hom4AAnh
+	j0L93pERa1DMcox+un5gssgVNiKe4lc0g8wHLYh6U7bZpQsmTPXWP6XEBQZAt7NZ9N07MHwpR/7
+	XcbiGOUnJVdEt3mEwJwa/b/feMG7crEex8mXd3qZAMi7moGnFJNm+wNv6qtZSWbDmBox/jKB1U3
+	ZwfgY15QQQgT7AwRyrArQ0l5h4uurmcOQBPrpMeimPBzQHbEo1dwPG2i/kwLQaMFSCMyEHYaV04
+	jbK0zISO1BmBXglhO9m2tTjXi5omc30CQl9zCx55Vaprzlg0SrZD+O03OShSX7XxxGILPD/qd+i
+	NyTcr1PuzRu1QNZi/gtACg0O
+X-Received: by 2002:a5d:5f41:0:b0:4a7:1fca:e52d with SMTP id ffacd0b85a97d-4e04879836fmr128017f8f.9.1796751975059;
+        Tue, 08 Dec 2026 09:46:15 -0800 (PST)
 Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm462977f8f.46.2026.12.08.09.46.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm462977f8f.46.2026.12.08.09.46.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:46:13 -0800 (PST)
+        Tue, 08 Dec 2026 09:46:14 -0800 (PST)
 From: koraynilay <koray.fra@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
@@ -113,9 +113,9 @@ Cc: Eric Biggers <ebiggers@kernel.org>,
 	linux-unionfs@vger.kernel.org,
 	linux-cifs@vger.kernel.org,
 	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v7 03/12] fs: switch fileattr_set_prepare() to xflags and refactor projid check
-Date: Tue,  8 Dec 2026 18:45:48 +0100
-Message-ID: <20261208174557.468649-4-koray.fra@gmail.com>
+Subject: [PATCH v7 04/12] fs: factor out fileattr_set_preserve()
+Date: Tue,  8 Dec 2026 18:45:49 +0100
+Message-ID: <20261208174557.468649-5-koray.fra@gmail.com>
 X-Mailer: git-send-email 2.56.1.dirty
 In-Reply-To: <20261208174557.468649-1-koray.fra@gmail.com>
 References: <20261208174557.468649-1-koray.fra@gmail.com>
@@ -130,74 +130,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In preparation for the addition of masks to the fileattr API, switch
-fileattr_set_prepare() checks from using FS_*_FL flags to FS_XFLAG_*
-xflags and refactor project ID value check to be cleaner.
+Move old flags preservation from vfs_fileattr_set() to a dedicated
+helper in preparation for the addition of masks to the fileattr API.
 
 Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: koraynilay <koray.fra@gmail.com>
 ---
 v6 changes:
-- reorder before fileattr_set_preserve() patch;
-- restore fscrypt_prepare_setflags() flags usage and add TODO comment;
-- move xflags_to_flags() addition to the VFS masks patch.
+- move size macros move to the UAPI masks patch and update subject;
+- add explanatory comment above fileattr_set_preserve().
 
- fs/file_attr.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ fs/file_attr.c | 31 ++++++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
 diff --git a/fs/file_attr.c b/fs/file_attr.c
-index cc1621d3b710..a9a9b1c0f1de 100644
+index a9a9b1c0f1de..f814aed6668b 100644
 --- a/fs/file_attr.c
 +++ b/fs/file_attr.c
-@@ -185,16 +185,18 @@ static int fileattr_set_prepare(struct inode *inode,
- 			      const struct file_kattr *old_ma,
- 			      struct file_kattr *fa)
- {
-+	u32 changed = (fa->fsx_xflags ^ old_ma->fsx_xflags) & FSX_FSXATTR_MASK;
- 	int err;
+@@ -175,6 +175,27 @@ static int copy_fsxattr_from_user(struct file_kattr *fa,
+ 	return 0;
+ }
  
- 	/*
- 	 * The IMMUTABLE and APPEND_ONLY flags can only be changed by
- 	 * the relevant capability.
- 	 */
--	if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_FL) &&
-+	if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
- 	    !capable(CAP_LINUX_IMMUTABLE))
- 		return -EPERM;
++/*
++ * Preserve flag bits/xflags values already present on the inode that can't be
++ * set by each ioctl, thus they wouldn't be preserved during each ioctl's RMW
++ * cycle.
++ */
++static void fileattr_set_preserve(struct file_kattr *fa,
++				  const struct file_kattr *old_ma)
++{
++	if (fa->flags_valid) {
++		/* FS_IOC_SETFLAGS */
++		fa->fsx_xflags |= old_ma->fsx_xflags & ~FSX_COMMON;
++		fa->fsx_extsize = old_ma->fsx_extsize;
++		fa->fsx_nextents = old_ma->fsx_nextents;
++		fa->fsx_projid = old_ma->fsx_projid;
++		fa->fsx_cowextsize = old_ma->fsx_cowextsize;
++	} else {
++		/* FS_IOC_FSSETXATTR or file_setattr */
++		fa->flags |= old_ma->flags & ~FS_COMMON_FL;
++	}
++}
++
+ /*
+  * Generic function to check FS_IOC_FSSETXATTR/FS_IOC_SETFLAGS values and reject
+  * any invalid configurations.
+@@ -290,15 +311,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		goto out;
  
-+	/* TODO: change this function and its signature to xflags */
- 	err = fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags);
- 	if (err)
- 		return err;
-@@ -204,21 +206,20 @@ static int fileattr_set_prepare(struct inode *inode,
- 	 * namespace. Enforce that restriction only if we are trying to change
- 	 * the quota ID state. Everything else is allowed in user namespaces.
- 	 */
--	if (current_user_ns() != &init_user_ns) {
--		if (old_ma->fsx_projid != fa->fsx_projid)
-+	if (old_ma->fsx_projid != fa->fsx_projid) {
-+		/* Caller is not allowed to change the project ID. */
-+		if (current_user_ns() != &init_user_ns)
- 			return -EINVAL;
--		if ((old_ma->fsx_xflags ^ fa->fsx_xflags) &
--				FS_XFLAG_PROJINHERIT)
--			return -EINVAL;
+ 	/* initialize missing bits from old_ma */
+-	if (fa->flags_valid) {
+-		fa->fsx_xflags |= old_ma.fsx_xflags & ~FSX_COMMON;
+-		fa->fsx_extsize = old_ma.fsx_extsize;
+-		fa->fsx_nextents = old_ma.fsx_nextents;
+-		fa->fsx_projid = old_ma.fsx_projid;
+-		fa->fsx_cowextsize = old_ma.fsx_cowextsize;
 -	} else {
- 		/*
- 		 * Caller is allowed to change the project ID. If it is being
- 		 * changed, make sure that the new value is valid.
- 		 */
--		if (old_ma->fsx_projid != fa->fsx_projid &&
--		    !projid_valid(make_kprojid(&init_user_ns, fa->fsx_projid)))
-+		if (!projid_valid(make_kprojid(&init_user_ns, fa->fsx_projid)))
- 			return -EINVAL;
- 	}
-+	if ((changed & FS_XFLAG_PROJINHERIT) &&
-+	    current_user_ns() != &init_user_ns)
-+		return -EINVAL;
+-		fa->flags |= old_ma.flags & ~FS_COMMON_FL;
+-	}
++	fileattr_set_preserve(fa, &old_ma);
  
- 	/* Check extent size hints. */
- 	if ((fa->fsx_xflags & FS_XFLAG_EXTSIZE) && !S_ISREG(inode->i_mode))
+ 	err = fileattr_set_prepare(inode, &old_ma, fa);
+ 	if (err)
 -- 
 2.56.1.dirty
 
