@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694384;
-	b=p8RKcaymkej2EZ0OAJtdcWmyIqGufXCKLGh7pYZFRzR4HlCHctjMtxrOy3HWssI/KB63
-	 3WETjS6KUNxBgC/0o9KEoRyeDNZBaKUKK7ydpfN6zPs9iz8Y0w5Dc2ljmz6GZ+SMaeduR
-	 FkP3csqtTRVGJk5PFwB7yRU8FhZ4mi2DMHQX9dePqJr73FvJjyB5y8//2SxpZBRXEAOct
-	 xS5YAv6OqmcTJ0EIf5dgrKMOxBLoB8Nlj8HgZRHAEbDpqT1Ocvsb3PaF99eeoTPP3tLPM
-	 qYsdmlCb6w+9f5V8+u7RLSEBziJFjYxNIsbcOTs7xHV97A5d82Gp8i8bosVLVOv4QJA==
+	t=1796694582;
+	b=J+7viblEURcmsSuGoDkPDfpm9UdS949T1ki6SN+Bj+ArExVP39PzjXxBlEhxIN4eyFnk
+	 XBjCpvOWx2Kl9v/2ZBF9vvwjb6b7sXI+kcZt7erOLYXpjgg19d0UEkaa3/gWPITG47QKi
+	 gOFb4FwNzjBFaKJzdXKZUwuwWk9FNFagQ0q545EUbU9L2SkrFefyKE1fpVolx6FPlNYwL
+	 anJpH3CBiNsybN+zpiN+HGVs/oUhJjoXrKI2rPZ2/isdIqWKyh+Oj13hTYfTvBs8lP8Up
+	 kWQ70t6Q+b7tYl2dsjOZq4dYSe0LRxMqSndjtHtwsIIptQEwyAEgNXlzmjXXwsVr7hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694582;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7cGzh/FatWUG1zgMQsWPTmKHklS+/H8pQ2NOA4Nybic=;
-	b=qbOM7EkRlG3RFXnF8cL93/i/Xtbuiuc1/3yQFSsH5fqOdIaveUVddXm7H9dbDgYhhBNO
-	 SdTHtz6Xet5ruUtTNXeuh87s1EZdCHnSL1Y1zsqp9emGAe6dVA7D+nqGuke0hAHTnCWBs
-	 jQrdvAhtrjx7Q4r1EiuW73xu806mUYyvtR8EjuWmevY+dON+dZLXOb9MRF8srGyPio5O/
-	 e2V8WKfFvKfDBThakESF6E6BeWLd70JtN1CS0Qmmo7GVXyv/mjOg6IsI4v2PvUmFh2+N5
-	 0uZnJ1iJYxdejxNyMRZF0p5EG2pGUkbm0GC36nc0ePHgEjZcmu+0yA4bpq4z6Huc0CA==
+	bh=5gznKs60tyaIgXnYhpOmzsQwrMIyXufNgnQjHzSb7uw=;
+	b=0vTKi6S3reUYs9yh7sg7LQepWLnvgqhM0rLLB11a+oGkeA0Sdwn4iXHiwp+zEp1dfBlO
+	 f3hdxSdrmGi/3WjWIMY7GgVqrwpoBxAFmor9EcJKt/jCSoyGp6id305KTqL9TGATywUEx
+	 4QYV+rFeU2MyfmSc+dmoih2D3iF1fSM7/XzteZjs4FJFkAkF185Ozo+CXA5OKMd62/VAU
+	 3PF174h/LTpe+a3fOs73URUt9z8Yp7+g0CfrR5gB3zY/zVMObZ76ZXGjM67dzAKmLqUnG
+	 TjCnGllSuZ02gZJf3/BSWmmFXT79Co5I0vtFC+5nxT2PTqjs/2/Z3DvJEiV5XgINiIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkH75mns;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM+JrMli;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25212606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 01:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7C3606A32D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 01:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkH75mns
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24571F0092B;
-	Tue,  8 Dec 2026 01:46:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM+JrMli
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1521F00936;
+	Tue,  8 Dec 2026 01:49:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694383;
-	bh=7cGzh/FatWUG1zgMQsWPTmKHklS+/H8pQ2NOA4Nybic=;
+	s=k20260515; t=1796694582;
+	bh=5gznKs60tyaIgXnYhpOmzsQwrMIyXufNgnQjHzSb7uw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nkH75mnsyXHsiUYOyqrgMW5kPwtzDjmBnRfLWpEI9a5tKO3/N9rVCvlEqzX6Aj+tj
-	 TFDlqZ0zXI5MXjLHUNp5KQLrWOn7tnpS52bJXhJXe+NmSuE54D9nn9MzPDw1Wv5fOL
-	 wcIYh/IlJZ9jnQYJ8D5yMfM8OeoemuNgE0ZGeYqZOaoQ67Nsps7OuyMWIEWIZLJkoW
-	 YBWHgE/4cUTAmh//RHmeACZGqraA4Y0zJM/6OPMbFsFsVTBohwzXahITwqM/0BIZ0w
-	 YSU+L3ic9xdigwFn7KZmYgWtYbFYPA+T9fn8Gd7LRaq8GZKefW7sh94gci7l+H6DmX
-	 DBSgNzLnxs2dQ==
-Message-ID: <sashiko-outbox-255554@kernel.org>
+	b=OM+JrMli6hJXjxB97Q5ajP76dNKocr6WUpYFalG8Zv5FJgcXUcjkRVIcxNEUjEott
+	 IGXkOD1v8puW5ENDThGWqLZHx85NLj1BOZ3F1qK2yfe5Nz2MtR+7ChWG2KYLtO/+Qa
+	 c4OM1VRzWodry6zHNIZ+wCGvMz30zayWhI9jvCkGZofHrGX0xpXKSwdur9LTwTsQO4
+	 CceN2XQi5pRmkAJ1WUDJBQopTsvWj7EKK8JHFxX3sM9O3XQQBAd74HZYhT+RrdEpfv
+	 Oy+09W5+8CaRXlPF7EjsgZIvUu4GzU1jxAiGloheLeWXU7ykH1MhGXoxhjvG5CbGhA
+	 5BV867UsGIxkA==
+Message-ID: <sashiko-outbox-255564@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: enforce the immutable flag on writes through open
- files
+Subject: Re: [PATCH 1/2] ntfs: fix truncation of the attribute compression
+ mask
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
+To: "Namjae Jeon" <linkinjeon@kernel.org>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261207144346.4092768-1-shawnq1@163.com>
-References: <20261207144346.4092768-1-shawnq1@163.com>
+In-Reply-To: <20261206225007.21604-1-linkinjeon@kernel.org>
+References: <20261206225007.21604-1-linkinjeon@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -60,46 +60,10 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:46:23 +0000
+Date: Tue, 08 Dec 2026 01:49:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: IS_IMMUTABLE() check placed after
-  generic_write_checks()
---
-
-commit 078a59e6e1a6d8312c5c8e2a4da63a1539440078
-Author: Shawn Shao <shawnq1@163.com>
-
-ntfs: enforce the immutable flag on writes through open files
-
-This commit checks the base inode's immutable flag in ntfs_file_write_iter()
-and ntfs_filemap_page_mkwrite() to reject writes through already-open
-descriptors and shared mappings.
-
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 5ab0e3437d671..a01f9a4be1621 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -880,6 +880,11 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, str=
-uct iov_iter *from)
->  	if (ret <=3D 0)
->  		goto out_lock;
-> =20
-> +	if (IS_IMMUTABLE(VFS_I(ntfs_base_inode(ni)))) {
-> +		ret =3D -EPERM;
-> +		goto out_lock;
-> +	}
-
-[Severity: Medium]
-Should this IS_IMMUTABLE() check be moved before generic_write_checks()?
-
-Because generic_write_checks() runs first, a write at or beyond RLIMIT_FSIZE
-hits generic_write_check_limits(), delivering SIGXFSZ and returning -EFBIG
-instead of -EPERM.  Zero-length writes also return 0 via the ret <=3D 0 che=
-ck
-before IS_IMMUTABLE() is reached, unlike ext4 which checks it beforehand.
+Sashiko has reviewed this 2-patch series and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144346.4092=
-768-1-shawnq1@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206225007.2160=
+4-1-linkinjeon@kernel.org
