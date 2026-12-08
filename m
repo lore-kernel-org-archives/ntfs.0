@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718163;
-	b=lXVJZKb5OFWYtEnJ47mYU4PIDeFoQIFoko5Y1ZEWRc4Hli9sQPmw5xgV2nNMkH/Fxyxj
-	 aATPf4HDR1AriXT9brQkDSOT+UUV0O/W3AdgCiPnouTgUqqkzj3CrblI71YXT1E2bFaIN
-	 5ZUjYU7rHZTaSTDzBCvdt5AxGV0Sx20cAx5oG+EFtaTp8lav3dBcMYBbiW3BEgSB2vIG3
-	 tA1FRY4hD7Cmhjcx7/haSRX8m4KuejhblJWtjWrVIax+TGXEZ2PxJz8h+hnbPCdE7Jt59
-	 IVbNfcLpiKqSGacBWJ4v0rIl9bJxpLmH0Ho9SV8wQh1PG2L6HHcSjwz5vdb5ket2TPg==
+	t=1796719372;
+	b=3tRMnM+W67l4DGHlCpuHruESDyHsDFqGpxm9hBgZBNBusce0Z6F9Y2jmeLXIUgSaupOf
+	 Hb1/RbEZWrRdGV+klurX7NjkIrXXu9Nxfs/aguZbMLZS5yTmHNIm/8K0do3d3SCbogUj5
+	 30Q2MQJQ1bbz5D3Uskir146G2MkSbRMS7g3T3ZMRIqeuCjn8nVu+lROdvs9jqnHzek3Lb
+	 oN7yrukOKbuLKYy6PISkSrqnnIhZtatVX4tzIMH4wPPRb21T1pVwgTMIyPHKXyq+Chc63
+	 NJ5i6VFZ60WlPNjCxwUepjXsXAClJgXwGFtXRnKvUq9dMS7QoE7206WOzV8FEcnBbTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718163;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=jFDe54f/HaqB3wb+oZj2pWqBPmLvQg6sX25ZrcIFtNk=;
-	b=slYNqrI4KS2sjqLpWH+YeloVaDyUfsUhoHi5jAlzj/Ri6SD1cvN/G2dROEItBEGFfSL3
-	 j/njBqBuAYIOrvlXJyvtDj1slTYRuq94X0KCbjhU503Gs8etGMpHh1tKfWmg3mKXmaO0w
-	 vqDjKuP/aUkqeYBaS3fhjoDSfxpHEHQj+UHpr+UaxFB3w8h+VxvtWbzszSaYi5eZatnaV
-	 jLxRGvHhTbFdjFzFkivzSlqRw+mayGi2QqZWDPyQnZds89TXHpY+Hid8VVz3cntd1URs4
-	 QHIxjeS/fMDs7HtcI8YosOk+szO2ene5EGS1Ka/OelDuZDqMzkuKhmQ93unIWFZOK7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719372;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ep0qmcRAedHq+lqVDiTC0grVfQBKPM7zSqzaybGzSfY=;
+	b=nKredFInk6OsEnMaRFiyauPJnE9xLcl/u8rhh/zfvkCg79RQ9gzJog1v5iTHqxFnuBuS
+	 pIkMojDw0Vc+TuvY44zYIuuoAsC8fLagxy2p5+yLQQjssdu35n3IztFIgun9Xg2C9HkHp
+	 q7TvUWTcaK/z5Y5A+GWiddaaQLLNnp/ySjXxgltoHdNDm3A2igrd3NR96ksr0U5i6thNk
+	 C+dHKsbKfGNwyvf+jLdOKZBmjLq+XvGoIE4yxCpQijo+r+0r1qlbuFfUE0tGFj9ZUpY2g
+	 TomvB7c4WoZxrD2S2oytUCKMixtmHPIcJNdECgDhU9xDwD52kiSZ8CEI+oE6xlkIsyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gY7ZmOGq;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUd6pc1l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0496F606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 08:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0496F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F93E606A32D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 08:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gY7ZmOGq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=jF
-	De54f/HaqB3wb+oZj2pWqBPmLvQg6sX25ZrcIFtNk=; b=gY7ZmOGqW3OqxB/i42
-	v67UhvT5JKsMcx+SI1Q56W6bi/t5D+aSvDWIdA6kMFIxm3K+WFeZigA1gQDVu7Ne
-	edCKcOHwQfPkiKHK0BcRKc8BjZYsaMTGkHjyxOG9mD7Z+vljSvbpk0H64I/z9pP2
-	qosSvfPnj/ii24+nSmRoeFkv8=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgCX13BDvhdr3_H6JQ--.55990S2;
-	Tue, 08 Dec 2026 16:22:28 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUd6pc1l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B758B1F00936;
+	Tue,  8 Dec 2026 08:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796719372;
+	bh=ep0qmcRAedHq+lqVDiTC0grVfQBKPM7zSqzaybGzSfY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AUd6pc1llZS2Kk+A/RwpuOU9C+kHfaoowgWPFvBda2iaRhJPs2VbL4t66m6pmuIuk
+	 dfzLEDmGbyHbvJPF8xjCwoi57TH1xTD+B93JGlG5WkRaJlRFCmG2TIrKF8kqWtwkIW
+	 04Oyc2V3ePQyVEkfmCHVmpWHYqq0n3bkMKPzJiYhmPyyQoNdtVVLntdICVCEs22jVl
+	 14AJ6tnrrLpoBp/suJoVwrF2KsunPhV1if0j7CoCyXob0KEsqNapWVFpV4rlcPYc1E
+	 ujXDgFQumpiUFBwPC0fE7J2a7yfSUygbcBoRM100veSDMhy3kED8LFrBUOCKmzrLpV
+	 kDhx9ublzgXwA==
+Message-ID: <sashiko-outbox-255997@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ntfs: enforce the immutable flag on writes through
+ open files
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Shao" <shawnq1@163.com>
 Cc: ntfs@lists.linux.dev
-Subject: [PATCH v2] ntfs: enforce the immutable flag on writes through open files
-Date: Tue,  8 Dec 2026 08:22:27 +0000
-Message-Id: <ae0d2c4a624b152c3062da0173cc1f3ecbe6c89e.1796703929.git.shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <f994094a-ea7c-432e-9d2b-154ec5348e0e@163.com>
-References: <20261207144346.4092768-1-shawnq1@163.com> <f994094a-ea7c-432e-9d2b-154ec5348e0e@163.com>
+In-Reply-To: <ae0d2c4a624b152c3062da0173cc1f3ecbe6c89e.1796703929.git.shawnq1@163.com>
+References: <20261207144346.4092768-1-shawnq1@163.com>
+ <f994094a-ea7c-432e-9d2b-154ec5348e0e@163.com>
+ <ae0d2c4a624b152c3062da0173cc1f3ecbe6c89e.1796703929.git.shawnq1@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -63,167 +62,153 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgCX13BDvhdr3_H6JQ--.55990S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKF1Dtr1DZr4kuF4kJrWfAFb_yoWxGw48pF
-	9xK3y5KrZ2qFyjkr93Kan0gr1F9Fn7GrW7WrykG3Z5Z3Z7Gw15tF4UKr1FgF4rJry8Gw43
-	ZFWYkay8ury8ZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piUGYdUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwRhb2sXvkS0VwAA3g
+Date: Tue, 08 Dec 2026 08:42:51 +0000
 
-Writable file descriptions opened before FS_IMMUTABLE_FL is set can
-still modify a legacy NTFS file. Check the base inode before
-generic_write_checks() so zero-length writes and writes limited by
-RLIMIT_FSIZE are rejected with -EPERM.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ntfs: named-stream writes and fallocate race with
+  ntfs_fileattr_set()
+- [Medium] ntfs: unlocked IS_IMMUTABLE check in ntfs_file_mmap_prepare()
+  races
+- [Medium] ntfs: stale stream i_flags and ntfs_fallocate() order return
+  wrong errno
+--
 
-Named streams use separate inodes while their immutable state belongs to
-the base inode. Check the base inode for stream mutations, including
-fallocate(). Reject shared writable mappings before mmap preparation
-can extend initialized_size, and keep the page-fault check for mappings
-created before the flag is set.
+commit 47b51bc99769641dd0736ff72647e27f39a7c9c4
+Author: Shawn Shao <shawnq1@163.com>
 
-Fixes: f09c78bd6242 ("ntfs: persist immutable in the $LINUXFLAGS EA")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
+ntfs: enforce the immutable flag on writes through open files
 
-Changes in v2:
-- Rebase on ntfs-next commit dfefdcb22d581ba4606caf43720efbca72d6dd59.
-- Check immutability before generic_write_checks(), covering zero-length
-  writes and RLIMIT_FSIZE failures.
-- Check base-inode immutability on stream mutations and reject shared
-  writable mappings before mmap preparation extends initialized_size.
+This commit checks IS_IMMUTABLE() on the base inode in write, mmap,
+page_mkwrite, fallocate, and named-stream mutation paths so already-open
+file descriptors cannot modify an NTFS file after FS_IMMUTABLE_FL is set.
 
-Testing on x86-64 QEMU TCG, ntfs-next commit
-`dfefdcb22d581ba4606caf43720efbca72d6dd59`:
-- Baseline: pre-opened base and stream writes changed data; stream
-  fallocate() succeeded; zero-length write returned 0; a write at
-  RLIMIT_FSIZE returned -EFBIG; and a new shared writable mmap succeeded.
-  The changed data remained after remount.
-- Patched: base and stream writes, stream fallocate(), zero-length write,
-  and the RLIMIT_FSIZE write returned -EPERM; new shared writable mappings
-  were rejected with -EPERM; remount confirmed unchanged data.
-- A mapping established before FS_IMMUTABLE_FL faulted with SIGBUS on the
-  patched kernel; the baseline mapping modified the file.
-- The ext4 control rejected the pre-opened write with -EPERM. The complete
-  kernel build succeeded, and patched QEMU runs completed without warnings
-  or panic.
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 5ab0e3437d671..64b3246254fb0 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
 
-Baolin, I rebased this on the requested ntfs-next tree. The stream mutation
-helper checks the base inode while holding its MFT-record lock; fallocate()
-checks it before setup and again under the inode lock. Shared writable
-mappings are rejected during mmap preparation, before initialized_size can
-be extended.
+[ ... ]
 
-The immutable check now precedes generic_write_checks(), so zero-length
-writes and writes rejected by RLIMIT_FSIZE return -EPERM.
+> @@ -1040,10 +1051,14 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *d=
+esc)
+>  		return -EOPNOTSUPP;
+> =20
+>  	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+> -		struct inode *inode =3D file_inode(file);
+> +		struct ntfs_inode *ni =3D NTFS_I(inode);
+>  		loff_t from, to;
+>  		int err;
+> =20
+> +		/* page_mkwrite runs too late for initialized-size extension. */
+> +		if (IS_IMMUTABLE(VFS_I(ntfs_base_inode(ni))))
+> +			return -EPERM;
+> +
+>  		from =3D ((loff_t)desc->pgoff << PAGE_SHIFT);
+>  		to =3D min_t(loff_t, i_size_read(inode),
+>  			   from + desc->end - desc->start);
 
-Gist: https://gist.github.com/shaos26/ed3e34eb4d6fafc7018f75109a3b9a53
-Console output: https://gist.githubusercontent.com/shaos26/ed3e34eb4d6fafc7018f75109a3b9a53/raw/0321230837bf66c6e0e3f010eef6c350e5a1bf71/console-output-v2.txt
-Kernel config: https://gist.githubusercontent.com/shaos26/ed3e34eb4d6fafc7018f75109a3b9a53/raw/380a7c90a15243d91801d9939a9e987b0b81c3b2/kernel-config-v2.txt
+[Severity: Medium]
+Can this unlocked IS_IMMUTABLE() check race with ntfs_fileattr_set() and
+still extend initialized_size on an immutable file?
 
-The PoCs are not included in the public Gist; I can provide them privately
-for review.
+CPU0                                CPU1
+ntfs_file_mmap_prepare()
+  IS_IMMUTABLE(base) =3D=3D false
+                                    vfs_fileattr_set()
+                                      ntfs_fileattr_set()
+                                        inode_set_flags(..., S_IMMUTABLE)
+                                      return 0
+  ntfs_extend_initialized_size()
+    iomap_zero_range()              <-- zeroes blocks on disk
+    ntfs_attr_set_initialized_size()
+  return 0                          <-- installs shared writable VMA
 
-Thanks for the review.
----
- fs/ntfs/file.c         | 25 +++++++++++++++++++++++--
- fs/ntfs/named_stream.c |  5 ++++-
- 2 files changed, 27 insertions(+), 3 deletions(-)
+ntfs_file_mmap_prepare() runs under mm->mmap_lock without holding the base
+inode lock or mrec_lock, and __ntfs_extend_initialized_size() does not
+re-check IS_IMMUTABLE() before zeroing uninitialized ranges and updating
+initialized_size in the MFT.
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 31ff35176..d9deae995 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1054,6 +1054,7 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	struct file *file = iocb->ki_filp;
- 	struct inode *vi = file->f_mapping->host;
- 	struct ntfs_inode *ni = NTFS_I(vi);
-+	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	struct ntfs_volume *vol = ni->vol;
- 	ssize_t ret;
- 	ssize_t count;
-@@ -1082,6 +1083,12 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	} else
- 		inode_lock(vi);
- 
-+	/* An already-open file must not bypass a later immutable flag. */
-+	if (IS_IMMUTABLE(VFS_I(base_ni))) {
-+		ret = -EPERM;
-+		goto out_lock;
-+	}
-+
- 	ret = generic_write_checks(iocb, from);
- 	if (ret <= 0)
- 		goto out_lock;
-@@ -1175,11 +1182,15 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- {
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
-+	struct ntfs_inode *ni = NTFS_I(inode);
- 	struct address_space *mapping = inode->i_mapping;
--	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-+	bool stream = ntfs_inode_is_named_stream(ni);
- 	int err;
- 	vm_fault_t ret;
- 
-+	if (IS_IMMUTABLE(VFS_I(ntfs_base_inode(ni))))
-+		return VM_FAULT_SIGBUS;
-+
- 	if (NInoWofCompressed(NTFS_I(inode)))
- 		return VM_FAULT_SIGBUS;
- 
-@@ -1228,10 +1239,14 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 		return -EOPNOTSUPP;
- 
- 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
--		struct inode *inode = file_inode(file);
-+		struct ntfs_inode *ni = NTFS_I(inode);
- 		loff_t from, to;
- 		int err;
- 
-+		/* page_mkwrite runs too late for initialized-size extension. */
-+		if (IS_IMMUTABLE(VFS_I(ntfs_base_inode(ni))))
-+			return -EPERM;
-+
- 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
-@@ -1660,6 +1675,8 @@ long ntfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 
- 	if (mode & ~(NTFS_FALLOC_FL_SUPPORTED))
- 		return -EOPNOTSUPP;
-+	if (IS_IMMUTABLE(VFS_I(base_ni)))
-+		return -EPERM;
- 
- 	if (NInoCompressed(ni) || NInoEncrypted(ni) || NInoWofCompressed(ni))
- 		return -EOPNOTSUPP;
-@@ -1680,6 +1697,10 @@ long ntfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 		return err;
- 
- 	inode_lock(vi);
-+	if (IS_IMMUTABLE(VFS_I(base_ni))) {
-+		inode_unlock(vi);
-+		return -EPERM;
-+	}
- 	if (NInoCompressed(ni) || NInoEncrypted(ni) || NInoWofCompressed(ni)) {
- 		inode_unlock(vi);
- 		return -EOPNOTSUPP;
-diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-index 8d5c8a327..8788c6c44 100644
---- a/fs/ntfs/named_stream.c
-+++ b/fs/ntfs/named_stream.c
-@@ -799,7 +799,10 @@ int ntfs_stream_validate_for_mutation(struct inode *inode, bool nowait)
- 	} else {
- 		mutex_lock(&base_ni->mrec_lock);
- 	}
--	err = ntfs_stream_inode_validate(inode);
-+	if (IS_IMMUTABLE(VFS_I(base_ni)))
-+		err = -EPERM;
-+	else
-+		err = ntfs_stream_inode_validate(inode);
- 	mutex_unlock(&base_ni->mrec_lock);
- 	return err;
- }
--- 
-2.34.1
+[ ... ]
 
+> @@ -1472,6 +1487,8 @@ long ntfs_fallocate(struct file *file, int mode, lo=
+ff_t offset, loff_t len)
+> =20
+>  	if (mode & ~(NTFS_FALLOC_FL_SUPPORTED))
+>  		return -EOPNOTSUPP;
+> +	if (IS_IMMUTABLE(VFS_I(base_ni)))
+> +		return -EPERM;
+> =20
+>  	if (NInoCompressed(ni) || NInoEncrypted(ni) || NInoWofCompressed(ni))
+>  		return -EOPNOTSUPP;
+
+[Severity: Medium]
+Should the IS_IMMUTABLE() check precede the NTFS_FALLOC_FL_SUPPORTED check
+here, and what about VFS checks that read stream_vi->i_flags directly?
+
+For a base file, vfs_fallocate() rejects IS_IMMUTABLE() with -EPERM before
+reaching ntfs_fallocate().  Because ntfs_fileattr_set() only updates
+base_vi->i_flags and does not propagate S_IMMUTABLE to cached named-stream
+inodes, an already-open stream reaches ntfs_fallocate() and gets -EOPNOTSUPP
+instead of -EPERM for VFS-valid modes such as FALLOC_FL_ZERO_RANGE.
+
+The stale stream i_flags also bypasses VFS IS_IMMUTABLE() checks in
+generic_copy_file_checks() and fcntl_set_rw_hint(), allowing zero-length
+copy_file_range() to return 0 and fcntl(F_SET_RW_HINT) to succeed on an
+immutable stream.
+
+> diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
+> index 70c5892077133..1857f02015327 100644
+> --- a/fs/ntfs/named_stream.c
+> +++ b/fs/ntfs/named_stream.c
+> @@ -764,7 +764,10 @@ int ntfs_stream_validate_for_mutation(struct inode *=
+inode, bool nowait)
+>  	} else {
+>  		mutex_lock(&base_ni->mrec_lock);
+>  	}
+> -	err =3D ntfs_stream_inode_validate(inode);
+> +	if (IS_IMMUTABLE(VFS_I(base_ni)))
+> +		err =3D -EPERM;
+> +	else
+> +		err =3D ntfs_stream_inode_validate(inode);
+>  	mutex_unlock(&base_ni->mrec_lock);
+>  	return err;
+>  }
+
+[Severity: Medium]
+Does holding base_ni->mrec_lock here actually serialize named-stream
+mutations against ntfs_fileattr_set()?
+
+vfs_fileattr_set() holds inode_lock(base_vi), while ntfs_fileattr_set()
+releases base_ni->mrec_lock right before setting S_IMMUTABLE via
+inode_set_flags().  Named-stream writes and fallocate() only lock the stream
+inode, so they share no lock with inode_set_flags(), and
+ntfs_stream_validate_for_mutation() drops mrec_lock before the mutation run=
+s:
+
+CPU0                                CPU1
+ntfs_file_write_iter(stream_vi)
+  inode_lock(stream_vi)
+  IS_IMMUTABLE(base_vi) =3D=3D false
+  ntfs_stream_validate_for_mutation()
+    mutex_lock(&base_ni->mrec_lock)
+    IS_IMMUTABLE(base_vi) =3D=3D false
+    mutex_unlock(&base_ni->mrec_lock)
+                                    vfs_fileattr_set(base_vi)
+                                      inode_lock(base_vi)
+                                      ntfs_fileattr_set()
+                                        inode_set_flags(..., S_IMMUTABLE)
+                                      inode_unlock(base_vi)
+                                      return 0
+  iomap_file_buffered_write()       <-- mutates immutable stream
+
+Separately, ntfs_fallocate() calls ntfs_set_volume_flags(vol, VOLUME_IS_DIR=
+TY)
+after its unlocked IS_IMMUTABLE() check and before acquiring inode_lock(vi),
+so a racing fallocate() on a base file or stream can mark the volume dirty =
+on
+disk before failing with -EPERM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ae0d2c4a624b152c306=
+2da0173cc1f3ecbe6c89e.1796703929.git.shawnq1@163.com?part=3D1
