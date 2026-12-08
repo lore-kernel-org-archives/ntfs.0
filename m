@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732077;
-	b=h21vrSND4uQfJTbDnHJCQhHEJmneaO7i3uCtfdAAibbVh0qZhoh7Ix9B4P7JOkTswI7z
-	 /w1nvLx46x3JEZluiJDbatPaFvMzqtpKHcUgOoIExF5My2YKlM6JCv4AhPfs0p0+FZ8r9
-	 npF270FFnor1bmbuntW+0pLrCKPxuGGgiY3KlpKXVaAeOuwuzwEJBRSYvlUVpSlKj59Qz
-	 K3oO0G17GLpU7qYy58HtZifhiylezKDBE7ETSOI18ymADUeCxo/D4YhfKEkG1OuAA1ePM
-	 Z7hePUk8sw7iYWKK3IXciOg4w3AwD8dif3yk+buBVSNjTUK4EWyJQotJV6xinVPYhHg==
+	t=1796749297;
+	b=2fRhVRXDHEvdhoHVjuNO0xIWib1aOcAbNcHV2LATlC83I4V+7MRHOZISILipWBY8Io4Y
+	 Ztfi9z/OuOBHJTtq6IUDKT7cDdNwsD1yWERdOM8/fdhMWSOIxbaQEneS6GMDRx4VPzpL7
+	 eIeAMwebwy948ORGAjPUi5m7TXFyuWSNBlX1UgUYd6zDk9wumQF4cWWPYHLxImTTRXQdK
+	 lz4NyC/phTjlA7AAMHUIS5zAB4SKawEB6TongJubJQmScGWBWJvj32n6/vGZS62dmCQUt
+	 hKJXkKNJ5+CHL8WLn6rhcKubC83NQ6eR8RvxXMmONsUThr8/9mJk7enPFBdLbbHwpXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732077;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xktnW0iqYDz+JhaOZCO4KNZk3kKPikWzQMIjs5WygAo=;
-	b=5qOG7igw8LhmSZ9Lokz2uA2gc8s2H35DkOwvWr/3oCcEzshC/FnlTtA9Rk0pYBjBxB1j
-	 zp9/4VKkmsNYBvkAy79s+k9PI8UoSiVXJoR6EQM6jmMrN+SaaK1dyduN66MJ5pL5NxiT4
-	 VMmmYftWfVkO1NeHnloILD6uQXOzO6q2szQZUXx8Jh8qUmPbKdu2blgngnuwgu5Vh+SPi
-	 g3sM5ts6psrsjfchgDTuXAvT8Cd0VqUW5V4dwzYiqbq148VNAAU0WHpUUDanTfjebX+aY
-	 FN9x0tuGd+14uPiA2FnXX5bmegAXyt4QZl3qTIBa4S95c9lYqPdc575EepDxoUFlQ7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749297;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CXG6mJ3r8z2RCaZw6drN6LczJGc9iJOzGKhoax87fA8=;
+	b=YIiK6F/B/rjljq402rWysfxl6PXFgxVtr44xhgBuTnldyBauYFx1yB5GuuZJJa3hL6Q0
+	 w/jFc0nrLi0gykFiTyML3pBBJGihZJPOGJQk/Ni8aJMhavxeD9RNP6ELtuL9XVI/FqoiU
+	 DqsVWWsTV9+UP9pRAV4nF1oN/Hiq4/f/vplhb1HzH2KPFJqA+pGdtzyw3zVZqPNA5cGUS
+	 P9UHfZgseCcFwmyvODBtd9NlAwImKnLpLt4uxuDL3Y0NNRlH9WhoUm2dIfDbNW2v5wHOS
+	 C2ZOS8RMry/cm4arhCNosyw4DbEhF5uNROelaMTaK6Oa29yLXWDDedRXuLqS3Xb9j1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIZkse4s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ezau8qha;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63FA606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 12:14:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F8B606A339;
+	Tue,  8 Dec 2026 17:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIZkse4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3816A1F0092B;
-	Tue,  8 Dec 2026 12:14:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ezau8qha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647F81F00A13;
+	Tue,  8 Dec 2026 17:01:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732077;
-	bh=xktnW0iqYDz+JhaOZCO4KNZk3kKPikWzQMIjs5WygAo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hIZkse4sIVVvseoxPyYUGHoxUcc7erNhN2DV5DsEL18GC2U/RlsjVMtfZmaonVaw/
-	 mFys2J1hgnuWzQm9xbl6vvLofNsVQ9ucUWqT8ilfsfgLRxoS8RXfrxGVx9v7506bJ9
-	 g1ZrFPl9kxVnXdzWa/i9tT0uuk0wjCIQDVS7mSRrOOLSysFR5Aopon0Ac6vGGgFpwG
-	 dYiLzsRGnZP6rQP73otQ42zvfv+WZjHSo2Y9VH7HpiCrSXJSxWRChgr92IHvlZNDHD
-	 AxWroDoNAYz4uEnhl+F1fLzEyTNesIEvHFLQokOZxe/reS5xWoZ8Bg6SFyHYVkLocE
-	 oNx7KYLUlLgVw==
-Message-ID: <sashiko-outbox-256427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ntfs: write new sizes before freeing clusters when
- shrinking
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
-References: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796749297;
+	bh=CXG6mJ3r8z2RCaZw6drN6LczJGc9iJOzGKhoax87fA8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ezau8qhaqxxQHDvs9z420LJReiWg3SsWYONst2I0O16KjhjeDzG6la9nbd3Bq6JyG
+	 oI2QzRP+yoqlK8V0COPL6oQPSQQJ9y4/8vs/q4HhT56aEd828Eh9EP13Kho6pESHMw
+	 19/L0Wse9B3sziENMU7RC+NMWi4M9+DrojHgvK70meZVVUBRSIydfac9PFMRRv0MDP
+	 bJE0TE5xMDASd9dJgc9CS2uD3isZaX2AuUyEemF3Z6p5qos0DC3lq/v67hW4of1dvh
+	 cPndGcbkKtwoe616y7cMw5hXzILT75T5bDk+Z/RQdI70hV76wtOc8SxUIr4OezOUJr
+	 txy4XmZ36jI3g==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin@kylinos.cn,
+	ntfs@lists.linux.dev,
+	Yue Yang <xkeyc@qq.com>
+Subject: Re: [PATCH 7.3.y] ntfs: don't let a fatal signal interrupt metadata reads
+Date: Tue,  8 Dec 2026 12:01:09 -0500
+Message-ID: <2026-12-08-1-daily-reply-0006@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <tencent_0065434C62D14462BAC9C03174415B09810A@qq.com>
+References: <tencent_0065434C62D14462BAC9C03174415B09810A@qq.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,41 +62,23 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:14:36 +0000
+Content-Transfer-Encoding: 8bit
 
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
->=20
-> ntfs_non_resident_attr_shrink() first frees the clusters past the new
-> size and writes the smaller allocated size to the attribute record.
-> After that, it allocates a new search context and looks up the attribute
-> record to write the data and initialized sizes. If that allocation or
-> lookup fails, the record is left with the old data size larger than the
-> new allocated size. After a remount, the inode is rejected as corrupt
-> with -EIO, and ntfsck reports the corruption. A truncate reaches this
-> path through ntfs_setattr_size(), and a failed buffered write through
-> ntfs_write_rollback().
->=20
-> Write the new data and initialized sizes to the attribute record before
-> freeing the clusters, and only lower them. The rollback of a failed write
-> can pass a size larger than the data size to keep the clusters allocated
-> before the write, so these sizes must not be raised. If freeing the
-> clusters fails afterwards, the attribute is left with more clusters than
-> its data size needs, which is valid.
->=20
-> Truncate the page cache past the new size after updating the sizes in
-> the attribute record and before freeing the clusters. Because a shrink
-> can now fail after the data size is updated, make ntfs_setattr_size()
-> and ntfs_attr_truncate_i_locked() set the inode size on error to the
-> data size in the record, as ntfs_write_rollback() already does. If
-> looking up the attribute again before making it resident fails, log the
-> error and leave the attribute non-resident.
->=20
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> [ Yue Yang: 7.3.y has neither named streams nor ntfs_bitmap_check_used().
+>   Drop the ntfs_bitmap_check_used() hunk, and call
+>   ntfs_read_metadata_folio() unconditionally in ntfs_inode_attr_pread()
+>   and __ntfs_inode_non_resident_attr_pwrite(), whose 7.3.y callers only
+>   read metadata. ]
 
-Sashiko has reviewed this patch and found no issues.
+The 7.3 queue has ntfs_bitmap_check_used() now: 8506a8031ebf ("ntfs: validate
+and reserve bad clusters at mount") was queued for 7.3 today, before this patch
+was sent. Without the bitmap.c hunk, ntfs_bitmap_check_used() still reads
+$Bitmap with the interruptible read_mapping_folio(), so killing a mount can
+still fail with the bogus $BadClus error the commit message says is fixed.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-ntfs-shrin=
-k-size-order-v2-1-ab7afffc5b10@proton.me?part=3D1
+Could you send a v2 against the current 7.3 queue that keeps upstream's
+bitmap.c hunk and updates the backport note? The rest of the patch is fine.
+
+-- 
+Thanks,
+Sasha
