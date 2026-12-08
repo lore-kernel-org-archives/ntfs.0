@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759426;
-	b=BSRUMV/Y49dj8vRLQvRHirSnOdcKCKCPaoYvCQ7aGZfGfGs0Plc0TvKugfvtakJ91rMo
-	 YcsmOsugDwuq9oyK7POUy/K/rXSj2OdYu3RNCgJ16Nz0gCfsTglOWVFArJ3Y0Z/yL9nrt
-	 2Nv0ulHUXLO9yyebmyppaeVP5HJ/TuYSCGs75OVC65zp+H8ONJgW6vlJrbWL+eThRFhcH
-	 +erMq15vj0O+LxI/IHbsdy5jJtHthIUt1L6ffTlUffnxjN3Nq18ScobyB2DdDk0cBM6qY
-	 5DzDUo2of/PDXXavhbfPkdQS6UrrOAe8bpdefOuvL9Q3LEESkDWPraxl78To6tgI+eQ==
+	t=1796759647;
+	b=s5WuFNc1AW4ycohVi0Fn/tHcbvIYN3ROz6et7FutrgdTbGlddr+vjmEBGh2EZPUfnzG0
+	 ubR4F8AYJhCzi4KXqyLXZqb6uAL9PRNakmmzINg1R1/9sz3MWxnawzCCSizqflHDjZJX9
+	 jZynLjCe6SMATqB6HOh16krN/qOca5oNCKPaUMBIpvtE/S1NuvYCFNV1+0KVG5QXOIh9z
+	 DIp6yfagd2DyW2TZUjapvVrObNAzTZBXrG5LMY7RnQk55hzjx/+b5fDF4ljo7tHiwBWVT
+	 dCwSkaB93VTsk5SU5NuENcnN3CNnlWaVmto/0nye+jC1COrUlkUeBLoEvLwHLc0vzyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759426;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9Jss87GPaS3QAsgTgL1e3eNudafWSYkHd4gjVcKpTkQ=;
-	b=p5cfhQZFqCgCmEzZkj3/zS5Blv0OeXO8nywwQFuQyM6X6vjjTlU+0XL3hkQ6Bz7Oe/Vi
-	 2uSfAtcBu4F1PYPAqzL62XnHG6SOEyLiMRTNKmw/4LxIZmLomP+LdzIZrG03vOXY8G3tI
-	 06Dq0xDwN8xNo9M065jSxQM/FbgwcK2SGp6xvHF1NHF766KCckfbNNWYHpi3xVIKmAmuX
-	 bkS1xErJ6rkVEOPg75NCBf490ZTSGEl0svcyhc1QDiOo/akwVr9cpjcOxIfV7eL+OEdiS
-	 xWyeh6pyXYup+z3B1Srn1gLH+3ertus6+CUWib5SfebZpBlLRwPRYA0gJcWQm1I2DWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+	b=4Aees6FWx4qC7y0wrv6kLZjBFuHZsGqbrTPZFbHUX0xghuKJMNZnQo9gKaLFHB3pjB5R
+	 pk1v9BdFP4jG4DZ+1ZxAZUkMiDAJQ+mS/4JmnVtGQmvLbnPrjZ98H+APj4SjUTFPgO9s5
+	 xyV1fNkE785hKLfBrI52bx/064nbRWOA4RHrKCH9zCqAKEK+P4k7EpICbktF+on1ZHVev
+	 S+cE2tKS1hNFZTO7b3W2af3JPxsgCj5Z6YlLobYp96OtpxwiZNaeV4WDst1nWKJTBOugI
+	 gQbKAChou/psNl6wVz2X49xowW9FM1ozNwKwml2QvHMtxt4SUs9ziOZfdXEeTMdq/YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwULndel;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSp4WCs3;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD9F606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F875606A32F
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F875606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwULndel
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A561F0092B;
-	Tue,  8 Dec 2026 19:50:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759426;
-	bh=9Jss87GPaS3QAsgTgL1e3eNudafWSYkHd4gjVcKpTkQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fwULndelOTYjtxvwHzQlcYkJ2VnUxu0xv/oQPS9lzRmAO05+XJIkUR76vm0hIL10w
-	 2dlogIdfTmjZla4vqL8Z+JgrgYcetv0fFm+CqWYz/wXa3Cs6/nO4R/p0qFf4RkKaeG
-	 2yK6/3C843sqapS7SYrp7j5LR7v//Pab8IZBTXX8rEVKyrdDk+QWK1UW/Jmp/1WNzU
-	 BAfFB/Sra//gwF/YGadACuRWusro5z00TGyquniQVYs14exfVE/oDYLuaQDsGpTVYQ
-	 otckOc7PsJHbaItqLAbTqAgCLIV04rB9Upb9oN7d0x2aXiB9n8r4Q6pAVVcse3LFvC
-	 cFLWo+1RWVnOQ==
-Message-ID: <sashiko-outbox-257361@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 16/17] ntfs: write through the page cache when direct
- I/O hits a hole
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-16-10746df5a0fa@proton.me>
-References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v7-16-10746df5a0fa@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSp4WCs3
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso961145e9.3
+        for <ntfs@lists.linux.dev>; Tue, 08 Dec 2026 11:54:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796759646; x=1797364446; darn=lists.linux.dev;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+        b=DSp4WCs3O1Q7AYiN/zWze9rC18HnkrpPTxEollJuXXEyDK/+Vpr09AX09vhfK4nypX
+         Q4KkHwaX306vMZTU30bp30gvVPUlrr84cxUmhOyttRIzj7Nu3BLzHxZC6Emwd5yfkYRT
+         Pl9MJiERJ+WzQD9F9HgzUZJDsoxLhRJ8kkxrgr8+QSti0qQ8Ovu8r++CTBxFZS8Y5aM6
+         tbunSPjiEp0dlB5OdrVjwV74BjD6oS3oCNbwghEvYt8fLPRw0UdFjZCV/O49aZ3D6w0w
+         g3+1z92tvfyQfWsNxc/HbhsBlEfFFtQKhC+UMAD6sz2WRhqgG0eM6qrRG370WYvsBrE0
+         rICQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796759646; x=1797364446;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+        b=TA0+hfMDu8awdbEykJDiBy62PsRuysAqtiqwTDYzBtTk4PWMEa1EqTVXcvhPJzFo4B
+         8HRXVR4QOAkzT15cXhve7bm3Mu3doRO8fX+Jggy5OGmkk/CLYrt6v3fDvzQhXVM2PUkq
+         dT3i+ZQqfvDT3HaD8mzPwpUFINfmvDCOGijadQSr88Ytvo5+zmXqJplOKcNrH/bd/Qxw
+         4+ff2M0h9bzqS4QqL+M/JIsd+RN3S7G/leh/K2Z+3OpF0s33mKpxPsJRV0ISqPHGf4H2
+         RVVHo/6EqUiBuY3WLBlHgX+IhjsCR39LuzDhyrU8/UghZAav7ZZCk5e1l2nqRMowBfpA
+         YCAw==
+X-Forwarded-Encrypted: i=1; AL+hErFGY3P7QCqsUNE5geOFEmecVnQmTPa0GAafotpjP36qXHYCrv0CRfSRRYPP6/bH/7JXg2vu@lists.linux.dev
+X-Gm-Message-State: APuU4Z/yQ6zCrLKTHcvFc+1dDinUu0ckT5rsQohvFV96RKhnUmGGZ9Zg
+	TVl1cNpBlYZkfsdE3Xs7lLSxMURpodWc0WtHwHihL8iYVkpB3AF4z+wJ
+X-Gm-Gg: AZFdTZfDIir6qJCaVD1BG/wfhkNOaZ2bWnj+YBSNtLaTFJTXCl/oSLTozjV520fmplT
+	eqiviZveR3/o6TA2AxSJLfpN9nvmF+8vjbkI8Z6ML66vKW78+iwwZ03TZA97jJRn6IZfNCH0zTK
+	mp7ReUybRX1BlB7RGNl0mavIH7knRg7sEp4IP+XH7YslUeykttyICvUQLDnFk3s/pUqwmXtPdqe
+	a+fFI1iRpmjeba93QI0clxfN1V5d/pOTwOXepZ82AlP/VikEGv9e2SKOYJ5KWDhcUNO+Junaejr
+	XYojXmRzjiJd2LN35si8+JzvzPAWgFqQuckvLly/2oIERMIwQ8BmCh5wppfx/r8JF9g9VQr3PYv
+	ZAePAzh7+4/ysr8/n2Mc2drwn6AOjyyOuXZlqYxc2np2iNycnmerJS/vcpURGPhpPqMAPEA33cZ
+	MW/VkMql58xYxjN1gbR1TAqD25lXIsX+VDz7FecSejBOzpbCJQG4ouDvzKxsYJ9FEjJGaSF1KL8
+	PbrYqF8twrIRxfciGuOPnPZNn6MwD2KZTN/yge3KjylsDswS6s/1a0lSFyNrwYekqCS5VTINr39
+	WpL5HDrPTEkhgReMsHvxfHWsVQ==
+X-Received: by 2002:a05:600c:3489:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bc0ecc5628mr7053525e9.2.1796759645540;
+        Tue, 08 Dec 2026 11:54:05 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm870728f8f.19.2026.12.08.11.54.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 11:54:04 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,175 +86,77 @@ List-Subscribe: <mailto:ntfs+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:50:25 +0000
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Tue, 08 Dec 2026 20:54:01 +0100
+Message-Id: <DNFM4W2RM276.UN05XYTP6XMG@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Theodore Y .
+ Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander Viro"
+ <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan
+ Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J
+ . Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
+ <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
+ Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
+ "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
+ <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
+ <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
+ FS_COMPR_FL/FS_ENCRYPT_FL
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Eric Biggers" <ebiggers@kernel.org>, "koraynilay" <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-4-koray.fra@gmail.com>
+ <20261207213003.GF1010416@google.com>
+In-Reply-To: <20261207213003.GF1010416@google.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ntfs: IOMAP_NOWAIT DIO submits prefix BIOs before returning
-  -EAGAIN on hole
-- [Medium] ntfs: uncapped DIO zeroout under mrec_lock and runlist.lock
-- [Medium] ntfs: ntfs_dio_write_iter() double-flushes and leaves edge
-  pages cached
---
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-commit 8453353fd0bc6a321000c3fbd0f64fbf7c8d987e
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
+On Mon Dec 7, 2026 at 10:30 PM CET, Eric Biggers wrote:
+> On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
+>> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+>> _masks API upgrade for fs/ntfs ([1] and newer versions).
+>
+> Do we really need yet another way to request the same information?  To
+> check whether a file is encrypted we already have FS_IOC_GETFLAGS,
+> statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
+>
+> Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
+> for fscrypt,
 
-ntfs: write through the page cache when direct I/O hits a hole
+Yes, sorry, I missed that detail in the flag table, I'll fix it in v8.
 
-This commit stops direct I/O from allocating clusters for holes by
-returning -ENOTBLK (or -EAGAIN for NOWAIT) from
-ntfs_write_da_iomap_begin_non_resident() and falling back to buffered
-writes via direct_write_fallback().  It also enables full-extent zeroing
-inside ntfs_attr_map_cluster() for direct I/O allocations of delalloc
-runs.
+Thanks,
+koraynilay
 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 8454acef4cd39..c67a66eec82e3 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
+> yet this patchset makes ntfs return it for NTFS encrypted
+> files (which are unrelated to fscrypt).  If it is intended to have a
+> filesystem-specific meaning then the documentation should say so.
 
-[ ... ]
 
-> @@ -801,22 +802,21 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *io=
-cb, struct iov_iter *from,
->  		written =3D iomap_file_buffered_write(iocb, from,
->  				ntfs_write_iomap_next, &ntfs_iomap_copy_ops,
->  				NULL);
-> -		if (written < 0) {
-> -			ret =3D written;
-> -			goto out;
-> -		}
-> -
-> -		ret +=3D written;
-> -		end =3D iocb->ki_pos + written - 1;
-> -		ret2 =3D filemap_write_and_wait_range(iocb->ki_filp->f_mapping,
-> -				offset, end);
-> -		if (ret2) {
-> -			ret =3D ret2;
-> -			goto out;
-> +		/*
-> +		 * The write zeroed the parts of its edge clusters that it does
-> +		 * not cover in the page cache: write them back with the data.
-> +		 */
-> +		if (written > 0) {
-> +			loff_t start =3D round_down(pos, cs);
-> +			loff_t end =3D round_up(iocb->ki_pos, cs) - 1;
-> +
-> +			err =3D filemap_write_and_wait_range(mapping, start, end);
-> +			if (err) {
-> +				iocb->ki_pos -=3D written;
-> +				written =3D err;
-> +			}
->  		}
-> -		invalidate_mapping_pages(iocb->ki_filp->f_mapping,
-> -					 offset >> PAGE_SHIFT,
-> -					 end >> PAGE_SHIFT);
-> +		ret =3D direct_write_fallback(iocb, from, ret, written);
+> - Eric
 
-[Severity: Medium]
-Does calling direct_write_fallback() after filemap_write_and_wait_range()
-flush the written range twice and leave the zeroed edge-cluster pages
-cached?
 
-direct_write_fallback() runs filemap_write_and_wait_range() again over
-[pos, iocb->ki_pos - 1] and only invalidates that sub-range.  When
-cluster_size exceeds PAGE_SIZE and the write is not cluster-aligned,
-edge-cluster pages zeroed by ntfs_zero_range() stay resident in mapping.
 
-Those leftover pages cause later IOCB_NOWAIT direct writes to adjacent
-sub-cluster offsets to fail with -EAGAIN in filemap_invalidate_pages(),
-and keep mapping->nrpages non-zero so iomap_dio_done() punts later async
-direct-write completions to s_dio_done_wq.
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Handling the writeback, error rollback, and invalidate_mapping_pages()
-over [start, end] once in ntfs_dio_write_iter() would avoid both issues.
+-----BEGIN PGP SIGNATURE-----
 
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index 4b49ea43288c8..a43cb1b315c8c 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-> @@ -742,6 +742,16 @@ static int ntfs_write_da_iomap_begin_non_resident(st=
-ruct inode *inode,
->  	zero_new =3D (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
->  		    (offset | length) & vol->cluster_size_mask) ||
->  		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
-> +	/*
-> +	 * Direct I/O does not fill holes: the new clusters would be in the
-> +	 * runlist, readable by buffered reads, page faults and splice(),
-> +	 * before the data reaches them.  ntfs_dio_write_iter() writes the
-> +	 * rest of the request through the page cache instead.  It can still
-> +	 * allocate a delalloc run whose folios are gone (writeback failed to
-> +	 * allocate it), so zero what it allocates before the runlist shows it.
-> +	 */
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO)
-> +		zero_new =3D true;
->  	down_write(&ni->runlist.lock);
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxhgWQAKCRDmj22qf5IG
+XObXAQC1EML+WkIwRSIwpunYTDXuZGtP61IEuCtVSlgtWrUdRAEAr0ykZyqSbM9m
+yXV2fYhSqXGPCMdejOai0l1IFTTvzw0=
+=WXzj
+-----END PGP SIGNATURE-----
 
-[ ... ]
-
-> @@ -757,11 +767,18 @@ static int ntfs_write_da_iomap_begin_non_resident(s=
-truct inode *inode,
->  	}
->  	err =3D ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
->  			max_clu_count, &balloc, update_mp,
-> -			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-> +			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
-> +					    NTFS_IOMAP_FLAGS_DIO), zero_new);
->  	up_write(&ni->runlist.lock);
->  	mutex_unlock(&mrec_ni->mrec_lock);
-
-[Severity: Medium]
-Can setting zero_new =3D true here hold mrec_ni->mrec_lock and write-locked
-ni->runlist.lock across an uncapped synchronous zeroout?
-
-ntfs_write_da_iomap_begin_non_resident() computes max_clu_count from the
-full direct I/O length, and skip_holes only skips LCN_HOLE, not
-LCN_DELALLOC.  A large direct write hitting an orphaned LCN_DELALLOC run
-calls ntfs_dio_zero_range() over the entire allocation under both locks.
-
-That stalls concurrent reads, page faults, and metadata operations on the
-inode for the duration of the zeroout I/O and writes the clusters twice
-before direct I/O overwrites them.
-
-Returning -ENOTBLK (or -EAGAIN for IOMAP_NOWAIT) for LCN_DELALLOC as
-well, or capping max_clu_count for zeroed direct I/O allocations, would
-avoid an unbounded lock hold.
-
->  	if (err)
->  		return err;
-> +	/*
-> +	 * -ENOTBLK makes iomap wait for the bios already submitted before
-> +	 * ntfs_dio_write_iter() falls back, which a NOWAIT write must not do.
-> +	 */
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && start_lcn =3D=3D LCN_HOL=
-E)
-> +		return flags & IOMAP_NOWAIT ? -EAGAIN : -ENOTBLK;
-
-[Severity: High]
-Can an IOMAP_NOWAIT direct write submit BIOs for an allocated prefix
-before hitting a hole and returning -EAGAIN?
-
-ntfs_write_da_iomap_begin_non_resident() clamps iomap->length to the
-first allocated run without checking under IOMAP_NOWAIT that it covers
-the full write.  A NOWAIT write within initialized_size spanning an
-allocated prefix and a hole submits prefix BIOs, then returns -EAGAIN.
-
-For a normal io_uring O_DIRECT write (which tries IOCB_NOWAIT first),
-__iomap_dio_rw() returns -EIOCBQUEUED and drops inode_lock().  On prefix
-BIO completion with -EAGAIN, __io_complete_rw_common() reissues the full
-write via io-wq, which can clobber a concurrent write to the prefix.
-
-Synchronous pwritev2(..., RWF_NOWAIT) also blocks waiting for the prefix
-BIO because wait_for_completion is true for sync kiocbs.  In both cases,
-iomap_dio_complete() skips post-DIO page cache invalidation and ki_pos
-advancement because dio->error is -EAGAIN, despite writing to disk.
-
-Checking under IOMAP_NOWAIT that the allocated run spans the full length
-before returning a mapping, as xfs_direct_write_iomap_begin() does, would
-prevent submitting prefix BIOs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D16
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1--
