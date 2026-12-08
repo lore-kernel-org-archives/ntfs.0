@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758063;
-	b=1Zqjmy8TsYyh4/yTnvZNs8NdmWRy982nlG3M2FOz26Stw+lHaqZc3CLejK5riDyKWPEL
-	 RhTJPok8Sc8wtEKOaN4ic/vqDxUWGZrMnKpNI4tKQw9Hol+cGBftXVYVWrnJ61IlQmlWz
-	 sx7D33Xvbxkv76jWbAjZRb2n9eGj/uiCbi4qaYzyq/oP+n05N/o+QQV0lUObWPLZtzU9B
-	 R+vaE98YYSCxnYsQ01BaDpdVLF7h0KEJx0rwWh0P/xNqvUBAhDILBppi8xWviisCmWzD7
-	 xD995uYVZiS9kqOW2tZLjpwCaEgyJd2p1vZA/7kY1mNtNNF9hkYWa14ms2BtSQ1PuEw==
+	t=1796758185;
+	b=cCp+LeDsXPB05QbjU8mrwxzzGjHgs3rnptLCdfjdchs/nzfgC1sHE3d2QpLRWBdvQMzM
+	 v9x8l2WpB4du+GtQcCa8gdopf7nRgk3UJpLRkTKDEy5iAoJuP5Uu/kg7T4BUVUVPfZP3S
+	 xU1M5mlUeHim03kgrcRfhTeQ1vaPPXgAD6hGbkODfMCwbobGlUjmM0WGfGZseJqoI6UVo
+	 K/bxwCRM7ACbggr2Nk19GLtEBqwuggTdW0kB/NypKRKEWsl6dj0IXDsCxiC/Ew4xaJDsO
+	 Us5ynz+Yp0Vc00YqKvCLL0s5bk1Ay+dMCBoZmNwbtyw9C2C1GTzTag4DxZxhdBBWoFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758185;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wLIJaTgQugGfTIqf4opLnEps1U4Yf/HeuK5lg5WIZGM=;
-	b=JQfa1iZsAYtsIIMt3wxXK6kRqObqbUnSetjP81S7fFXVCyExeTLLeJ7MBHuiZRLIdRt/
-	 fD+nQV6pffwKN0nP68QVwObq547PveAbmZQmUucvVrAfOvAiQsMIWkAm1f/KdmwzZ/iyN
-	 SXpyDRlT85j7NbHTK2UaOrAkpW4XmputGnyDGkrZisRHd2B4jWGZuyhHlXugKtsaaeraM
-	 v25ubmqCqs9Elc2FCEz/TuLZojE0raYoJ9l6BrywzhOUObkHIkNnwKEN6qVWaXURCaXwo
-	 2NfjRvO9C327ijcaoG0x6Ygo8XR3HRhOIUQ/ciuuwfrms+5gWulQZzWPIhepJZgBoZA==
+	bh=jJocPTMHkU1NNk91xeLwKBMHvdsLEspZnBKOhewK9uI=;
+	b=OOY9Uq2T1DiKvTc4Bzd1f6l4AS+AzEFp39ILKxTCqGDF/dvMh1eb6D27t2NdWSlNxKnJ
+	 xWniG+yDOxs1aT/ZcSZaNamkW/gA5ZDlewoB3eVqYdjRycHtiR2evKnz/9LdgC/zwSuOU
+	 Vorbmte6xB7eF0GWg36Nzwi6IoGwU8leXpcVH00IoJadHYzmypPC8zGswXJfTrrxsc92T
+	 6I5xQyezbKDkUlmgqstKwLQTlx15ExkjYRu5kmRUqC6WLaH9zd/cTtkBmLMOYLdo9RTJC
+	 k9/Sk9LMKgdmKRbI8Ke4VsJpCltfrJM6kXMLdiS214UZa7itJXGMxpdghIetQnYgdig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHAjiSs3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pl/N9BUQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B64F606A334
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF2A606A33B
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHAjiSs3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3257B1F0092B;
-	Tue,  8 Dec 2026 19:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pl/N9BUQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DCAB1F0092B;
+	Tue,  8 Dec 2026 19:29:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758063;
-	bh=wLIJaTgQugGfTIqf4opLnEps1U4Yf/HeuK5lg5WIZGM=;
+	s=k20260515; t=1796758185;
+	bh=jJocPTMHkU1NNk91xeLwKBMHvdsLEspZnBKOhewK9uI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lHAjiSs3QlChyyTXkEofREBLZPhNS9jsCOZfE/MnwKkr7Ate1HWgaHZVWxUJ3NyAM
-	 eajuBZIkNt6gYKCfAvGIpxi/12PK4PrwKln63MTFR8f/8bzF9X5vsZ8mZ6ghkpHZZE
-	 fVKdQ9cFXVEkv5vSVplKLqBADi125/7uaoH2SYXzgRPnqpGdjKlpFgQf5u/+ZrJ1aa
-	 /ESXhH/vbp4Oh/pCT+FQDI/JyVbeSC37aZY54mChmJ0w4S1DjA6syBE+fvEK6dE7EQ
-	 zMQ1YRGgIvbnjeVenR5mD5UFsq9BaLeOCIVMRNT0isk/dhodL31cbfEzGD00CSo9am
-	 Ci8lzDyJK+zzg==
-Message-ID: <sashiko-outbox-257324@kernel.org>
+	b=Pl/N9BUQl8aN3Y6Cz1qQRVFVE/6Ks7CbGtiGBeAIP0Ay4UPGucxl97a8eEDFnXvwi
+	 8g1+a4fn1XB439Oz5JY4AUKw/l3+ulWw1E8w4Ckw9YuM+bYmU5RGngw00/YiVpR3O9
+	 mfpA6JZiVe9BWZLtaSJ7RAGjnu73OyeW454orR/oSSZ8xyIoEI0Ts62gUMw8tzNzcX
+	 kC/y2aV+NTNAmXKGGk+6GujvJOvdpQYaOYlAaeHrMVgXBjL2FTXIwuk/jBpOE2/xoT
+	 AQGTqYvENsmSUumFdXfU6FEbTsLDDYGFN1JrNIiwp0tmCf0E4cuGqxXSu4YqDsbT1p
+	 /MEn+Z3dWC7Eg==
+Message-ID: <sashiko-outbox-257331@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/17] ntfs: zero new delalloc clusters even when
- writeback allocates them
+Subject: Re: [PATCH v7 11/17] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-9-10746df5a0fa@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-11-10746df5a0fa@proton.me>
 References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v7-9-10746df5a0fa@proton.me>
+ <20261208-b4-ntfs-delalloc-fixes-v7-11-10746df5a0fa@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,80 +61,113 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:27:42 +0000
+Date: Tue, 08 Dec 2026 19:29:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: unconditional exclusive invalidate_lock on buffered
-  write iomap_begin
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ntfs: missing delalloc validity_cookie on iomap_zero_range()
+  path
+- [Medium] ntfs: persistent per-folio runlist.lock slow path in
+  ntfs_iomap_valid()
 --
 
-commit 2c6f283192671f2e4ea84f232a5e62ba5a0391f1
+commit 1c85ccf1d41f8a9149f5040eb141e908de31db29
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: zero new delalloc clusters even when writeback allocates them
+ntfs: revalidate a buffered write's mapping after its clusters were allocat=
+ed
 
-This commit holds mapping->invalidate_lock across
-ntfs_write_simple_iomap_begin_non_resident() and switches ntfs_zero_range()
-to ntfs_seek_iomap_next.  This replaces the iomap_valid check so that
-writeback allocating a delalloc run does not abort partial-cluster zeroing.
+This commit adds a per-inode allocation sequence counter bumped in
+ntfs_attr_map_cluster() and an ntfs_iomap_valid() callback on
+ntfs_iomap_folio_ops so buffered writes revalidate delalloc mappings before
+copying into a folio.
 
 > diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index dbf1ee9e4a9dd..112319e19e195 100644
+> index bf8962731bb26..6f15b503c60fc 100644
 > --- a/fs/ntfs/iomap.c
 > +++ b/fs/ntfs/iomap.c
-
+> @@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, =
+loff_t pos,
+>  	folio_put(folio);
+>  }
+> =20
+> +/* Never 0: a mapping with no cookie is not checked. */
+> +static u64 ntfs_alloc_cookie(struct ntfs_inode *ni)
+> +{
+> +	return (u64)READ_ONCE(ni->alloc_seq) + 1;
+> +}
+> +
 [ ... ]
+> +static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *io=
+map)
+> +{
+> +	struct ntfs_inode *ni =3D NTFS_I(inode);
+> +	struct ntfs_volume *vol =3D ni->vol;
+> +	struct runlist_element *rl;
+> +	s64 vcn, end;
+> +	bool valid =3D true;
+> +
+> +	if (!iomap->validity_cookie ||
+> +	    iomap->validity_cookie =3D=3D ntfs_alloc_cookie(ni))
+> +		return true;
 
-> @@ -726,16 +689,27 @@ static int ntfs_write_iomap_begin_non_resident(stru=
-ct inode *inode, loff_t offse
->  	struct ntfs_inode *mrec_ni =3D ntfs_inode_is_named_stream(ni) ?
->  			ntfs_base_inode(ni) : ni;
-> =20
-> -	mutex_lock(&mrec_ni->mrec_lock);
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN) {
-> +		int err;
-> =20
-> -	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN)
-> -		return  ntfs_write_simple_iomap_begin_non_resident(inode, offset,
-> -								   length, iomap);
-> -	else
-> -		return ntfs_write_da_iomap_begin_non_resident(inode,
-> -							      offset, length,
-> -							      flags, iomap,
-> -							      ntfs_iomap_flags);
-> +		/*
-> +		 * A hole becomes delalloc here and the rest of its partial
-> +		 * clusters is zeroed after the locks below are dropped: keep
-> +		 * page faults, which could write into those clusters, out
-> +		 * until then.
-> +		 */
-> +		filemap_invalidate_lock(inode->i_mapping);
-> +		mutex_lock(&mrec_ni->mrec_lock);
-> +		err =3D ntfs_write_simple_iomap_begin_non_resident(inode, offset,
-> +								 length, iomap);
-> +		filemap_invalidate_unlock(inode->i_mapping);
-> +		return err;
+[Severity: High]
+Does skipping validation when !iomap->validity_cookie leave
+iomap_zero_range() vulnerable to the same stale-delalloc data corruption?
+
+ntfs_iomap_folio_ops is also passed to iomap_zero_range() via
+ntfs_seek_iomap_next, whose ntfs_read_iomap_begin_non_resident() returns
+IOMAP_DELALLOC for LCN_DELALLOC runs without setting iomap->validity_cookie.
+When __ntfs_extend_initialized_size() or ntfs_dirty_cluster_tail() zeroes
+from a non-block-aligned offset inside a delalloc cluster whose preceding
+bytes hold dirty user data, concurrent writeback can allocate the cluster
+and flush the folio, and reclaim or POSIX_FADV_DONTNEED can evict it before
+iomap_zero_iter() locks the folio.
+
+Because validity_cookie is 0, ntfs_iomap_valid() returns true and
+__iomap_write_begin() zeroes the preceding bytes of the block instead of
+reading them from disk, silently corrupting previously written data.
+Setting iomap->validity_cookie =3D ntfs_alloc_cookie(ni) under
+ni->runlist.lock in the LCN_DELALLOC branch of
+ntfs_read_iomap_begin_non_resident() would let iomap_zero_iter() detect the
+stale mapping and remap it.
+
+> +	vcn =3D ntfs_bytes_to_cluster(vol, iomap->offset);
+> +	end =3D ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->leng=
+th,
+> +						  vol->cluster_size));
+> +	down_read(&ni->runlist.lock);
+> +	rl =3D __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
+> +	if (IS_ERR(rl))
+> +		valid =3D false;
+> +	for (; valid && vcn < end; rl++) {
+> +		if (!rl->length || rl->lcn !=3D LCN_DELALLOC)
+> +			valid =3D false;
+> +		vcn =3D rl->vcn + rl->length;
 > +	}
+> +	up_read(&ni->runlist.lock);
+> +	return valid;
+> +}
 
 [Severity: Medium]
-Does taking filemap_invalidate_lock() unconditionally here cause a
-contention regression for normal buffered writes?
+Can returning true after a cookie mismatch force every remaining folio in a
+large buffered write onto the ni->runlist.lock slow path?
 
-Partial-cluster zeroing in ntfs_write_simple_iomap_begin_non_resident()
-only runs when converting a hole below ni->initialized_size.  Mapped
-overwrites and aligned or appending writes never call ntfs_zero_range(),
-yet every buffered write now acquires the exclusive invalidate_lock.
+Since ntfs uses 4 KiB order-0 folios and ntfs_attr_map_cluster() increments
+the inode-wide ni->alloc_seq on any allocation in the inode, background
+writeback on an unrelated or already-copied extent makes
+iomap->validity_cookie stale for the rest of an in-flight delalloc mapping.
+Because iomap is const and the cookie is never refreshed when returning
+true, every subsequent 4 KiB folio in the mapping acquires
+down_read(&ni->runlist.lock) under the folio lock and stalls behind
+writeback holding down_write(&ni->runlist.lock) in
+ntfs_write_da_iomap_begin_non_resident() across cluster allocation and
+metadata I/O.
 
-Concurrent paths like filemap_fault() and ntfs_filemap_page_mkwrite() hold
-invalidate_lock shared across I/O without inode_lock, so buffered
-overwrites now serialize with page faults in both directions (including
-while ntfs_zero_range() may sleep in balance_dirty_pages_ratelimited()).
-
-Inspecting the runlist first and only dropping mrec_lock and runlist.lock
-to take filemap_invalidate_lock() and retry when a hole actually needs
-partial-cluster zeroing would avoid taking invalidate_lock in common cases.
+Returning false on a cookie mismatch would keep ntfs_iomap_valid() lockless
+and let ->iomap_begin() refresh the cookie once instead of taking
+ni->runlist.lock on every folio.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D9
+lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D11
