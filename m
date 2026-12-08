@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755539;
-	b=MQ06CSiHez7R81m1Xhtf/gLxqft5b31zbrSSAXYzcLkMsYLxgOz6Dy2fd7+a1h7dO6v6
-	 ehoyqApdgPgcPx19okhUw+t4u3rHv2NLVkVx5dADQc4IQrZZlaSHoh1K+U7P770Rt/BhF
-	 dek1j3Em1Y704HlKh980rZ+24zYB20CUSa+Mt9F/VrqQlOnf6hmrGkCrm1oW+iCI5bqtZ
-	 whDtyy/88wvoe47s0kXQNdvMi7eFyr0HCdzpqFdXJ5tvEZ79NGV7hgttrt5X98xR0K1q0
-	 0ara5l+TlOW+ravXNsuelVH+gOQ9CyXoh2Nf6rupsfgx4nIJeC1aV0Tf1Mb4YoO5qWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755539;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=INK19baOPGlax64Xnncec9ADUFEg/ry580UK8KhhhYs=;
-	b=frXfdtIKF/Y3qG67jI4HZe3VMT6K3ba0D7RtgiFFqlv7lztlz4neOD80CjnKmPMG0MWo
-	 +DeGxm5D1j00jnC0Giu60p9W8fYUVC99p7Dv+wt62qA3sNwEc2C6bQXtb2LxoyQJ89Jx5
-	 pu/chsJw6Omaz9c36HnfV+iyIy5c1DCRHkA5Pb6cjhZfalUz/gYQze4uDk+prRRegcozy
-	 6zMExCxxoY9AqNbKdwRA5ASBNRbXEvzAhNUzWulDyEWKxSpkyFw3hatalHFVOYbJaQLGA
-	 /TPTPYD+BvcTW/sZw6DZ18uoYOKqgW0J2wgWmpNlgkpcZcG1vMDzrVknh2Q9tuYPS5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zo5H/miQ";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796756528;
+	b=3py9d9yffD5F5e0SKms97tZNOySvQFSdO4LpLfTv+EI82LbFI0DTluOu91+fCuBXMPxw
+	 vBebzPThixdClUAnDpl/nlzPe2dAXpn+c3NC/4xqSVVtrT5Qoj7M11a6FvXU+5iX3sXNr
+	 VNQ9ejY75WmD4eK0K69FECTL3x9hi8BbsNhgMBtGZEgwrN9cyN6J8SGKy4iAj2hH8O5Xp
+	 BXG7GIt/Gyx0/wXrGR6LSfESyWddAPA9WmVWYKR6cQXug9XxXXL6tSVgLETTtjt9YSbVy
+	 tqutWqzHM7/TeyDdZGNud1KiCRkSjiq/AVHObpCN7mdgh9f5DzH0NQ9kMoxi+6HnEwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756528;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BLNi+CANavOVVaWFFkM1N+GU6Y9dSCzDb99bhXqxUDE=;
+	b=ZJik4M/8UxHnrk6AQa6MLZmCohYEbnCB5nxayocivtY2pA23Wd82BjQGE6qoe2hBjLME
+	 iLhWGfqf2/HocL9XT4OFaCgAXTNHFmMbaid2wZC2VyQ6d0XZFbjbA+3e2LLwofOXZTrEj
+	 /rUfe+0BA6yXRb9qL44tcSJxFUbsvhS3aOxsTtuhEnEgqjpejIs8c0XSeMM2vJJ1+wGal
+	 KLGWWzYua9umlQtfJZsnl2ZQoedj53iHqQwyWxyMeSXy36XQx9curtScZHEkL7nKjff6n
+	 aqGF2mIv1Yacg/0nwm/TcPTiaRZwvc8fgMUhAPZPcOuBqnayc0WDOPKxJr25VU2+7mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AgvUZ+/c";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB34606A31D;
-	Tue,  8 Dec 2026 18:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99252606A31D;
+	Tue,  8 Dec 2026 19:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zo5H/miQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6230C1F0092B;
-	Tue,  8 Dec 2026 18:45:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AgvUZ+/c
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796756528;
+	b=jt3PSik0gxEMh8f0TxPEFNVvunAqydxGycs24DHqcKAVQDvounYKYGPxoS/jTa/l7SzM
+	 RxyUBj6IIejPaQCUAnw38bQSa/IxyzW6HgZEMNxQ4EXLfbIg0uQXD16WpnYLWAccyLPA/
+	 hCPujHBfl8RfM3djdkPryd9EiYEQJxVsvL89tH+zcQbgaxSnU+fPTj1ta+e+U1ch7axXy
+	 w7OU9bLgmq06jJi2DqL7Cn0SUUWXpapQH9zkWLxk/mJ4gzzyeJNaEQY06BYEeq/n1s5LI
+	 MGSxLYmcnukqSzZ+w+HUlXoMSGhhnkyLd758hmcLbEA/gpb1g8MZxjRVJeyIUOdY8nQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796756528;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BLNi+CANavOVVaWFFkM1N+GU6Y9dSCzDb99bhXqxUDE=;
+	b=EG5/lWaoH3J7CoT9OW9DUjUzjQVwX0DexqoFeDrOsZdtpLoSsynKex1hmJ8pUR+ZpgZo
+	 8yhIYnnvEKZBcXGLhxkqcZ4uC0w6WQNksGh3FUk0xgRZXh8tTRyazM35P0OD+PXAXf4tG
+	 5GYhIBlOnbyW0zszi4zGi47hwYWZA2LLgwIlbRRGjzUsVhUEWiO0z780nsF6bJez7CS9q
+	 Bdfp9Zl4e+EhFUL0EvWeb6HxH1fHVsOwuVKRmKWy8eNuCLrs8RDR+yoyrnZXXLkQTb76V
+	 L2goBDBWGlwM6XiKMu9nXUTkryXo2GMMz0SY1QFFBFj8KwiHQU44fdjDMBQoQIsuIlw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D5A2B1F00936;
+	Tue,  8 Dec 2026 19:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755539;
-	bh=INK19baOPGlax64Xnncec9ADUFEg/ry580UK8KhhhYs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zo5H/miQ3BepM7Ie2nEfMqV5ytiAau7BqYi9QkJUQLq1YGEl8MvYeMajQjOPrq3a/
-	 vIDqjJeuq5Jae2OHqLj4le43TCzkMB0uQh5BLchQW/EXA2zZkdqMQyawoU3rJ/FtG0
-	 e2TvOVFbYZ1OCRaalGYjc2XNDrPLzZ3LBN7vkZl+rYSiOS9vhOeOcnFgoCKuiXB46S
-	 hS299Q2mXcEJBmg4Xj9GF8qkIahEe2DSCUOp+zkRep2PN5vReSVmEwL3bIKxAMfgRL
-	 IpmeyxHue3Qpw2Fos1uJ5DQRFplkMPo43yoZHQF1bvIjLZ1U/DaW9QCeOo8tNVqJjk
-	 7TcPMJo270NLA==
-Message-ID: <sashiko-outbox-257269@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 06/12] fs: add UAPI implementation of xflags masks to
- fileattr API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: koraynilay <koray.fra@gmail.com>
-Cc: ntfs@lists.linux.dev, linux-cifs@vger.kernel.org, dsterba@suse.cz, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>
-In-Reply-To: <20261208174557.468649-7-koray.fra@gmail.com>
-References: <20261208174557.468649-1-koray.fra@gmail.com>
- <20261208174557.468649-7-koray.fra@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796756528;
+	bh=BLNi+CANavOVVaWFFkM1N+GU6Y9dSCzDb99bhXqxUDE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AgvUZ+/cbXOf41JsBl8nqHI2ORO0wXZfHhbyibUm0Dj797KesSmfGAVH07e6a8a8X
+	 LQH4YK/iPdJzF/JplqHz/1dV54oy1mZoK8iZ4npi1SdaYTj6b63/WJv3xpSqa5Lrn0
+	 F4rSRlJ5PSQoI6DMZbe7/1zi/a4Cv6gmloztMcADe+dqS2yEH+gDItpPCNqMEnq49B
+	 JMvrjlvrm3GOYmyOD0HlbygDdkWjn1vRoqo7LVNBFWrlZbnJIwYHcKBCN9QqoDitip
+	 EIwkROOQuz+DACYXPnHx7qs+zzsOav4m9g+xxEgJtjGTxQH2eSCXx+S94lt5d31hgz
+	 Ul7Ma/0PGyNAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 629DB514B6;
+	Tue,  8 Dec 2026 19:02:07 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 08 Dec 2026 20:02:03 +0100
+Subject: [PATCH v7 01/17] iomap: punch out a run of clean blocks in one
+ call
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -63,120 +83,154 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:45:38 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-b4-ntfs-delalloc-fixes-v7-1-10746df5a0fa@proton.me>
+References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5071;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=a+RVdRo1hOOK3aIHgDhrDcxtvPrSnUlh2dncQOEyVRY=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyJEO3shU3GSYWBebNe3Dxjc/My2+HqLzOCpN8vrFgXd
+ J/J4NuijlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAEzEy42R4eHKM4uXl9rdWvB+
+ 75UNfw4EbGoQWac9Q+7YdHHGrgxH7qmMDG87Qy351W/Kvt32QWuby86FDoyud275OXi2FWq673r
+ EwAwA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] fs: deleting FILE_ATTR_SIZE_VER0 and FILE_ATTR_SIZE_LATEST
-  breaks UAPI
-- [Medium] fs: file_attr_to_fileattr() fails to reject upper 32 bits of
-  fa_xflags_rw_mask
---
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-commit 3258caec1942de1bc6139d9c21662192e0edf41e
-Author: koraynilay <koray.fra@gmail.com>
+iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
+block of a dirty folio. A file system that reserves delayed allocation
+space in units larger than a block can release a unit only when one call
+covers it whole. ntfs reserves whole clusters and uses 512 byte blocks,
+so with 1 KiB clusters a buffered write into a hole that fails after
+zeroing the first cluster of a 4 KiB folio leaves the other three
+clusters of that folio reserved, and writeback later allocates them.
 
-fs: add UAPI implementation of xflags masks to fileattr API
+Pass each range of contiguous clean blocks to ->punch() in one call.
+The clean blocks at the start of a dirty folio join the range that ends
+there, and the clean blocks at the end of the part of the folio being
+scanned are left to the next punch, which also covers what follows
+them: the next folio, the gap to the next cached data, or the range past
+the end of the scan. Otherwise a clean 1 KiB cluster that straddles
+the end of the scan, which stops at the block that holds EOF, still goes
+to ->punch() in two parts and stays reserved. The blocks left over
+are punched after their folio is unlocked, as the range past the end
+of the scan always was. XFS and ext4 punch any range they are given,
+so for them this only means fewer calls.
 
-This commit extends struct file_attr with fa_xflags_rw_mask and
-fa_xflags_ro_mask, adds the AT_FILEATTR_MASKS flag for file_getattr() and
-file_setattr(), and moves the FILE_ATTR_SIZE_* macros into
-include/linux/fileattr.h.
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/iomap/buffered-io.c | 65 ++++++++++++++++++++++++++++----------------------
+ 1 file changed, 36 insertions(+), 29 deletions(-)
 
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index c6eab118db4ec..68416bb900d51 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1..d847b807a4e 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1350,33 +1350,38 @@ int iomap_fsverity_write(struct file *file, loff_t pos, size_t length,
+ }
+ EXPORT_SYMBOL_GPL(iomap_fsverity_write);
+ 
++/*
++ * When we have per-block dirty tracking, there can be blocks within a folio
++ * which are marked uptodate but not dirty.  In that case it is necessary to
++ * punch out such blocks to avoid leaking any delalloc blocks.
++ *
++ * A file system that reserves space in units larger than a block can only
++ * release a unit that one ->punch() call covers whole, so pass every clean
++ * range in one call: the clean blocks before the first dirty block join the
++ * range that ends at start_byte, and clean blocks at the end of the range are
++ * not punched here but left to the next punch, which also covers what follows
++ * them.
++ */
+ static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+-		struct folio *folio, loff_t start_byte, loff_t end_byte,
+-		struct iomap *iomap, iomap_punch_t punch)
++		struct folio *folio, loff_t *punch_start_byte, loff_t start_byte,
++		loff_t end_byte, struct iomap *iomap, iomap_punch_t punch)
+ {
+-	unsigned int first_blk, last_blk;
+-	loff_t last_byte;
+ 	u8 blkbits = inode->i_blkbits;
+-	struct iomap_folio_state *ifs;
+-
+-	/*
+-	 * When we have per-block dirty tracking, there can be
+-	 * blocks within a folio which are marked uptodate
+-	 * but not dirty. In that case it is necessary to punch
+-	 * out such blocks to avoid leaking any delalloc blocks.
+-	 */
+-	ifs = folio->private;
+-	if (!ifs)
+-		return;
+-
+-	last_byte = min_t(loff_t, end_byte - 1, folio_next_pos(folio) - 1);
+-	first_blk = offset_in_folio(folio, start_byte) >> blkbits;
+-	last_blk = offset_in_folio(folio, last_byte) >> blkbits;
+-	while ((first_blk = ifs_next_clean_block(folio, first_blk, last_blk))
+-		       <= last_blk) {
+-		punch(inode, folio_pos(folio) + (first_blk << blkbits),
+-				1 << blkbits, iomap);
+-		first_blk++;
++	loff_t range_end = min_t(loff_t, end_byte, folio_next_pos(folio));
++	unsigned int start_blk = offset_in_folio(folio, start_byte) >> blkbits;
++	unsigned int last_blk = offset_in_folio(folio, range_end - 1) >> blkbits;
++	unsigned int blk;
++
++	while ((blk = ifs_next_dirty_block(folio, start_blk, last_blk)) <=
++			last_blk) {
++		loff_t pos = folio_pos(folio) + ((loff_t)blk << blkbits);
++
++		if (pos > *punch_start_byte)
++			punch(inode, *punch_start_byte,
++			      pos - *punch_start_byte, iomap);
++		start_blk = ifs_next_clean_block(folio, blk + 1, last_blk);
++		*punch_start_byte = min(range_end, folio_pos(folio) +
++					  ((loff_t)start_blk << blkbits));
+ 	}
+ }
+ 
+@@ -1387,16 +1392,18 @@ static void iomap_write_delalloc_punch(struct inode *inode, struct folio *folio,
+ 	if (!folio_test_dirty(folio))
+ 		return;
+ 
+-	/* if dirty, punch up to offset */
++	if (folio->private) {
++		iomap_write_delalloc_ifs_punch(inode, folio, punch_start_byte,
++				start_byte, end_byte, iomap, punch);
++		return;
++	}
++
++	/* Without per-block state the whole folio is dirty. */
+ 	if (start_byte > *punch_start_byte) {
+ 		punch(inode, *punch_start_byte, start_byte - *punch_start_byte,
+ 				iomap);
+ 	}
+ 
+-	/* Punch non-dirty blocks within folio */
+-	iomap_write_delalloc_ifs_punch(inode, folio, start_byte, end_byte,
+-			iomap, punch);
+-
+ 	/*
+ 	 * Make sure the next punch start is correctly bound to
+ 	 * the end of this data range, not the end of the folio.
 
-[ ... ]
+-- 
+2.56.1
 
-> @@ -167,15 +170,49 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->  static int file_attr_to_fileattr(const struct file_attr *fattr,
->  				 struct file_kattr *fa)
->  {
-> -	__u64 mask =3D FSX_FSXATTR_MASK;
-> +	bool use_masks =3D fa->use_masks && fa->has_masks;
-> +	u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
-> +	u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
-> =20
->  	if (fattr->fa_xflags & ~mask)
->  		return -EINVAL;
-> =20
-> -	fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
-> -	fa->fsx_extsize =3D fattr->fa_extsize;
-> -	fa->fsx_projid =3D fattr->fa_projid;
-> -	fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +	if (!use_masks) {
-> +		fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
-> +		fa->fsx_extsize =3D fattr->fa_extsize;
-> +		fa->fsx_projid =3D fattr->fa_projid;
-> +		fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +		return 0;
-> +	}
-> +
-> +	if (!rw_user_mask || rw_user_mask & ~FSX_FILEATTR_MASK)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * Pass xflags clamped to the rw_mask, so the rest of the code can
-> +	 * assume that if a flag is not in fsx_xflags, it isn't being changed.
-> +	 */
-> +	fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask);
-> +	fa->fsx_xflags_rw_mask =3D rw_user_mask;
 
-[Severity: Medium]
-Can unknown flags in the upper 32 bits of fa_xflags_rw_mask bypass this
-validation check?
-
-FSX_FILEATTR_MASK inherits the 32-bit unsigned int type of FS_XFLAG_HASATTR
-(0x80000000), so ~FSX_FILEATTR_MASK is evaluated as 32-bit unsigned int and
-zero-extended to u64, leaving bits 32..63 clear.
-
-A file_setattr() call with AT_FILEATTR_MASKS and a mask such as
-(1ULL << 32) | FS_XFLAG_NOATIME therefore succeeds while silently dropping
-bit 32 on assignment to u32 fa->fsx_xflags_rw_mask, breaking forward
-compatibility for future 64-bit xflags.
-
-Using ~mask (already u64) validates all 64 bits.
-
-[ ... ]
-
-> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-> index a13c7b32a1bd0..d402db1a2254f 100644
-> --- a/include/uapi/linux/fs.h
-> +++ b/include/uapi/linux/fs.h
-
-[ ... ]
-
-> @@ -238,11 +263,10 @@ struct file_attr {
->  	__u32 fa_nextents;	/* nextents field value (get)   */
->  	__u32 fa_projid;	/* project identifier (get/set) */
->  	__u32 fa_cowextsize;	/* CoW extsize field value (get/set) */
-> +	__u64 fa_xflags_rw_mask;/* supported writable xflags (get) / flags to s=
-et (set) */
-> +	__u64 fa_xflags_ro_mask;/* supported read-only xflags (get) */
->  };
-> =20
-> -#define FILE_ATTR_SIZE_VER0 24
-> -#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
-> -
->  /*
->   * Flags for the fsx_xflags field
->   */
-
-[Severity: High]
-Does removing FILE_ATTR_SIZE_VER0 and FILE_ATTR_SIZE_LATEST from this UAPI
-header break compilation of existing userspace callers?
-
-Both macros were published in include/uapi/linux/fs.h by commit be7efb2d20d6
-("fs: introduce file_getattr and file_setattr syscalls").  Userspace code
-passing either macro as usize to file_getattr() or file_setattr() will fail
-to build against updated headers.
-
-Now that sizeof(struct file_attr) grows from 24 to 40 bytes, callers wanting
-the VER0 layout also depend on FILE_ATTR_SIZE_VER0 staying in UAPI alongside
-a backwards-compatible FILE_ATTR_SIZE_LATEST.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174557.4686=
-49-1-koray.fra@gmail.com?part=3D6
