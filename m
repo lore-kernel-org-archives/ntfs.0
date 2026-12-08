@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758185;
-	b=cCp+LeDsXPB05QbjU8mrwxzzGjHgs3rnptLCdfjdchs/nzfgC1sHE3d2QpLRWBdvQMzM
-	 v9x8l2WpB4du+GtQcCa8gdopf7nRgk3UJpLRkTKDEy5iAoJuP5Uu/kg7T4BUVUVPfZP3S
-	 xU1M5mlUeHim03kgrcRfhTeQ1vaPPXgAD6hGbkODfMCwbobGlUjmM0WGfGZseJqoI6UVo
-	 K/bxwCRM7ACbggr2Nk19GLtEBqwuggTdW0kB/NypKRKEWsl6dj0IXDsCxiC/Ew4xaJDsO
-	 Us5ynz+Yp0Vc00YqKvCLL0s5bk1Ay+dMCBoZmNwbtyw9C2C1GTzTag4DxZxhdBBWoFA==
+	t=1796758294;
+	b=eTByHTr9rbCxhwK0ZGMw0xXgFWB5iV/9YJr5pQTZmln2pUhFsURLWa2mtkNQLWXwOp/U
+	 Xog24jU6CpkOB6KAm591Kpw35ubl6lnDBMDXR7nUQNDapTpCt4zrKOgIFZLf0uqHuP7mu
+	 YzEbxAZAxke8ZQIW6o1Q61F8+XEbPqSINQ2QIPfbdv9FwUOzhMtqdksatXv/KGGnULdgV
+	 TbaHGuE0FpljC3Q5eno4uBBjztGOKX1RxYAdU710yUZcnLoRPZfWw0zlY7kOQAXezkqCp
+	 tTaGVySpy6dYONXtqigln6CXnda2837clZKBPdWwfPDo44Tv+Bw+/BcD21LxPZwhUUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758294;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jJocPTMHkU1NNk91xeLwKBMHvdsLEspZnBKOhewK9uI=;
-	b=OOY9Uq2T1DiKvTc4Bzd1f6l4AS+AzEFp39ILKxTCqGDF/dvMh1eb6D27t2NdWSlNxKnJ
-	 xWniG+yDOxs1aT/ZcSZaNamkW/gA5ZDlewoB3eVqYdjRycHtiR2evKnz/9LdgC/zwSuOU
-	 Vorbmte6xB7eF0GWg36Nzwi6IoGwU8leXpcVH00IoJadHYzmypPC8zGswXJfTrrxsc92T
-	 6I5xQyezbKDkUlmgqstKwLQTlx15ExkjYRu5kmRUqC6WLaH9zd/cTtkBmLMOYLdo9RTJC
-	 k9/Sk9LMKgdmKRbI8Ke4VsJpCltfrJM6kXMLdiS214UZa7itJXGMxpdghIetQnYgdig==
+	bh=BAdArsYkZ40dC8xb94WxURAE1iltFJs7o6OLF+fzEsA=;
+	b=cg+S8iyjvYmBM76pPU4H2JFcWiYX3OM9/bO7IA1l4HPjEkEequ33/pR8kgiT9UUrLsBq
+	 Xy31ihHAvDXWDrXqiYj3PukEh3QhJnE8hE+tENKnwxvlvqg/d3iNh+3YdnuPGd+A+2qv8
+	 zHS3AZVAHMjGFuPmJCE5PJTRl4LazaqZfvk56Qot4CWwwjh12bPb+hyEA81EIezxf52fL
+	 RibEGjBV8PkbMYAnJo6iKGlG8Mgs9M0x4ZkOAewGva6Cd9CC4DOvDvLwwM2m+RYNdnvTE
+	 dfT5z3T3fESVEI5MRY0U9z12g/Gjk7bt/WcwSqoMdWt3SwJVDGRNGbZzZ2cZrHhQYaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pl/N9BUQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4BDzsTQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF2A606A33B
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50CF606A68A
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pl/N9BUQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DCAB1F0092B;
-	Tue,  8 Dec 2026 19:29:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4BDzsTQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0FD1F0092B;
+	Tue,  8 Dec 2026 19:31:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758185;
-	bh=jJocPTMHkU1NNk91xeLwKBMHvdsLEspZnBKOhewK9uI=;
+	s=k20260515; t=1796758294;
+	bh=BAdArsYkZ40dC8xb94WxURAE1iltFJs7o6OLF+fzEsA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pl/N9BUQl8aN3Y6Cz1qQRVFVE/6Ks7CbGtiGBeAIP0Ay4UPGucxl97a8eEDFnXvwi
-	 8g1+a4fn1XB439Oz5JY4AUKw/l3+ulWw1E8w4Ckw9YuM+bYmU5RGngw00/YiVpR3O9
-	 mfpA6JZiVe9BWZLtaSJ7RAGjnu73OyeW454orR/oSSZ8xyIoEI0Ts62gUMw8tzNzcX
-	 kC/y2aV+NTNAmXKGGk+6GujvJOvdpQYaOYlAaeHrMVgXBjL2FTXIwuk/jBpOE2/xoT
-	 AQGTqYvENsmSUumFdXfU6FEbTsLDDYGFN1JrNIiwp0tmCf0E4cuGqxXSu4YqDsbT1p
-	 /MEn+Z3dWC7Eg==
-Message-ID: <sashiko-outbox-257331@kernel.org>
+	b=j4BDzsTQgvTYMvKWdPCfVb5G593ahu4fOht1lLkR/Nr5dYevVRVq4gslz7MSusF/t
+	 0s/EejdNmi5iX+tgd9b4rIaEUB513QJ69Mt4oGpbZCVVo6U/4YzemOAjCs8y2JPRCq
+	 8+zyx4BXnW5Ubwuruu3ExfHgQQr298hNmIDfAnwWER3nhoVMk7f1pVq9kO9W7eVPvp
+	 pOq97AlP83mETeBMEyOjZzKvZg4mR3yINzp5LTou3BwW3QT0p3HQF0KKrFJhQ+I3tF
+	 RnkiMT2hGGI4lYFxlnNSrTOh15p1Bj//5hqN5hbAr7r4m0bPjuLHoW95Zm7GVrGNWM
+	 ya1NOy5h+H7/g==
+Message-ID: <sashiko-outbox-257333@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 11/17] ntfs: revalidate a buffered write's mapping
- after its clusters were allocated
+Subject: Re: [PATCH v7 10/17] ntfs: zero the rest of a new cluster after a
+ short buffered write
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-11-10746df5a0fa@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-10-10746df5a0fa@proton.me>
 References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v7-11-10746df5a0fa@proton.me>
+ <20261208-b4-ntfs-delalloc-fixes-v7-10-10746df5a0fa@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,113 +61,73 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:29:44 +0000
+Date: Tue, 08 Dec 2026 19:31:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ntfs: missing delalloc validity_cookie on iomap_zero_range()
-  path
-- [Medium] ntfs: persistent per-folio runlist.lock slow path in
-  ntfs_iomap_valid()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ntfs: ntfs_dirty_cluster_tail() zeroes mmap writes on stale
+  writable PTE
 --
 
-commit 1c85ccf1d41f8a9149f5040eb141e908de31db29
+commit 23e22c2e1acc72b670f89a0b560d4cd559ca5a7b
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: revalidate a buffered write's mapping after its clusters were allocat=
-ed
+ntfs: zero the rest of a new cluster after a short buffered write
 
-This commit adds a per-inode allocation sequence counter bumped in
-ntfs_attr_map_cluster() and an ntfs_iomap_valid() callback on
-ntfs_iomap_folio_ops so buffered writes revalidate delalloc mappings before
-copying into a folio.
+This commit tags delalloc mappings created from holes with
+NTFS_IOMAP_F_WAS_HOLE and adds ntfs_dirty_cluster_tail() to zero or dirty t=
+he
+unwritten tail of a cluster when a buffered write stops short.
 
 > diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index bf8962731bb26..6f15b503c60fc 100644
+> index 112319e19e195..bf8962731bb26 100644
 > --- a/fs/ntfs/iomap.c
 > +++ b/fs/ntfs/iomap.c
-> @@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, =
-loff_t pos,
->  	folio_put(folio);
->  }
-> =20
-> +/* Never 0: a mapping with no cookie is not checked. */
-> +static u64 ntfs_alloc_cookie(struct ntfs_inode *ni)
-> +{
-> +	return (u64)READ_ONCE(ni->alloc_seq) + 1;
-> +}
-> +
+
 [ ... ]
-> +static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *io=
-map)
+
+> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
+> +				   loff_t end)
 > +{
-> +	struct ntfs_inode *ni =3D NTFS_I(inode);
-> +	struct ntfs_volume *vol =3D ni->vol;
-> +	struct runlist_element *rl;
-> +	s64 vcn, end;
-> +	bool valid =3D true;
+> +	struct folio *folio;
+> +	loff_t next;
 > +
-> +	if (!iomap->validity_cookie ||
-> +	    iomap->validity_cookie =3D=3D ntfs_alloc_cookie(ni))
-> +		return true;
+> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
+> +	/* [start, end) is part of a single cluster */
+> +	if (ntfs_pos_is_delalloc(inode, start))
+> +		return ntfs_zero_range_unkillable(inode, start, end - start);
 
 [Severity: High]
-Does skipping validation when !iomap->validity_cookie leave
-iomap_zero_range() vulnerable to the same stale-delalloc data corruption?
+Can this zero out valid shared-mmap writes when vol->cluster_size < PAGE_SI=
+ZE
+(for example 4 KiB clusters on 16 KiB or 64 KiB pages)?
 
-ntfs_iomap_folio_ops is also passed to iomap_zero_range() via
-ntfs_seek_iomap_next, whose ntfs_read_iomap_begin_non_resident() returns
-IOMAP_DELALLOC for LCN_DELALLOC runs without setting iomap->validity_cookie.
-When __ntfs_extend_initialized_size() or ntfs_dirty_cluster_tail() zeroes
-from a non-block-aligned offset inside a delalloc cluster whose preceding
-bytes hold dirty user data, concurrent writeback can allocate the cluster
-and flush the folio, and reclaim or POSIX_FADV_DONTNEED can evict it before
-iomap_zero_iter() locks the folio.
+This assumes a cluster still in LCN_DELALLOC cannot hold mmap data because a
+write fault would have allocated it.  However, if a folio straddled a mid-p=
+age
+i_size, an earlier ntfs_filemap_page_mkwrite() -> iomap_page_mkwrite() mapp=
+ed
+only the clusters up to i_size while installing a writable PTE for the page.
 
-Because validity_cookie is 0, ntfs_iomap_valid() returns true and
-__iomap_write_begin() zeroes the preceding bytes of the block instead of
-reading them from disk, silently corrupting previously written data.
-Setting iomap->validity_cookie =3D ntfs_alloc_cookie(ni) under
-ni->runlist.lock in the LCN_DELALLOC branch of
-ntfs_read_iomap_begin_non_resident() would let iomap_zero_iter() detect the
-stale mapping and remap it.
+When a sparse write later extends the file via ntfs_expand_for_write(),
+i_size advances without calling ntfs_pagecache_extend() (unlike
+ntfs_setattr_size() and ntfs_fallocate()).
 
-> +	vcn =3D ntfs_bytes_to_cluster(vol, iomap->offset);
-> +	end =3D ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->leng=
-th,
-> +						  vol->cluster_size));
-> +	down_read(&ni->runlist.lock);
-> +	rl =3D __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
-> +	if (IS_ERR(rl))
-> +		valid =3D false;
-> +	for (; valid && vcn < end; rl++) {
-> +		if (!rl->length || rl->lcn !=3D LCN_DELALLOC)
-> +			valid =3D false;
-> +		vcn =3D rl->vcn + rl->length;
-> +	}
-> +	up_read(&ni->runlist.lock);
-> +	return valid;
-> +}
+In __ntfs_extend_initialized_size(), truncate_pagecache_range() rounds
+unmap_start up to PAGE_SIZE so the partial folio stays mapped writable, and
+iomap_write_iter() skips pagecache_isize_extended() as i_size already moved.
 
-[Severity: Medium]
-Can returning true after a cookie mismatch force every remaining folio in a
-large buffered write onto the ni->runlist.lock slow path?
+A shared-mmap store into a trailing cluster on that page then bypasses
+ntfs_filemap_page_mkwrite() and leaves the cluster as LCN_DELALLOC.  When a
+short buffered write stops earlier in that cluster, ntfs_dirty_cluster_tail=
+()
+zeroes the tail and silently corrupts the mmap data in page cache and on di=
+sk.
 
-Since ntfs uses 4 KiB order-0 folios and ntfs_attr_map_cluster() increments
-the inode-wide ni->alloc_seq on any allocation in the inode, background
-writeback on an unrelated or already-copied extent makes
-iomap->validity_cookie stale for the rest of an in-flight delalloc mapping.
-Because iomap is const and the cookie is never refreshed when returning
-true, every subsequent 4 KiB folio in the mapping acquires
-down_read(&ni->runlist.lock) under the folio lock and stalls behind
-writeback holding down_write(&ni->runlist.lock) in
-ntfs_write_da_iomap_begin_non_resident() across cluster allocation and
-metadata I/O.
-
-Returning false on a cookie mismatch would keep ntfs_iomap_valid() lockless
-and let ->iomap_begin() refresh the cookie once instead of taking
-ni->runlist.lock on every folio.
+Calling ntfs_pagecache_extend() under filemap_invalidate_lock when
+ntfs_expand_for_write() extends i_size would write-protect the partial page
+and close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D11
+lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D10
