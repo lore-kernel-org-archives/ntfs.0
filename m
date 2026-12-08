@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703800;
-	b=gHVnDNj/RwLxoXf5p59K27wrcpVIWgOlEZuTycPRQeC3UKPGtqtFYhu0dTKvBdpvIJRp
-	 4hf7PxbG1imgVduuyvqKJuYIVfSHlO3YKu60XWhHBl4PADKA1dbfmlNP39h3UclT4Z90x
-	 9wYYl43fLXvGSva7uU/Zgv7gLOatY2ySZjEmNjhx8W1aI9B4m+dq+zhBiECeExE70Qjf+
-	 cwKKT6cxyH/Gb904Z8ly8RnRqvTjfZuTI73yvnOKXpSOMq2G8HYKgoyiz1NCPJUAOUjM3
-	 xsvaPxTSg63v05NAautM/x8OLRC8zwMBUftCfa6rfGb1vOj5yb3spvva1N4I8ERE5wA==
+	t=1796704039;
+	b=eTp+D0OTDZ6FWYhl85kDPR7TsLZ1jhOog6HHce3NThHRZ/2vGa4OHiRnEmcJ4/Ht88ig
+	 ie2Dd3QVU67Rd4tNTWXVp0CL83jfpH0tvDDYE30RIhYNzWXhD0c9LcfN+0qfCmYQPSNyS
+	 ytAR8zg3J7QR5tYJqagboUcanYPDdqVXOOZKZVebt4+27QdNTmI1TCU6KCLFuijPQnZCm
+	 VdPuv04LfHpbm4UdkF6uhOqEwURA9PvXn+pFDd8xHc1UgGdwDkdhY9a+W/vOj0wNG/TeL
+	 r48ESf77nUf0Eu7qOO9C5wDZrlwcL9ehlXw4Y8ofdzNZ8y374GsQ1YOrktHeSqPctOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704039;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=H8nQM+ow/cKTDPXUuZkFKOU9kFo/gOu4FuBjle/m4ME=;
-	b=dZoCBtCXWPaJkXog9uTh6ckDjZiVGTFRVglKSsBWGsWf/iISE1FSon+zTA43REsK26Sx
-	 Qsm/St30E/iqkt4Kg4l4ur9dWQp+3namOULk9JXJDogTT3Y1pNCekuXfIy+yPSUYStHz7
-	 DEcrxt4SMDhHSFVTZZ4X/5uDR+wfVfCD/RmLY2tITGihH/SCfX8ieC94731W26Ik/iKIx
-	 0oUlAnk8eCF0pR+F0m2tGnUEoSChNyDVi7EdHEG0109lcgqSaBSvYFQrTNLKuWnAh5b/d
-	 zjGSK2fpNv+ogHWZF4FsiXiiIjuPWUp/lo+OlyyiimNiCoDRbWGxJylnAWxwFgmKhLw==
+	bh=liyLZdHiwEKsbzmDowxo+G/bLRkSZNMbyIJmSUz0DFc=;
+	b=V/7d+sgaXwaCBwg8JiUoxeuJkb1GwnwQmOLc6YqZ1phVRhoN4qP96ki+JfRPyMGGL9bT
+	 LtO+l+kvPr+w+wZd88i3F6/eLswYs7xN83/TPFq7Vpj1kGmZ5OAL4gz+eDpzK2wGkAChz
+	 CuZ8ceema/QkNcuksyz2ftgTHn3UyWRHGz4KNsoLwUIlj1DsFrDHl80EgjwUYhnvbTgLS
+	 UuyhSv0wOgJV+I0cMOGsn/lyBOfWsA8k0+/IPFzM+MCNB8uSsTWRZfnRLYso/oyZWmvnL
+	 tRZSW0Oc0gOd0r1OLZB/ocs5NlAMy9amgRlAi1fgH5wdN1nBHaMSMIoGH/Fky/xU7Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgsDKtIu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLAIsQc6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6D6606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 04:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F575606A31D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 04:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgsDKtIu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448E71F00936;
-	Tue,  8 Dec 2026 04:23:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLAIsQc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D4EC1F0092B;
+	Tue,  8 Dec 2026 04:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796703800;
-	bh=H8nQM+ow/cKTDPXUuZkFKOU9kFo/gOu4FuBjle/m4ME=;
+	s=k20260515; t=1796704039;
+	bh=liyLZdHiwEKsbzmDowxo+G/bLRkSZNMbyIJmSUz0DFc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TgsDKtIuZYfZKX13mK50dlyh8s9Ey/NQ359gTxOUI4HxAEe5bpdY8m8rghCgkFKpI
-	 /nbxAVEnCTDLWyGuOZlVTCzw7UWJ5nF4t0XlHHX4k49W0Ag7ndXMguIB/MFTDDgCCL
-	 COtuF81svACGl3eGyyz78ahcaDyWGq0uHAq9YwA4LE/xnsh5O/Es5Yg/Uc0ppKKWNW
-	 OzH/AdvQNjTLdKiPzoJE1TJt5ucXUv+gGxboVozvTWXaKSviz38uZiPVSnzCEhE920
-	 AveNfS3MGqRwgiMP4EwHZyhdUtYPmqjZs9mD0rKf2ABNIgG7/VwEL+vX961RvPEoX3
-	 4Smpz1JL5dmxg==
-Message-ID: <sashiko-outbox-255727@kernel.org>
+	b=OLAIsQc6kOqlWbBxImJLemExhWrMawlTr7pcN+YEnR7VjgYnnoy9XkU4mlU+pmyHm
+	 2hEj61Bnr0Tv68atldh+Eee2TDLD/tEjM29tDM6Bziap0Gi9pVJu1TcdIdJk7wXU+P
+	 oCC+cW1oSScLA9k+Midb5aT7th6lLiNjbPJxzUGiDOhgInsSa60oxzsbpUd+zj13Ng
+	 WiKsSb8P0yN1QxlOEC6ACbdETld8znquprsxTuP41QlcaP07OFujAaBt1pCeVsHltb
+	 CGZQ4/zEYxdchT6zq5PKI4UakIWBOiFcH+mibdzsFKQdvHDk3FcW62rkaUn+0Eh7s2
+	 WGdV0oOwQRR1g==
+Message-ID: <sashiko-outbox-255739@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 12/16] ntfs: do not subtract allocated delalloc
- clusters twice
+Subject: Re: [PATCH v6 11/16] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-12-90dd30989711@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-11-90dd30989711@proton.me>
 References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v6-12-90dd30989711@proton.me>
+ <20261208-b4-ntfs-delalloc-fixes-v6-11-90dd30989711@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,76 +61,76 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 04:23:19 +0000
+Date: Tue, 08 Dec 2026 04:27:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ntfs: stale i_dealloc_clusters on rollback failure in
-  ntfs_attr_map_cluster()
+- [Medium] ntfs: persistent per-folio runlist.lock in ntfs_iomap_valid()
 --
 
-commit 812c92fe5292e913ea7f5296a006cfdf8c5dfeb6
+commit 34bd77b4563142d8b0fea99bc21731a977d74283
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: do not subtract allocated delalloc clusters twice
+ntfs: revalidate a buffered write's mapping after its clusters were allocat=
+ed
 
-This commit moves the ni->i_dealloc_clusters subtraction for allocated
-delalloc runs from ntfs_write_da_iomap_begin_non_resident() into the
-non-update_mp branch of ntfs_attr_map_cluster(), and stops zeroing
-ni->i_dealloc_clusters on allocation errors.
+This commit adds an ->iomap_valid() callback for ntfs buffered writes
+using a per-inode allocation sequence cookie, so a delalloc mapping is
+revalidated when another path allocates clusters during the write.
 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 5a226be44d909..1eebf467b202e 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -5743,6 +5743,13 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s=
-64 vcn_start, s64 *lcn_start,
->  		}
->  	} else {
->  		VFS_I(ni)->i_blocks +=3D clu_count << (vol->cluster_size_bits - 9);
-> +		/*
-> +		 * Rewriting the mapping pairs above recounts
-> +		 * i_dealloc_clusters, so only this path takes the run out.
-> +		 */
-> +		if (was_delalloc)
-> +			ni->i_dealloc_clusters -=3D min_t(s64, clu_count,
-> +							ni->i_dealloc_clusters);
->  		NInoSetRunlistDirty(ni);
->  		mark_mft_record_dirty(base_ni);
->  	}
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index bf8962731bb26..6f15b503c60fc 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, =
+loff_t pos,
 
-[Severity: Low]
-Can ni->i_dealloc_clusters stay inflated when the update_mp rollback
-fails in ntfs_attr_map_cluster()?
+[ ... ]
 
-If ntfs_attr_update_mapping_pairs_locked() fails, it returns without
-recounting ni->i_dealloc_clusters.  When the rollback ntfs_cluster_free()
-also fails, old_rl is not restored and the allocated run stays in
-ni->runlist.rl:
+> +static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *io=
+map)
+> +{
+> +	struct ntfs_inode *ni =3D NTFS_I(inode);
+> +	struct ntfs_volume *vol =3D ni->vol;
+> +	struct runlist_element *rl;
+> +	s64 vcn, end;
+> +	bool valid =3D true;
+> +
+> +	if (!iomap->validity_cookie ||
+> +	    iomap->validity_cookie =3D=3D ntfs_alloc_cookie(ni))
+> +		return true;
+> +
+> +	vcn =3D ntfs_bytes_to_cluster(vol, iomap->offset);
+> +	end =3D ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->leng=
+th,
+> +						  vol->cluster_size));
+> +	down_read(&ni->runlist.lock);
+> +	rl =3D __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
+> +	if (IS_ERR(rl))
+> +		valid =3D false;
+> +	for (; valid && vcn < end; rl++) {
+> +		if (!rl->length || rl->lcn !=3D LCN_DELALLOC)
+> +			valid =3D false;
+> +		vcn =3D rl->vcn + rl->length;
+> +	}
+> +	up_read(&ni->runlist.lock);
+> +	return valid;
+> +}
 
-fs/ntfs/attrib.c:ntfs_attr_map_cluster() {
-	...
-			if (freed < 0 || freed !=3D clu_count) {
-				ntfs_error(vol->sb,
-					   "Failed to free cluster allocation. Leaving inconsistent metadata.\=
-n");
-				NVolSetErrors(vol);
-				/* The run keeps its clusters: drop the hold again. */
-				if (was_delalloc)
-					ntfs_release_dirty_clusters(vol, clu_count);
-				goto out;
-			}
-	...
-}
+[Severity: Medium]
+Can returning true here after a cookie mismatch force every remaining
+folio in the mapping to take ni->runlist.lock?
 
-Because ni->i_dealloc_clusters is not decremented alongside
-ntfs_release_dirty_clusters(), ntfs_getattr() overreports st_blocks by
-clu_count until a later mapping-pairs update succeeds or the inode is
-evicted.
+Because iomap is const, validity_cookie stays stale when
+ntfs_iomap_valid() returns true.  Once writeback allocates an earlier
+extent via ntfs_attr_map_cluster(), ni->alloc_seq moves and every
+remaining 4 KiB folio of a large delalloc write misses the fast path.
 
-Decrementing ni->i_dealloc_clusters on that path too would keep it in
-sync with the runlist.
+Each folio then takes down_read(&ni->runlist.lock) under the folio lock
+and re-searches the runlist, stalling the writer behind writeback's
+down_write(&ni->runlist.lock) in ntfs_write_da_iomap_begin_non_resident().
+Returning false on a mismatch would refresh the cookie once instead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v6-0-90dd30989711@proton.me?part=3D12
+lalloc-fixes-v6-0-90dd30989711@proton.me?part=3D11
