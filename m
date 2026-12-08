@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756620;
-	b=lpgIMSeVzp3C8Pz/UKDUba39j+KjU8p5Tn0pjKXgp844CBmqHibL3o6PEcjMPzU0rjRO
-	 H+FA9ibUQXmBcm5qltco45qe9/ZCvs3K4ydSsubD5nUOFfihL705eiEYxHCCcsG3L22gS
-	 Yu5wnkZGXm8VVQpqK0tkFurIUEgg57080rSdE6MUlCBlYXsS8/zxoxUqEVRShee/gXLB7
-	 1zDAWTMJQ3mt6CFF2p3jUPnQ54GpIHRVAXJJHaAz55c5LcRhhuCurt6LlsLFlAB5QsM9z
-	 51INVOXn+JkKpXNYwWoq2NRxVqLgZ3IVqrz1/DfcONvU+SCAqgpUJYdhJmopEr6OlwQ==
+	t=1796757440;
+	b=Y8l3FF/S2CuriRg22tINyrJ4W+VUBLo0dhcP9X7O+cfxhvXO0JB/8V7M9RQgWSMfsZg+
+	 eTv7hx7pKZRRfcmU3L0CyEG29i7REB7D8u8AlIgAiLUWxnMTbkbun3m5ZRhRKqYe6KMAR
+	 T81FjwnI89QAqvrXytKemkmrXIYCqXsmeD0E9RSiZNul4yw1o21AgezRxhD0tP1X1wtVr
+	 cSJNBwDuhAfQmU1c5sPbRmW914HUv02f4XaDqC6e6nP86o/9WZAXW064J/Jz5Kifzvwfr
+	 7iA7eX8jkeAEJh9yIYiCCx26QknBoli8IL8zwfAp0TwM5a8PLUXmFNVZ0ene783Dgrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756620;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
-	b=aAHSe+JXstqQq5FwBJY/kYgfQSsS3N0LvHPTHtXiKRGXAUFDJzUrf9Mwn1X277+h3rGU
-	 KFRqyYMe3Yb0NrCpgfe5RZqaqo/M4Z1iHGsqCZacaaV8a59kW+yHnROC1q4qYYuV+UkLA
-	 FtWVsL+FpkKeWPKBbfhN6TqfwuF+cntdO566cLuODjYF2PhXTo92WIm64uWtE8f9zX+2V
-	 v9VRBZhnmWJa9dL5woiupsxFJBvaUOsUu3J0Ek9I3KXQ6w04DQ9JA1+OXxW+N643SoCAD
-	 kl3r0hElWE6Bk0mLtbCweyuLbK/SnCj/Pz70Pg6diF9tUQl2QCM7M+myBODmITpOFNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757440;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JgXtx7BPvv3HtlOKqJOhX1DHdyVRt2Lftbzu8AI8by0=;
+	b=Wwwb31IwLsaYLHX0BV0dHktW6818sGQN2BvrtkGt662kOk8fNwz33Ad6XYLMx1xYP7uM
+	 1BQeRbov57O+HdzHqsc8SH5Cl/DzV4YPnrc2mOn8wXvG58QXPtuWKrKk3IFg64K3wRXyY
+	 Rhy8b0TQ+K7iIL2ohNQKPFEXzxk8cfhEOPxT4LeaOMV9MBZTYpOTYvYz9Hizrpoip2S7l
+	 T7NjY+aYHcV7R7fu49x0Z9siWqsGAA7MS1CgxO4G5xnXl8nut8plFGjZbh0B9ZfntHkuO
+	 sGcE/3KR1ONJmjnh+GpFn1/dnEb76v5bNxEnVg2Z2xqVm02kREDhkND2fNy0AXtzkyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ntn9w/sH";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7963E606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7963E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AAE606A32D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:17:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796756607; x=1797015807;
-	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Z0bVaHanYuokkq5PjiZZT6V21PhewPNwbr7cJE9w5v4KdLRN1X2WcqpD+GSDstXuS
-	 8eDYufqb9Y8GjzZPuenORnoNZ1wWEG57nVBS+Lj0nMyeuDU2P1RnEoYYEmk1lSrg12
-	 w7/XtHnWd3maWzxKFll0O6qJ63V47aDnhUq8FvbXfsokHUXVsgMT1IiBt8cJbxVPIa
-	 YGif1jtNGMuAjJDVgeqVwSQZ5196vA4GjEsbIF8tk0Nza1g/JZIP9X2gGZjloneG0w
-	 Td4/YQIV8Rumz9LTOHtorOQYw2BGbeY7X2D6LKT4tqD7WDyWzPqLPx/TsDsJABAHoa
-	 v99p5a01AwUPQ==
-Date: Tue, 08 Dec 2026 19:03:22 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v6 01/16] iomap: punch out a run of clean blocks in one call
-Message-ID: <179675659037.3224893.17829924763624289399.b4-reply@b4>
-In-Reply-To: <20261208102849.GB3525@lst.de>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-1-90dd30989711@proton.me> <20261208102849.GB3525@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: c3b6b2faef1981d67cea3b3d47c16e6a4de2a7cd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntn9w/sH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8942E1F0092B;
+	Tue,  8 Dec 2026 19:17:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757440;
+	bh=JgXtx7BPvv3HtlOKqJOhX1DHdyVRt2Lftbzu8AI8by0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ntn9w/sHT7S0ewlKb9v9kyEw1mq0lKCB7fvImrU2Kj80FTYUYTc02nifZFUIbgKFW
+	 LrtudrFNoSJBSOLJxIBneEk2eqJ3FvWj+wu5VnMC9N6jNIKx526jY6gjcrRJppI7zh
+	 1+CwnRF9kqd48LuKC4sLzUdgvA2Uj+oaaL8ULLAEkLWMoQFIMrKMC68x8uuul9hc/t
+	 1/cX2j3yMKJgRE0p9SsENoa5CAZBr2GsKEy6j/APlZPw4ooL8YJFYxkVo/3S9WtoS1
+	 8H0j0kMut+mIeDx+zOReNsTlwJuQ7mJmpc+xebv0TZSOPAjhuU6F/hRKqeiRVJqxWg
+	 2fqnjC37CBZdQ==
+Message-ID: <sashiko-outbox-257306@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 01/17] iomap: punch out a run of clean blocks in one
+ call
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-1-10746df5a0fa@proton.me>
+References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
+ <20261208-b4-ntfs-delalloc-fixes-v7-1-10746df5a0fa@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -64,16 +61,49 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 19:17:18 +0000
 
-Hi Christoph,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iomap: missing Fixes trailer for commit 4ce02c679722
+--
 
-v7 uses your version of iomap_write_delalloc_ifs_punch() unchanged.
-It also drops the sentence about the later patch from the commit
-messages of this patch and patch 2. The cover letter now says which ntfs
-patches need these two patches in stable.
+commit d51dadca6fd56b23daa6e86c363a41b7ea5cf11d
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Thanks,
-Ernest
+> iomap: punch out a run of clean blocks in one call
+>
+> iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
+> block of a dirty folio. A file system that reserves delayed allocation
+> space in units larger than a block can release a unit only when one call
+> covers it whole. ntfs reserves whole clusters and uses 512 byte blocks,
+> so with 1 KiB clusters a buffered write into a hole that fails after
+> zeroing the first cluster of a 4 KiB folio leaves the other three
+> clusters of that folio reserved, and writeback later allocates them.
+>
+> Pass each range of contiguous clean blocks to ->punch() in one call.
+> The clean blocks at the start of a dirty folio join the range that ends
+> there, and the clean blocks at the end of the part of the folio being
+> scanned are left to the next punch, which also covers what follows
+> them: the next folio, the gap to the next cached data, or the range past
+> the end of the scan. Otherwise a clean 1 KiB cluster that straddles
+> the end of the scan, which stops at the block that holds EOF, still goes
+> to ->punch() in two parts and stays reserved. The blocks left over
+> are punched after their folio is unlocked, as the range past the end
+> of the scan always was. XFS and ext4 punch any range they are given,
+> so for them this only means fewer calls.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 
+[Severity: Low]
+This fixes the per-block delalloc punching introduced in
+iomap_write_delalloc_ifs_punch() and is tagged for stable.  Should this
+include:
+
+  Fixes: 4ce02c679722 ("iomap: Add per-block dirty state tracking to improv=
+e performance")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
+lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D1
