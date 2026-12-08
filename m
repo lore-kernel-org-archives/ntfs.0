@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756596;
-	b=wGibqZYUeXpXJNd4tcuaOqQ6b/VbZZ52oGoXMiBILkhbUdhs0b6Qk9Pi1Ob9z67/giTD
-	 9YpPTyRQiENMwwehH80EPseADnMzZ+uVAi3oOr6OyoieD+x0zBhqWvqhyhrZ5Iyl419fG
-	 6mdjvtFnHhSfTQHFjCralqpoo26ELowNSbbJYKoJO9bINayY1t4wjtBh4+DvBm99eqnCj
-	 ZQj0WcW+mZdA5InQRaf3HHXRzGO6xWEVSmodzDAxxEnSCw+1GRDTiI0EkYUY5diE5ZSsA
-	 c+nMtIQweWiBwXZzFBn/Cj/0PptDYL960zY0u/7RLiQiEpm9mLHcRaPEb3r2UzPU9sg==
+	t=1796756620;
+	b=lpgIMSeVzp3C8Pz/UKDUba39j+KjU8p5Tn0pjKXgp844CBmqHibL3o6PEcjMPzU0rjRO
+	 H+FA9ibUQXmBcm5qltco45qe9/ZCvs3K4ydSsubD5nUOFfihL705eiEYxHCCcsG3L22gS
+	 Yu5wnkZGXm8VVQpqK0tkFurIUEgg57080rSdE6MUlCBlYXsS8/zxoxUqEVRShee/gXLB7
+	 1zDAWTMJQ3mt6CFF2p3jUPnQ54GpIHRVAXJJHaAz55c5LcRhhuCurt6LlsLFlAB5QsM9z
+	 51INVOXn+JkKpXNYwWoq2NRxVqLgZ3IVqrz1/DfcONvU+SCAqgpUJYdhJmopEr6OlwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756596;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=a8oW4Qt89KyrvxMv8j2zDqyRby4X2thQQNOIoW/J+kw=;
-	b=vqgJHJapDXd5rVFPi9fx8bdAjO1SbdWC7tq62rdNZPsgbXi3oj8yonuov6su/Owe1u/5
-	 eWXr5C3mwcAGcBy3rhD0ljETypFjKGz3oabXopPtTlzSSu9L/+OOgJ6wL/XCLe95phADX
-	 2bfjKfo0IZQOmPHHBfYlD7j+GDpcdfof711QeMCtm3Mi5g2nqELFur/u4l4/uWs0REF7X
-	 90k8GLCTkBgajZmHgaNPh/wUP8t/sFDQ2pAUkhkSgJQ5wRBkaEJJKeccyMfgHuYhp+30W
-	 vz2Nzy/oy3cmU8z9pLKc6LLNcycXqmx3Qw4tBIxMVfwO1U0sSDBFCyqWjaejJeV6g2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756620;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
+	b=aAHSe+JXstqQq5FwBJY/kYgfQSsS3N0LvHPTHtXiKRGXAUFDJzUrf9Mwn1X277+h3rGU
+	 KFRqyYMe3Yb0NrCpgfe5RZqaqo/M4Z1iHGsqCZacaaV8a59kW+yHnROC1q4qYYuV+UkLA
+	 FtWVsL+FpkKeWPKBbfhN6TqfwuF+cntdO566cLuODjYF2PhXTo92WIm64uWtE8f9zX+2V
+	 v9VRBZhnmWJa9dL5woiupsxFJBvaUOsUu3J0Ek9I3KXQ6w04DQ9JA1+OXxW+N643SoCAD
+	 kl3r0hElWE6Bk0mLtbCweyuLbK/SnCj/Pz70Pg6diF9tUQl2QCM7M+myBODmITpOFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITZc1rVH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan;
+	arc=none smtp.remote-ip=109.224.244.26
+Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED1F606A33E;
-	Tue,  8 Dec 2026 19:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7963E606A31D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:03:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7963E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITZc1rVH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17B91F0092B;
-	Tue,  8 Dec 2026 19:03:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756596;
-	bh=a8oW4Qt89KyrvxMv8j2zDqyRby4X2thQQNOIoW/J+kw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ITZc1rVHmm5TZKOESIKq0A6uxvKcyQ8j5aHWsMqDKU8ojUUAQHsz6PJPJCr5PDGsu
-	 myEK7YBH9sXJRmwkRXgvtYKdbYw7dnRsHWTgi+b2EPe1eIj6Zm3MkL5IZbmLCA5FHF
-	 hlPTSgmDYjlwdMOKs/wOtaCWkYJdfqKQoUC3u4a4DMEiJ/53VHilkZwiQyXrR/gMxp
-	 xqNq4jxFkHeOEvCw7PupupDlRd4GEiL5ZFxpElKHtsaT+7BDiY3pDiWPVu4bgxfpfn
-	 pxkDp1vsak5zqsfEOV0vRQiycgU94lwNzW2PCb/TH7o2pADQ0Gt6pUAfM2daGFbo3B
-	 lNIGQFEPzOPrQ==
-Message-ID: <sashiko-outbox-257297@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/12] fs: add missing FS_XFLAG_PROJID xflag
-Reply-To: sashiko-reviews@lists.linux.dev
-To: koraynilay <koray.fra@gmail.com>
-Cc: ntfs@lists.linux.dev, linux-cifs@vger.kernel.org, dsterba@suse.cz, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>
-In-Reply-To: <20261208174557.468649-8-koray.fra@gmail.com>
-References: <20261208174557.468649-1-koray.fra@gmail.com>
- <20261208174557.468649-8-koray.fra@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796756607; x=1797015807;
+	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Z0bVaHanYuokkq5PjiZZT6V21PhewPNwbr7cJE9w5v4KdLRN1X2WcqpD+GSDstXuS
+	 8eDYufqb9Y8GjzZPuenORnoNZ1wWEG57nVBS+Lj0nMyeuDU2P1RnEoYYEmk1lSrg12
+	 w7/XtHnWd3maWzxKFll0O6qJ63V47aDnhUq8FvbXfsokHUXVsgMT1IiBt8cJbxVPIa
+	 YGif1jtNGMuAjJDVgeqVwSQZ5196vA4GjEsbIF8tk0Nza1g/JZIP9X2gGZjloneG0w
+	 Td4/YQIV8Rumz9LTOHtorOQYw2BGbeY7X2D6LKT4tqD7WDyWzPqLPx/TsDsJABAHoa
+	 v99p5a01AwUPQ==
+Date: Tue, 08 Dec 2026 19:03:22 +0000
+To: Christoph Hellwig <hch@lst.de>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v6 01/16] iomap: punch out a run of clean blocks in one call
+Message-ID: <179675659037.3224893.17829924763624289399.b4-reply@b4>
+In-Reply-To: <20261208102849.GB3525@lst.de>
+References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-1-90dd30989711@proton.me> <20261208102849.GB3525@lst.de>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: c3b6b2faef1981d67cea3b3d47c16e6a4de2a7cd
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -62,67 +64,16 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:03:15 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] fs: ~FSX_FILEATTR_MASK misses upper rw_mask bits in
-  file_attr_to_fileattr()
---
+Hi Christoph,
 
-commit 673d7e630bca767c049a371853d723dbe5f9b189
-Author: koraynilay <koray.fra@gmail.com>
+v7 uses your version of iomap_write_delalloc_ifs_punch() unchanged.
+It also drops the sentence about the later patch from the commit
+messages of this patch and patch 2. The cover letter now says which ntfs
+patches need these two patches in stable.
 
-fs: add missing FS_XFLAG_PROJID xflag
+Thanks,
+Ernest
 
-This commit adds FS_XFLAG_PROJID to the UAPI header and wires it into
-FSX_FILEATTR_MASK, FSX_FSXATTR_SET_MASK, and the fileattr conversion
-helpers so file_getattr() and file_setattr() with AT_FILEATTR_MASKS can
-handle project IDs via masks.
-
-> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> index 164d8273d5a50..8dcabbb294fa9 100644
-> --- a/include/linux/fileattr.h
-> +++ b/include/linux/fileattr.h
-> @@ -52,13 +52,19 @@
-
-[ ... ]
-
->  /* All xflags supported by VER1+ file_[gs]etattr() with AT_FILEATTR_MASK=
-S */
->  #define FSX_FILEATTR_MASK \
-> -	(FSX_FSXATTR_MASK)
-> +	(FSX_FSXATTR_MASK | FS_XFLAG_PROJID)
-
-[Severity: Medium]
-Does ~FSX_FILEATTR_MASK leave the upper 32 bits of fa_xflags_rw_mask
-unvalidated in file_attr_to_fileattr()?
-
-FSX_FILEATTR_MASK evaluates to a 32-bit unsigned int (inherited from
-FS_XFLAG_HASATTR, 0x80000000).  In file_attr_to_fileattr(), negating it
-before promotion to u64 zero-extends the mask, leaving bits 32..63 clear:
-
-fs/file_attr.c:file_attr_to_fileattr() {
-	...
-	u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
-	u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
-	...
-	if (!rw_user_mask || rw_user_mask & ~FSX_FILEATTR_MASK)
-		return -EINVAL;
-	...
-	fa->fsx_xflags_rw_mask =3D rw_user_mask;
-	...
-}
-
-A file_setattr() call with AT_FILEATTR_MASKS passing an unknown bit in
-bits 32..63 alongside a valid lower flag (such as (1ULL << 32) |
-FS_XFLAG_PROJID) bypasses the check and is silently truncated to u32
-instead of returning -EINVAL.
-
-This breaks forward compatibility for future 64-bit xflags.  Checking
-rw_user_mask & ~mask (as already done for fattr->fa_xflags) or widening
-FSX_FILEATTR_MASK to u64 would validate all 64 bits.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174557.4686=
-49-1-koray.fra@gmail.com?part=3D7
