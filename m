@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708493;
-	b=1jqaRg+iPze8zZ0PSlyabXfJdiklCCbnwGhT25dEeVI2zrAu+2ohT8gH/thcK1AsTYxU
-	 0UAbYqogwK/KZw8o/MC7aYV2bsoqqGZk0eSb9WjKF/KREJlCwd8QNQ1cigyRBDXNRRvWl
-	 lzQMOBu51tebhGVtYjf2cnG5KAYRSy8Ibi08zXCFUwayHGDVZod+rL//oBqddP8+bcp/R
-	 UGmQK4r3hLS015MiDcKvkDvuizLnLV7OI+UYdR8qd/EQM2ocH9Yrp/80pcDCk3FLviJ3u
-	 wXsBKAnne8MDqsefgvVmhhIliatBnURb4URunFpIlhGcgq249xFmGfqzP8mHI5ZOs2A==
+	t=1796709045;
+	b=rwsSs6SscxFbub+zMZqjLQU11xC+uVPi84Rg9KHnsJdyq/wUotQdPt1Ztb2j46j11SQt
+	 V6sPJnuw9AELjPPihlqCVaAJFWwjwHIP977ioV0/dFdFPG3wBO1c0avIQ4mHiUFmPhQB3
+	 YLsRHj6hvQc9/SWWMQNEUBSeZeEFQkOxJhk1zbxUrRk7rQekAtYNvO8suZzk70VD137hp
+	 ajnI9AbZDmRlHtAq0bznj7GxpTxRvR7L/6Hab0tv4v4lmZyOI/NLWpHTaMNujX4pL6sf2
+	 Tt8s5dodyuMR8U3OmlTgZG2FOTeUffGmH8awTtMkC2iWuXW3Sux/OBJ6CDJcuEffnyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708493;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8RCQ96cNiJ4w7gYIHjLhlOUAT02OAMTaMyYAiu2GhtE=;
-	b=FYQdbobaVJw5j6HfJOsqvnowe0XTVnvqMNsN6mgASkW2pBF6Zwi6QgyJyWfTdamJ6uzc
-	 Fk+n6Kw8CusrWcGshXuAgwqUzy9M+2FbHrGY4B7S1OymBHY6m4yYZkJ+z7BsU+kaZLayx
-	 OcrjEDlY3hO+NiD8W9qfalOFf+N0ajKNo7WYAEnxWtq/wJSo6d6Z/iS+2aMRwU2gltrdj
-	 hSPVMTUV3QwR8YYDh8ltW5sjyLjYSMxpeyODJ92vj+Dyo18/32Ti1qjkfzfuE+p519fjJ
-	 FF8uKsXnpAh04HQSajRJjsCrkmXWrpixtvpIpH2Y4AlQgOKGAdVozN7qy98b0tS/0Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709045;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=5wdqLgrOb/oDJZvuca3YquYRp/Q7DK7XMCPJhlhFgTA=;
+	b=h+314vwqWNm7BbAONCkwJj7Oj3SgLvonqNzRrmUZUVZ5kFTVu5zYr7m0uMCDRcSJJEm0
+	 Sq2kRqPEIy0loLhpYZFscduwIowION5ZgJmTo4xBbPaUQK81tolHXSF3m815q6pnxGaZk
+	 n5h8bHsMGrq5sGStDmHuoHJ8vnppSP+eygXA1hrNsMHrbVn1+3CvWn7N7tB7+jNmKqGct
+	 Rs3tZ2KzIw7cmNZeKilcjDwBc4pH3q4y+kxPJxcDd9eGVWGeuVYNO0WNiqPE5LkfbCXA0
+	 V1IyBkSCt3riGL0jNAdWrVoyj+nMA0fbTTZ3jAg2gZbfLYVCWL9mbEmDOz7VDfwSpJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTm0edmq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FzChwE3f;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F75B606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 05:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6825606A31D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 05:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6825606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTm0edmq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A061F0092B;
-	Tue,  8 Dec 2026 05:41:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796708492;
-	bh=8RCQ96cNiJ4w7gYIHjLhlOUAT02OAMTaMyYAiu2GhtE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DTm0edmqhOod8qFmz/HgkHwNVRedLAn52jmqW3lso1uHFL17XWy5j1m06FJCpazoo
-	 eNjxeCvmqyi1OY9XHfZBDKhnG+6mefoY0Spzo7RRu+kVkYKp2kCs1Fc2P5wWlY9gro
-	 vbtkSFWP8QWsytn2lUEKfGF0UG46GbhEUuQLmKXcmrK1zia+eopGZlskp9S8mb7MOr
-	 PR3GRJZZU/QIL5zfTzJIwv+mZPcflrGbHUzBFeigP7PQo97pGMaSCFjGAGswBxdw88
-	 sakSLWz9oaMnb1sR6dqWw+gJ0BTVJY/A5tiFV3bWqBJjqh+FDlv78rFow3g8ad7q3D
-	 qJBQzlVMLezuw==
-Message-ID: <sashiko-outbox-255816@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 16/16] ntfs: write through the page cache when direct
- I/O hits a hole
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-16-90dd30989711@proton.me>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v6-16-90dd30989711@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FzChwE3f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=5wdqLgrOb/oDJZvuca3YquYRp/Q7DK7XMCPJhlhFgTA=;
+	b=FzChwE3frd7fB3aaoA/29KkKptDYvrpm3GkuAkxuU8M0wI+BYrE2ZyCXVTibiA
+	WlxXbJsQymSsLsPXgio0eRgA+pKAIo1TLDIZsm1spxqtw9c/B3T0wRm/5VkB2/pF
+	90CW8VNKl8hUG2AAVfNj1LRA4E12TWhUZu57ubWb43VcU=
+Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3l3ylmhdrTNHBNA--.39409S2;
+	Tue, 08 Dec 2026 13:50:31 +0800 (CST)
+Message-ID: <c9f4b22b-ac16-48d0-b390-483e58615483@163.com>
+Date: Tue, 8 Dec 2026 13:50:29 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -61,195 +54,231 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:41:32 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: write new sizes before freeing clusters when
+ shrinking
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
+References: <20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3l3ylmhdrTNHBNA--.39409S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JrW3Ww4rCF4rXw18tw43KFg_yoW3XFW7pr
+	ZxCr9xt3saqwnrKrnxt3W0q3WF9w1rKryjv345GF1xCa9Y9w1xWF9rK3yrWrWIyrZ8J3Z8
+	tFWDJw47WFZ0vF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gdwO2sXmqcB8QAA3X
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ntfs: ntfs_dio_write_iter() clobbers partial DIO count on
-  fallback error
-- [High] ntfs: sub-cluster DIO hole fallback leaves edge pages unzeroed
-  on disk
-- [Medium] ntfs: -ENOTBLK on DIO hole blocks async IOCB_NOWAIT in
-  __iomap_dio_rw()
-- [Medium] ntfs: uncapped DIO zeroout under mrec_lock and runlist.lock
---
 
-commit 8c7c606067718539fbea804ea8b7cff2070faaa6
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: write through the page cache when direct I/O hits a hole
-
-This commit changes direct I/O writes in
-ntfs_write_da_iomap_begin_non_resident() to return -ENOTBLK on holes so
-ntfs_dio_write_iter() falls back to buffered I/O, and zeroes any remaining
-delalloc allocations before exposing them in the runlist instead of zeroing
-partial edge clusters afterward.
-
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index 949a1dc684906..4a648c0aa8ca7 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-> @@ -718,6 +718,16 @@ static int ntfs_write_da_iomap_begin_non_resident(st=
-ruct inode *inode,
->  	zero_new =3D (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
->  		    (offset | length) & vol->cluster_size_mask) ||
->  		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
+在 2026/12/8 10:30, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_non_resident_attr_shrink() first frees the clusters past the new
+> size and writes the smaller allocated size to the attribute record.
+> After that, it allocates a new search context and looks up the attribute
+> record to write the data and initialized sizes. If that allocation or
+> lookup fails, the record is left with the old data size larger than the
+> new allocated size. After a remount, the inode is rejected as corrupt
+> with -EIO, and ntfsck reports the corruption. A truncate reaches this
+> path through ntfs_setattr_size(), and a failed buffered write through
+> ntfs_write_rollback().
+> 
+> Write the new data and initialized sizes to the attribute record before
+> freeing the clusters. If freeing the clusters fails afterwards, the
+> attribute is left with more clusters than its data size needs, which is
+> valid. Drop the page cache past the new size after the size update and
+> before freeing the clusters. Because a failure can now happen after the
+> data size changed, make ntfs_setattr_size() restore the inode size from
+> the data size in the record instead of the old size, as
+> ntfs_write_rollback() already does.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+>   fs/ntfs/attrib.c | 113 +++++++++++++++++++++++++++++++------------------------
+>   fs/ntfs/file.c   |   7 +++-
+>   2 files changed, 69 insertions(+), 51 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 54335472048..89a4ca63353 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -4480,6 +4480,53 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   
+>   	if (first_free_vcn < 0)
+>   		return -EINVAL;
+> +
 > +	/*
-> +	 * Direct I/O does not fill holes: the new clusters would be in the
-> +	 * runlist, readable by buffered reads, page faults and splice(),
-> +	 * before the data reaches them.  ntfs_dio_write_iter() writes the
-> +	 * rest of the request through the page cache instead.  It can still
-> +	 * allocate a delalloc run whose folios are gone (writeback failed to
-> +	 * allocate it), so zero what it allocates before the runlist shows it.
+> +	 * Write the new sizes before freeing the clusters past them.  A
+> +	 * failure after that leaves the attribute with more clusters than its
+> +	 * size needs, which is valid.  Freeing first left the old data size
+> +	 * above the new allocated size when the size update failed, and the
+> +	 * inode then failed to load as corrupt.
 > +	 */
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO)
-> +		zero_new =3D true;
->  	down_write(&ni->runlist.lock);
-
-[Severity: Medium]
-Can setting zero_new unconditionally for NTFS_IOMAP_FLAGS_DIO hold
-mrec_ni->mrec_lock and exclusive ni->runlist.lock across an unbounded
-synchronous zeroout?
-
-Unlike writeback, direct I/O leaves max_clu_count uncapped (up to
-MAX_RW_COUNT).  If a failed writeback leaves a large LCN_DELALLOC run with
-no dirty folios, a subsequent O_DIRECT write enters ntfs_attr_map_cluster()
-and calls ntfs_dio_zero_range() (blkdev_issue_zeroout() with
-BLKDEV_ZERO_NOUNMAP) over the whole allocated run while holding both locks.
-
-That stalls concurrent readers, page faults, and metadata or named-stream
-operations on the base inode for the duration of the zeroout I/O, and
-writes the clusters twice.  Returning -ENOTBLK on LCN_DELALLOC as well, or
-capping max_clu_count for zeroed direct I/O allocations, would avoid this.
-
-[ ... ]
-
-> @@ -733,11 +743,14 @@ static int ntfs_write_da_iomap_begin_non_resident(s=
-truct inode *inode,
->  	}
->  	err =3D ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
->  			max_clu_count, &balloc, update_mp,
-> -			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-> +			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
-> +					    NTFS_IOMAP_FLAGS_DIO), zero_new);
->  	up_write(&ni->runlist.lock);
->  	mutex_unlock(&mrec_ni->mrec_lock);
->  	if (err)
->  		return err;
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && start_lcn =3D=3D LCN_HOL=
-E)
-> +		return -ENOTBLK;
-
-[Severity: High]
-Does returning -ENOTBLK mid-request cause ntfs_dio_write_iter() to clobber
-the completed direct I/O byte count if the buffered fallback fails?
-
-When an O_DIRECT write covers an allocated prefix followed by a hole,
-__iomap_dio_rw() completes the prefix, advances iocb->ki_pos, and returns a
-positive byte count with remaining bytes in from.
-
-If the buffered fallback then fails (for example -ENOSPC from
-iomap_file_buffered_write() or a writeback error from
-filemap_write_and_wait_range()), ntfs_dio_write_iter() overwrites ret
-unconditionally:
-
-fs/ntfs/file.c:ntfs_dio_write_iter() {
-	...
-		if (written < 0) {
-			ret =3D written;
-			goto out;
-		}
-
-		ret +=3D written;
-		end =3D iocb->ki_pos + written - 1;
-		ret2 =3D filemap_write_and_wait_range(iocb->ki_filp->f_mapping,
-				offset, end);
-		if (ret2) {
-			ret =3D ret2;
-			goto out;
-		}
-	...
-}
-
-Returning a negative error leaves iocb->ki_pos advanced past the prefix,
-skips generic_write_sync(), and passes negative ret to
-ntfs_write_rollback(), which treats zero bytes as written and can zero over
-or roll back data_size and initialized_size across the already-written
-prefix.
-
-Guarding the overwrite with if (!ret), as ext2_dio_write_iter() does, would
-preserve the partial write count.
-
-[Severity: Medium]
-Can returning -ENOTBLK here block an asynchronous IOCB_NOWAIT direct write
-inside __iomap_dio_rw()?
-
-ntfs_file_open() advertises FMODE_NOWAIT, and ntfs_file_write_iter() lets
-IOCB_NOWAIT | IOCB_DIRECT writes within ni->initialized_size proceed into
-ntfs_dio_write_iter().
-
-If such a write spans an allocated extent followed by a hole,
-__iomap_dio_rw() submits an async bio for the allocated extent and then
-hits -ENOTBLK on the hole, which sets wait_for_completion =3D true and slee=
-ps
-in blk_io_schedule() before ntfs_dio_write_iter() reaches its IOCB_NOWAIT
-check.
-
-Returning -EAGAIN when flags & IOMAP_NOWAIT is set would avoid blocking the
-caller.
-
-[ ... ]
-
-> @@ -757,28 +770,6 @@ static int ntfs_write_da_iomap_begin_non_resident(st=
-ruct inode *inode,
-> =20
->  	iomap->addr =3D ntfs_cluster_to_bytes(vol, start_lcn) + vcn_ofs;
-> =20
-> -	if (balloc =3D=3D true) {
-> -		if (flags & IOMAP_DIRECT) {
-> -			loff_t end =3D offset + length;
-> -
-> -			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
-> -					end < ni->initialized_size))
-> -				err =3D ntfs_dio_zero_range(inode,
-> -							  start_lcn <<
-> -							  vol->cluster_size_bits,
-> -							  vol->cluster_size);
-> -			if (!err && lcn_count > 1 &&
-> -			    (iomap->length & vol->cluster_size_mask &&
-> -			     end < ni->initialized_size))
-> -				err =3D ntfs_dio_zero_range(inode,
-> -							  (start_lcn + lcn_count - 1) <<
-> -							  vol->cluster_size_bits,
-> -							  vol->cluster_size);
-> -		}
-> -		if (err < 0)
-> -			return err;
+> +	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +	if (IS_ERR(ctx)) {
+> +		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> +		return PTR_ERR(ctx);
+> +	}
+> +
+> +	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +			       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +	if (err) {
+> +		if (err == -ENOENT)
+> +			err = -EIO;
+> +		ntfs_debug("Eeek! Lookup of first attribute extent failed.\n");
+> +		goto put_err_out;
+> +	}
+> +
+> +	/* Update data and initialized size. */
+> +	ni->data_size = newsize;
+> +	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> +	if (newsize < ni->initialized_size) {
+> +		ni->initialized_size = newsize;
+> +		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> +	}
+> +	mark_mft_record_dirty(ctx->ntfs_ino);
+> +	ntfs_attr_put_search_ctx(ctx);
+> +
+> +	/* Update data size in the index. */
+> +	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> +		NInoSetFileNameDirty(ni);
+> +
+> +	/*
+> +	 * Drop any page-cache folios that now lie beyond the shrunk
+> +	 * attribute. The clusters backing them are freed below and the
+> +	 * runlist truncated, so leaving stale dirty folios around makes a
+> +	 * later writeback map a vcn past the new allocation, which fails with
+> +	 * -ENOENT and loses the write.
+> +	 */
+> +	if (!pagecache_truncated)
+> +		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> +
+>   	/*
+>   	 * Compare the new allocation with the old one and only deallocate
+>   	 * clusters if there is a change.
+> @@ -4551,63 +4598,29 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   			up_write(&ni->runlist.lock);
+>   	}
+>   
+> -	/* Get the first attribute record. */
+> -	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> -	if (IS_ERR(ctx)) {
+> -		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> -		return PTR_ERR(ctx);
 > -	}
+> -
+> -	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> -				CASE_SENSITIVE, 0, NULL, 0, ctx);
+> -	if (err) {
+> -		if (err == -ENOENT)
+> -			err = -EIO;
+> -		ntfs_debug("Eeek! Lookup of first attribute extent failed. Leaving inconstant metadata.\n");
+> -		goto put_err_out;
+> -	}
+> -
+> -	/* Update data and initialized size. */
+> -	ni->data_size = newsize;
+> -	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> -	if (newsize < ni->initialized_size) {
+> -		ni->initialized_size = newsize;
+> -		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> -	}
+> -
+>   	/*
+> -	 * Drop any page-cache folios that now lie beyond the shrunk
+> -	 * attribute. The clusters backing them have just been freed and the
+> -	 * runlist truncated, so leaving stale dirty folios around makes a
+> -	 * later writeback map a vcn past the new allocation, which fails with
+> -	 * -ENOENT and loses the write.
+> +	 * If the attribute now has zero size, make it resident.  This is
+> +	 * optional, so a failure leaves it non-resident.
+>   	 */
+> -	if (!pagecache_truncated)
+> -		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> -
+> -	/* Update data size in the index. */
+> -	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> -		NInoSetFileNameDirty(ni);
+> -
+> -	/* If the attribute now has zero size, make it resident. */
+>   	if (!newsize && !NInoEncrypted(ni) && !NInoCompressed(ni)) {
+> -		if (!runlist_locked)
+> -			down_write(&ni->runlist.lock);
+> -		err = ntfs_attr_make_resident(ni, ctx);
+> -		if (!runlist_locked)
+> -			up_write(&ni->runlist.lock);
+> -		if (err) {
+> -			/* If couldn't make resident, just continue. */
+> -			if (err != -EPERM)
+> +		ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +		if (IS_ERR(ctx))
+> +			return 0;
+> +		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +				       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +		if (!err) {
 
-[Severity: High]
-Without synchronous edge-cluster zeroing here, can a sub-cluster direct I/O
-write into a hole leave unwritten edge pages unzeroed on disk and dirty in
-the page cache?
+Hi Ernest,
+    Thanks for the patch, One small nit below.
+    A failed lookup here used to return -EIO and is now silently treated
+as success.
+    The attribute was found a moment ago, so a second lookup failing 
+would point at something actually wrong - an ntfs_error() there would
+help.
 
-On a volume with cluster_size > PAGE_SIZE (for example 64 KiB clusters), a
-sub-cluster O_DIRECT | O_DSYNC write into a hole within
-ni->initialized_size maps the cluster as LCN_DELALLOC in
-ntfs_write_simple_iomap_begin_non_resident().
+Thanks,
+Baolin.
 
-That calls ntfs_zero_range() to zero and dirty all pages of the cluster in
-the page cache, but ntfs_dio_write_iter() then flushes and invalidates only
-[offset, end], leaving the leading and trailing pages of the cluster dirty
-in RAM.
+> +			if (!runlist_locked)
+> +				down_write(&ni->runlist.lock);
+> +			err = ntfs_attr_make_resident(ni, ctx);
+> +			if (!runlist_locked)
+> +				up_write(&ni->runlist.lock);
+> +			if (err && err != -EPERM)
+>   				ntfs_error(ni->vol->sb,
+>   					"Failed to make attribute resident. Leaving as is...\n");
+> +			mark_mft_record_dirty(ctx->ntfs_ino);
+>   		}
+> +		ntfs_attr_put_search_ctx(ctx);
+>   	}
+> -
+> -	/* Set the inode dirty so it is written out later. */
+> -	mark_mft_record_dirty(ctx->ntfs_ino);
+> -	/* Done! */
+> -	ntfs_attr_put_search_ctx(ctx);
+>   	return 0;
+>   put_err_out:
+>   	ntfs_attr_put_search_ctx(ctx);
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e0..de82f9de3f9 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -515,7 +515,12 @@ int ntfs_setattr_size(struct inode *vi, struct iattr *attr)
+>   		err = ntfs_truncate_vfs(vi, attr->ia_size, old_size);
+>   	}
+>   	if (err) {
+> -		i_size_write(vi, old_size);
+> +		/*
+> +		 * A shrink writes the new size before it frees the clusters
+> +		 * past it, so a failure can come after the size changed.
+> +		 * Stay on the durable size, as ntfs_write_rollback() does.
+> +		 */
+> +		i_size_write(vi, ni->data_size);
+>   		goto out_unlock_mapping;
+>   	}
+>   
+> 
+> ---
+> base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
+> change-id: 20261208-ntfs-shrink-size-order-93cf36f360fb
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-When writeback maps [offset, end], ntfs_writeback_cluster_end() sees
-PAGECACHE_TAG_DIRTY set on those surrounding pages, leaves *zero false, and
-allocates the cluster on disk without zeroing its edge sectors.
-
-ntfs_file_fsync() then flushes only [start, end] before persisting the MFT
-record, so a crash after O_DIRECT | O_DSYNC returns can expose stale
-deleted-file data in the unwritten edge sectors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v6-0-90dd30989711@proton.me?part=3D16
