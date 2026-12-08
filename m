@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758930;
-	b=tnqGDY6enM7rznPt8XRovIqVoFk/JwaJsxo411Ob66jg8gmf6RPxvgvhzEz6AWvlHe/R
-	 /71MbLVGO8AOsKFdhI8UNFaXC2OWDUNyHNthyV0rN5umWd0Sk8ExTu2xsXAOyORrhjz+v
-	 SF/TJ01T99RDJqryC0sCnt6AVlMVK8+CcVwoIsEVHsUb3b+yLQpOPMOl3WX+TX/URz9nD
-	 f89viFU+e1CSdQbvohvM8JX+Gd8ATBp8iS3VD+WBlKfP3wR6glh0XECFhni4s3W6K+qUQ
-	 wiGKW7w14jobx9ny7daJI/m0ZKpqa0lkIRIAIMqC9h0kakBus6vqFTvnB20GeCTKfqQ==
+	t=1796759017;
+	b=yBbmk04Tj2mWSQSJdm03+8tRv7W6Nwfld/kyCNIF8p6s+n0wUJPZAzM1S/b8JdQ2omB8
+	 06XIEvqW3s/DEeskCu5CFL2G5tQx1vg8HdPtt4EtVUKUZqMvDzV9LFm7gq+05bO/HEr3v
+	 rCThnEcTRSk+Ezluk/LmIZ4WViKp5oozbc3W9umRCxX/ceUub5DMzCd1DPyPyubUK4Rc1
+	 9i0EucDdpTeYg3kbr6hWzDpUN1envso5nr80pxFVNOubQkRnuL7wO3as7TH+iN68dtG4A
+	 oDYXw9PrpjO9Lg0D7g61PVNWVDtwh9hvdt71z2P8VJRDymNP+d1YXaNaVvVvqSv0NyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759017;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=040+ARvb12V794EAdjU0EIbSkDHtfO4bH/CT6wVjqRE=;
-	b=K3lYyExWrxMaXr2FhKgm6RMCNx4GKBG7jsbz5aYffHButaURSF19bIkkIZeH1Z7ZAYf1
-	 3l4rX7HPilt2UeFYjPalJlCDt2WF/n0vyQCMzhE0KO8nm+gEq+jYM/RZMLbJwfbSPRtu6
-	 ORLWtRQYyxNhEsqBFC3biYQ6lljHRii689sVnHkWRsStsEbAZBZLdNMyazSeuKEdDLN6t
-	 4xEVBxRa3w2Nj9br4SehUHPwLPOAsFezZgiAwulqzltUa3uIBC7H/TbzeahvOJIXzDqjQ
-	 ZA5/6hUGP626LHPAfW+3EkbVyTqETDFurrNDtPDbE8lDZ+kkf+tQBlaebT80PxVy5ag==
+	bh=HdPLYMexrKN+AInil7XmyKVfwmv1Q/G+bE0Syyvo5Fw=;
+	b=GuhzNdmZSEaAEbtYiIWj1MtglWHfX3WxjO0kUHVIGiJpmONE+FEams+7LCkwneiXNiib
+	 E9pvaShSSEDf/N7bR/2NVqosAAV1/AX6sYLXBNnTXT0gRJMw94CwjG3/EElceHSNcOZ2+
+	 U/M7fgVUm5XLz9amtu2QxyKGCJ4m9OxRW/iXXb1k19DiK3wxnTaDHzbHpF73TObEq6+Vn
+	 MvYssM67GuqIyaBKAjlsfS9tnXi1VtWZ9Gjd7u3YprHmZ8/zMbCHCCqd6GnXC5/dKwRPX
+	 qRskSxMVus55UJ3SBl3lg/WYtDljuOqYbSrJhUXQ2GYwTVbxMhrkN+OERFHALzV4v5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adnBHMz0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVHULmHD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B50606A31D
-	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF3F606A31D
+	for <ntfs@lists.linux.dev>; Tue,  8 Dec 2026 19:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adnBHMz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12C31F00936;
-	Tue,  8 Dec 2026 19:42:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVHULmHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A481F0092B;
+	Tue,  8 Dec 2026 19:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758929;
-	bh=040+ARvb12V794EAdjU0EIbSkDHtfO4bH/CT6wVjqRE=;
+	s=k20260515; t=1796759016;
+	bh=HdPLYMexrKN+AInil7XmyKVfwmv1Q/G+bE0Syyvo5Fw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=adnBHMz0w2or0LviiTu0PoN9K4NjI2AmsNloND4Kzd4ufD3UgkIZ4YIrQ0RlLvF10
-	 WkG9W2EFUIGiCZIlqnsgJDB+1KF/wj/3LmVI8JpegF920dCACNsikaQDyYxk7l2iZM
-	 xZ7xK/WnGoSxu7HFuMBHR3Uo8dBNo/DWebYIQcLP5wpzaGKh6YI0SWQp1LfAiwpnlk
-	 XJOHOOyc2/dAbnCCLdlhzMAozP8SGfeszcOdmlKeTdhkeFV1B5H1BCieRGkHwUd42l
-	 +Mv2OiNXc98yHnZxWfym/1c75PP49dHT+Dzgkjvfr7kuMr+GBH97pxTVx4SjGELNJ8
-	 yNoz74mN2Wo7Q==
-Message-ID: <sashiko-outbox-257347@kernel.org>
+	b=FVHULmHDZUPTKhelTTrrlbBYXsvNuQBdOV+/Iouf4wWTSqCMtZ6ME4Q/FezMPTvL/
+	 OyfvxON7j5oqJTNv+ewNp27/g2SMvCvIxOYXQxKqzVXpApy4FaPIYJe44eMVtQG0cS
+	 7kn63tpmp+omKg6uUAMvpYuxBZ55Fo4OqWazhHLVbmTuaiBagY7GU7cJTt71N7Vjfl
+	 plqrWCxY3LNnqowMcx805ny3GieQyyEXmYjuKT/knbReGdxu6WgChNoUABop+XsSDX
+	 rvbpd8KTO7BLk8yPp5UqyxMqL7xm+sgddhgESXGnWcWl0W9YhWPh4TEQAssppWMrrP
+	 VefIi34qg5fhA==
+Message-ID: <sashiko-outbox-257348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 13/17] ntfs: zero a write fault's new cluster before
- the runlist shows it
+Subject: Re: [PATCH v7 17/17] ntfs: zero a partly initialized cluster before
+ raising initialized_size
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-13-10746df5a0fa@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-17-10746df5a0fa@proton.me>
 References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
- <20261208-b4-ntfs-delalloc-fixes-v7-13-10746df5a0fa@proton.me>
+ <20261208-b4-ntfs-delalloc-fixes-v7-17-10746df5a0fa@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,104 +61,91 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:42:09 +0000
+Date: Tue, 08 Dec 2026 19:43:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ntfs: ntfs_attr_map_cluster() holds mrec_lock and
-  runlist.lock over I/O
-- [Medium] ntfs: unnecessary sync zeroout on unaligned-EOF
-  page_mkwrite()
+- [High] ntfs: sub-cluster O_DIRECT appends flush zeroed pagecache
+  before DIO
+- [Medium] ntfs: sub-cluster buffered appends double-zero under
+  invalidate_lock
 --
 
-commit 1140887aec57af0960d37fec8f1d0ef148318ccb
+commit 16812d62622db6c931d1c7563fbfc9a80b8c9994
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: zero a write fault's new cluster before the runlist shows it
+ntfs: zero a partly initialized cluster before raising initialized_size
 
-This commit moves cluster zeroing for partial-cluster page_mkwrite()
-allocations into ntfs_attr_map_cluster() so newly allocated clusters are
-zeroed on disk before being merged into the runlist.
+This commit changes __ntfs_extend_initialized_size() to zero from
+old_init_size through the end of its cluster (capped at new_size) before
+advancing initialized_size, even when the write starts at or below
+old_init_size.
 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index dc80c1d143717..48bf12b24e6ba 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-
-[ ... ]
-
-> @@ -5669,6 +5669,26 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s=
-64 vcn_start, s64 *lcn_start,
->  	WARN_ON(rlc->vcn !=3D vcn);
->  	lcn =3D rlc->lcn;
->  	clu_count =3D rlc->length;
-> +	/*
-> +	 * Zero the clusters before the runlist shows them: from then on
-> +	 * readers map them, and they must not see what the clusters held
-> +	 * before.
-> +	 */
-> +	if (zero_new) {
-> +		err =3D ntfs_dio_zero_range(VFS_I(ni),
-> +					  ntfs_cluster_to_bytes(vol, lcn),
-> +					  ntfs_cluster_to_bytes(vol, clu_count));
-
-[Severity: Medium]
-Does calling ntfs_dio_zero_range() here hold mrec_lock and
-ni->runlist.lock across synchronous disk I/O?
-
-ntfs_dio_zero_range() submits synchronous blkdev_issue_zeroout() I/O
-while the caller holds mrec_ni->mrec_lock and write-locked
-ni->runlist.lock.  Because ntfs_read_iomap_begin_non_resident() also
-takes ni->runlist.lock exclusively, every concurrent read or
-page_mkwrite() fault on the same inode stalls until the zeroout I/O
-completes.
-
-Since ntfs_cluster_alloc() has already claimed the clusters in $Bitmap
-and rlc is not yet merged into ni->runlist, dropping both locks around
-ntfs_dio_zero_range() and re-checking the VCN before merging rlc would
-avoid holding inode-wide metadata locks across storage I/O.
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 5dabe2854bf74..3050790703200 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
 
 [ ... ]
 
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index e6432795aa6ed..5d1ece5b50a57 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-
-[ ... ]
-
-> @@ -621,10 +621,17 @@ static int ntfs_write_da_iomap_begin_non_resident(s=
-truct inode *inode,
+> @@ -2637,9 +2637,19 @@ static int __ntfs_extend_initialized_size(struct i=
+node *vi,
+>  		clear_size =3D max_t(loff_t, i_size_read(vi), new_size);
+>  		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
 > =20
->  	update_mp =3D ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_DIO | NTFS_IOMAP_FLA=
-GS_MKWRITE) ||
->  			NInoAttr(ni) || ni->mft_no < FILE_first_user;
-> +	/*
-> +	 * A write fault into a hole dirties only the faulting folio: the rest
-> +	 * of a cluster that the folio does not cover has to be zeroed on disk
-> +	 * before other readers can map the cluster.
-> +	 */
-> +	zero_new =3D ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
-> +		   (offset | length) & vol->cluster_size_mask;
+> -		if (old_init_size < offset) {
+> +		/*
+> +		 * Zero up to the write, and the rest of the cluster that holds
+> +		 * the old initialized size even where the write will copy
+> +		 * into it: the new size is set before the copy, and writeback
+> +		 * that allocates the cluster meanwhile writes only its dirty
+> +		 * blocks, so its other blocks below the new size would read
+> +		 * what the disk held there before.
+> +		 */
+> +		zero_end =3D round_up(old_init_size, ni->vol->cluster_size);
+> +		zero_end =3D max(offset, min(new_size, zero_end));
+> +		if (old_init_size < zero_end) {
+>  			err =3D iomap_zero_range(vi, old_init_size,
+> -					       offset - old_init_size,
+> +					       zero_end - old_init_size,
+>  					       NULL, ntfs_seek_iomap_next,
+>  					       &ntfs_iomap_folio_ops, NULL);
+>  			if (err)
+
+[Severity: High]
+Does this force a synchronous page-cache writeback before every sub-cluster
+direct I/O append?
+
+ntfs_file_write_iter() calls ntfs_extend_initialized_size() before checking
+IOCB_DIRECT.  When a sequential direct I/O append starts at an unaligned
+old_init_size in an already allocated cluster (such as 4 KiB appends on
+64 KiB clusters), iomap_zero_range() allocates, zeroes, and dirties
+page-cache folios covering the write range.
+
+Immediately afterward, ntfs_dio_write_iter() -> __iomap_dio_rw() ->
+kiocb_invalidate_pages() synchronously writes those zeroed folios to disk
+and evicts them before direct I/O overwrites the same blocks, doubling disk
+writes and I/O round-trips with page-cache churn on each sub-cluster append.
 
 [Severity: Medium]
-Can this zero_new check trigger unnecessary synchronous zeroout on
-unaligned-EOF write faults when vol->cluster_size <=3D PAGE_SIZE?
+Can this double-zero the page cache and stall concurrent page faults on
+sub-cluster buffered appends?
 
-iomap_page_mkwrite() clamps length to offset_in_folio(folio, i_size) via
-folio_mkwrite_check_truncate().  When i_size is not cluster-aligned,
-length & vol->cluster_size_mask is non-zero even on 4 KiB cluster volumes,
-issuing blkdev_issue_zeroout() under mrec_lock and ni->runlist.lock.
+After the first write to a cluster allocates it or marks it delayed
+allocation, each subsequent sub-cluster buffered append runs
+iomap_zero_range() while ntfs_extend_initialized_size() holds
+vi->i_mapping->invalidate_lock exclusively.
 
-When vol->cluster_size <=3D PAGE_SIZE, the faulting folio covers the cluster
-up to i_size, iomap_writeback_handle_eof() zeroes the post-EOF tail, and
-ntfs_read_iomap_begin_non_resident() maps sectors past initialized_size as
-IOMAP_UNWRITTEN.
+Each append zeroes folios that iomap_file_buffered_write() immediately
+overwrites and takes down_write(&ni->runlist.lock).  iomap_zero_iter() also
+calls balance_dirty_pages_ratelimited() under exclusive invalidate_lock,
+which can sleep under dirty throttling and stall page faults and readahead.
 
-This causes 2x write amplification on those clusters, and when
-vol->cluster_size < PAGE_SIZE it also zeroes full leading clusters below
-i_size that the faulting folio already covers completely.
+Also, for an evicted allocated folio with an unaligned old_init_size, a
+full-folio overwrite starting below old_init_size misses
+__iomap_write_begin()'s full-folio bypass during iomap_zero_range(),
+forcing a synchronous disk read of the leading partial block.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-ntfs-de=
-lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D13
+lalloc-fixes-v7-0-10746df5a0fa@proton.me?part=3D17
