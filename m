@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784803;
-	b=ibJn07liYGmP9PJJp6CQkB1mHySG0S0SetjON4Y7163wP6cQP5gj2iNsOA4hNI+4z3JI
-	 FSyXjWAAjp5FfVWQs9w6SNzJ6gimWVcvu67tjlJJl/1W2+cPsiuVIt7pgg/i/l2wY0YV1
-	 y6z+xbLpu991YS/Bae/X0m7WLKG16y1EDL2ciR/lQlE4RUWaVFvWGJXouzQ0M95eUGp7R
-	 P965kR7vEJZYiE5z1tXG/OaO75GqSoiycQMjvVztn6kZWMYP1afJZZaaN3d/bA9z5urah
-	 FNUefLvTg4ommE9RmutdKcwgNT/djRw+BRkjxHyF2yeVhX2x9EhO6Q1cNSxDUL5yBeg==
+	t=1796784833;
+	b=Ycpoo0JQNyW8dJvApme7zR+wJos6UdbhIZs2q5NQl/fk8yPWOepvRIt5FhnwG6iArTbd
+	 2MeYkIbssn9N7VQmFIg1KnWsWs7j7S9WVKBOTSCnZjYjeO6uiefM5oJT0DjbQkeBjVIXj
+	 BkUgZf8MdOVm6tGLjBRoxZmtwQK5PsTQMskfEC3tfjXqcF1a7RNnG0UbjRp+mdTeVF3WH
+	 aDSjYsFWAFn0JI0TSVVcEkdKd+NJVw04KzH5bMFrv/66OhJji15phVg4UpC91+KsxnGN8
+	 t2Mtq/UAbD0kFcKvNSNRdLG59iIYZ8oV3N6VSMM/olHCGnHbmatETKDvN12V59FNsbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784803;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xpTlAVv24RJ6vra3MvKa0+4HW+SxgnDFYIRltnQPYt4=;
-	b=IdTaUfaYY93VpAUQZGYMcw2mJsoi3245gH2auXG5KAV1RcuRz8Qtj61pMCP9vq1VruBC
-	 c1B4QMkg6kl7YTIOUedNWQdvoHeftMxKQi10A/XB7rN7hM+V/YFEr5UmFFLjnaeNskoY2
-	 w1pg7r+v6bxCVOmRsd6b6vLFUQr481aurr+Gkx2Fmklt4DEbEtCoXBET+cN4IFka9oquq
-	 ds762LMUgAs6Aj1ABZjLp20VUd/aDqwXBqGlv4hcMNwGehIN4CzGxUSvfhKZmo83s4PC/
-	 dd/IlbfW461Kj0aJ0TP+zT6TzYjdqABNf6t/G0NMlQpLP5LNoo+26WQH4KrdA8UZS9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784833;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=oKDu6Vo4YAtr2Wwv7YVpuvGWuq2k7I4BljlaoccEd/0=;
+	b=x2KjZN3HPSnMol5mNq9IGtyZkWdcLAZNwXcc+d1Fi7uyxe8cmx5SvezFZxdw41Ha+REz
+	 3vhlzmtINcuPjMYCT+KP0pVbbf0e1TEuF+bsV/HBQIxOwSblWZ/AL5qTEiJFz6Kq9aba+
+	 pFA6OGY5rl2WelqPOBDzpH4/8JxPraxU+jxbiZVJi8OugrxEja37AP8ogW86bvMhe42YQ
+	 fEE4s8gsadC7O07H8jCLkxUaxJAlDDIaDkLTI+nNVVm7MiyM1btkpP674dF/8ABJ/VMPp
+	 dmvuy7dxQo7LbWD62zx49pSQCINJj/XqW+d9m5WOUD8cMywKV8+YiFbZsyX3+c9h/YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjeJc8dB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lsSBihfJ;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE46606A32F
-	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 02:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D40C606A31D
+	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 02:53:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D40C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjeJc8dB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1758D1F00936;
-	Wed,  9 Dec 2026 02:53:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784803;
-	bh=xpTlAVv24RJ6vra3MvKa0+4HW+SxgnDFYIRltnQPYt4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gjeJc8dBFJASe0+J/5lPzdr0cZPFIDC5V590iXqY1cV7WvXwIFgusHsEE3u487lAN
-	 aJgrVa93qM8qvfWdjnev3YNA2hkHHVlbup1+KwBvHxr7SCSEy9xYkMEk5Ovrz2Mpkr
-	 NilEfGiU1rV/+Yc8kJstvLwlm3VSeiCNJOIDdFMRYYgauiKGRzh43NAQJRR6i98sme
-	 Hvkujw+SgRFhe5kn4lznlLbD6Ms6hRHjgWJ+FJL8WC/8IdmJjwHfX8NiHUOBW7rmGj
-	 u0SjJv+qsfcYpmSYGy3BbZeCye2JsiNlCJOvgOv9rlpmjvagPeqgXiAzIeWap8vwzf
-	 /9x4CYerkbiJg==
-Message-ID: <sashiko-outbox-257925@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 12/16] ntfs: trace volume synchronization, shutdown
- and errors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dandan Wu" <dand_wu@163.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261209023610.1469006-13-dand_wu@163.com>
-References: <20261209023610.1469006-1-dand_wu@163.com>
- <20261209023610.1469006-13-dand_wu@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lsSBihfJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=oKDu6Vo4YAtr2Wwv7YVpuvGWuq2k7I4BljlaoccEd/0=;
+	b=lsSBihfJKds3TRhUTqV4DRyIVIyqew/l/nMPFIJkldxQ+K1Ahxxmz9+opFkEwU
+	gGdCaHnliw/xsE1mg0ciJ0A7IKZMoFY7JZX7GwxwdnG8K+3dMsRBSqnt36quhjbR
+	GyadQ2xshm8Gp3MU5Ba0svf/3S0vfjDrio41USkmV2s78=
+Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3362awhhrLR0YKw--.61794S2;
+	Wed, 09 Dec 2026 10:53:17 +0800 (CST)
+Message-ID: <d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com>
+Date: Wed, 9 Dec 2026 10:53:14 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -61,64 +54,103 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 02:53:22 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 04/17] ntfs: do not consume delalloc reservations when
+ filling holes
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
+ <20261208-b4-ntfs-delalloc-fixes-v7-4-10746df5a0fa@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-4-10746df5a0fa@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgD3362awhhrLR0YKw--.61794S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWDJFWxWryUWw17ZF1fZwb_yoW5ZF4DpF
+	ZIkw1fXws8GrnrJwsIgw1xZFyrua1rKrWUWw18Xw1rZFZxX3WSgryDKr9Yvr4IkrWrJa1U
+	Xryj9347uas8ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6h24g2sYwp2FKwAA3O
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ntfs: ntfs_write_volume_flags() emits trace event on hot no-op
-  path
---
 
-commit f8ff7119708ea2f6dd5536c9e5d90d43ebade1e0
-Author: Dandan Wu <wudandan@kylinos.cn>
 
-ntfs: trace volume synchronization, shutdown and errors
+在 2026/12/9 03:02, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_attr_map_cluster() always calls ntfs_cluster_alloc() with
+> is_dealloc set, which makes the allocator skip the dirty_clusters check
+> and subtract the allocated clusters from vol->dirty_clusters. That
+> is right for writeback converting an LCN_DELALLOC run, whose clusters
+> were reserved by the buffered write, but ntfs_attr_map_cluster() also
+> fills plain holes for fallocate(), direct I/O and page_mkwrite(), which
+> never reserved anything. Those allocations release reservations that
+> belong to dirty data of other files, and can use clusters that
+> are promised to that data, so writeback of the delayed data can later
+> run out of space although every earlier check succeeded.
+> 
+> Reproducer: write 1 MiB to file A without syncing (statfs() free space
+> drops by 256 clusters), then fallocate() 1 MiB on file B: free space
+> does not drop at all.
+> 
+> Only treat the allocation as consuming a reservation when the run being
+> filled is a delalloc run. Filling a hole now fails with ENOSPC when
+> the remaining free clusters are all reserved for delayed data,
+> so a write fault into a hole of an mmap()ed file gets SIGBUS in that
+> case, as on other filesystems with delayed allocation.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+>   fs/ntfs/attrib.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 3f19fd2ec76..31ee8114588 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -5557,8 +5557,14 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+>   		}
+>   	}
+>   
+> +	/*
+> +	 * Only a delayed-allocation run holds a reservation in
+> +	 * vol->dirty_clusters for the allocator to consume.  Holes filled by
+> +	 * fallocate(), direct I/O or page_mkwrite() have none and must leave
+> +	 * the reservations of other writers alone.
+> +	 */
+>   	rlc = ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from, DATA_ZONE,
+> -			false, true, true);
+> +			false, true, lcn == LCN_DELALLOC);
 
-This commit adds tracepoints for volume sync_fs, shutdown, volume flag
-updates, and error handling in NTFS.
+Hi Ernest,
+    There is still a race on the reservation side that might be worth
+addressing in a follow-up.
+    ntfs_write_simple_iomap_begin_non_resident() checks the available
+space with ntfs_available_clusters_count(), then adds the reservation
+with ntfs_hold_dirty_clusters() later. Two writers to different inodes
+can both pass the check before either updates dirty_clusters, so they
+can reserve more space than is available.
 
-> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index 39ff56cecf621..8fa2f6e1e4e1e 100644
-> --- a/fs/ntfs/super.c
-> +++ b/fs/ntfs/super.c
+    Could we combine the check and reservation under lcnbmp_lock, with
+  the reservation released if runlist allocation or merging fails?
+    Also, ntfs_cluster_alloc() reads free_clusters before taking that
+lock.That read would need to move under the lock as well. We should keep
+the query-only helper for callers that already hold lcnbmp_lock,though,
+  to avoid taking the lock recursively.
 
-[ ... ]
+Thanks,
+Baolin.
 
-> @@ -517,12 +519,15 @@ static int ntfs_write_volume_flags(struct ntfs_volu=
-me *vol,
->  done:
->  	mutex_unlock(&ni->mrec_lock);
->  	ntfs_debug("Done.");
-> -	return 0;
-> +	err =3D 0;
-> +	goto trace_out;
->  put_unm_err_out:
->  	if (ctx)
->  		ntfs_attr_put_search_ctx(ctx);
->  	mutex_unlock(&ni->mrec_lock);
->  	ntfs_error(vol->sb, "Failed with error code %i.", -err);
-> +trace_out:
-> +	trace_ntfs_volume_flags(vol, set_bits, clear_bits, dirty_if_errors, err=
-);
->  	return err;
->  }
+>   	if (IS_ERR(rlc)) {
+>   		err = PTR_ERR(rlc);
+>   		goto out;
+> 
 
-[Severity: Low]
-Should trace_ntfs_volume_flags() be skipped on the unchanged fast path?
-
-In ntfs_write_volume_flags(), when vol->vol_flags already matches flags
-the code jumps to done, which now routes to trace_out.  Once
-VOLUME_IS_DIRTY is set, ntfs_file_write_iter() still calls
-ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY) on every write.
-
-Because ntfs_volume_flags records only set_bits, clear_bits,
-dirty_if_errors and error without old or new flags, no-op calls cannot
-be distinguished or filtered from real flag transitions and can flood
-the trace ring buffer when ntfs tracing is enabled.
-
-Returning 0 directly when vol->vol_flags is unchanged would avoid this
-per-write noise while still tracing actual flag changes and errors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209023610.1469=
-006-1-dand_wu@163.com?part=3D12
