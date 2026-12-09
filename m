@@ -1,50 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780401;
-	b=VIt3WMyB1OV2Ja605JcNdyk+R29hX3cfFD0QoYzd8PIkc/J9q3JpaASiyEeJxMnmEQVf
-	 1fNI97pHMsKOjpyGoXMmVhknHB8bABHC7ShvOnf497oX3D/v7NVRslB+305qRbuP7s/sA
-	 XRrTFtL35TgppiM1MupZGjhn77OQJ0lH8ekiDgv/26tN7q2ammp6xtFOtO4Kp/5CPogQW
-	 lSLyIIGxffaRF+Ln9omcOK2ySxYp68JT4wVl3JBtrABIX7sTZZmdBSQFl+nBZKZWjXe4b
-	 CJgXNujanl5OxK7NT35tDEzU7pzaJ5w7Rtbksafp8HZ4nZeTLQQkwv/eJZ+gJzYx8Fg==
+	t=1796783794;
+	b=Ex2ZUP3kmSFAsMRBw+mftAldKdZscJzqhEPcbXyAJGqiURD4sbjRiwurIpIDMyG0QVFS
+	 IusIku2M6xoLwQigT2wJgQ1SJEM0+N4gf3b7lQmcHRgjXP4FQEHaFvRfyZU5fIgA2Q+zq
+	 CI9Xidlj80YROCg+r9RoUf5p5BmbHrvyV2Cw9nL66oBf0/uv0z5yqoqGzM+21PCgRBR6Q
+	 I/A5GFQ99eGi7hs9/bzbb2835hrv6oiQHReeGqnvxULLhtC+JkoA0u6sZarllMpoI2SBM
+	 mG1yfAHqYFmPNWXjRbA5U1+XZEL0iVLEuaFGwvnp+8UaWicEaiIfVJ+w/FE7wRmAPFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780401;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=jGF9HLdFIel5cGYYDabtdDPfgcQxjAxggmmX51I3TRE=;
-	b=zuQG2cqDuhkim//O6QReGEw3GZJ/SsYWlBUdGe1osCPb/ogWVDmMd4VNtMYXCR2NiFMv
-	 XuVMimH31kl4kvofjfRcVCrMShmMLu3L9xOZU2ljvzbcSd5RxY7fEqDwiOYw1zdm6ztte
-	 cYckG8Vv8whfMKXhEarIIGGwI9Lv+ABPfSn6qtAs2UV3I8zstzflIT8gpOIIF54jFsxu1
-	 A48oQsnjaQSx86+/KGQ2j39n5cTtEs+QkQ8Zay+vq+c3powfQm2gJFV/nNYmdjdxx4m07
-	 0hXObWdqZKXyjOKGmHdHkGqalK+Ee/q9N+m7qjR9IaeohHU9/uAJYg9iGDk1e9Yjf3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783794;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=iXg+9BDVGCtpElSaxb/6R+q3c1q0tOljS8ufauNJnF8=;
+	b=T0w4anmVcwP6oT0XnhwJkygGjRl972wJ4y6ixbAiglCDum4MAqHsf7DIaLTpPseq9mcz
+	 RP3E9Vq9KoucU853zVD+zxV8qjWEiywP5yIRXTvH+jAeELYL2MEnCRjE5ChZPp7Kopn7S
+	 QmioyWJwGz0pAjBsAKBHnpZlSzXBk/i9+990VwOBA+S1VjnV5YKBxAvm23wRV9x9Vk+GX
+	 fHSGWe0Q6ZgcYhF9zWplTfZ0Aw6I9SDDYptm9oNmu/tKilWyGmpTXJ5lMPLlfC+y2SQWk
+	 P020Jt8S5wrwpbIUxr1aBeGJ6JXNCtWq2Ful9QlNCAaTqqu5Mv+N8vn8UWjiHCQ5GvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R7+Kjecr;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DxsMfRRk;
 	arc=none smtp.remote-ip=117.135.210.4
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA81606A330
-	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 01:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA81606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76E5606A31D
+	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 02:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D76E5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R7+Kjecr
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DxsMfRRk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=jGF9HLdFIel5cGYYDabtdDPfgcQxjAxggmmX51I3TRE=;
-	b=R7+KjecrWydeAnd8j8mm0g2eiwvxBj2txxNDnCBXayD2R21tLpB4C1p68d3ivg
-	iuU6pEIFfYMq3GpNtLXAaiP9+sRMLl7BGEDl5IAEhKT28c0uBZ6rvYtGafqJzJsq
-	D20Claf4BCGdJEeuGGGL6+Efo/pag1KqK4a3/GQKSQIGM=
-Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDHt6VesRhr6nwMKw--.58719S2;
-	Wed, 09 Dec 2026 09:39:46 +0800 (CST)
-Message-ID: <d5b7debb-aac6-4d05-b5d8-88c037f89897@163.com>
-Date: Wed, 9 Dec 2026 09:39:41 +0800
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=iX
+	g+9BDVGCtpElSaxb/6R+q3c1q0tOljS8ufauNJnF8=; b=DxsMfRRkRM2wgd40Kg
+	lvhT0QIe4O+Si8l7ca+c0IfqSmeklmkBWsCidKb3mLxvMIDTTpLtch8hEcT0w+jQ
+	hzWoWp90HPP0ikbwvR5snU0xYiWd7Wv5xCME8H53DtIs/R8FmBUZ1fVk1QREmh4C
+	CYc0uGH9ol24mF/eww+duaYBo=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wAnn6KdvhhrmRl8NA--.65484S3;
+	Wed, 09 Dec 2026 10:36:20 +0800 (CST)
+From: Dandan Wu <dand_wu@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v2 01/16] ntfs: add local trace events for fsync
+Date: Wed,  9 Dec 2026 10:35:55 +0800
+Message-Id: <20261209023610.1469006-2-dand_wu@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261209023610.1469006-1-dand_wu@163.com>
+References: <20261209023610.1469006-1-dand_wu@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,273 +64,215 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ntfs: write new sizes before freeing clusters when
- shrinking
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
-References: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDHt6VesRhr6nwMKw--.58719S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JrW3Ww4rCF4rXw18tw43KFg_yoWftr1fpr
-	ZxCr9xt3s2qwnrKrnIy3Wjq3WY9wn5K342v345WF1xC395uw1IgF9xKrWrWrWIyrZ5J3Z8
-	tFWDJwsrWr90vF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QNlMGsYsWP6hgAA3i
+X-CM-TRANSID:_____wAnn6KdvhhrmRl8NA--.65484S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AFW3tr4xKF45CF4DWr4xCrg_yoWxXrWDpF
+	nxZa4rKws5Jr47Kwsaya1Yqr4fu393urWUKr9rW34xAF1xXr1DKrsFgr40vr95trZ5A34r
+	XF4jgrW5CFWUZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jz385UUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6QW5UWsYvqV-AwAA3Q
 
+From: Baolin Liu <liubaolin@kylinos.cn>
 
+Add fsync entry and exit events to identify the stream being synced.
+Record the range and datasync at entry and the return value at exit.
 
-在 2026/12/8 19:55, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> ntfs_non_resident_attr_shrink() first frees the clusters past the new
-> size and writes the smaller allocated size to the attribute record.
-> After that, it allocates a new search context and looks up the attribute
-> record to write the data and initialized sizes. If that allocation or
-> lookup fails, the record is left with the old data size larger than the
-> new allocated size. After a remount, the inode is rejected as corrupt
-> with -EIO, and ntfsck reports the corruption. A truncate reaches this
-> path through ntfs_setattr_size(), and a failed buffered write through
-> ntfs_write_rollback().
-> 
-> Write the new data and initialized sizes to the attribute record before
-> freeing the clusters, and only lower them. The rollback of a failed write
-> can pass a size larger than the data size to keep the clusters allocated
-> before the write, so these sizes must not be raised. If freeing the
-> clusters fails afterwards, the attribute is left with more clusters than
-> its data size needs, which is valid.
-> 
-> Truncate the page cache past the new size after updating the sizes in
-> the attribute record and before freeing the clusters. Because a shrink
-> can now fail after the data size is updated, make ntfs_setattr_size()
-> and ntfs_attr_truncate_i_locked() set the inode size on error to the
-> data size in the record, as ntfs_write_rollback() already does. If
-> looking up the attribute again before making it resident fails, log the
-> error and leave the attribute non-resident.
-> 
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
-> Tested with tests/truncate_shrink_failure.sh from
-> https://github.com/xerrni/linux-ntfs on a debug kernel (KASAN, lockdep).
-> It injects a failure at each allocation of a shrinking ftruncate(),
-> remounts and runs ntfsck. On ntfs-next the file then fails to open with
-> EIO; with this patch it opens with the old or the new size, and ntfsck
-> is clean at 512 to 65536 byte clusters.
-> ---
-> Changes in v2:
-> - Only lower the data and initialized sizes in the shrink. A rollback
->    can pass a size above the data size, and a later failure left the
->    file longer than before.
-> - Set the attribute inode size from the data size on error in
->    ntfs_attr_truncate_i_locked() too.
-> - Log a failed lookup before making the attribute resident (Baolin).
-> - Link to v1: https://patch.msgid.link/20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me
-> ---
->   fs/ntfs/attrib.c | 132 ++++++++++++++++++++++++++++++++++---------------------
->   fs/ntfs/file.c   |   7 ++-
->   2 files changed, 87 insertions(+), 52 deletions(-)
-> 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 54335472048..550e2a3db38 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -4480,6 +4480,59 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
->   
->   	if (first_free_vcn < 0)
->   		return -EINVAL;
-> +
-> +	/*
-> +	 * Write the new sizes before freeing the clusters past them.  A
-> +	 * failure after that leaves the attribute with more clusters than its
-> +	 * size needs, which is valid.  Freeing first left the old data size
-> +	 * above the new allocated size when the size update failed, and the
-> +	 * inode then failed to load as corrupt.
-> +	 */
-> +	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
-> +	if (IS_ERR(ctx)) {
-> +		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
-> +		return PTR_ERR(ctx);
-> +	}
-> +
-> +	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
-> +			       CASE_SENSITIVE, 0, NULL, 0, ctx);
-> +	if (err) {
-> +		if (err == -ENOENT)
-> +			err = -EIO;
-> +		ntfs_debug("Eeek! Lookup of first attribute extent failed.\n");
-> +		goto put_err_out;
-> +	}
-> +
-> +	/*
-> +	 * Update data and initialized size.  A rollback can pass a size
-> +	 * above the data size to keep preallocated clusters, so never raise
-> +	 * them.
-> +	 */
-> +	if (newsize < ni->data_size) {
-> +		ni->data_size = newsize;
-> +		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
-> +	}
-> +	if (newsize < ni->initialized_size) {
-> +		ni->initialized_size = newsize;
-> +		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
-> +	}
-> +	mark_mft_record_dirty(ctx->ntfs_ino);
-> +	ntfs_attr_put_search_ctx(ctx);
-> +
-> +	/* Update data size in the index. */
-> +	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
-> +		NInoSetFileNameDirty(ni);
-> +
-> +	/*
-> +	 * Drop any page-cache folios that now lie beyond the shrunk
-> +	 * attribute. The clusters backing them are freed below and the
-> +	 * runlist truncated, so leaving stale dirty folios around makes a
-> +	 * later writeback map a vcn past the new allocation, which fails with
-> +	 * -ENOENT and loses the write.
-> +	 */
-> +	if (!pagecache_truncated)
-> +		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
-> +
->   	/*
->   	 * Compare the new allocation with the old one and only deallocate
->   	 * clusters if there is a change.
-> @@ -4551,63 +4604,36 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
->   			up_write(&ni->runlist.lock);
->   	}
->   
-> -	/* Get the first attribute record. */
-> -	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
-> -	if (IS_ERR(ctx)) {
-> -		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
-> -		return PTR_ERR(ctx);
-> -	}
-> -
-> -	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
-> -				CASE_SENSITIVE, 0, NULL, 0, ctx);
-> -	if (err) {
-> -		if (err == -ENOENT)
-> -			err = -EIO;
-> -		ntfs_debug("Eeek! Lookup of first attribute extent failed. Leaving inconstant metadata.\n");
-> -		goto put_err_out;
-> -	}
-> -
-> -	/* Update data and initialized size. */
-> -	ni->data_size = newsize;
-> -	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
-> -	if (newsize < ni->initialized_size) {
-> -		ni->initialized_size = newsize;
-> -		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
-> -	}
-> -
->   	/*
-> -	 * Drop any page-cache folios that now lie beyond the shrunk
-> -	 * attribute. The clusters backing them have just been freed and the
-> -	 * runlist truncated, so leaving stale dirty folios around makes a
-> -	 * later writeback map a vcn past the new allocation, which fails with
-> -	 * -ENOENT and loses the write.
-> +	 * If the attribute now has zero size, make it resident.  This is
-> +	 * optional, so a failure leaves it non-resident.
->   	 */
-> -	if (!pagecache_truncated)
-> -		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
-> -
-> -	/* Update data size in the index. */
-> -	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
-> -		NInoSetFileNameDirty(ni);
-> -
-> -	/* If the attribute now has zero size, make it resident. */
->   	if (!newsize && !NInoEncrypted(ni) && !NInoCompressed(ni)) {
-> -		if (!runlist_locked)
-> -			down_write(&ni->runlist.lock);
-> -		err = ntfs_attr_make_resident(ni, ctx);
-> -		if (!runlist_locked)
-> -			up_write(&ni->runlist.lock);
-> +		ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
-> +		if (IS_ERR(ctx)) {
-> +			ntfs_error(vol->sb, "%s: Failed to get search context",
-> +				   __func__);
-> +			return 0;
-> +		}
-> +		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
-> +				       CASE_SENSITIVE, 0, NULL, 0, ctx);
->   		if (err) {
-> -			/* If couldn't make resident, just continue. */
-> -			if (err != -EPERM)
-> +			ntfs_error(vol->sb,
-> +				   "Lookup of the shrunk attribute failed (%d), leaving it non-resident",
-> +				   err);
-> +		} else {
-> +			if (!runlist_locked)
-> +				down_write(&ni->runlist.lock);
-> +			err = ntfs_attr_make_resident(ni, ctx);
-> +			if (!runlist_locked)
-> +				up_write(&ni->runlist.lock);
-> +			if (err && err != -EPERM)
->   				ntfs_error(ni->vol->sb,
->   					"Failed to make attribute resident. Leaving as is...\n");
-> +			mark_mft_record_dirty(ctx->ntfs_ino);
->   		}
-> +		ntfs_attr_put_search_ctx(ctx);
->   	}
-> -
-> -	/* Set the inode dirty so it is written out later. */
-> -	mark_mft_record_dirty(ctx->ntfs_ino);
-> -	/* Done! */
-> -	ntfs_attr_put_search_ctx(ctx);
->   	return 0;
->   put_err_out:
->   	ntfs_attr_put_search_ctx(ctx);
-> @@ -5410,8 +5436,12 @@ int ntfs_attr_truncate_i_locked(struct ntfs_inode *ni, const s64 newsize,
->   					ni, newsize, locked_ni, false);
->   	} else
->   		err = ntfs_resident_attr_resize(ni, newsize, 0, holes);
-> -	if (!err && NInoAttr(ni))
-> -		i_size_write(VFS_I(ni), newsize);
-> +	/*
-> +	 * A failed shrink can come after the new size was written, so stay
-> +	 * on the size in the record.
-> +	 */
-> +	if (NInoAttr(ni))
-> +		i_size_write(VFS_I(ni), err ? ni->data_size : newsize);
->   	ntfs_debug("Return status %d\n", err);
->   	return err;
->   }
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 31ff35176e0..de82f9de3f9 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -515,7 +515,12 @@ int ntfs_setattr_size(struct inode *vi, struct iattr *attr)
->   		err = ntfs_truncate_vfs(vi, attr->ia_size, old_size);
->   	}
->   	if (err) {
-> -		i_size_write(vi, old_size);
-> +		/*
-> +		 * A shrink writes the new size before it frees the clusters
-> +		 * past it, so a failure can come after the size changed.
-> +		 * Stay on the durable size, as ntfs_write_rollback() does.
-> +		 */
-> +		i_size_write(vi, ni->data_size);
->   		goto out_unlock_mapping;
->   	}
->   
-> 
-> ---
-> base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
-> change-id: 20261208-ntfs-shrink-size-order-93cf36f360fb
-> 
-> Best regards,
-> --
-> Ernest Borowski <ernest.borowski.git@proton.me>
+Keep the trace definitions and instantiation in fs/ntfs, following XFS.
 
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+ fs/ntfs/Makefile     |  5 ++-
+ fs/ntfs/file.c       | 22 ++++++++---
+ fs/ntfs/ntfs_trace.c |  6 +++
+ fs/ntfs/ntfs_trace.h | 91 ++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 117 insertions(+), 7 deletions(-)
+ create mode 100644 fs/ntfs/ntfs_trace.c
+ create mode 100644 fs/ntfs/ntfs_trace.h
 
-Looks good to me.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+diff --git a/fs/ntfs/Makefile b/fs/ntfs/Makefile
+index 3e8549577653..47a84ebc6f8f 100644
+--- a/fs/ntfs/Makefile
++++ b/fs/ntfs/Makefile
+@@ -2,10 +2,13 @@
+ 
+ obj-$(CONFIG_NTFS_FS) += ntfs.o
+ 
++ccflags-y += -I $(src)		# needed for trace events
++
+ ntfs-y := aops.o attrib.o collate.o dir.o file.o index.o inode.o \
+ 	  mft.o mst.o namei.o runlist.o super.o unistr.o attrlist.o ea.o \
+ 	  upcase.o bitmap.o lcnalloc.o logfile.o reparse.o compress.o \
+-	  iomap.o debug.o sysctl.o object_id.o bdev-io.o named_stream.o
++	  iomap.o debug.o sysctl.o object_id.o bdev-io.o named_stream.o \
++	  ntfs_trace.o
+ 
+ ntfs-$(CONFIG_NTFS_FS_WOF_COMPRESSION) += wof.o \
+ 	lib/decompress_common.o lib/lzx_decompress.o lib/xpress_decompress.o
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 612498b45fbb..281c44a1ea3b 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -33,6 +33,7 @@
+ #include "volume.h"
+ #include "mft.h"
+ #include "stream.h"
++#include "ntfs_trace.h"
+ 
+ /*
+  * ntfs_file_open - called when an inode is about to be opened
+@@ -307,14 +308,19 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 	LIST_HEAD(attrs);
+ 	bool non_resident, stream;
+ 
++	trace_ntfs_file_fsync_enter(filp, start, end, datasync);
+ 	ntfs_debug("Entering for inode 0x%llx.", ni->mft_no);
+ 
+-	if (NVolShutdown(vol))
+-		return -EIO;
++	if (NVolShutdown(vol)) {
++		ret = -EIO;
++		goto out;
++	}
+ 
+ 	err = file_write_and_wait_range(filp, start, end);
+-	if (err)
+-		return err;
++	if (err) {
++		ret = err;
++		goto out;
++	}
+ 
+ 	stream = ntfs_inode_is_named_stream(ni);
+ 	non_resident = NInoNonResident(ni);
+@@ -328,8 +334,10 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 	write_inode_now(vi, !datasync);
+ 
+ 	ctx = ntfs_attr_get_search_ctx(ni, NULL);
+-	if (IS_ERR(ctx))
+-		return PTR_ERR(ctx);
++	if (IS_ERR(ctx)) {
++		ret = PTR_ERR(ctx);
++		goto out;
++	}
+ 
+ 	mutex_lock_nested(&ni->mrec_lock, NTFS_INODE_MUTEX_NORMAL_CHILD);
+ 	while (!(err = ntfs_attr_lookup(AT_UNUSED, NULL, 0, 0, 0, NULL, 0, ctx))) {
+@@ -431,6 +439,8 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 		ntfs_warning(vi->i_sb,
+ 				"Failed to f%ssync inode 0x%llx.  Error %u.",
+ 				datasync ? "data" : "", ni->mft_no, -ret);
++out:
++	trace_ntfs_file_fsync_exit(filp, ret);
+ 	return ret;
+ }
+ 
+diff --git a/fs/ntfs/ntfs_trace.c b/fs/ntfs/ntfs_trace.c
+new file mode 100644
+index 000000000000..02fbf73e9326
+--- /dev/null
++++ b/fs/ntfs/ntfs_trace.c
+@@ -0,0 +1,6 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "ntfs.h"
++
++#define CREATE_TRACE_POINTS
++#include "ntfs_trace.h"
+diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
+new file mode 100644
+index 000000000000..b77d99f7a87a
+--- /dev/null
++++ b/fs/ntfs/ntfs_trace.h
+@@ -0,0 +1,91 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * NTFS trace events are not a stable ABI.
++ *
++ * File offsets and lengths are in bytes; VCNs, LCNs and cluster counts are
++ * in volume clusters, except index block VCNs, which use the index VCN unit.
++ * Attribute names are recorded as raw UTF-16LE bytes to distinguish streams
++ * sharing an MFT record and attribute type.
++ */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM ntfs
++
++#if !defined(_NTFS_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _NTFS_TRACE_H
++
++#include <linux/tracepoint.h>
++
++#include "ntfs.h"
++#include "index.h"
++
++TRACE_EVENT(ntfs_file_fsync_enter,
++	TP_PROTO(struct file *file, loff_t start, loff_t end, int datasync),
++	TP_ARGS(file, start, end, datasync),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(loff_t, start)
++		__field(loff_t, end)
++		__field(dev_t, dev)
++		__field(u32, attr_type)
++		__dynamic_array(u8, name,
++				NTFS_I(file->f_mapping->host)->name_len * sizeof(__le16))
++		__field(int, datasync)
++	),
++	TP_fast_assign(
++		struct ntfs_inode *ni = NTFS_I(file->f_mapping->host);
++
++		__entry->dev = ni->vol->sb->s_dev;
++		__entry->ino = ni->mft_no;
++		__entry->attr_type = le32_to_cpu(ni->type);
++		if (ni->name_len)
++			memcpy(__get_dynamic_array(name), ni->name,
++			       ni->name_len * sizeof(__le16));
++		__entry->start = start;
++		__entry->end = end;
++		__entry->datasync = datasync;
++	),
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s start %lld end %lld datasync %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __entry->attr_type,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->start, __entry->end, __entry->datasync)
++);
++
++TRACE_EVENT(ntfs_file_fsync_exit,
++	TP_PROTO(struct file *file, int error),
++	TP_ARGS(file, error),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(dev_t, dev)
++		__field(u32, attr_type)
++		__dynamic_array(u8, name,
++				NTFS_I(file->f_mapping->host)->name_len * sizeof(__le16))
++		__field(int, error)
++	),
++	TP_fast_assign(
++		struct ntfs_inode *ni = NTFS_I(file->f_mapping->host);
++
++		__entry->dev = ni->vol->sb->s_dev;
++		__entry->ino = ni->mft_no;
++		__entry->attr_type = le32_to_cpu(ni->type);
++		if (ni->name_len)
++			memcpy(__get_dynamic_array(name), ni->name,
++			       ni->name_len * sizeof(__le16));
++		__entry->error = error;
++	),
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __entry->attr_type,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->error)
++);
++
++#endif /* _NTFS_TRACE_H */
++
++#undef TRACE_INCLUDE_PATH
++#define TRACE_INCLUDE_PATH .
++#undef TRACE_INCLUDE_FILE
++#define TRACE_INCLUDE_FILE ntfs_trace
++#include <trace/define_trace.h>
 
