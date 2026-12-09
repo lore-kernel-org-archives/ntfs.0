@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798000;
-	b=kPTmb+5Wymx9kHHngW4pWBl2ll4yPDTM2Vk8/F7Nti/HbT4538ra8CcgSzvtG4sEr6P7
-	 jTwEDpS1TQqg02msoeF4yD1GIJ8KEGj8pAtWfj+EftGEyiaw94sEhoqNJtkyfzy0PBrl+
-	 GSeMD3uxw2MKRUW+WRHwpPsXA+Vbbxyh2PEA9hxcnXJjUUjroDEWxv96W7cJ8oejoYNYj
-	 zGnU1LUNkMqWmHrToC7g6AEXh7bFFV728oQlGsuzdBisB6Jm15d2mal3It4J6sEeU1jVa
-	 Je8zdrdM/Z4Q/6igWhpalELt6JbFepe0DPUCSobWIOQaNWjX5vJJny1s1cJGBIYlnFw==
+	t=1796803052;
+	b=Qu41EQ7ZjJBPM+MQHwJj4bpRVQKDH+ZN/Ym8hS2KaM4UyX2IUFkWQKOaXMM34ycLCom4
+	 1E3nfZXAJ3hVZrIhTc1RsKMEjbiBGTLOHixt+t1rit/8wjq3Jyb3psce0zLDsV9XeoZFv
+	 XsgD54qvXEEhX0BGDze+ddP02B/y0MWWZZTVzXrgyJqGMKJU4A3//5DV0do2g9c6KEq4Z
+	 Ak6VDd6IP3SbPTO/7w4WEHTSqzN3HQ+HBtXIFRaJYFUKJSWVKzuUrOiYcHqAvgDqWS4Hz
+	 2Pq+zUCHwhPNmCF7ToQ7fPv/86sev/8LjuQ1fc76Zc4CgddxSo5o2kl3BvOA5bdztEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798000;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jmS1BzGo5fpWsfbyZChoPJWx0iCL12pPHfgIjPvFBd0=;
-	b=cQ/BU5Hah0AaYC3qtLqjefFs8OhXLHViv47Rb1E2UJmpSxVSaQKhLoRzK93TLsVIa2km
-	 YtQt83abdnUHV4CWPNg5n51Gjuuu2uHnk8Bd+166OAi0zSzu7EhEw4fz//sJVOusIrFuL
-	 XQlpI18d7ESCFM5UeGIRjRH9NMUNs3gHAIfsQR6sRJl/lv5cKqKtS9XMiJJE/qbdTRpCz
-	 LJrtbPATFlDien86OygDDuQQp/2ftuYASAVD9ynJxfQa2TIgtBKa86VK3WfAiDMkxn7EG
-	 56pebqNPo4vS1CS1OKLQMVuCabqldGd89hBHhFbJJR6IfYkM82b0+3oowDuJWtPiq1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803052;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=V91vAu37b7VgbIrFIQZ8dWMTWNr3ITT6tHiRzMerB9E=;
+	b=NTnggWyKUj/nOzSY6TRvVd3o+oq4d+su5ZqUGRTtd6SdpKiW10xHmq6FMzprptgJduOe
+	 TTLvkTEH7hucDFXoqDDppx4BA2gGdmfMfGQp+CwD+qJnUYKtN6WcLAkeKVfYevT0EA9hT
+	 e136x+Y1SGXvqvGt6Cebm0R2e7bugf9VHA0rorUYphxv+Kj02aEakolSjiZLFL8sy6szd
+	 aPOiG1zAOSyYJi6HtaAsHKDrDO7WoYGSlwb/By9K0U+pEyhz+1OaJYD9VbAFD0wAIr0W8
+	 UgILTQu//6MMAQkYhEu3NvYh8Frf9PNw63k1N3TcUOxKnTngWnNmDOgvZ/99dIrDFQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYZcFoe1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XPvJXADS;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12D2606A31D
-	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 06:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FB9606A31D
+	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 07:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FB9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYZcFoe1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447D01F0092B;
-	Wed,  9 Dec 2026 06:33:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798000;
-	bh=jmS1BzGo5fpWsfbyZChoPJWx0iCL12pPHfgIjPvFBd0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UYZcFoe16u1s0DpmFB6pt8f7PTuYFG6aRngBjXq3XUPiTD08OdNXK/vTIrN5k/iKg
-	 y6afnA0LO3wZta1g914TKwGOnhdYGrZzGmnezzuymIjoQG4ln3RAijFfEVJA7gFhM6
-	 EyTx4ARIqCi8dSsXz7TFlDNS3gorCAO2hxLeQIrYcHwDM8Av239OVzS68XXbJ8LcTp
-	 oDcEyrIbnNRTgVp/RMByzc4cPJX17KhC+TLc8zHmWH41fNYOYh86Ik5lzsHVUy7rbI
-	 xmAcrGwX496u3ZDXm56wonMLA1d8j09mUaR6FOc5Rmw79PSTf08DS9uppMVLIH2h/a
-	 lMH0KysUF0WMQ==
-Message-ID: <sashiko-outbox-258130@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: hold WOF stream references while reading
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261209061256.3590483-1-shawnq1@163.com>
-References: <20261209061256.3590483-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XPvJXADS
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f3f8e00920so3879475ad.1
+        for <ntfs@lists.linux.dev>; Tue, 08 Dec 2026 23:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796803051; x=1797407851; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V91vAu37b7VgbIrFIQZ8dWMTWNr3ITT6tHiRzMerB9E=;
+        b=XPvJXADSgbUoEZGXMLePDyCsoQ4fCW6tsJ9mLILwtqoQAQ0a4sARZSoVnrLk6x4Qlu
+         LFlczE2yrlHjR1OgfNrpXgaVZ09GoNIzHEx6JtJL/7M3/IDX7tMRcYaVZ4GOJMC5CKar
+         uoy2bMFNPkFywpEU/QmBvQLnxHHOzq7rGYyeRU6r0OXqc41n7r0k4gKhdV6/kQho7pWR
+         XhfHO7P50grbfEuXdkq1PH4ykZTqGYszaLY/PQkjHcRSwF+qusJ83w/XNuwlc6RO/zGH
+         0ShM6q1MgwyTakr2Qmi6ss5CuHosBxSzg6KLgnfGL2M2YBZMA/oB4coPIdfs7q//By7h
+         sxmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796803051; x=1797407851;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V91vAu37b7VgbIrFIQZ8dWMTWNr3ITT6tHiRzMerB9E=;
+        b=kFNj2iS0678Z0HBW4j5GSijWHHfUX5aG0KMieF9Tk+vyNWaQV4nuQjCEhyVw1Bdjo8
+         VEy75K8vW50gTVhi97Rv1kwt1uCEbwtahzBz6YftqaKo8fCGVLWjUPY0rd2IM1T5IxZq
+         PfYIIE+gIJOOxQyw7ed39jaPDzhKecUtkL/NMLiRXJfyn8CUfTbYtRqqhp2Pk7GWPyB6
+         LEO7tAwo/kwiXFCIShMAucZdOph9dUiIYLZJqqAWfFIyryeSn6Z6VhzKkl470MnGDA7W
+         2wJVBd9r1yHtrix4Cq6ASLe46aHTPjX/SkUKlaXoCVJgvFd+Rnpdx2DIBCP3a4sO4lkw
+         0RXw==
+X-Forwarded-Encrypted: i=1; AL+hErFQfJkaNj0iEV7QQIndGuw4hpQun4k7vrvNgDNBcM5XrMXQP0rni5uBRtnWigWcLltoEiwi@lists.linux.dev
+X-Gm-Message-State: AB4q+uEZAlnW4RHWIOPB1mTxFOZah5Y8bYLOTCrYmKqXTv+8mfn1uANW
+	TTi0UZ4YoJx0Sj3FSSFoAiW/uoNbhH6hPB6r28PJTzvYwPTKeXBOWIez
+X-Gm-Gg: AZFdTZe1YLvtdUrrVhTVhEbblTRhiE0+qnRkcZsCZ/bHwaxGef6LYgjeIwRIsPqq/hz
+	v41tfwLT1D94JBuHIX7QdIkBza/DXc7yb4JysgjyfVEDyNbj8AfpBwrz5V+0dfcXXw46Kh/pwj3
+	MeX/lpKwctFpU9E/nPkX4I+nWltSha0mrwvDVfU9aKZYgmIwGHW8WODkuooojkj8e3VH/7EZsaT
+	U1GJhNu5soehq7jzJdDrVw338ANtN/sIahLoHqAHqikkS15y75IhbjlusOOEJFaOgKeyFFIt7UC
+	7dcG1xIxZfRvF42XNV9I/OFyJ+S7miAblc7QjTcesy9gPCeAZKfhk50/rHUbEuOryny1Ie1rfOW
+	pcTeTmiz3vyzd+kQaEFfixkh+Bp8Hlx4VhWmUmcijnd2Q1nuX6SpaMqLm0hnV5xOQf863SguZbB
+	X/g5TEc87Vc6BoPLvPr80AWaVepC1/ft07ViVfgCXwrgEUAwtyKlk1OsckSFrnvqwVCbgny55N5
+	W340DFO+HqerwDFZDSlU5i+HTPp7RTqvQxhpfpiPS0P98KUDFUZwJzX6v/Z1f6dJYfX+/MxJ48k
+	b7QtZWURSSKARPAcjaCawgnRCVg4aXkoKjJ1NkFbPAsf1XW3DZftsQ==
+X-Received: by 2002:a17:902:d542:b0:2ef:da34:7573 with SMTP id d9443c01a7336-2f3fe7ac92amr38547605ad.13.1796803051458;
+        Tue, 08 Dec 2026 23:57:31 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c7ba4sm10704145ad.41.2026.12.08.23.57.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:57:30 -0800 (PST)
+Date: Wed, 9 Dec 2026 16:57:27 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Dandan Wu <dand_wu@163.com>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
+	Dandan Wu <wudandan@kylinos.cn>, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v2 02/16] ntfs: trace cluster allocation and freeing
+Message-ID: <axkJ500jOsh6pmfC@hyunchul-PC02>
+References: <20261209023610.1469006-1-dand_wu@163.com>
+ <20261209023610.1469006-3-dand_wu@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,149 +97,27 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:33:19 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209023610.1469006-3-dand_wu@163.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ntfs: ntfs_stream_claim() breaks reads of open unlinked WOF
-  files
-- [Medium] ntfs: ntfs_stream_put() race lets WOF read_folio steal stream
-  removal
-- [Low] ntfs: Fixes tag cites WOF commit instead of named-stream removal
-  commit
---
+Hi Dandan,
 
-commit 7138fdea5841f899607a4eb304d9313a569dc794
-Author: Shawn Shao <shawnq1@163.com>
+> +	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s vcn %lld count %lld rollback %d",
+> +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
+> +		  __entry->attr_type,
+> +		  __print_hex_str(__get_dynamic_array(name),
+> +				  __get_dynamic_array_len(name)),
+> +		  __entry->vcn, __entry->count, __entry->rollback)
+> +);
+> +
+> +DECLARE_EVENT_CLASS(ntfs_inode_result_class,
+> +	TP_PROTO(struct ntfs_inode *ni, s64 ret),
 
-> ntfs: hold WOF stream references while reading
->
-> The WOF reader looks up the hidden compressed stream with ntfs_attr_iget()
-> but does not take a stream reference. Named-stream removal uses
-> stream_open_count to determine whether it can free the stream, so it can
-> remove the backing stream while a WOF read still uses its runlist. A
-> concurrent removal can free the stream's clusters while the read uses the=
-m,
-> so the read can access data through stale cluster mappings.
->
-> Hold a stream reference while the WOF reader uses the backing stream and
-> release it when the read completes. This makes the existing named-stream
-> removal protocol cover WOF reads.
->
-> Fixes: 2bef615ebf28 ("ntfs: add non-resident WOF decompression")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+The result is stored as error, ret, or success depending on the event.
+Since these names become user-visible once merged, please keep use int
+error.
 
-[Severity: Low]
-Should the Fixes tag cite commit 48996054b706 ("ntfs: add named stream
-ioctls support") instead of 2bef615ebf28 ("ntfs: add non-resident WOF
-decompression")?
-
-At 2bef615ebf28, named-stream removal, stream_open_count, and stream.h did
-not exist yet, so the concurrent removal race was introduced in
-48996054b706.
-
-[ ... ]
-
-> diff --git a/fs/ntfs/wof.c b/fs/ntfs/wof.c
-> index 294dbe5d711f7..72cf064dbcf2e 100644
-> --- a/fs/ntfs/wof.c
-> +++ b/fs/ntfs/wof.c
-
-[ ... ]
-
-> @@ -685,6 +687,9 @@ int ntfs_read_wof_compressed_block(struct folio *foli=
-o)
->  		err =3D PTR_ERR(wof_inode);
->  		goto out;
->  	}
-> +	err =3D ntfs_stream_claim(wof_inode);
-> +	if (err)
-> +		goto out_iput;
-
-[Severity: High]
-Does calling ntfs_stream_claim() here break reads of open, unlinked WOF
-files?
-
-When an open WOF-compressed file is unlinked, ntfs_delete() sets
-NInoBeingDeleted(ni), drops i_nlink to 0, and via
-ntfs_cleanup_deleted_inode() clears the stream's i_nlink and marks active
-streams unlinked, while keeping the stream intact until final eviction.
-
-A later uncached read on the open descriptor then fails in
-ntfs_stream_claim() with -ESTALE, either via NInoStreamUnlinked() or
-ntfs_stream_inode_validate():
-
-fs/ntfs/named_stream.c:ntfs_stream_inode_validate() {
-	...
-	if (!NInoStreamUnlinked(ni) &&
-	    (!vi->i_nlink || !VFS_I(base_ni)->i_nlink ||
-	     NInoBeingDeleted(base_ni)))
-		return -ESTALE;
-	...
-}
-
-This is a regression for open-then-unlink reads (failing with -ESTALE) and
-mmap faults (delivering SIGBUS).  Because ntfs_remove_named_stream()
-already rejects removal with -ENOENT when NInoBeingDeleted(ni) ||
-!VFS_I(ni)->i_nlink under base_ni->mrec_lock, the WOF reader can allow an
-unlinked base inode.
-
-[ ... ]
-
-> @@ -745,6 +750,10 @@ int ntfs_read_wof_compressed_block(struct folio *fol=
-io)
->  				   folio_size(folio));
->  out_free_input:
->  	kvfree(input);
-> +out_put:
-> +	put_err =3D ntfs_stream_put(wof_inode);
-> +	if (!err)
-> +		err =3D put_err;
->  out_iput:
->  	iput(wof_inode);
->  out:
-
-[Severity: Medium]
-Can ntfs_stream_put() here steal ntfs_stream_finish_remove() from a
-concurrent stream removal?
-
-ntfs_stream_put() decrements stream_open_count outside base_ni->mrec_lock
-before testing NInoStreamUnlinked(), which opens a window against
-ntfs_remove_named_stream():
-
-CPU0 (ntfs_read_folio)            CPU1 (ntfs_remove_named_stream)
-ntfs_read_wof_compressed_block()
-  /* holds folio_lock(folio) */
-  ntfs_stream_put(wof_inode)
-    atomic_dec_and_test(count)
-    /* count: 1 -> 0 */
-                                  /* holds mnt_want_write */
-                                  mutex_lock(&base_ni->mrec_lock)
-                                  /* sees stream_open_count =3D=3D 0 */
-                                  NInoSetStreamUnlinked(attr_ni)
-                                  mutex_unlock(&base_ni->mrec_lock)
-    NInoStreamUnlinked() =3D=3D true
-    ntfs_stream_finish_remove()
-      mutex_lock(&base_ni->mrec_lock)
-      cmpxchg(count, 0, -1) wins
-      mutex_unlock(&base_ni->mrec_lock)
-                                  ntfs_stream_finish_remove()
-                                    cmpxchg(count, 0, -1) fails
-                                    return 0
-                                  mnt_drop_write()
-      ntfs_attr_rm()              <-- mutates fs without write protection
-
-If CPU0 wins the cmpxchg, CPU1 drops write protection and returns 0 to
-userspace early, while CPU0 runs truncate_inode_pages() and ntfs_attr_rm()
-under folio_lock(folio) without freeze or read-only protection, allowing
-metadata writes after a concurrent FIFREEZE or read-only remount.
-
-In addition, any error from ntfs_attr_rm() is lost by the remover and
-propagated via put_err into the completed folio read, clearing uptodate
-and failing the read.  Decrementing stream_open_count under
-base_ni->mrec_lock (or releasing the WOF claim without invoking
-ntfs_stream_finish_remove() from read_folio) would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209061256.3590=
-483-1-shawnq1@163.com?part=3D1
+-- 
+Thanks,
+Hyunchul
