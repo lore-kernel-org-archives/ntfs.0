@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783936;
-	b=sQ4+MgXFWG8v8j5wsmIOzsJB4iA8k5g8Gu4KJiUUJZoMomwCIaC9ESP3VOMvujuF00bu
-	 SjGnXee6buyxC1Y+IxaCA1QMgAogIFcN4dKsc3FCmOQoYCeKkp8n9r3nkHih/UqVwDgOc
-	 I44vDYnBy/Gr1oVqUNca7wX3GxZeFQpDOBtoL7dP9yOh8Ge+7rGVP8VpMNBpSNNQbm/2/
-	 UpIAh2olVD37kAwmW0XXKm9yYP5VsJwysKQv6Re3D4dwENVcBZsoeq0PxyJrDZdC7Sn94
-	 +wYVeEcjpDCbWKx/Lz5pg3+Lmo1pBVGmOpASoN8Yslw2WlkuLDMMX3LFON21DHZtsKQ==
+	t=1796784632;
+	b=VTy22L9tZs3EOCKWLoqYic9zsbkVtLQwXP2zw7Gl1Yy/ZhiAKK0YgfLaGPNZ5XOghi3Y
+	 mWz/CQGGlblTMv7UffpYR/dbSgfbIHvO4txgxuwoUZ9xSZpLb3gU2OypHZj60Zb5DIoHa
+	 Q1t4M0pAsMQECryMxEhJezJOURLP0E0uMkR8jrxZtRRKqD9eX6GQvhQhuYgRiZb2OzIFX
+	 K55cDNvvNY00ViJoR+I063XHGHEyB6fTmktC1D6e54hQ3+4R7+oSjj5gsNjf9mJBbB+Y5
+	 Dtb4YHDs3p/mxDq9WemCTs+C/8vLJ/UqG6TAvE1V7vwHFib9RtumC8pMeBchUAE5qng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783936;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=dHbxG8ZJ0swnkvW/RU1WKV6yg2/yj5wUEkY62UUvFv0=;
-	b=uoS2IdRCtEaANMDRXZF2XUtqqk8yweoxtBuxh7vyLoKWwVzVJOplJiMvosAhrRfNkmgx
-	 i0sW8rmFfL0od9ZpqqgtorWRZF6pxtO5HqCLTY2s1YkSxQTonNk2R0OwAW6zCH2ythl50
-	 6wlJdiiBPk4hZ7J8wYKV3I9S0f6kks4+D3UABdmyqFU83xcnEolE/DgwF08WHFcfxrJdy
-	 90lB1bFcpWsjLsi59tzVAm0L80s1AnLBRU7IvK8ASAWpwNXHQlGA7N+B7nCsJWeY5AIdA
-	 Dnk+I7ErqXng/1TXWyroh6mU4qMU2ZSEH4ilvKHgTHmAave+Z1u2crRzrvElf2erSOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784632;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cGOs0Kyl95P13mfOrQjndayGyZGfiLvUsNtWHlBPq8M=;
+	b=5WZ1xfVKVW3iD1opL6QkDrD4+cRQ9zWe8AVpwV1VAFI2fa/qUquZDWjjXWTYW3/B8T87
+	 nbE5Zsuw+uxoyVu6t16LTKgA4QwkqIE2VVZjeH0Bg/XSK9t4057QLwFCL08yte3lUKxQ9
+	 saOZ18a5ziFtNtptUaInXS0FO1Rr2ynQFQEeRO2UYx70qtdJgMA53Z7tL6GaBLiQL1Axo
+	 a4xwLl0C3L7b4v6ZqnAMmkaoxzchYk4dFt9doeLy6BZCIZ5rRi0E20aTDXf0ZKdxRurM8
+	 KymAwAu5HGQWRcXIcQf45z7Wnwp+Y42AIOXcSBoL9FLtk9tOKXSmkueBIS6DxuGr29g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=prD2oKux;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UApwY+lG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965BD606A32D
-	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 02:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 965BD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F9B606A320
+	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 02:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=prD2oKux
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dH
-	bxG8ZJ0swnkvW/RU1WKV6yg2/yj5wUEkY62UUvFv0=; b=prD2oKuxioW/UG1/+I
-	Uq+GdsIg8po9/5xwU8iQFsI+sdaEkq2ZKau2iMLf2wnKsK6+5vqtyQCH3TNMSgSl
-	N3VHmSMM34EW7urEoydbdJJYyBAPyRn7BqAunkpyJ8BZrKS4gVwdDD2ofLew7WI3
-	IbE9wAnXnrkX05vOhRSFMqB20=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgBHrHgzvxhrjY9+Jg--.7380S2;
-	Wed, 09 Dec 2026 10:38:44 +0800 (CST)
-From: Dandan Wu <dand_wu@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	Dandan Wu <wudandan@kylinos.cn>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v2 16/16] ntfs: document trace event coverage and interpretation
-Date: Wed,  9 Dec 2026 10:36:10 +0800
-Message-Id: <20261209023610.1469006-17-dand_wu@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209023610.1469006-1-dand_wu@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UApwY+lG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B35E1F0092B;
+	Wed,  9 Dec 2026 02:50:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784631;
+	bh=cGOs0Kyl95P13mfOrQjndayGyZGfiLvUsNtWHlBPq8M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UApwY+lGAlNswFx4Dov002Mo4RU7izQv7RQig5CoK4IJrq+CTI1F+yp+A+YAewdmL
+	 mpqvoUYqRhg/OVFv63FPwChm102bQ++Q2AO995pO8ZQlpSy+tA80lyoK/ND6AiTzKH
+	 GSC3P77QPL47bBjiNx3peMFeN/wzgBohcoEs4yX5NaSRus3+g20QjsuXJacHjTxPWs
+	 fUC/2pa5m/YG7M9yoalK6uRl9I1AvpFj8KXgq7owGlQ8QDrlW7CpNn9XtHntdClYsk
+	 M78q/dwBSobuLz154Vboz3RTcVQ9VFzGl9Me18OkJ8OYqzPElbnRm3dir56JA+6b/R
+	 8wuEw8wn91ZZA==
+Message-ID: <sashiko-outbox-257910@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 09/16] ntfs: trace delayed allocation reservation
+ accounting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dandan Wu" <dand_wu@163.com>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261209023610.1469006-10-dand_wu@163.com>
 References: <20261209023610.1469006-1-dand_wu@163.com>
+ <20261209023610.1469006-10-dand_wu@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -65,102 +61,56 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgBHrHgzvxhrjY9+Jg--.7380S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXFyxCw43uFW3Cw1DJw4Utwb_yoWrGF18pF
-	Z5C3s3Krn7X34xKrs3Ka12gFy5urWrA3yUtw1kX34aqF1DJF1FqFW3Kr15Zas5Gry5AasF
-	qr42vry7Wry5ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jnHUgUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RTddWsYvzSq6AAA3v
+Date: Wed, 09 Dec 2026 02:50:31 +0000
 
-From: Dandan Wu <wudandan@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: untraced dirty_clusters reset on ntfs_cluster_alloc()
+  error path
+--
 
-Describe the NTFS event groups and fields, with a tracefs collection
-example. Explain how to combine them with iomap/writeback events and
-check for lost records.
+commit c92b6e9dd2f2e5553b7b3873f6526128a59717cc
+Author: Dandan Wu <wudandan@kylinos.cn>
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
----
- Documentation/filesystems/ntfs.rst | 60 ++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
+ntfs: trace delayed allocation reservation accounting
 
-diff --git a/Documentation/filesystems/ntfs.rst b/Documentation/filesystems/ntfs.rst
-index 635301117807..ea5be3e96f58 100644
---- a/Documentation/filesystems/ntfs.rst
-+++ b/Documentation/filesystems/ntfs.rst
-@@ -11,6 +11,7 @@ The Linux NTFS filesystem driver
-    - Utilities support
-    - Linux file attributes
-    - Temporary files
-+   - Trace events
-    - Supported mount options
- 
- 
-@@ -78,6 +79,65 @@ Named stream ioctls cannot create or open streams on an unpublished
- temporary file. They can be used after the file has been linked.
- 
- 
-+Trace events
-+============
-+
-+NTFS defines events in ``fs/ntfs/ntfs_trace.h`` and instantiates them in
-+``fs/ntfs/ntfs_trace.c``. With event tracing enabled and the driver loaded,
-+they appear under ``events/ntfs`` in tracefs. ``CONFIG_NTFS_DEBUG`` is not
-+required.
-+
-+Events cover fsync, cluster allocation, inode/MFT operations,
-+namespace/index/attribute operations, LZNT1 compression and volume state.
-+
-+Device, MFT record number and attribute type/name identify NTFS streams.
-+Attribute and index names are hexadecimal UTF-16LE bytes. No file data,
-+EA values or index keys are recorded.
-+
-+Reservation events set ``has_inode`` when stream identity is available.
-+Allocator-side releases have ``has_inode=0`` and zero/empty identity fields.
-+
-+File ranges and compression sizes are bytes; allocation/runlist VCNs,
-+LCNs and lengths are volume clusters. Index VCNs use a cluster, or 512
-+bytes when a cluster is larger than an index block. Readdir positions
-+are directory cookies.
-+
-+Entry events record requests; exit events record identity and return
-+values. Requests do not imply success. Allocation and mapping outputs are
-+valid only when ``error`` is zero. Stored LZNT1 sizes include allocation
-+padding; check errors before using them.
-+``ntfs_mft_write_end_io`` reports the containing folio range, not transferred
-+bytes. ``ntfs_stream_create`` records attribute creation attempts through
-+both pathname and stream-write ioctl interfaces.
-+``ntfs_mft_map`` records mapping attempts when the record is not already
-+mapped. ``base_mft_no`` is ``0xffffffffffffffff`` when no base inode is
-+supplied to MFT allocation.
-+
-+Use the generic iomap and writeback events for ordinary buffered/direct I/O,
-+mapping results and writeback progress.
-+
-+As root, with tracefs mounted at ``/sys/kernel/tracing``, collect events in
-+a separate tracing instance::
-+
-+    mkdir /sys/kernel/tracing/instances/ntfs
-+    cd /sys/kernel/tracing/instances/ntfs
-+    echo 1 > events/ntfs/enable
-+    echo 1 > tracing_on
-+    # Run the workload on an NTFS mount.
-+    echo 0 > tracing_on
-+    cat trace
-+    echo 0 > events/ntfs/enable
-+
-+Enable events before mounting to capture inode loading and LogFile checks.
-+Select individual events through ``events/ntfs/<event>/enable`` and use
-+filters on numeric fields such as ``ino`` to limit output. Raw UTF-16LE
-+name arrays do not support tracefs string filters; dentry and EA string
-+names do. Check ``per_cpu/cpu*/stats`` for lost events.
-+Event names and fields may change between kernel versions; tracing tools
-+should check the running kernel's event formats. See
-+Documentation/trace/events.rst for filtering and trigger syntax.
-+
-+
- Supported mount options
- =======================
- 
+This commit adds trace_ntfs_reserve_clusters and
+trace_ntfs_release_reserved_clusters events to track delayed allocation
+cluster reservations and releases across ntfs.
 
+> diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+> index a23382aeb6035..aa828b39b3496 100644
+> --- a/fs/ntfs/lcnalloc.c
+> +++ b/fs/ntfs/lcnalloc.c
+> @@ -778,8 +778,12 @@ switch_to_data1_zone:		search_zone =3D 2;
+>  			err =3D -EIO;
+>  			goto out_restore;
+>  		}
+> -		if (is_dealloc =3D=3D true)
+> -			ntfs_release_dirty_clusters(vol, rl->length);
+> +		if (is_dealloc) {
+> +			s64 release_clusters =3D rl->length;
+> +
+> +			ntfs_release_dirty_clusters(vol, release_clusters);
+> +			trace_ntfs_release_reserved_clusters(vol, NULL, release_clusters);
+> +		}
+>  		ntfs_debug("Done.");
+>  		goto out_restore;
+>  	}
+
+[Severity: Low]
+Should the error path of ntfs_cluster_alloc() also emit
+trace_ntfs_release_reserved_clusters() when it resets vol->dirty_clusters?
+
+Below this hunk, the error path clears the reservation counter with
+atomic64_set(&vol->dirty_clusters, 0) without tracing the release.  If an
+allocation fails with -ENOSPC while vol->dirty_clusters is non-zero, trace
+consumers reconciling reserve and release events lose sync with the counter.
+
+Using atomic64_xchg(&vol->dirty_clusters, 0) and emitting
+trace_ntfs_release_reserved_clusters(vol, NULL, cleared) when non-zero would
+keep the reservation trace accounting consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209023610.1469=
+006-1-dand_wu@163.com?part=3D9
