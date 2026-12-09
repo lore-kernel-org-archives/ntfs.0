@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779325;
-	b=nLhwUYEK6Qmbi4M5BLtVgjwtu4HSLnbCDzTlC/xhBif4fOCuMZcwm0bdUmh3jd0TP8vQ
-	 5UNbH5ywDrzqGFcNNMdLDJfJW31qls3SFxsGMyCPrjxv6/s5CZXbWs1w494wt8sZvnSBr
-	 W892K1D7yk5zeh54H0XeRKej9nCpjFqOxRKvFOKcKvRDSEA5CTc3Stql9RL+/Wu5x/Dzv
-	 Bi8yupF03fcIJsxDxgwLnzyyIeGiSqsIjv/M9kB7MV5AnsIfRX2iDSr+klqPe1BiDMFbX
-	 eStAAYiu/NKLMtvLLzKyYFL5mmmZa4x06K9FRP16jfRvYffU/60m3WtjWCMUHUgx8AA==
+	t=1796780401;
+	b=VIt3WMyB1OV2Ja605JcNdyk+R29hX3cfFD0QoYzd8PIkc/J9q3JpaASiyEeJxMnmEQVf
+	 1fNI97pHMsKOjpyGoXMmVhknHB8bABHC7ShvOnf497oX3D/v7NVRslB+305qRbuP7s/sA
+	 XRrTFtL35TgppiM1MupZGjhn77OQJ0lH8ekiDgv/26tN7q2ammp6xtFOtO4Kp/5CPogQW
+	 lSLyIIGxffaRF+Ln9omcOK2ySxYp68JT4wVl3JBtrABIX7sTZZmdBSQFl+nBZKZWjXe4b
+	 CJgXNujanl5OxK7NT35tDEzU7pzaJ5w7Rtbksafp8HZ4nZeTLQQkwv/eJZ+gJzYx8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=uzGlt4ALUcM/hVyra2NxdexAA3PR7ff9jpeSZHpjmGE=;
-	b=XOZG56kJzn9LDwPowpdbDT7ERh5ggA2GvRpDHHhPjk3nXilJlqReaXtJBGx2jDAVZ4zH
-	 1OoWHGxFZ2GkIIzrgr+JAk8M3Bc1UrW3KPIKOU2SMALzqTJ+IDMalJTCOLBxyPiQBDT9q
-	 S6XWCPCKAcOWziyyA2e08KqAwT8bKyvzAI/xbnLAxlGpJI9QHink2IgUal9qatptY7b5v
-	 S+SxWMCXcVuujKWAPb1KkU0CxcieKsItn2NvZPqy1X59+La+t8VSgmz0Q9S0bgrAV9ZPh
-	 CQVBRC8PCyJGj1zmOwuMblPYyhDbp7huPvwhyAiab22xQmOgnMgOQvX46nFnTjiDScw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780401;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=jGF9HLdFIel5cGYYDabtdDPfgcQxjAxggmmX51I3TRE=;
+	b=zuQG2cqDuhkim//O6QReGEw3GZJ/SsYWlBUdGe1osCPb/ogWVDmMd4VNtMYXCR2NiFMv
+	 XuVMimH31kl4kvofjfRcVCrMShmMLu3L9xOZU2ljvzbcSd5RxY7fEqDwiOYw1zdm6ztte
+	 cYckG8Vv8whfMKXhEarIIGGwI9Lv+ABPfSn6qtAs2UV3I8zstzflIT8gpOIIF54jFsxu1
+	 A48oQsnjaQSx86+/KGQ2j39n5cTtEs+QkQ8Zay+vq+c3powfQm2gJFV/nNYmdjdxx4m07
+	 0hXObWdqZKXyjOKGmHdHkGqalK+Ee/q9N+m7qjR9IaeohHU9/uAJYg9iGDk1e9Yjf3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PaQWqZh8;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R7+Kjecr;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A543C606A31D
-	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 01:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A543C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA81606A330
+	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 01:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA81606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PaQWqZh8
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so292500a91.0
-        for <ntfs@lists.linux.dev>; Tue, 08 Dec 2026 17:22:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796779324; x=1797384124; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uzGlt4ALUcM/hVyra2NxdexAA3PR7ff9jpeSZHpjmGE=;
-        b=PaQWqZh8yMz+Js/uO5lxcsBKxo1RgJN6+6EfPsoIgtvscm4Y0M8S0zMSJtm2hmbbSi
-         ZNi2sMtCwKBGscTjoO6qI2ZGNFMKIvogkDQTekNP0jEL6nJpVL/O8K1jGcRk7x3/sxOt
-         xDFgfBD5QC5KgpgTOc2UpuLCHIFYcILHxSIhb14uoTn1sr+S405DrbRUhHLkC/MwYIws
-         Egx2093iLy1BCF45OgzzBRQKmcqvOfx9q2EmvgQdzonk7H7YKRhnWj/Iurmy7mTLfE+W
-         HkbKhH2ViAbk5SFUt4lYwbE0JJM4cONwu6B5PHm+qAH+ZxhgT9eVj4b5PAlTRYtuSjDm
-         mMjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796779324; x=1797384124;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uzGlt4ALUcM/hVyra2NxdexAA3PR7ff9jpeSZHpjmGE=;
-        b=IRUYkpqbHhnB+s7VBgSrDVAmqljibe4QtPOkrBkQMkNV2mqgz0DJIYQ7mSmssDQH7X
-         mYFJLHiPEpCdq8Wpc9eK6eayeqzoxHZZiMM5hJat6B8BhgLE6W3LOj28jI8kSJTlKKZM
-         5zxB7yMiJhMa9QB+TOw4dkinUEifgsGlN9iQA0zabfyJpVbD3nztxp4xis5S6z93WOqH
-         Mp4z7CJqZeNZBcKdIlK3Kv3ey7Yu0LCzWicD6bObmw3BZCjJDd+rnFVpnzBUkZuzTbl9
-         YMAmUC08P7oFhK4cDFPAAZ6lO+W+0GlY8Xfnbtw1Fdg/WsdrL/vM6GZwgIQRKGDwR+Ti
-         KK/w==
-X-Forwarded-Encrypted: i=1; AL+hErHEq4/lRhvM6u5WC7TgtLQdOL0HjVn0R4ygHZ3/acwb/53haV0QQF9nProGGlJgQUPorjRs@lists.linux.dev
-X-Gm-Message-State: AB4q+uHpkCbma9Vg86YoBz2c1xfdRRny05xarVZ6vVXQfUAphhRsZUcb
-	jiMnUGPD78l46wbU8bMpMpCCnHetd2SD/JHc0HYCPX1ReqNCoOIg8j0J
-X-Gm-Gg: AZFdTZfG/ayN5XAjT47VyeAHBZf14u4Whsrbl0B+lG1Uxuh2H/OZ6Pef8NEHggKG/k/
-	DlRjnjI0BPGO2BvtzN4MjVfmKcbuG2vNqAdFHVZUK+iPiZArqthbZdNm256eyzEDDEPyAvfJL3z
-	KiusHxJrLjD1uaJ1v8rzkE74g+GrFbZrrZZAs42L23p2ysD+FG3XGUWJ6iNEmCOOsC1sgV5uVkE
-	PwP/DsOtFafq6r++6ZDzPsRov0bCiHksVJSaFZMrHkiXwdCat0wCSqgM+/5vmrtI/UereBclfmH
-	L9FGWdeG+UVCuaEdHFQH2dlmDMbKeus1n9SD6I4cARit6jcSx7A+I+KWjNoTn5QJii7x0TkNY3R
-	nnmUKH32Ed+bUksJ2YQS3tqspgsaxKSoENp7AL80PvDYiGf70W66OpBjZae5DcOKgeaL0e/pNF9
-	UPqO1YjGevzYfEP9qXLRWNVViNBxxc1GSPE7MXmo8McZOj2LLjWT1B2ry557qr3lZ79ajFXvoX7
-	0K9DFZ8YaF38ub4cacJaYrFZE0LvQC1S6F7e5f/LC/VHhHq2YRIkHvRQWnJjaZMKfG4U/891iFl
-	oB2CS7Y6ukxu7o97FGMImJvYuB0pQcY0RriqgalA64xJGwvoYB38Og==
-X-Received: by 2002:a17:90b:3905:b0:3b7:e593:a377 with SMTP id 98e67ed59e1d1-3b86f38cab4mr1359381a91.28.1796779323997;
-        Tue, 08 Dec 2026 17:22:03 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8732e270esm422654a91.2.2026.12.08.17.22.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:22:03 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:22:01 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev
-Subject: Re: [PATCH v2] ntfs: reject update sequence arrays ending at the
- record boundary
-Message-ID: <axitObCAjnqZbzhT@hyunchul-PC02>
-References: <179653694340.214440.17561939068271018302@skku.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R7+Kjecr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=jGF9HLdFIel5cGYYDabtdDPfgcQxjAxggmmX51I3TRE=;
+	b=R7+KjecrWydeAnd8j8mm0g2eiwvxBj2txxNDnCBXayD2R21tLpB4C1p68d3ivg
+	iuU6pEIFfYMq3GpNtLXAaiP9+sRMLl7BGEDl5IAEhKT28c0uBZ6rvYtGafqJzJsq
+	D20Claf4BCGdJEeuGGGL6+Efo/pag1KqK4a3/GQKSQIGM=
+Received: from [IPV6:2409:8900:1a97:b353:811f:ee8:12a9:71f0] (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHt6VesRhr6nwMKw--.58719S2;
+	Wed, 09 Dec 2026 09:39:46 +0800 (CST)
+Message-ID: <d5b7debb-aac6-4d05-b5d8-88c037f89897@163.com>
+Date: Wed, 9 Dec 2026 09:39:41 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -97,29 +54,273 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179653694340.214440.17561939068271018302@skku.edu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ntfs: write new sizes before freeing clusters when
+ shrinking
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
+References: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261208-ntfs-shrink-size-order-v2-1-ab7afffc5b10@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHt6VesRhr6nwMKw--.58719S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JrW3Ww4rCF4rXw18tw43KFg_yoWftr1fpr
+	ZxCr9xt3s2qwnrKrnIy3Wjq3WY9wn5K342v345WF1xC395uw1IgF9xKrWrWrWIyrZ5J3Z8
+	tFWDJwsrWr90vF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QNlMGsYsWP6hgAA3i
 
-On Sun, Dec 06, 2026 at 05:03:45PM +0900, Kyuwon Cho wrote:
-> post_read_mst_fixup() and pre_write_mst_fixup() decrement usa_count, then
-> accept an update sequence array whose last element ends exactly at the
-> record boundary. Their loops advance the USA pointer before each access, so
-> the final read or write starts at the first byte beyond the record.
+
+
+在 2026/12/8 19:55, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
 > 
-> Reject the equality case in both paths so every update sequence entry
-> starts within the record.
+> ntfs_non_resident_attr_shrink() first frees the clusters past the new
+> size and writes the smaller allocated size to the attribute record.
+> After that, it allocates a new search context and looks up the attribute
+> record to write the data and initialized sizes. If that allocation or
+> lookup fails, the record is left with the old data size larger than the
+> new allocated size. After a remount, the inode is rejected as corrupt
+> with -EIO, and ntfsck reports the corruption. A truncate reaches this
+> path through ntfs_setattr_size(), and a failed buffered write through
+> ntfs_write_rollback().
 > 
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Suggested-by: Baolin Liu <liubaolin12138@163.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> Write the new data and initialized sizes to the attribute record before
+> freeing the clusters, and only lower them. The rollback of a failed write
+> can pass a size larger than the data size to keep the clusters allocated
+> before the write, so these sizes must not be raised. If freeing the
+> clusters fails afterwards, the attribute is left with more clusters than
+> its data size needs, which is valid.
+> 
+> Truncate the page cache past the new size after updating the sizes in
+> the attribute record and before freeing the clusters. Because a shrink
+> can now fail after the data size is updated, make ntfs_setattr_size()
+> and ntfs_attr_truncate_i_locked() set the inode size on error to the
+> data size in the record, as ntfs_write_rollback() already does. If
+> looking up the attribute again before making it resident fails, log the
+> error and leave the attribute non-resident.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+> Tested with tests/truncate_shrink_failure.sh from
+> https://github.com/xerrni/linux-ntfs on a debug kernel (KASAN, lockdep).
+> It injects a failure at each allocation of a shrinking ftruncate(),
+> remounts and runs ntfsck. On ntfs-next the file then fails to open with
+> EIO; with this patch it opens with the old or the new size, and ntfsck
+> is clean at 512 to 65536 byte clusters.
+> ---
+> Changes in v2:
+> - Only lower the data and initialized sizes in the shrink. A rollback
+>    can pass a size above the data size, and a later failure left the
+>    file longer than before.
+> - Set the attribute inode size from the data size on error in
+>    ntfs_attr_truncate_i_locked() too.
+> - Log a failed lookup before making the attribute resident (Baolin).
+> - Link to v1: https://patch.msgid.link/20261208-ntfs-shrink-size-order-v1-1-37df51d006a7@proton.me
+> ---
+>   fs/ntfs/attrib.c | 132 ++++++++++++++++++++++++++++++++++---------------------
+>   fs/ntfs/file.c   |   7 ++-
+>   2 files changed, 87 insertions(+), 52 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 54335472048..550e2a3db38 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -4480,6 +4480,59 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   
+>   	if (first_free_vcn < 0)
+>   		return -EINVAL;
+> +
+> +	/*
+> +	 * Write the new sizes before freeing the clusters past them.  A
+> +	 * failure after that leaves the attribute with more clusters than its
+> +	 * size needs, which is valid.  Freeing first left the old data size
+> +	 * above the new allocated size when the size update failed, and the
+> +	 * inode then failed to load as corrupt.
+> +	 */
+> +	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +	if (IS_ERR(ctx)) {
+> +		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> +		return PTR_ERR(ctx);
+> +	}
+> +
+> +	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +			       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +	if (err) {
+> +		if (err == -ENOENT)
+> +			err = -EIO;
+> +		ntfs_debug("Eeek! Lookup of first attribute extent failed.\n");
+> +		goto put_err_out;
+> +	}
+> +
+> +	/*
+> +	 * Update data and initialized size.  A rollback can pass a size
+> +	 * above the data size to keep preallocated clusters, so never raise
+> +	 * them.
+> +	 */
+> +	if (newsize < ni->data_size) {
+> +		ni->data_size = newsize;
+> +		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> +	}
+> +	if (newsize < ni->initialized_size) {
+> +		ni->initialized_size = newsize;
+> +		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> +	}
+> +	mark_mft_record_dirty(ctx->ntfs_ino);
+> +	ntfs_attr_put_search_ctx(ctx);
+> +
+> +	/* Update data size in the index. */
+> +	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> +		NInoSetFileNameDirty(ni);
+> +
+> +	/*
+> +	 * Drop any page-cache folios that now lie beyond the shrunk
+> +	 * attribute. The clusters backing them are freed below and the
+> +	 * runlist truncated, so leaving stale dirty folios around makes a
+> +	 * later writeback map a vcn past the new allocation, which fails with
+> +	 * -ENOENT and loses the write.
+> +	 */
+> +	if (!pagecache_truncated)
+> +		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> +
+>   	/*
+>   	 * Compare the new allocation with the old one and only deallocate
+>   	 * clusters if there is a change.
+> @@ -4551,63 +4604,36 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   			up_write(&ni->runlist.lock);
+>   	}
+>   
+> -	/* Get the first attribute record. */
+> -	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> -	if (IS_ERR(ctx)) {
+> -		ntfs_error(vol->sb, "%s: Failed to get search context", __func__);
+> -		return PTR_ERR(ctx);
+> -	}
+> -
+> -	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> -				CASE_SENSITIVE, 0, NULL, 0, ctx);
+> -	if (err) {
+> -		if (err == -ENOENT)
+> -			err = -EIO;
+> -		ntfs_debug("Eeek! Lookup of first attribute extent failed. Leaving inconstant metadata.\n");
+> -		goto put_err_out;
+> -	}
+> -
+> -	/* Update data and initialized size. */
+> -	ni->data_size = newsize;
+> -	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> -	if (newsize < ni->initialized_size) {
+> -		ni->initialized_size = newsize;
+> -		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> -	}
+> -
+>   	/*
+> -	 * Drop any page-cache folios that now lie beyond the shrunk
+> -	 * attribute. The clusters backing them have just been freed and the
+> -	 * runlist truncated, so leaving stale dirty folios around makes a
+> -	 * later writeback map a vcn past the new allocation, which fails with
+> -	 * -ENOENT and loses the write.
+> +	 * If the attribute now has zero size, make it resident.  This is
+> +	 * optional, so a failure leaves it non-resident.
+>   	 */
+> -	if (!pagecache_truncated)
+> -		truncate_inode_pages(VFS_I(ni)->i_mapping, newsize);
+> -
+> -	/* Update data size in the index. */
+> -	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> -		NInoSetFileNameDirty(ni);
+> -
+> -	/* If the attribute now has zero size, make it resident. */
+>   	if (!newsize && !NInoEncrypted(ni) && !NInoCompressed(ni)) {
+> -		if (!runlist_locked)
+> -			down_write(&ni->runlist.lock);
+> -		err = ntfs_attr_make_resident(ni, ctx);
+> -		if (!runlist_locked)
+> -			up_write(&ni->runlist.lock);
+> +		ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +		if (IS_ERR(ctx)) {
+> +			ntfs_error(vol->sb, "%s: Failed to get search context",
+> +				   __func__);
+> +			return 0;
+> +		}
+> +		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +				       CASE_SENSITIVE, 0, NULL, 0, ctx);
+>   		if (err) {
+> -			/* If couldn't make resident, just continue. */
+> -			if (err != -EPERM)
+> +			ntfs_error(vol->sb,
+> +				   "Lookup of the shrunk attribute failed (%d), leaving it non-resident",
+> +				   err);
+> +		} else {
+> +			if (!runlist_locked)
+> +				down_write(&ni->runlist.lock);
+> +			err = ntfs_attr_make_resident(ni, ctx);
+> +			if (!runlist_locked)
+> +				up_write(&ni->runlist.lock);
+> +			if (err && err != -EPERM)
+>   				ntfs_error(ni->vol->sb,
+>   					"Failed to make attribute resident. Leaving as is...\n");
+> +			mark_mft_record_dirty(ctx->ntfs_ino);
+>   		}
+> +		ntfs_attr_put_search_ctx(ctx);
+>   	}
+> -
+> -	/* Set the inode dirty so it is written out later. */
+> -	mark_mft_record_dirty(ctx->ntfs_ino);
+> -	/* Done! */
+> -	ntfs_attr_put_search_ctx(ctx);
+>   	return 0;
+>   put_err_out:
+>   	ntfs_attr_put_search_ctx(ctx);
+> @@ -5410,8 +5436,12 @@ int ntfs_attr_truncate_i_locked(struct ntfs_inode *ni, const s64 newsize,
+>   					ni, newsize, locked_ni, false);
+>   	} else
+>   		err = ntfs_resident_attr_resize(ni, newsize, 0, holes);
+> -	if (!err && NInoAttr(ni))
+> -		i_size_write(VFS_I(ni), newsize);
+> +	/*
+> +	 * A failed shrink can come after the new size was written, so stay
+> +	 * on the size in the record.
+> +	 */
+> +	if (NInoAttr(ni))
+> +		i_size_write(VFS_I(ni), err ? ni->data_size : newsize);
+>   	ntfs_debug("Return status %d\n", err);
+>   	return err;
+>   }
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e0..de82f9de3f9 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -515,7 +515,12 @@ int ntfs_setattr_size(struct inode *vi, struct iattr *attr)
+>   		err = ntfs_truncate_vfs(vi, attr->ia_size, old_size);
+>   	}
+>   	if (err) {
+> -		i_size_write(vi, old_size);
+> +		/*
+> +		 * A shrink writes the new size before it frees the clusters
+> +		 * past it, so a failure can come after the size changed.
+> +		 * Stay on the durable size, as ntfs_write_rollback() does.
+> +		 */
+> +		i_size_write(vi, ni->data_size);
+>   		goto out_unlock_mapping;
+>   	}
+>   
+> 
+> ---
+> base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
+> change-id: 20261208-ntfs-shrink-size-order-93cf36f360fb
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-Please reword the subject as suggested in the Sashiko review.
 
-Other than that, it looks good to me.
+Looks good to me.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
--- 
-Thanks,
-Hyunchul
