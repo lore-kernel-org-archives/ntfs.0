@@ -1,82 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820765;
-	b=WakNSx5MLt8Hkx1rnwG2QtC1qtivZ4PT49r9QHsKZxy50R4O5VJRjLco8nMtkzTzg138
-	 cm9MPWTLTe38BD9ILxAVZGLy+pQ9YLoS+AqC+D3dlbKJLeNBnX8QQmbAtKU42F/21pGPt
-	 7gFeBs6bBok0nfkAvM7u2TwXRZOST79Z+IlRuouto1pE1MdNr0vrA47dTWHWx4NQyMlvT
-	 upCF8NjLTw10oPDriSqPNl/ryReSmRcws3tMZsmQ9+osf2gatPQbfMb8jsX35nDPiQgrH
-	 ytxO5B2ue+qrEj0jGczZr0iLhUhaIrOqA8wMfhru49WuE+StW/X1Lk1wqZcbKQC9g8w==
+	t=1796820865;
+	b=AhPOVLy/6lIby3Sv/42rL7FYC3aml6+rdN5yuin230n4IRvHru87wSvMxTcZJuVIlFmO
+	 GGxjD8Q0jrYlse2xNVdnc8U14w5Ggz3RLTm8BccPGzIYSdMDyasZr/XpBeSpzzyei0B32
+	 etk5peB4ZCCUo2prtyg7e3ocAZGpchh0t2iziAdpdZJj7KM+Mn6H77lJhbc5wXx2I4eLL
+	 f5JhF8AyYoxpQ6GsJ5WFQlGSbNE+nyUJRFWlfRg64fTqYT4KirvaNgqHxK0F17Im6zHch
+	 eTfn4Zsz85qo9QJMLe42M/wo/ak5E2J/5nU9B16MV4aoRiTw0IEnyJUFJ85VdEAjo2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820765;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b27wPu9X56iCii4BFnPkyowQpKHfLUw+S86zVqNVSgY=;
-	b=hqUh+1E36TCDEWe2k1JFAAiFGMSncuZ+xkPw6V2Izci7KcB7CLShr+yGEqeG8RT+yaCP
-	 OAorqxscTtRNSklN5cGnjS5CltbRhjeszBmp/sqVVOVGokDUGOY0FS/9Vs4n3El2AIGTQ
-	 JIqOOZV3qVZUHOsH/58TNeByJKgnZMAsmz66rlgf8ba6KsE55lcFI6SEjBDAh3PJI3QF3
-	 NrAbG3eGDC1iqxi963qdVtvRAwUgo4s4kU/oHMXPhWI1Wj5aprvuBRlmm6cNBnoal35gH
-	 OJeqTK5YKtFAKd41/Yc7TpRbu4xrSmfWZpwg3zKg8KGoo8t/0CzMmZp6Unf1cxHis0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820865;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mQ7lIA3uCn/AI9IL6DutokkxXeXT1dhDa+39Nwznn1o=;
+	b=2F02zJEtQMdAvKqcq9nwTboycQsGO0flgBbloGHWhg2h3LNIVlk6Yfkagf1ACRNPY509
+	 vWPgbIN4v79IsB9pk6QRAY9JpGMhhlTJ7SzQoI9IjPTKxKqtA14ntI+GFYMQTZselmVNO
+	 GdHWYNr7B8VmGczO11Urob7zxfgaDhtVKXbLduL2OhHX27tmu0P08ycFI4Gz57a1KxHEk
+	 JbrVoXOrumk5wlI5UsMjLyPLyH03Aja9kRv39nM8CO4qT6EBNhTWyVep7H2ntyyOy3kHu
+	 1A+op3lbzAvDIp+dX2e5zaqbDH4k7Qzx2MxaU1lDE4SwH+Wp/wPNh+NjVHGJwTffUbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MuGR8kPc;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=xp8GegK1;
-	arc=none smtp.remote-ip=125.209.209.17
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNiRjESY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEBB606A686
-	for <ntfs@lists.linux.dev>; Wed,  9 Dec 2026 12:52:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BEBB606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62205606A32D;
+	Wed,  9 Dec 2026 12:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MuGR8kPc;
-	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=xp8GegK1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796820748;
-	bh=gfjoPjQ0ggjBTPSy4H4FFkm/loLvDgrSnGYunrFI4Cc=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=MuGR8kPcR7vnd816StjUWXve0eKHo9wgxvqDpX+k08yZhDX6JrgzDGGml6V2WKI4y
-	 c6t5MQRN2YM2Rt6Gczo7pJQHeAesGaO3i/EDKu3pjWFOxPm2TbjKCsvQNH1Z4WH63w
-	 BrTEWKVeFDg/IDH557NQzpQ54MmmFU6TPDlzfdodFmY1dzbjwPD81gByFRJu0GqL0e
-	 5D+ng0cvK0+MLzq6GCI/ZCBrLgisbEsC9dQZBSk5Hdtpb5n1Yb8aTtNGEtP3G/aMMb
-	 GxWF2PjX01HiLOmuJ2DH7+XNHw3gzeXl81By+ADURQ7RWzecJdkotI+MWiChqmC64s
-	 6CE/itNWdBjQw==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id FootnBA5ToC50LHJApveGQ
-  for <ntfs@lists.linux.dev>;
-  Wed, 09 Dec 2026 12:52:28 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796820748; bh=gfjoPjQ0ggjBTPSy4H4FFkm/loLvDgrSnGYunrFI4Cc=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=xp8GegK1ZSqmbz2MKgzFq+m8FuuHUSxtFPyLhBDHArIQk2QrOzmZ+qksnfZcIbdIS
-	 5TiSlsRwfA4XqwvXYXGrkbOpEeCnFxhzygwflfBab7iq+mkdVOyGH5ZfAV7WmEBfkp
-	 SHS4nazfNndOFGxnJJ+QJHTJ2NWHJ15x5rBVJK9CPoGop1ysxiorWfzfn4s5fVK48B
-	 iAQB+Z0euhLYoXHjWOu2gXVmEdGge9i9mHPDbQsLiRgpIOXeazyxjhWNQdQVbeoqxg
-	 mWyn+fy1by55zS+wwY0HtcKHhttI58TPGT0vif1x4zi1Prm2tDFPv8+AcmKS1fyDPB
-	 vaBMIJQvoR0cw==
-X-Session-ID: 5NdT8MObSh+jhVzniShXyw
-X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: zdY/FqMlFqJZ+Hm/FAK/+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id 5NdT8MObSh+jhVzniShXyw
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Wed, 09 Dec 2026 12:52:28 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev
-Subject: [PATCH v3] ntfs: reject update sequence arrays that extend past the record
-Date: Wed,  9 Dec 2026 21:52:27 +0900
-Message-ID: <179679050829.1673912.5214935279609549711@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNiRjESY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7E51F00A04;
+	Wed,  9 Dec 2026 12:54:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796820865;
+	bh=mQ7lIA3uCn/AI9IL6DutokkxXeXT1dhDa+39Nwznn1o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NNiRjESY+fQPcu4Wqy2sghVvHCxwOdEgw12atsnsmt8FCY3KcEhQ4IEsc20jEdP2a
+	 +NUefbzqb8GKwanUxsFNf7XYLh81j17BaZtjaavDII1isi+g21rJIPGp9xiN82uEsD
+	 N4i4MJ5RZcMGLcLTkabSqOSd+le5BD4bXuL5D+xUhQQXSM/5FpQK0jCB9uw/A9qkg/
+	 m07T7H3g69rLWUb+BJafjnRocO3EFpPvoN49GOHnVQd9XkM6SM+C7ONxFZDNS+7w6c
+	 gpKm6pEFOhJ4QZe5kxCvwFqp/uAEtuSRl8pDEOy8bAsFOB1gGxyHTqsepDpxpYlgc5
+	 nDvd55pce8o7w==
+Message-ID: <sashiko-outbox-258755@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v3] iomap: don't stop zeroing for a fatal signal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christopher Lusk" <clusk@northecho.dev>, "Christian Brauner" <brauner@kernel.org>,
+ =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>
+Cc: "Christoph Hellwig" <hch@infradead.org>, "Michal Hocko" <mhocko@suse.com>, "Andreas
+ Dilger" <adilger.kernel@dilger.ca>, "Baokun Li" <libaokun@linux.alibaba.com>, "Jan
+ Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
+ =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
+ Maiolino" <cem@kernel.org>, "Andreas Gruenbacher" <agruenba@redhat.com>, "Konstantin
+ Komarov" <almaz.alexandrovich@paragon-software.com>, "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul
+ Lee" <hyc.lee@gmail.com>, "Sungjong Seo" <sj1557.seo@samsung.com>, "Yuezhang
+ Mo" <yuezhang.mo@sony.com>, linux-ext4@vger.kernel.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
+In-Reply-To: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
+References: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -86,72 +67,104 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 12:54:23 +0000
 
-post_read_mst_fixup() and pre_write_mst_fixup() decrement usa_count, so
-usa_ofs + usa_count * 2 is the offset of the last update sequence entry.
-Both functions accept an array whose last entry starts exactly at the
-record boundary. Their loops advance the USA pointer before each access,
-so the final read or write starts at the first byte beyond the record.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] iomap: unconditional IOMAP_ZERO signal skip causes
+  OOM/throttling bypass
+- [Low] iomap: Fixes trailer cites ext4 commit 68738d77ce86 instead of
+  d1908f52557b
+--
 
-Reject the equality case in both paths so every update sequence entry
-lies within the record.
+commit d2d9fdd3e4dd20ab3828fa1f3d893f9c3440e711
+Author: Christopher Lusk <clusk@northecho.dev>
 
-Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-Suggested-by: Baolin Liu <liubaolin12138@163.com>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v3:
-- Reword the subject and the first paragraph: the rejected arrays extend
-  past the record, while an array that ends at the record boundary is
-  still accepted, as pointed out in the Sashiko review and by Hyunchul
-  Lee.  No code change.
-- Add the Reviewed-by tags of Baolin Liu and Hyunchul Lee.
+> iomap: don't stop zeroing for a fatal signal
+>
+> iomap_write_begin() returns -EINTR when a fatal signal is pending. The
+> check came with commit d1908f52557b ("fs: break out of
+> iomap_file_buffered_write on fatal signals"), so that an OOM victim
+> doing a large buffered write stops allocating page cache from the
+> memory reserves, but it also stops unsharing and zeroing.
+>
+> Zeroing is usually one step of a larger operation, such as a truncate
+> or a hole punch, which may not be able to back out when the zeroing
+> fails. With buffered_iomap, ext4 zeroes the tail of the EOF block this
+> way, and a truncate-down does so after it has recorded the new size (and,
+> with a journal, added the inode to the orphan list). The -EINTR then
+> reaches ext4_setattr(), which reports it through ext4_std_error(): the
+> filesystem is marked in error and, with errors=3Dremount-ro, remounted
+> read-only. A truncate-up or a truncate to the same size can get the
+> same report.
+>
+> Skip the check when zeroing. Writes and unshares keep it. A killed task
+> now goes on with a zeroing it has started: for ext4's EOF zeroing that
+> is at most one block, but some callers zero much larger ranges, and
+> balance_dirty_pages() doesn't keep a killed task throttled.
+>
+> Found by LLM-driven ext4 concurrency testing.
+>
+> Suggested-by: Christoph Hellwig <hch@infradead.org>
+> Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using=
+ iomap")
+> Signed-off-by: Christopher Lusk <clusk@northecho.dev>
 
-Changes in v2:
-- Apply the equality-case bound to pre_write_mst_fixup() too and add
-  write-side coverage, as suggested by Baolin Liu.
+[Severity: Low]
+Should the Fixes tag cite commit d1908f52557b ("fs: break out of
+iomap_file_buffered_write on fatal signals") instead of 68738d77ce86
+("ext4: implement partial block zero range path using iomap")?
 
-The write-side test passes a 1024-byte record with usa_ofs 1020 and
-usa_count 3 to pre_write_mst_fixup().  The unpatched kernel reports a
-KASAN out-of-bounds access; the patched kernel returns -EINVAL cleanly.
+This patch changes iomap_write_begin() for all iomap_zero_range() and
+iomap_truncate_page() callers, whereas that commit only added an ext4
+caller.  Citing it can also confuse stable backport tracking for kernels
+without that ext4 commit that hit this via other filesystems.
 
-v1: https://lore.kernel.org/all/179634588249.811561.2216961267966619066@skku.edu/
-v2: https://lore.kernel.org/all/179653694340.214440.17561939068271018302@skku.edu/
-Review reply: https://lore.kernel.org/all/179643157806.1720723.17881170362290712561@skku.edu/
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 25915c0f5e1cc..02d74e0256ea2 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
+> @@ -1045,7 +1045,14 @@ static int iomap_write_begin(struct iomap_iter *it=
+er,
+>  	*foliop =3D NULL;
+>  	*plen =3D 0;
+> =20
+> -	if (fatal_signal_pending(current))
+> +	/*
+> +	 * A killed task stops a write or an unshare here, so that it doesn't
+> +	 * keep allocating page cache from the memory reserves an OOM victim
+> +	 * gets. Zeroing goes on: callers such as truncate and hole punch zero
+> +	 * as one step of a larger operation, which may not be able to back
+> +	 * out at that point.
+> +	 */
+> +	if (!(iter->flags & IOMAP_ZERO) && fatal_signal_pending(current))
+>  		return -EINTR;
+> =20
+>  	folio =3D __iomap_get_folio(iter, write_ops, len);
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+[Severity: High]
+Can skipping fatal_signal_pending() unconditionally for IOMAP_ZERO let an
+OOM victim drain emergency memory reserves and block OOM reaping?
 
-A reproducer is available on request.
+Callers such as ntfs3's ntfs_extend_initialized_size() (and ntfs's
+__ntfs_extend_initialized_size()) pass arbitrarily large user-controlled
+ranges of IOMAP_MAPPED extents to iomap_zero_range(), and already roll
+back cleanly on error.
 
- fs/ntfs/mst.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Once a fatal signal is pending, balance_dirty_pages() stops throttling,
+__mem_cgroup_handle_over_high() returns early for dying tasks, and an OOM
+victim gets ALLOC_OOM reserve access in __gfp_pfmemalloc_flags() for
+every folio allocated in the loop.
 
-diff --git a/fs/ntfs/mst.c b/fs/ntfs/mst.c
-index cc6363413449..64a671ea3bbc 100644
---- a/fs/ntfs/mst.c
-+++ b/fs/ntfs/mst.c
-@@ -37,7 +37,7 @@ int post_read_mst_fixup(struct ntfs_record *b, const u32 size)
- 	usa_count = le16_to_cpu(b->usa_count) - 1;
- 	/* Size and alignment checks. */
- 	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
--	    usa_ofs + (usa_count * 2) > size ||
-+	    usa_ofs + (usa_count * 2) >= size ||
- 	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
- 		return 0;
- 	/* Position of usn in update sequence array. */
-@@ -128,7 +128,7 @@ int pre_write_mst_fixup(struct ntfs_record *b, const u32 size)
- 	usa_count = le16_to_cpu(b->usa_count) - 1;
- 	/* Size and alignment checks. */
- 	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
--	    usa_ofs + (usa_count * 2) > size ||
-+	    usa_ofs + (usa_count * 2) >= size ||
- 	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
- 		return -EINVAL;
- 	/* Position of usn in update sequence array. */
--- 
-2.43.0
+When reached via vm_mmap_pgoff() -> ntfs_file_mmap_prepare(), the task
+also holds mmap_write_lock(mm) and inode_lock() across the whole zeroing
+range.  oom_reap_task_mm() then fails mmap_read_trylock(mm) until it
+gives up with MMF_OOM_SKIP, risking cascading OOM kills.
 
+Limiting this exemption to bounded single-block zeroing or an explicit
+caller opt-in for paths that cannot back out would avoid regressing
+large-range callers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-ext4-ei=
+ntr-v3-1-9257e6d3c8ef@northecho.dev?part=3D1
