@@ -1,100 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892771;
-	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
-	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
-	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
-	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
-	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
+	t=1796896265;
+	b=g9pyu/Zc/FAGXE8wt//TG0cO0B4WVV2jmyUqTKL0q7oT9OSSLpkchtJcPlQrAVlKI2Bk
+	 x9JPUJFs7ny5fqev5rrr6EDei0wuVmHNyMgI03cUKKWsgEPS1eQw3Wg6UQJ6kDYbKal3H
+	 pI50yAIzv7BoAiUM2xVsO4y2VSvXT6j4oZs+MGd40pYMce3abvYqFQebzc+hKsJd47ZER
+	 XsEMDhTNE2AAN5QllLt9BGUVJf7pd59xmZ7uV1Qh+M6kh1wf4j6jxkT2mSHEpWR2wwimy
+	 MikLZLqU9FVxctMSCFz25RzF/JzejP6P0TcoTYcfo49b4BfTUh7+L/7Wt8IL42sHgXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
-	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
-	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
-	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
-	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896265;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=ysi6eOSpG0yhsT3RAvv91xL3qlw2leExdcg6DAzOc9Q=;
+	b=vwmK82gMxtiC9lyxdW2xjwXnZOVfuHDajLrsfuJbWjYntDwAUcfO2z+uSpVsYMq8ffYL
+	 MxyYnu8YsQWQRALU81WOKKtgX+iqNdsXUfoteEIWT8nhEKIgJC6XvdnMZpCAvs7+cx+qU
+	 FwFWfNICmY/JmicPJlJznm8QE7Qup6JHrhK+9s0YOpdzPEE9cpnk2RZwlftbJA3ddKEQy
+	 F/R0620LxRACL/7b006wQqnhYzYnhjiaG/3d1ST42nxZXCp10uafjhhFthdJ7iAx/Fhye
+	 vAbauXuPQKsQwkN0AhiBF4HitBVEmY7FseVbV25y/KzrpRGTo51U7omPuRL8V/byJtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eGVMwWWG;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
-	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C8C606A31A
+	for <ntfs@lists.linux.dev>; Thu, 10 Dec 2026 09:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C8C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892771;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
-	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
-	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
-	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
-	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
-	 AJEk0Gp0vtb9A==
-Date: Thu, 10 Dec 2026 09:52:27 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
-	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
-	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eGVMwWWG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=ysi6eOSpG0yhsT3RAvv91xL3qlw2leExdcg6DAzOc9Q=;
+	b=eGVMwWWGHsK+UGra8cuKXG7ZX0+ubidoD7wiINCiRxjb1hoHzFRGFJ2IUTAVRC
+	eeZ7pf0TTd497NTmU7P9R1x2lZP+EJVC/ItI9DXbsFVES3omAKm5PS+eARjbXo5V
+	oAZTTL+SeZThUEIIBx7XEY5p85X9Flu5ymwvQHkxgM5Cs=
+Received: from [IPV6:2409:8900:1a97:b353:97a9:b93e:fd44:f2e] (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v_DzdRpr258qOw--.64915S2;
+	Thu, 10 Dec 2026 17:50:45 +0800 (CST)
+Message-ID: <7416bc8f-e5e1-46d4-9bd8-e38e7c3ca474@163.com>
+Date: Thu, 10 Dec 2026 17:50:43 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -104,25 +54,96 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: reject update sequence arrays that overlap the
+ record header
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev
+References: <179687267731.2210415.18327390470602548929@skku.edu>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <179687267731.2210415.18327390470602548929@skku.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v_DzdRpr258qOw--.64915S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWkuryfJF4DJF17Zr15twb_yoW5urW8pr
+	WYkFn7Grs3tr17CwsrKw15XFWIk3yrJay3Wr4DGw17u3Z5Xr1vgFWUtF1UWr13tFWfGw1v
+	qr4IgFZ7JF1YqF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uj4EiUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hb7xmsadfbWpAAA3B
 
-On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> Thanks for the patch! How did you generate it? I'm just slightly worried
-> that merging this is error prone - if this patch races with anybody adding
-> new user of these converted functions, we'll get mostly silent breakage.
-> More robust would be to add a newly named function like iget5_locked_err()
-> and iget_locked_err(), convert everybody and remove old functions, and then
-> in the next release rename iget5_locked_err() and iget_locked_err() back.
-> But I'm not sure if it's really worth the hassle - we don't get that many
-> new iget users. I guess up to Christian how he feels about merging this.
 
-That is an insane Cc/To list...
 
-Whenever feasible we won't do incremental conversions anymore. Part is
-LLMs now and the other part is that the actual conversion never happens
-and we sit around with gazillion helpers. Let's just convert everyone in
-one go. We don't get many new iget users. A new caller that still checks
-for NULL is easy enough to catch in -next. I'd rather not carry *_err()
-variants and then have the pinky-promise to fix it later.
+在 2026/12/10 16:08, Kyuwon Cho 写道:
+> post_read_mst_fixup() and pre_write_mst_fixup() check that usa_ofs is
+> aligned and that the update sequence array ends within the record, but
+> not that the array starts after the common record header. A record
+> whose usa_ofs points into struct ntfs_record is accepted, and the
+> update sequence number and the saved sector words are then read from or
+> written to its magic, usa_ofs and usa_count fields.
+> 
+> On the write side, pre_write_mst_fixup() validates usa_ofs and
+> usa_count and then overwrites them with the new update sequence number
+> and the saved sector words. ntfs_ib_write() then calls
+> post_write_mst_fixup(), which reads both fields again without any
+> checks. With usa_ofs set to 2, for example, usa_ofs and usa_count are
+> replaced with the last words of the first two sectors, and the restore
+> loop in post_write_mst_fixup() can write far past the end of the index
+> block.
+> 
+> Reject a usa_ofs that lies inside struct ntfs_record in both functions,
+> so that the array can never overlap the header. Records written by NTFS
+> place the array after their type-specific header, so valid records are
+> unaffected.
+> 
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Suggested-by: Baolin Liu <liubaolin12138@163.com>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> This follows Baolin Liu's review of v3 of "ntfs: reject update sequence
+> arrays that extend past the record" and applies on top of it in
+> ntfs-next.
+> 
+> Review: https://lore.kernel.org/all/c9e75031-5779-463d-9c76-41f5d6473add@163.com/
+> v3: https://lore.kernel.org/all/179679050829.1673912.5214935279609549711@skku.edu/
+> 
+> Tested with KASAN using a test module that passes 1024-byte records
+> with usa_ofs 0, 2, 4 and 6 to the fixup functions. Without this patch,
+> pre_write_mst_fixup() accepts them and the following
+> post_write_mst_fixup() accesses memory past the record (a KASAN
+> slab-out-of-bounds report, then a page fault). With it,
+> pre_write_mst_fixup() returns -EINVAL and post_read_mst_fixup() leaves
+> the records unchanged, while a valid record still round-trips through
+> both paths. A clean NTFS image still mounts read-write, and files
+> created on it read back intact after a remount.
+> 
+>   fs/ntfs/mst.c | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/fs/ntfs/mst.c b/fs/ntfs/mst.c
+> index 64a671ea3bbc..dfcae1fb2b96 100644
+> --- a/fs/ntfs/mst.c
+> +++ b/fs/ntfs/mst.c
+> @@ -37,6 +37,7 @@ int post_read_mst_fixup(struct ntfs_record *b, const u32 size)
+>   	usa_count = le16_to_cpu(b->usa_count) - 1;
+>   	/* Size and alignment checks. */
+>   	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
+> +	    usa_ofs < sizeof(struct ntfs_record) ||
+>   	    usa_ofs + (usa_count * 2) >= size ||
+>   	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
+>   		return 0;
+> @@ -128,6 +129,7 @@ int pre_write_mst_fixup(struct ntfs_record *b, const u32 size)
+>   	usa_count = le16_to_cpu(b->usa_count) - 1;
+>   	/* Size and alignment checks. */
+>   	if (size & (NTFS_BLOCK_SIZE - 1) || usa_ofs & 1	||
+> +	    usa_ofs < sizeof(struct ntfs_record) ||
+>   	    usa_ofs + (usa_count * 2) >= size ||
+>   	    (size >> NTFS_BLOCK_SIZE_BITS) != usa_count)
+>   		return -EINVAL;
+
+
+Looks good to me.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+
