@@ -1,92 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881958;
-	b=4wJH1HBHJc/vfu7PkeKCNOMif7q1CtmqK2Mm/MsCG64tebNCl9s53qi+87PXRFeYD5WC
-	 QpAegLUJD3TUxfrryhI9nJW6IP6jkcEb0GSKP4uLTVKm6qxJjv3uS3mVb27vxbMu42G3w
-	 dv61y3epB8vUuuta0l2LPs0a477lPyKqfFIDbgBBZwo3r0IFYq/Nc78OonvNmycPmrGHH
-	 fx/oXe48B3QwkiUe1VRX9kcU/4Raq6Uaqf/XUvTi/twXcvNb1AQY3jByd3ejCIIH6yP/4
-	 G54tYmffcDuDmFUx7uyOKOcK7hjdBwcsoAFXFOMGRcoHoH6w4A58rFpXUBc31O0cppg==
+	t=1796885336;
+	b=zgoG1e6g7hHw1erwHPMoTjXdBt0k7bLlem87OnT5pvoLu1tbTGFg7thA5usgjMl8ZO5v
+	 CZ1yQ8BnRLfltrrCVjYCaTl2YPyaL4hTXn5Fow9ycKgFDmMhSIP5rXUgt8Df2JOuhHyho
+	 gBheJVKlO6AzAzdnRUveO/A7RFPSXVlYlXKs/1q9ty3ZRtksffRCp0VVNzY2x6oWGVPhk
+	 YzNfuuKKMZYPY6SYzL2WxViwBXveFmdN6pJ3ZqnLSuZuDpATYLjGcfayT7lohrLiHswek
+	 6jP7myz9wpMYhFQD3SeppWi+yF8QjsOMIQoG1Dadb/IcMD6aOzv3R9eeNiwNEQ8iffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=t3zHsSJsY/DA88BhMw8HzwWZqQuhwCnvcYyLyRPx8Hw=;
-	b=c38EGUUYnnqgxWIFTlMMK1sH5b6lGx+pU10O2nqXrCsKcwmmoXtyZi9znjRQ2lWQARvu
-	 sAwSyrHOjJ3qC2BIyFrt7NI9Ix3m5t6llt2eWNEQwBHrV+7FbKRoy3OhiMh9pZdZ2gv0o
-	 eezilkml+sO40IYnmx7AsfTjnzxejecM4F99fwoOcyC8/DGMkEGC8mxQWhlaobhPSQDuY
-	 JQ+YTmHcbevSGpCqqUt52CLlM8+ZOghi5RQk6JPmm/6lRO8oMFvBV1zbUsh9TNiU5sK08
-	 USh2fTcAkJi49sCsANsIHU+zsQm36wl2otoc9zwnMw+JY2ex++yAJjHZIzmnzW2ELuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885336;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=NII+mjv548yyFU8W6GQyU9AiON/L3eiSP22AgXmk3xg=;
+	b=cZBLiLmZRQYpyCvwGuK+MR1KcgQD1DpfnhBuFT0PhtcSfG4xlWPmpYSJ2IyIL2NV3s7T
+	 Ej8tl84vbmkbTbbAvvPvLdAFcYm8Kc1tm+LfI5hvB6uMWJ8t0qz/NuVwGqugu1Q/hcEDi
+	 bxXW+Ud+eaxIDat7RZRpt/ijjzxf6boqAHblUrf6YGN18Pfn2qGebMVXQfbbXpHKcLoJZ
+	 uDwSnOVMCEws5OOOKFw5PKrsuWTJCC/CuymGKbilS3rFe9BjNmuQi52ij+f+QYxHDeS+c
+	 y72WyeWukP/xRf/Aix0NrBSONaGSHbnd920d+lOzpacqRxtJPWT63URROYwHKchcebg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL62WLeR;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D9Xpb5Lj;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58282606A31D
-	for <ntfs@lists.linux.dev>; Thu, 10 Dec 2026 05:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58282606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49BB606A31A
+	for <ntfs@lists.linux.dev>; Thu, 10 Dec 2026 06:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E49BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL62WLeR
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5adf7eacdso621900c88.1
-        for <ntfs@lists.linux.dev>; Wed, 09 Dec 2026 21:52:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796881957; x=1797486757; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=t3zHsSJsY/DA88BhMw8HzwWZqQuhwCnvcYyLyRPx8Hw=;
-        b=YL62WLeRWkRVpW6hfSABIa6kGvwraAaCpkwMPTwuB1HA0pvD4Ayu/x62LIKvaSDE5y
-         iu2bpkG/hGjgoc79GfD3qncFav6TPP2JgywrovCTk24s3NIDh60ePRfilA+wLAW7+0ke
-         t3hc/LVtiqqqwXRamasWXSgfWnRxjHYfLDdXij15rSLNRkix4U+Vc6/Ma+zn/IZMUrdj
-         POaieRnEkUQoXrGWTganr8y9Cj3pOu7ZB9CtGsMCmRf/+tOLyx8w86XzuKiOuPvOcDDc
-         TIiXnFipWVB2tceTiiFS5/YhFyzzFEHdOe4KXtXI8UyKlCQNhNR/lEYiYZhCON83LM6t
-         yNKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881957; x=1797486757;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t3zHsSJsY/DA88BhMw8HzwWZqQuhwCnvcYyLyRPx8Hw=;
-        b=Ej7rsOVttEhU+QkJLtJdgSUxzb82JI/qZJ5u4fcnWLr/M8FR1WUQs+QT3dqUL7oT1B
-         oM6Tb/h8UioJt6+o68ddNSGYukNu1/ksGB6/pohMqko9cZQVhJr3DRLWUyf9igriirtq
-         PyREEvh9Rx41nhnyaiLFroguMNWeMweXzcvLg+VhixldbtE1ws/R4BTAg+LfhBgeQ62T
-         RRiUOz8SvfRmlZWVYCQJV2EQJKDDFE+Wu+Vvc9SwS8M2Kg8Jlj/XXl/RIypHKnaCPjWZ
-         rjhcCcc5ytZMyHlsMZH0WJk02/4TRCvbh/GQ9nzwYup2Wox8WiXyG/V9Jhr+brh1V1V3
-         Qq5A==
-X-Forwarded-Encrypted: i=1; AL+hErE543rKfKg0BXqMJ6knFgWlGKFlGHKKBZ9KZGBVG9J/nWsGNQ6QZ4MhYEazMB7I0R0rG7wo@lists.linux.dev
-X-Gm-Message-State: APuU4Z/hcD0v1ustRfcg9xQQCptFPCzMnx/ECBeYKC5Ujnw5rfi57KqD
-	jGdZn0VWI7iZ88bWl/HT+e1gjKJc9o5iCoZ1l6PtifBrJrml2RdnQRpH
-X-Gm-Gg: AZFdTZesWSdGRXgw/ZwgBYF4UU3edcFJQVmOhDcpeYn2ndhMJ5FEMjQWhYm4YaO/s8l
-	m3lZdfiO5JbuMqYQ/aHGYWqYe3bYctpfr5BsLxZG26Nvjky1FV3ld2xt1ldjMEg5VcyyBK+x7jm
-	DmjfAa/PHPNf2N8cXdn+U59JJmTI30xPCJ8z6W12ub2UxovHupfXZt3eON7Lrhhinma+hJox95J
-	VjOwaeD1+EtxOlIIM5QlACm8/tcI+F9i1Lv7ij/IHUD8jyegyFc1mhdHX8ymnDukdg2PuLGj2D/
-	4iU5MUxBdXf5t2jETgGV9IQlcmATAI1/po04ahqN4UgxbPuS5vSVGSSZseBlPg3on2DwBjRf2Ll
-	vAvuegaY/toS6pzdRlKZp1dMZrRXCAGmg3uJ19qSGObdxiO1g0GrABre4gbIFpBnWeAYp43OQ0q
-	f5i7UYTdkLpAnJsqysX/bWhX5pLP90ZXhA3XD5Hvb04WVJz7IT24fzoCssS4K44LiRahDG9DOZx
-	lecBAx+FXxEUJETfo3Tz929bBkoJVx7FDtNuwdvQVkzIkgN6l1TzWIHYyJKkuYxgF918mqbQVdl
-	WeOvlb8MCG5uk85uT4o960TVT+R9U69kd2SFPnMNRgkerWqrCYzrw8E=
-X-Received: by 2002:a05:7023:cde:10b0:1b6:b42:34eb with SMTP id a92af1059eb24-1b60b60bf8amr675866c88.20.1796881957212;
-        Wed, 09 Dec 2026 21:52:37 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b06bsm16207938eec.12.2026.12.09.21.52.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:52:36 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:52:31 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: liubaolin12138@163.com, liubaolin@kylinos.cn, ntfs@lists.linux.dev,
-	Guikun Yang <yangguikun19@qq.com>
-Subject: Re: [PATCH] ntfs: fix mrec_lock recursion in resident buffered writes
-Message-ID: <axo-H5JzdVVGAxHP@hyunchul-PC02>
-References: <20261209114110.6133-1-linkinjeon@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D9Xpb5Lj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=NII+mjv548yyFU8W6GQyU9AiON/L3eiSP22AgXmk3xg=;
+	b=D9Xpb5Lja2v/qfggq9xBrvfSPfXvMMJkPXfjjrMJNZI20p3XmBoAHC67rgotap
+	/XADC/zNjSOrwglhbMCY6nwZuRxB/oTfktIsO8RSbqyDABXre7beDo4Dxoidal5i
+	SY1CoEvs+xtjzywku5VnW0XbPV6f4RfRtn9qqtTHHP1WU=
+Received: from [IPV6:2409:8900:1a97:b353:97a9:b93e:fd44:f2e] (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3n6lCSxprjT_+Ng--.50198S2;
+	Thu, 10 Dec 2026 14:48:36 +0800 (CST)
+Message-ID: <377e2874-b139-4bb4-8b2b-fbaf2b4b3843@163.com>
+Date: Thu, 10 Dec 2026 14:48:34 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -96,31 +54,161 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209114110.6133-1-linkinjeon@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: keep metadata folio reads out of filesystem reclaim
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev
+References: <20261209-ntfs-metadata-folio-nofs-v1-1-999c43d64dc7@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261209-ntfs-metadata-folio-nofs-v1-1-999c43d64dc7@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n6lCSxprjT_+Ng--.50198S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKr1UtF43Zw4DuFW5KFy8Xwb_yoW7CFWkpF
+	ZxCF93K3yqgw17ursaqw4UJF4ru348Ga1UCr4xG3WSy3WqgF1fKFWv93WrZFy0yrZ5Gw4q
+	q3Wjya98W3WDXFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UjYLPUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QRFEGsaS0SIMAAA3+
 
-On Wed, Dec 09, 2026 at 08:41:10PM +0900, Namjae Jeon wrote:
-> Resident write mappings hold mrec_lock across the iomap iteration.
-> When iomap faults in a source buffer mapped from the same file, the
-> resident read path tries to take that mutex again and lockdep reports
-> recursive locking.
+Hi Ernest,
+    The scope itself looks fine to me, it covers both the folio and the bio.
+One thing I noticed while testing it, though, see my comment below.
+
+在 2026/12/10 02:39, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
 > 
-> Describe the inline extent using the inode's data size and defer
-> mapping the MFT record to ->get_folio(). Acquire mrec_lock after iomap
-> prefaults the source and acquires the folio lock, matching the read
-> path's lock order. The atomic copy runs with page faults disabled.
-> Keep the record locked through the inline update and release it from
-> ->put_folio() before unlocking the folio.
+> ntfs_read_metadata_folio() allocates the page cache folio with the gfp
+> mask of the mapping, which allows __GFP_FS, and ->read_folio() allocates
+> its bio the same way. Callers hold an inode's mrec_lock across the read,
+> for example __ntfs_write_inode() through map_mft_record(). Reclaim from
+> such an allocation can evict an unused inode, and when that inode's mft
+> record is still dirty after a failed write, ntfs_evict_big_inode()
+> commits it and takes its mrec_lock inside reclaim. The lock is then
+> taken both inside reclaim and around an allocation that can enter
+> reclaim, an order that lockdep reports as a possible deadlock.
 > 
-> Fixes: d9e00c457d4a ("ntfs: serialize resident iomap reads with mrec_lock")
-> Reported-by: Guikun Yang <yangguikun19@qq.com>
-> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+> Run the whole read in a memalloc_nofs_save() scope, so that reclaim from
+> its allocations does not enter the filesystem.
 
-Looks good to me.
+One thing I noticed while testing this:
+    the metadata read does not seem to be the only allocation that can
+enter the filesystem while an mrec_lock is held.
+    I compared /proc/lockdep on a lockdep kernel before and after
+this patch, after creating 40 files and fsyncing one of them.
+    Before the patch, &ni->mrec_lock, &ni->mrec_lock/1 and
+&attr_inode_mrec_lock_class all depend on fs_reclaim.
+    With the patch the &ni->mrec_lock/1 one is gone and the other two are
+still there, so I think the report can still come up through them.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
--- 
+I did not manage to get the exact stacks for those two, but from reading
+the code these look like candidates:
+- ntfs_readdir() does kmemdup(GFP_KERNEL) for the saved key with
+   mrec_lock held.
+- ntfs_setxattr() for system.ntfs_attrib holds mrec_lock across
+   ntfs_new_attr_flags(), which can go through 
+ntfs_attr_make_non_resident()
+and allocate folio 0 with the mapping gfp mask.
+- ntfs_iget() and ntfs_index_iget() are called under mrec_lock, for
+   example in ntfs_inode_sync_filename().  If the inode is not cached 
+that is an alloc_inode() with GFP_KERNEL.
+
+    Do you think it would make sense to add patches for these and send
+them in the same series as this one, so that they get fixed together?
+    Welcome your thoughts and look forward to your feedback.
+
 Thanks,
-Hyunchul
+Baolin
+
+> 
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+> There is no reproducer. Lockdep reports the order only after reclaim has
+> evicted an inode whose mft record write failed. Any metadata read that
+> allocates a folio under an mrec_lock records the other half.
+> 
+> The reproducers in https://github.com/xerrni/linux-ntfs give the same
+> results on a lockdep kernel with and without the patch.
+> ---
+>   fs/ntfs/aops.c | 44 +++++++++++++++++++++++++++++++-------------
+>   1 file changed, 31 insertions(+), 13 deletions(-)
+> 
+> diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+> index d0d1a8402bc..6050d8ef7e3 100644
+> --- a/fs/ntfs/aops.c
+> +++ b/fs/ntfs/aops.c
+> @@ -7,6 +7,7 @@
+>    * Copyright (c) 2025 LG Electronics Co., Ltd.
+>    */
+>   
+> +#include <linux/sched/mm.h>
+>   #include <linux/swap.h>
+>   #include <linux/writeback.h>
+>   
+> @@ -305,19 +306,8 @@ static int ntfs_swap_activate(struct swap_info_struct *sis,
+>   			ntfs_read_iomap_next);
+>   }
+>   
+> -/**
+> - * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
+> - * @mapping:	address space of the metadata inode or block device
+> - * @index:	page cache index to read
+> - *
+> - * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
+> - * so a fatal signal cannot fail a metadata read in the middle of an update.
+> - * The caller must not hold the lock of the folio at @index.
+> - *
+> - * Return: the uptodate folio with a reference held, or an ERR_PTR().
+> - */
+> -struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+> -				       pgoff_t index)
+> +static struct folio *__ntfs_read_metadata_folio(struct address_space *mapping,
+> +						pgoff_t index)
+>   {
+>   	struct folio *folio;
+>   	int err;
+> @@ -364,6 +354,34 @@ struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+>   	return folio;
+>   }
+>   
+> +/**
+> + * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
+> + * @mapping:	address space of the metadata inode or block device
+> + * @index:	page cache index to read
+> + *
+> + * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
+> + * so a fatal signal cannot fail a metadata read in the middle of an update.
+> + * The caller must not hold the lock of the folio at @index.
+> + *
+> + * Return: the uptodate folio with a reference held, or an ERR_PTR().
+> + */
+> +struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+> +				       pgoff_t index)
+> +{
+> +	unsigned int nofs_flags;
+> +	struct folio *folio;
+> +
+> +	/*
+> +	 * Callers can hold an mrec_lock. Reclaim takes one when it evicts an
+> +	 * inode whose mft record is still dirty, so keep the allocations of
+> +	 * the read out of the filesystem.
+> +	 */
+> +	nofs_flags = memalloc_nofs_save();
+> +	folio = __ntfs_read_metadata_folio(mapping, index);
+> +	memalloc_nofs_restore(nofs_flags);
+> +	return folio;
+> +}
+> +
+>   const struct address_space_operations ntfs_aops = {
+>   	.read_folio		= ntfs_read_folio,
+>   	.readahead		= ntfs_readahead,
+> 
+> ---
+> base-commit: dfefdcb22d581ba4606caf43720efbca72d6dd59
+> change-id: 20261208-ntfs-metadata-folio-nofs-00f191553745
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
+
