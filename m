@@ -1,95 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796968339;
-	b=C2Jl6yhmpW5smHdUiBYf/8ZxPYLq2MD7T5En4qRYwxbI002Y/EUVhopTVgOEGifM38aC
-	 d7o9Cc5LOKR4rhTXmKhsPbBXqGASqAN3aUiANTUlHH9A3cOtQBRBCgKKePzp+IoeF7tqh
-	 2gl+p96Hd88NIYr/7dgy8Une91UmE86Fk1iC4aEFpPGizRMkW9UsaqgtUGpo941tpod48
-	 vfhLVzi8X8KLjU8SmWsy+ml68wEGPkuR5aBz+ACcE4mrnW6u6FRr3WIlo3tfDF4SnnRHo
-	 Fpmliyq6P8nRe5f/3Aoymj9Atna0Mn+22niZRwEW1iEdulVCvSpiaU6cJv2j0rW808g==
+	t=1796970267;
+	b=Ua1/LqH36w8yuYahE1r9nSs3FR6iSN2FLuUdSrtgVgIlKGgwSiuAE+hJdpKhJT9yCiIR
+	 tvJUdIa4Rtj6jIIvQzqJPnWQ6z87dzE78aXnfwDV3DuXqRHgfgmmg6c3LsZEzcK7Gs+wC
+	 I+YGTUKePwC1BqfgxxxJVdlXAc+IULhatz3KQmjAAuUwBad0aweZ74Rb1pZg5qK6531EY
+	 roUKLPedlTwV1tE5tmkJyB735HNhiRJL/oM45thuxuJ3vEn8FANbMC4sMmPo3/YKb+66B
+	 xQbG0cocX2MG4ooaiGfOQCUPY09VPj3Qzt6RSMJyXcE8TDDsghtKjcYVL09tED6wnew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jApccuAtszb8bRdsY2cKNey0uyzyRN9tcprsGiJzWHs=;
-	b=JvZT1lo8CKbejbn9r/+RtBDxyy1nmc8GmtV52dLk+tiZL7Nqp8GMFFwXTAp89aa2OTcG
-	 /jcLNDVWLzXbAYHVAG1jojg5umciuG3pW+027j5wwot3xASgIngchVXwhsuwv0XG8IXZA
-	 cdyQjdBr6Xr2/x8ZLwxW1tpqtffYnsiZxxRB244Sd865py2VAbwRVBqUSxsOcfmjhSROc
-	 CPoLkfs3MCfVeajvGOLrLEZ9Ch8pyVV37hJwNdKbLL11xEVcZqKCsDPWnxvssqqoJrnoU
-	 H686AICR6OGQwS4cg/HXo730EBeJ4s/t1bkSjILRy1H7HCv8qdY96aKNkq299pR4ExA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970267;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=Cl0OapxmxGLXuTyRl3+ArqN+UnetzOZIj9cGEFb0PUI=;
+	b=vIn4DgSbyGpWKpuCVw0+OxH/ZyF3TwcmEJ2JV1XGLijC4IH4g0I81rXps18OBzPOoe/D
+	 b9VRlOE6OE5sHImXQzWuhes3pj0ubSCsVJlnzAoa6g8E+bbl23TWv/j6ZUB//i602zmih
+	 Eu3I4L8yo9D1gkWzAlnXUqLi2XLD4LKuoUixw4M8iU/NYldZrMMA4Sr5pcE6L/Eyt70sX
+	 534Ep4TZBar5H1kwZYdb3S8m5mmlHNbmSBYIwVG2BVMAO/1pokKaNzKvrKuuLTs67u7H+
+	 FszB0pKSPaVstq/gORw5DTcFslP3N15BjhRncbF3xTfMk/N9r0A9sWgadEU6jKmHfIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TsPzM6oB;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SRnp6t1Q;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 469B6606A31D
-	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 05:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 469B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115BA606A33A
+	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 06:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115BA606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TsPzM6oB
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385c497bf94so360806eec.1
-        for <ntfs@lists.linux.dev>; Thu, 10 Dec 2026 21:52:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796968338; x=1797573138; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jApccuAtszb8bRdsY2cKNey0uyzyRN9tcprsGiJzWHs=;
-        b=TsPzM6oBe3jRDkWVH98BqfqRHwADW7Sa+uBGi69YKMulOt8JVmdu1hN2u43Aph4Gp8
-         EMFJJsn5ZQtxkTxaI1ZDNarCjkibEgFptr5gwdjkjV2muTfh0cHRlV7pfk6VtRYWYuUm
-         EvXHTG2t2lRxmRmhREmARR54wbqcdqnc1vGyh6K8DT14cZU+hio3FXkls6BfuXA6uZkM
-         8ebX/y2c4Xsh5TD3R8yC0+WJK1Cqc7YC7iIgmby63/q+o3ej1mgf/+MP9e09+IXuFeNb
-         t0eza9amgTSJjGdZpzLEtaEgXmAdVdkdOfyJx9e4FubCfK81Ej0+E22n886nihHxbqo9
-         ciHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796968338; x=1797573138;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jApccuAtszb8bRdsY2cKNey0uyzyRN9tcprsGiJzWHs=;
-        b=DsEy4kw6UP+gHokJ31egL5Itsk5cyHHrB0D5LPH0dQ2J0qpS8rAPhlBHb6LyAUEf75
-         bwCQzavuwtU8Xyj55c0T3UtMmZ7o+wYlJOMhcs1Jja+YZ1Xp2Ek3TtspdMAjaAkyK1sY
-         8xyTaxF48bn4DqwwIqs6e4Hx2TZf4zj2X1RCKN/UMfiCpKzcbFxbXMQtSXhyTtZZF0LC
-         xmiLpqTzqPrNlWUAm+eDQMPVDK1/Qx7qvs9w2V5w6SflaJA2UBIgxbdLa9BkYlDTZfzX
-         S0jf32W5wQG7svJq5+xcvNJvosRMoPg4O6Q7SRZ+6ICyFjCATFWfljrG6fbWxIUsWVki
-         kJSw==
-X-Forwarded-Encrypted: i=1; AL+hErELi842ZdQSTywn/b4ZuEM7Tl8lqCZBCzFQYXBuhK6P+kpqt+rrOJ1dvX8n6BD5BfYujwzn@lists.linux.dev
-X-Gm-Message-State: AB4q+uHLpZZvc6oAg3okfxGETB/dPZmmyUbSp0JmT660XhFdRo2S6K3K
-	8D4jcnqmce5XXmncIAFf6aBX8QzOXHVy/Tbcc14/OCoxqzWBBU0XCeyDkksCWheg
-X-Gm-Gg: AZFdTZcbw/K2OufsLWqGw1MS50dn9DoG19UaFWhLj3BxxiDbZ81yZNZaNmDvJC3IN3Q
-	A+dolHZznmoH1nEXBmyVWW92Jty2KJ7IrzMrkpv4nyh92L98uEW0HmvfL5bvdlIlHorZhWlAJk+
-	nPqCNJIUG2QRt3qf1TgbLTeniQgCFnCliD5es+Y2TPR0c3r4LIozDacd86h6gPcXv1CyctMcem9
-	IGTUs/nr2unbAQ9+HNDlzqiZVp0M4+VvKRfi0RJHdCOgMq06t2PUlWuuin0FJf34ebHRLlZni8X
-	Ty8/rdCSJRnDWJhQkmJECOz6XEtHRSh6hdgEbDQWfQ0i1g7YY2hjBRj8A8CtEXsNJEZyt6MG1m6
-	/RoIhaeYn/WfQS6GFK5jNe3VaUbCWgQnnu/VeUKo5BPrgg7NzqbdyyepMW1tSMsBAzPJFo3QggV
-	ujHvj7eLstPTq4Xe7UJ6Scw5aLhIMPoMDRM0NAmi8UVUaeOBz+8LuxQPPEkIblwXQ19mkgUMjlj
-	8J2Qe6XxpyICh6Ik7lI8Le9T0xJgkI9qBM0A/he13w+GrZYqd6+jnvqgMlCXD3c7byvc3QXp250
-	WPSXA5K5nyzSK7AaLVFifxnR/8lTpu8Z/rMQBKLTbdkICV6l/QFKhs0=
-X-Received: by 2002:a05:7300:640a:b0:386:119b:731c with SMTP id 5a478bee46e88-389e369e73cmr1638509eec.35.1796968338272;
-        Thu, 10 Dec 2026 21:52:18 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e776a346sm2418401eec.14.2026.12.10.21.52.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:52:17 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:52:14 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 5/5] ntfs: keep the old compression block until the new
- one is in place
-Message-ID: <axuPjhwroYAeYTBy@hyunchul-PC02>
-References: <20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me>
- <20261210-b4-ntfs-compress-fix-v1-5-e47c6b90a93d@proton.me>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SRnp6t1Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=Cl0OapxmxGLXuTyRl3+ArqN+UnetzOZIj9cGEFb0PUI=;
+	b=SRnp6t1QFYRUosra1ldzhWrubv10jwTtePVlp+npW7hqjzBx17xQSw5Fp1r8Zt
+	IBtDq9GqtwVX3TBZTjGx+jPjY9HlCZxpvwPFnd+96rHO6Yf9jY/MTJh5jc8rV/DQ
+	I4BX1XNiJxUA2OiHdFGBZjHicQ92GELaLvPcWN4sf9ALE=
+Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgCXHuYKlxtrabQMKA--.30578S2;
+	Fri, 11 Dec 2026 14:24:12 +0800 (CST)
+Message-ID: <6bb624d9-c5e3-4b26-8c30-4daaffd7bf02@163.com>
+Date: Fri, 11 Dec 2026 14:24:10 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -99,36 +54,195 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-b4-ntfs-compress-fix-v1-5-e47c6b90a93d@proton.me>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: reject invalid compression units in attribute
+ inodes
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgCXHuYKlxtrabQMKA--.30578S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GrW8KF4fCFWkWF1UZF47Jwb_yoW3WF1UpF
+	93Ka4fKr1kXr1I9w4xtr4YgFya9w1rtw4UtryfKF12yan5Jrn2qF1kKFn5Way8KrWrXan8
+	Za1qqw1DGw4YyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2zuZUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gyKVWsblwxjiQAA34
 
-Hi Ernest,
 
+
+在 2026/12/11 08:49, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_read_locked_inode() accepts only 0, the volume's sparse unit
+> or the standard compression unit (4) as the compression unit
+> of a sparse, uncompressed unnamed $DATA attribute.
+> ntfs_read_locked_attr_inode(), which sets up named streams and the other
+> attribute inodes, does not check the value of a sparse attribute at all
+> before using it as a shift count:
+> 
+> 	ni->itype.compressed.block_size = 1U <<
+> 			(a->data.non_resident.compression_unit +
+> 			 vol->cluster_size_bits);
+> 	...
+> 	ni->itype.compressed.block_clusters = 1U <<
+> 			a->data.non_resident.compression_unit;
+> 
+> A corrupted or crafted image with a sparse named stream whose
+> compression unit is, for example, 20 on a volume with 4 KiB clusters,
+> or 200 on any volume, makes these shifts exceed the width of the type.
+> On ntfs-next, with 20 and then 200:
+> 
+>    UBSAN: shift-out-of-bounds in fs/ntfs/inode.c:1561:42
+>    shift exponent 32 is too large for 32-bit type 'unsigned int'
+> 
+>    UBSAN: shift-out-of-bounds in fs/ntfs/inode.c:1566:46
+>    shift exponent 200 is too large for 32-bit type 'unsigned int'
+> 
+> Without UBSAN the shifts are undefined behaviour and leave meaningless
+> compression block sizes in the inode. The same value in the unnamed
+> stream of the same file is refused with "Found non-standard compression
+> unit", so the outcome depends only on which stream carries it.
+> Reproduced with crafted images that store compression units from 0 to 4,
+> 20, 31 and 200 in a named and in an unnamed sparse stream.
+> 
+> Move the sparse check into a helper and use it for attribute inodes too.
+> The values found on valid volumes (4 from Windows and ntfs-3g, 0 from
+> ntfs3 and this driver, the volume's sparse unit) are still accepted.
+> 
+> Unlike ntfs_read_locked_inode() and ntfs_read_locked_index_inode(),
+> ntfs_read_locked_attr_inode() logs -EOPNOTSUPP as a corrupt inode and
+> calls NVolSetErrors() for it. That keeps the volume marked dirty and
+> blocks a read-write remount, but only when the refusal hits an attribute
+> inode such as a named stream. Treat -EOPNOTSUPP there like the other two
+> do. Besides the new check, only the compressed-attribute check right
+> above it returns -EOPNOTSUPP.
+> 
+> The hunk in ntfs_read_locked_inode() changes the check that
+> commit 87a548005f7a ("ntfs: accept standard sparse compression unit")
+> extended, so a backport needs that commit first.
+> 
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Cc: stable@vger.kernel.org # 7.3.x: 87a548005f7a: ntfs: accept standard sparse compression unit
+> Cc: stable@vger.kernel.org # 7.3.x
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+> Tested on ntfs-next 4c99144c5e44, debug build with UBSAN. The sparse_cu_crafted reproducer [1] mounts crafted images with compression units 0 to 4, 20, 31 and 200 in a named and in an unnamed sparse stream, on 4 KiB and 64 KiB clusters. On ntfs-next it triggers the two UBSAN shift-out-of-bounds warnings above (UBSAN reports each shift once). With this patch there is no UBSAN report. In both streams 0, 4 and the volume's sparse unit are accepted and the other values are refused, and a read-write mount and unmount does not leave the volume dirty. The other fs/ntfs reproducers in the same repository show no regressions.
+> 
+> [1] https://github.com/xerrni/linux-ntfs/blob/03b1e1d92c03/tests/sparse_cu_crafted.sh
+> ---
+>   fs/ntfs/inode.c | 48 +++++++++++++++++++++++++++++++-----------------
+>   1 file changed, 31 insertions(+), 17 deletions(-)
+> 
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 3aac1d7d310..3ab6e99f7fd 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -729,6 +729,28 @@ static bool ntfs_non_resident_sizes_inconsistent(struct inode *vi,
+>   	return true;
+>   }
+>   
+> +/*
+> + * A sparse attribute that is not compressed may have a compression unit of 0,
+> + * the per-volume sparse unit, or the standard compression unit, which Windows
+> + * stores in sparse attributes even when the data is not compressed.  Reject
+> + * anything else before a compression block size is derived from it.
+> + */
+> +static bool ntfs_sparse_compression_unit_invalid(struct inode *vi,
+> +						 const struct attr_record *a)
+> +{
+> +	struct ntfs_volume *vol = NTFS_I(vi)->vol;
+> +	u8 cu = a->data.non_resident.compression_unit;
 > +
-> +	old_count = ni->runlist.count;
-> +	old_rl = kvmemdup(ni->runlist.rl, old_count * sizeof(*old_rl),
-> +			  GFP_NOFS);
-> +	if (!old_rl) {
-> +		err = -ENOMEM;
-> +		goto unlock;
-> +	}
+> +	if (!cu || cu == vol->sparse_compression_unit ||
+> +	    cu == STANDARD_COMPRESSION_UNIT)
+> +		return false;
 > +
-> +	for (cnt = 0; ni->runlist.rl[cnt].length; cnt++)
-> +		;
-> +	rl = ntfs_rl_punch_hole(ni->runlist.rl, cnt + 1, vcn, len, &punch_rl,
-> +				&new_count);
+> +	ntfs_error(vi->i_sb,
+> +		   "Found non-standard compression unit (%u instead of 0, %d, or %d).  Cannot handle this.",
+> +		   cu, vol->sparse_compression_unit, STANDARD_COMPRESSION_UNIT);
+> +	return true;
+> +}
+> +
+>   /*
+>    * ntfs_read_locked_inode - read an inode from its device
+>    * @vi:		inode to read
+> @@ -1245,26 +1267,12 @@ static int ntfs_read_locked_inode(struct inode *vi)
+>   					goto unm_err_out;
+>   				}
+>   
+> -				/*
+> -				 * Windows stores the standard compression unit in
+> -				 * sparse attributes even when the data is not compressed.
+> -				 */
+>   				if (NInoSparse(ni) &&
+> -				    a->data.non_resident.compression_unit &&
+> -				    a->data.non_resident.compression_unit !=
+> -				     vol->sparse_compression_unit &&
+> -				    a->data.non_resident.compression_unit !=
+> -				     STANDARD_COMPRESSION_UNIT) {
+> -					ntfs_error(vi->i_sb,
+> -						   "Found non-standard compression unit (%u instead of 0, %d, or %d).  Cannot handle this.",
+> -						   a->data.non_resident.compression_unit,
+> -						   vol->sparse_compression_unit,
+> -						   STANDARD_COMPRESSION_UNIT);
+> +				    ntfs_sparse_compression_unit_invalid(vi, a)) {
+>   					err = -EOPNOTSUPP;
+>   					goto unm_err_out;
+>   				}
+>   
+> -
+>   				if (a->data.non_resident.compression_unit) {
+>   					ni->itype.compressed.block_size = 1U <<
+>   							(a->data.non_resident.compression_unit +
+> @@ -1557,6 +1565,11 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+>   				err = -EOPNOTSUPP;
+>   				goto unm_err_out;
+>   			}
+> +			if (NInoSparse(ni) &&
+> +			    ntfs_sparse_compression_unit_invalid(vi, a)) {
+> +				err = -EOPNOTSUPP;
+> +				goto unm_err_out;
+> +			}
+>   			if (a->data.non_resident.compression_unit) {
+>   				ni->itype.compressed.block_size = 1U <<
+>   						(a->data.non_resident.compression_unit +
+> @@ -1612,12 +1625,13 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+>   		ntfs_attr_put_search_ctx(ctx);
+>   	unmap_mft_record(base_ni);
+>   err_out:
+> -	if (err != -ENOENT && err != -EINTR && err != -ERESTARTSYS)
+> +	if (err != -ENOENT && err != -EOPNOTSUPP && err != -EINTR &&
+> +	    err != -ERESTARTSYS)
+>   		ntfs_error(vol->sb,
+>   			"Failed with error code %i while reading attribute inode (mft_no 0x%llx, type 0x%x, name_len %i).  Marking corrupt inode and base inode 0x%llx as bad.  Run chkdsk.",
+>   			err, ni->mft_no, ni->type, ni->name_len,
+>   			base_ni->mft_no);
+> -	if (err != -ENOENT && err != -ENOMEM &&
+> +	if (err != -ENOENT && err != -EOPNOTSUPP && err != -ENOMEM &&
+>   	    err != -EINTR && err != -ERESTARTSYS)
+>   		NVolSetErrors(vol);
+>   	return err;
+> 
+> ---
+> base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
+> change-id: 20261121-b4-ntfs-sparse-cu-fix-5b8951742edb
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-Could you introduce a variant of ntfs_rl_punch_hole that leaves the input
-to the caller? This would eliminate the need to duplicate ni->runlist as
-old_rl by kvmemdup(). 
+Looks good to me.
+Tested on 4c99144c5e44 with CONFIG_UBSAN_SHIFT=y,
+running your sparse_cu_crafted matrix on 4K, 32K and 64K clusters.
+Without the patch the named stream hits both UBSAN reports;
+with it there is none, 0, 4 and the volume's sparse unit still open,
+and the volume is not left dirty.
 
-The cnt loop can also be dropped, because ntfs_rl_punch_hole() validate
-it, and this function reuse old_count to restore runlist.
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
-And we can extract this into a helper and use the helper in
-ntfs_non_resident_attr_punch_hole().
-
--- 
-Thanks,
-Hyunchul
