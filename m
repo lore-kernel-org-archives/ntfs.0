@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989765;
-	b=LW7VpquSWbMcPyNoctoZ2ETCLkYWITGcPNKsLD2IQpjSeDRv1FE5QM4jrqPhnILWtFDd
-	 6xAk+90zVsJdJWq6BoD3aD4HYuK3PdVCSrcB7JXe04dfm4AveU/6g5dN3TpUV80hDM9ol
-	 mYTWKoXBY8PwFZOX7D31YMG8D8WRUXXz2CBEjwp4My/vCsg7OT43NazwvQINmmM1D8G2I
-	 4WZ64t1jQjkDXdSdSt0NAu5haMQwajoIvV950j0nv+9mWdqQRH6kpVkwIgR8Kcw3RqYEm
-	 RCCsB4whgBkfV4oThHB4sRhtw1X7qIIh2irIPWuHLCCfcKWpvysAhiXrVzvcBM5MAzw==
+	t=1796990859;
+	b=nugs85/4LOiW5GWSSQuLQ10kjaZ5JU1sxbbwsdMkM2AJUUbCRfIwPyvJGuAoDW8mu7aP
+	 TmYWp+7z+03hjqnyiGApAtBPjUc/RXN96TFQtT053zhmucVv9DfTAbJ+Yt9g3XkOgHUVE
+	 7x0OHbzRRdoXISQ4KxcT2S0OXqij1+e1KrkMx8lhyUGEQSDTPg5RIhfsU2EYQhXz238kR
+	 OTeLPPOKvJR9cwIS3Kz+vij4Va3Vn0zzsIr2QySOzdo0MyJvUbGksHhTGLZ0N55tb+yPh
+	 G/j6Ai1Y3kgdBtIUTHawSvcH5kjRWUEg8Kj5OIvC02Pk8ViblRs4siclYVGjiZMtvvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989765;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=anJsL4I6i5wNt9APX/dRcH03F1pdJq0hspWDX5uXf2Q=;
-	b=d48agf4dpZ/Vf98nTQegXgB9ENE3f1dbqo3W6GDlWPCupAqDuf6oEWVlgZlklbrDU4m3
-	 dkX31L8wMBFUL8+nh8SAwLUCRIbuC42gJEJ2avx+ag9m1zRgK49ta6U4EdERHJBe54r4X
-	 hgDujiLPmkhd4FpSWeHAwa0OndAdsQMF+0q2HL+OMhd2XprdTkZTClfqJ1IrqvPaf/kxO
-	 Z+AvvnpWZPaos99lHo4ElLnhSyRJrFC3IQl4HrAMKJdc0UpoomCyQJmefJTkduC0C3L5a
-	 zaDFFbWTcLSe0tpB+a/nxnIaxNihZolL9iNY7B7eANDwb0QzCkrTkYatD4O7mpyIDEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990859;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j5c3KLeOE+++zgZwVeah8sJ323rfITk56jlnWJHQW+8=;
+	b=epiEXvyeoW2troKkDFqeZtnebfXN1PhbgDaupLHXQE1N7VvHMPdo4Lw9DK+bztbbg8pS
+	 7DMtWNFUwLJBTqv441NB6ZTspvzRdvcwjJyfAEsCjkLjFfFEowtR0uHqgs7f84lHD274l
+	 btloSi3K2GVyEPRhbAXqF3/A2P6qK3T39Gr6IhnH8bnDFSZByNapLdqd1KBrRVTkiqtBp
+	 cPK4Fp2x5FxgFQUy2MF0zyAOq4TvIWxbqezFn/+aiKOCYQc77W7xKTuTF2eq49wVLmaq6
+	 MTiEHFg/ftSDl8DPmHEPK/48Pd2Uuf5PiTGFuGRH757Zpgz0PmQZuGxI3OlxyOy/lDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdaxA+AG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWghyfGj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85550606A31D
-	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 11:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EA4606A31A
+	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 12:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdaxA+AG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D141F0092B
-	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 11:49:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWghyfGj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF1D1F0092B;
+	Fri, 11 Dec 2026 12:07:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989765;
-	bh=anJsL4I6i5wNt9APX/dRcH03F1pdJq0hspWDX5uXf2Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=AdaxA+AGE85jfldqW2jlnhAC+9qo75FKD+v9Kby0rAd5WQGQgcZWe0qccFwGwjtCH
-	 XMFCRWfpzHH6ZTS+hHSNZGW/ezpTKMP1XACrKs78cZyzUCMVvdeLucU/Fv4KHJH2iy
-	 fJW7L/Gmi07w6WomIU4yfX8RCbk6hISh0LSlJwmH2M5WNhPdqIAAqkWedNAESq+ns7
-	 zRN53O/PVsxgXkSul9Q92I9qr0301q3U5YOcmC9gVYzGpHAxFooRttYqUdu47B7KrW
-	 3t3Ib6ojhN1Gam2cQAT3Z0pm2CG4oYOy4ipa66KkckmarApirkNAJctOZAFmreM423
-	 +H/7B9WQnW1uA==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55ceef2408so127305966b.3
-        for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 03:49:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH1X+5SdwbYgrrhc66TtnhKDqPLznsIZe6Oyt2J7qwApeXCTFE62jzRJ4aC6B/Dc4KKAxbm@lists.linux.dev
-X-Gm-Message-State: AB4q+uGreNFjtvI8IZLpWmL0L1rjHnCP6ICdASkbya6A9r4OtpZcalkF
-	ftNi27+jmddpp1BZ3Se3Y5MIq7V7KHSsVQ4fLKLByO0yxz8wRRerfMmUv9VKcz64MF9NOs7IGBw
-	yJ6jf1qCXsEf9knDcku0528+0/s9G/AQ=
-X-Received: by 2002:a17:907:d1f:b0:c55:a843:44f8 with SMTP id
- a640c23a62f3a-c55d1111249mr165318566b.11.1796989763790; Fri, 11 Dec 2026
- 03:49:23 -0800 (PST)
+	s=k20260515; t=1796990859;
+	bh=j5c3KLeOE+++zgZwVeah8sJ323rfITk56jlnWJHQW+8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZWghyfGjmJFtuEU1+PHUgtkKid4k4auohX/h+BhbG1wN7GwhJ9vrxuQWcKz3xPLsW
+	 YX22SiIEqEDuIU0o+1mmxXJA7ED4DAFnq2hhQ4DLVrB1z7N/V1oEV7vuoXpYCQoI9x
+	 ls2XXQ3qsajAx6hltJNUj+rs+p1u4e8MNZNRRKaznzOqy8TKDktrps4wdroZw5J4wx
+	 wtdenmk3OqslxieXI8VkTEYeb9PUOx97M8b3RkwOzq29ONxcAqFDtQuH1zaU4SzOpZ
+	 bKu7wnP/4pdBLdWofIvSFMrNqiRA1a7zaOqUBPQEtxkKxxNBhkppjfC8lDKsj+v4lv
+	 kjjU7svPaAG8A==
+Message-ID: <sashiko-outbox-263338@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 11/18] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v8-11-41e2bcd7b099@proton.me>
+References: <20261211-b4-ntfs-delalloc-fixes-v8-0-41e2bcd7b099@proton.me>
+ <20261211-b4-ntfs-delalloc-fixes-v8-11-41e2bcd7b099@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,77 +61,120 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
-In-Reply-To: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 11 Dec 2026 20:49:09 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9JNHPP=5Q1Tq2xOz-K0_+Z==RiWH=qy7TpMhMvmcD5mg@mail.gmail.com>
-X-Gm-Features: Aa3M54pbTk_2_JmKEJBhHHvpbS9mbXOfXGHlvySG9ugBuJxI3AYkJJLl5ZzO1Uw
-Message-ID: <CAKYAXd9JNHPP=5Q1Tq2xOz-K0_+Z==RiWH=qy7TpMhMvmcD5mg@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: reject invalid compression units in attribute inodes
-To: ernest.borowski.git@proton.me
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 12:07:37 +0000
 
-On Fri, Dec 11, 2026 at 9:49=E2=80=AFAM Ernest Borowski via B4 Relay
-<devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
->
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
->
-> ntfs_read_locked_inode() accepts only 0, the volume's sparse unit
-> or the standard compression unit (4) as the compression unit
-> of a sparse, uncompressed unnamed $DATA attribute.
-> ntfs_read_locked_attr_inode(), which sets up named streams and the other
-> attribute inodes, does not check the value of a sparse attribute at all
-> before using it as a shift count:
->
->         ni->itype.compressed.block_size =3D 1U <<
->                         (a->data.non_resident.compression_unit +
->                          vol->cluster_size_bits);
->         ...
->         ni->itype.compressed.block_clusters =3D 1U <<
->                         a->data.non_resident.compression_unit;
->
-> A corrupted or crafted image with a sparse named stream whose
-> compression unit is, for example, 20 on a volume with 4 KiB clusters,
-> or 200 on any volume, makes these shifts exceed the width of the type.
-> On ntfs-next, with 20 and then 200:
->
->   UBSAN: shift-out-of-bounds in fs/ntfs/inode.c:1561:42
->   shift exponent 32 is too large for 32-bit type 'unsigned int'
->
->   UBSAN: shift-out-of-bounds in fs/ntfs/inode.c:1566:46
->   shift exponent 200 is too large for 32-bit type 'unsigned int'
->
-> Without UBSAN the shifts are undefined behaviour and leave meaningless
-> compression block sizes in the inode. The same value in the unnamed
-> stream of the same file is refused with "Found non-standard compression
-> unit", so the outcome depends only on which stream carries it.
-> Reproduced with crafted images that store compression units from 0 to 4,
-> 20, 31 and 200 in a named and in an unnamed sparse stream.
->
-> Move the sparse check into a helper and use it for attribute inodes too.
-> The values found on valid volumes (4 from Windows and ntfs-3g, 0 from
-> ntfs3 and this driver, the volume's sparse unit) are still accepted.
->
-> Unlike ntfs_read_locked_inode() and ntfs_read_locked_index_inode(),
-> ntfs_read_locked_attr_inode() logs -EOPNOTSUPP as a corrupt inode and
-> calls NVolSetErrors() for it. That keeps the volume marked dirty and
-> blocks a read-write remount, but only when the refusal hits an attribute
-> inode such as a named stream. Treat -EOPNOTSUPP there like the other two
-> do. Besides the new check, only the compressed-attribute check right
-> above it returns -EOPNOTSUPP.
->
-> The hunk in ntfs_read_locked_inode() changes the check that
-> commit 87a548005f7a ("ntfs: accept standard sparse compression unit")
-> extended, so a backport needs that commit first.
->
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Cc: stable@vger.kernel.org # 7.3.x: 87a548005f7a: ntfs: accept standard s=
-parse compression unit
-> Cc: stable@vger.kernel.org # 7.3.x
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-Applied it to #ntfs-next.
-Thanks!
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ntfs: data race on runlist.rl_hint in ntfs_iomap_valid()
+- [Medium] ntfs: persistent per-folio runlist.lock slow path in
+  ntfs_iomap_valid()
+--
+
+commit 82e7235db87be94320330bd3916cc0e98465557c
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
+
+ntfs: revalidate a buffered write's mapping after its clusters were allocat=
+ed
+
+This commit adds a per-inode allocation sequence counter and an
+iomap_valid() callback so buffered writes detect when concurrent cluster
+allocation has turned a delalloc mapping stale.
+
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 294241594baaa..3d5a71416fc63 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, =
+loff_t pos,
+>  	folio_put(folio);
+>  }
+
+[ ... ]
+
+> +static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *io=
+map)
+> +{
+> +	struct ntfs_inode *ni =3D NTFS_I(inode);
+> +	struct ntfs_volume *vol =3D ni->vol;
+> +	struct runlist_element *rl;
+> +	s64 vcn, end;
+> +	bool valid =3D true;
+> +
+> +	if (!iomap->validity_cookie ||
+> +	    iomap->validity_cookie =3D=3D ntfs_alloc_cookie(ni))
+> +		return true;
+> +
+> +	vcn =3D ntfs_bytes_to_cluster(vol, iomap->offset);
+> +	end =3D ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->leng=
+th,
+> +						  vol->cluster_size));
+> +	down_read(&ni->runlist.lock);
+> +	rl =3D __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
+
+[Severity: Medium]
+Can concurrent callers of ntfs_iomap_valid() race on ni->runlist.rl_hint?
+
+__ntfs_attr_find_vcn_nolock() reads and updates runlist->rl_hint with plain
+accesses, which is not safe under a shared down_read(&ni->runlist.lock):
+
+fs/ntfs/attrib.c:__ntfs_attr_find_vcn_nolock() {
+    ...
+	int rh =3D runlist->rl_hint;
+
+	if (runlist->count <=3D 1)
+		return ERR_PTR(-ENOENT);
+
+	if (runlist->count - 1 > rh && runlist->rl[rh].vcn <=3D vcn) {
+		if (vcn < runlist->rl[rh].vcn + runlist->rl[rh].length)
+			return &runlist->rl[rh];
+    ...
+}
+
+A buffered write in ntfs_file_buffered_write() -> iomap_write_begin() holds
+inode_lock without filemap_invalidate_lock, while a concurrent
+ntfs_file_mmap_prepare() -> ntfs_extend_initialized_size() ->
+iomap_zero_range() holds filemap_invalidate_lock without inode_lock.  Both
+can enter ntfs_iomap_valid() on the same inode at the same time.
+
+Besides the data race itself, if the compiler reloads runlist->rl_hint
+between the range check and the return, it can return a runlist element past
+vcn and let ntfs_iomap_valid() skip an allocated cluster, falsely validating
+a stale IOMAP_DELALLOC mapping.  Using READ_ONCE()/WRITE_ONCE() for rl_hint
+(or not updating it under a read lock) would prevent this.
+
+> +	if (IS_ERR(rl))
+> +		valid =3D false;
+> +	for (; valid && vcn < end; rl++) {
+> +		if (!rl->length || rl->lcn !=3D LCN_DELALLOC)
+> +			valid =3D false;
+> +		vcn =3D rl->vcn + rl->length;
+> +	}
+> +	up_read(&ni->runlist.lock);
+> +	return valid;
+> +}
+
+[Severity: Medium]
+Once ni->alloc_seq advances, does returning true here force every remaining
+folio in the mapping onto the down_read(&ni->runlist.lock) slow path?
+
+Because iomap is const, returning true leaves iomap->validity_cookie stale.
+fs/ntfs uses 4 KiB folios and ntfs_write_simple_iomap_begin_non_resident()
+does not cap the mapping length below the write size, so a large buffered
+write can span thousands of folios under a single IOMAP_DELALLOC mapping.
+
+Whenever background writeback or a write fault allocates clusters anywhere =
+in
+the same inode via ntfs_attr_map_cluster(), ni->alloc_seq bumps.  Every
+remaining 4 KiB folio then takes down_read(&ni->runlist.lock) under the fol=
+io
+lock and serializes behind writeback's down_write(&ni->runlist.lock) in
+ntfs_write_da_iomap_begin_non_resident(), which is held across cluster
+allocation and mapping-pair updates.
+
+Returning false on a cookie mismatch (as xfs_iomap_valid() and
+ext4_iomap_valid() do) would let iomap_write_iter() remap once and refresh
+validity_cookie instead of taking ni->runlist.lock on every folio.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-ntfs-de=
+lalloc-fixes-v8-0-41e2bcd7b099@proton.me?part=3D11
