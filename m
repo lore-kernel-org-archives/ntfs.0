@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796950495;
-	b=W6hbrPh+An/Q5xIlIiE81dYLF8uqmTzC+sMqzS76sEwvH5wIkbhzbtLa9Aw5d0Dlj3oI
-	 OpNLxVhLpDSTIa94bEuQFJV6qKUf/NK3EOCGh/VRN8v3n3KZ+K8kqkq76FBWNrsOHbTSN
-	 B8ZNhc3egd+OxTDX72FXq5xzy0QpP57pHtamLqkpm4zIFoRd4rdZq5CWqK0TVVcqsh88f
-	 C9nhBr0p5rM0nuFY0m+X/juefhMJuTrtfqzBRZhTsKmg1jpN5kvcsRN8rlbZTkatUWCFQ
-	 5WBxfz5IRtgNqYVDXw4GPDv1Cs2woYKp/R2YPyWlTAxoOya+Rtu/di2v/cPB/zzNu9g==
+	t=1796951050;
+	b=RCL2QYOguzjQe98pi+WZyuk7yagPZBSHQGnUKiIy7FWZri+acXj6MJDvFNeT3/9y70Wb
+	 2ZFpWhCwHJSkwDOWadd5XFNclHQU9UxwjHlLtluRZvTo7sBD7ZKyVcMBtVIx7e8QUkhSD
+	 vZif2BI29uNhvDNA/rO3foeN4YaNzaos5tJlxnuHa5KKjwcXbKbQTrXZctx6QMugoru4K
+	 /mAWVeoIGZeQYJXO+mTGSWHjyJ2iVypYhEWbP/70IEoGxJEMcxJBo69XP7D4Ll56YcIAK
+	 OCOqJYG4YPqBVHJvoofwFAtaIpKh7pZCHgkWr3njzi1MlZIpLytEMh3QPe5xckx0A7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951050;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/mrqJ6PHXTMsfgRAl3BT80M26AFeGrebeznUBnz0kL4=;
-	b=0pQv8TCexJTanUY00Tqrds/O/2tKmXTvYZIuvhV1WgKTak0FXc+ameREDKkJEpftGBOh
-	 8vJA8D6Cmolcucl8UjkTjAiR6q3GiWj2UIZtPmhlNqmmYYCYCyWXeLy4dcJqyY1IxT/+n
-	 K0JOBhRAY9taKkG9ibx3AhDk38z5GxeSXXoQxwcNuETnjQrYLHrlSvMu87Zbv1S3BKFtm
-	 xI1tYwc+doRa7bTPn7/ZuksxidHo+n1HsMzatF5vkcwlejIFiPInmX9LcJRGzyRxvQp8b
-	 Pnfgum1OmwJzWla/qo/G7mfrjYPrMrgEiVqCs9wymj3UtJo8ubt4wJCUJt8pEcO2/GA==
+	bh=4VgMZgvRW7knSS21FiWx7K50men05EyRq2AHK7SQIZ4=;
+	b=ENNG8AejpikCstr/TU25cVHwQdMGcjzAxEJjl/M1miGlUxlm08YAI0nGVyE+1MJyGl0N
+	 Sp4j8QIYrS9hvxc15uD3IHT9+7NUGsKIllmNrjUaEsFKDwdMZ+RyhpUQu6HbCYH59qvJK
+	 OWouqABqu5V/ViAmFvN9y9NY57PIn7UhUdekUgWI4bG0lYJhK14v6vfG1vU5OYtSqPYGk
+	 1P27QOwAqJgYmambXwsp+nrAwHAPpUPSfzMNWQ2Cspc8wX8uNmplTT5iH4idfyOwGhFmK
+	 NR7RBWBFSOtOK5Z/yDwNByqfmlL/woEDTwelQn4jfthLfm2LuiEU9ghUNDDoidryKvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H28GYa+7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FO3gWnIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7512606A31D
-	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 00:54:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370AA606A31D
+	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 01:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H28GYa+7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1611F0092B;
-	Fri, 11 Dec 2026 00:54:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FO3gWnIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1A11F0092B;
+	Fri, 11 Dec 2026 01:04:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950494;
-	bh=/mrqJ6PHXTMsfgRAl3BT80M26AFeGrebeznUBnz0kL4=;
+	s=k20260515; t=1796951049;
+	bh=4VgMZgvRW7knSS21FiWx7K50men05EyRq2AHK7SQIZ4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H28GYa+7ejmLgNXLZqjEOUprvKOPFroedulyXW/ZsQVy1iRFtOrTFuAmD4iVLlNuY
-	 QMPCX5jgHa1gcebRYAyeVxI908G0TsPY66nrxdK8z86KkwAuC3o15dxH4hbR7Z7U+q
-	 zyrH+v8sakxcFv0PFE3ql+utAT8Lc8a9XIo/LvYgn/eagBWQm2l1Y8JOrd3jKQG5Vq
-	 Xd6YVPuhIszaaofTy83qQRT/boes1dm3YCvOSBcDJ8Su6Lft94+g+/nm309IdWA2ZN
-	 JED7qt/ytux1KL8nQiR2pO1vg+ybvm+zSWsj8PCIFIU25F3T7xYDljqGFPZ5FpphS8
-	 QTY4L1mCZ+JuA==
-Message-ID: <sashiko-outbox-262274@kernel.org>
+	b=FO3gWnIWDK699Y/F/btQFanL1amlF+QS3H1bZV/5TTNjuMdIlSrvlMFPvSvGpEZzn
+	 l5LEIc/Jsu24aP7LxaDsTU/JtOmJqB4O1vc45LF4QMmgO+qaoFs95RdMRihMKezkZx
+	 MMmTIo2Q+37gsa8G2rf+h7nS7P3a8bqi5MfuIDzSoysbzx1S2vahvSRchEkdTkUAfH
+	 hkPCd9WRUJLnM6YEkPXxLJzlOGkbaK2CBSjRivwl5PPScynIu3Bp6AULEbut15AF7T
+	 xYhekJN/JNShEwRIYDSgSWZVPrvn/qNkgNEqlYQiS6Ner6cSXyDVAIvOxJX8YGmb66
+	 rq2/It8Z+3yRw==
+Message-ID: <sashiko-outbox-262275@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: reject invalid compression units in attribute
- inodes
+Subject: Re: [PATCH] ntfs: give new attribute extents the flags of their
+ attribute
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
-References: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
+In-Reply-To: <20261211-b4-ntfs-extent-flags-v1-1-0d6ae579fe23@proton.me>
+References: <20261211-b4-ntfs-extent-flags-v1-1-0d6ae579fe23@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -60,33 +60,33 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:54:54 +0000
+Date: Fri, 11 Dec 2026 01:04:09 +0000
 
 > From: Ernest Borowski <ernest.borowski.git@proton.me>
 >=20
-> ntfs_read_locked_inode() accepts only 0, the volume's sparse unit
-> or the standard compression unit (4) as the compression unit
-> of a sparse, uncompressed unnamed $DATA attribute.
-> ntfs_read_locked_attr_inode(), which sets up named streams and the other
-> attribute inodes, does not check the value of a sparse attribute at all
-> before using it as a shift count:
+> When the mapping pairs of a non-resident attribute no longer fit
+> in the records it already has, __ntfs_attr_update_mapping_pairs() moves
+> the rest into new extent records, creating each with flags 0.
+> For a sparse, compressed or encrypted attribute the new extents
+> therefore look like extents of a normal attribute. ntfs-3g and ntfs3
+> both copy the attribute's flags into a new extent.
 >=20
-> 	ni->itype.compressed.block_size =3D 1U <<
-> 			(a->data.non_resident.compression_unit +
-> 			 vol->cluster_size_bits);
-> 	...
-> 	ni->itype.compressed.block_clusters =3D 1U <<
-> 			a->data.non_resident.compression_unit;
+> ntfs3 validates each extent by its own flags. Since commit 20fd9f64c005
+> ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()") it refuses
+> an extent of a normal attribute whose last vcn lies past the end
+> of the volume. When the mapping pairs of a sparse file written by this
+> driver fill more than one MFT record and its last extent ends past
+> the end of the volume, ntfs3 therefore marks the file bad:
 > [ ... ]
 >=20
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Cc: stable@vger.kernel.org # 7.3.x: 87a548005f7a: ntfs: accept standard s=
-parse compression unit
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org # 7.3.x: 8deea344965f: ntfs: only require comp=
+ressed size on first extent
 > Cc: stable@vger.kernel.org # 7.3.x
 > Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-ntfs-sp=
-arse-cu-fix-v1-1-67ffcc84a73b@proton.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-ntfs-ex=
+tent-flags-v1-1-0d6ae579fe23@proton.me?part=3D1
