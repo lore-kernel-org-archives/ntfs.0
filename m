@@ -1,50 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960117;
-	b=Yu6GMTaCtVf1s/RwJK+PaBaKcl6Vw9nQs02l+QyvqA/2fViAYXR/cCUI3Ic5oACa02Ly
-	 pWR4+pubzn5nuskV3gjuTE0OylsgsE1f19wWvPxmstT5pafwFQiYipyP4DhhH9TbqAJ+W
-	 5zYYg26qzMVrTjIlaxJ15QZ1PU/cVEimHbkCUhwiOKXYrARNovnMpeoFnG2FeSW4ukuqG
-	 u4q5lYxGYl4p074D++yE0y0AdfE46xeppTfcZnWQUnC5BxWcmS6XUwONk7mRwDQHrRg26
-	 B3yJx9hDHPsPvk6akTXNxAVEfGuSvN/v7T2M6UQhAGLUzubMfCBHgSas7VhUfgDZ/Vg==
+	t=1796968339;
+	b=C2Jl6yhmpW5smHdUiBYf/8ZxPYLq2MD7T5En4qRYwxbI002Y/EUVhopTVgOEGifM38aC
+	 d7o9Cc5LOKR4rhTXmKhsPbBXqGASqAN3aUiANTUlHH9A3cOtQBRBCgKKePzp+IoeF7tqh
+	 2gl+p96Hd88NIYr/7dgy8Une91UmE86Fk1iC4aEFpPGizRMkW9UsaqgtUGpo941tpod48
+	 vfhLVzi8X8KLjU8SmWsy+ml68wEGPkuR5aBz+ACcE4mrnW6u6FRr3WIlo3tfDF4SnnRHo
+	 Fpmliyq6P8nRe5f/3Aoymj9Atna0Mn+22niZRwEW1iEdulVCvSpiaU6cJv2j0rW808g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960117;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=g+kIXt7LMa6h3L1G1jOchXCOaWG0hfu/Ip0ejUVMbJU=;
-	b=zPy9kPr0P+fnYs3INGrL3U2DyQOFEx2djQTjj+ZL8DnRU/xawb26yycz8bv4YNGSadva
-	 sAnecx4juWV6GpVJhzRbnhkSVm1MJTVLCRl4ods1MN9nIkZjcCPY8RwcMobzIRt9wt53p
-	 oxas4hqidzBOmTZNWDbGOO7onwclcqPRCehJS23veNt6Erk48n0dtyemJXnlNEnxB6va/
-	 DZzxP0pJqvJC6ec8rGpSt7ZUtTP/uV0d37Id4GpAHAKsRlvIDOvEaJ4nSqcVcwX2Eu1cM
-	 bdWGqXd2hAf8jwtobydKuxyHTDWjNazb+rtS6cHhiAKfqqr+nXJr/vTFJbg/bQK+8pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796968339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jApccuAtszb8bRdsY2cKNey0uyzyRN9tcprsGiJzWHs=;
+	b=JvZT1lo8CKbejbn9r/+RtBDxyy1nmc8GmtV52dLk+tiZL7Nqp8GMFFwXTAp89aa2OTcG
+	 /jcLNDVWLzXbAYHVAG1jojg5umciuG3pW+027j5wwot3xASgIngchVXwhsuwv0XG8IXZA
+	 cdyQjdBr6Xr2/x8ZLwxW1tpqtffYnsiZxxRB244Sd865py2VAbwRVBqUSxsOcfmjhSROc
+	 CPoLkfs3MCfVeajvGOLrLEZ9Ch8pyVV37hJwNdKbLL11xEVcZqKCsDPWnxvssqqoJrnoU
+	 H686AICR6OGQwS4cg/HXo730EBeJ4s/t1bkSjILRy1H7HCv8qdY96aKNkq299pR4ExA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QYi49Jiw;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TsPzM6oB;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F15606A31A
-	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 03:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 469B6606A31D
+	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 05:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 469B6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QYi49Jiw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=g+kIXt7LMa6h3L1G1jOchXCOaWG0hfu/Ip0ejUVMbJU=;
-	b=QYi49JiwsJQHGROiBWZGH6AkaahFx9SMcoLiWsvZ4QiY/2LcgBVYUxxhUaiOcp
-	7gjk2k/42fy0AJ3mVZiV5ko8v7cUxSzsSj6cGyU3ydAa8gFrG4MPRUYeAiB4mEll
-	MEdG6XRfJsruJn3OVR13dUC+g55dsvtRIfNvQ+RhoReWc=
-Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3nzJnbxtrtfLUNw--.15599S2;
-	Fri, 11 Dec 2026 11:35:05 +0800 (CST)
-Message-ID: <bf9d55ea-2527-4546-a9d5-6d0bc33c092d@163.com>
-Date: Fri, 11 Dec 2026 11:35:03 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TsPzM6oB
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385c497bf94so360806eec.1
+        for <ntfs@lists.linux.dev>; Thu, 10 Dec 2026 21:52:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796968338; x=1797573138; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jApccuAtszb8bRdsY2cKNey0uyzyRN9tcprsGiJzWHs=;
+        b=TsPzM6oBe3jRDkWVH98BqfqRHwADW7Sa+uBGi69YKMulOt8JVmdu1hN2u43Aph4Gp8
+         EMFJJsn5ZQtxkTxaI1ZDNarCjkibEgFptr5gwdjkjV2muTfh0cHRlV7pfk6VtRYWYuUm
+         EvXHTG2t2lRxmRmhREmARR54wbqcdqnc1vGyh6K8DT14cZU+hio3FXkls6BfuXA6uZkM
+         8ebX/y2c4Xsh5TD3R8yC0+WJK1Cqc7YC7iIgmby63/q+o3ej1mgf/+MP9e09+IXuFeNb
+         t0eza9amgTSJjGdZpzLEtaEgXmAdVdkdOfyJx9e4FubCfK81Ej0+E22n886nihHxbqo9
+         ciHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796968338; x=1797573138;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jApccuAtszb8bRdsY2cKNey0uyzyRN9tcprsGiJzWHs=;
+        b=DsEy4kw6UP+gHokJ31egL5Itsk5cyHHrB0D5LPH0dQ2J0qpS8rAPhlBHb6LyAUEf75
+         bwCQzavuwtU8Xyj55c0T3UtMmZ7o+wYlJOMhcs1Jja+YZ1Xp2Ek3TtspdMAjaAkyK1sY
+         8xyTaxF48bn4DqwwIqs6e4Hx2TZf4zj2X1RCKN/UMfiCpKzcbFxbXMQtSXhyTtZZF0LC
+         xmiLpqTzqPrNlWUAm+eDQMPVDK1/Qx7qvs9w2V5w6SflaJA2UBIgxbdLa9BkYlDTZfzX
+         S0jf32W5wQG7svJq5+xcvNJvosRMoPg4O6Q7SRZ+6ICyFjCATFWfljrG6fbWxIUsWVki
+         kJSw==
+X-Forwarded-Encrypted: i=1; AL+hErELi842ZdQSTywn/b4ZuEM7Tl8lqCZBCzFQYXBuhK6P+kpqt+rrOJ1dvX8n6BD5BfYujwzn@lists.linux.dev
+X-Gm-Message-State: AB4q+uHLpZZvc6oAg3okfxGETB/dPZmmyUbSp0JmT660XhFdRo2S6K3K
+	8D4jcnqmce5XXmncIAFf6aBX8QzOXHVy/Tbcc14/OCoxqzWBBU0XCeyDkksCWheg
+X-Gm-Gg: AZFdTZcbw/K2OufsLWqGw1MS50dn9DoG19UaFWhLj3BxxiDbZ81yZNZaNmDvJC3IN3Q
+	A+dolHZznmoH1nEXBmyVWW92Jty2KJ7IrzMrkpv4nyh92L98uEW0HmvfL5bvdlIlHorZhWlAJk+
+	nPqCNJIUG2QRt3qf1TgbLTeniQgCFnCliD5es+Y2TPR0c3r4LIozDacd86h6gPcXv1CyctMcem9
+	IGTUs/nr2unbAQ9+HNDlzqiZVp0M4+VvKRfi0RJHdCOgMq06t2PUlWuuin0FJf34ebHRLlZni8X
+	Ty8/rdCSJRnDWJhQkmJECOz6XEtHRSh6hdgEbDQWfQ0i1g7YY2hjBRj8A8CtEXsNJEZyt6MG1m6
+	/RoIhaeYn/WfQS6GFK5jNe3VaUbCWgQnnu/VeUKo5BPrgg7NzqbdyyepMW1tSMsBAzPJFo3QggV
+	ujHvj7eLstPTq4Xe7UJ6Scw5aLhIMPoMDRM0NAmi8UVUaeOBz+8LuxQPPEkIblwXQ19mkgUMjlj
+	8J2Qe6XxpyICh6Ik7lI8Le9T0xJgkI9qBM0A/he13w+GrZYqd6+jnvqgMlCXD3c7byvc3QXp250
+	WPSXA5K5nyzSK7AaLVFifxnR/8lTpu8Z/rMQBKLTbdkICV6l/QFKhs0=
+X-Received: by 2002:a05:7300:640a:b0:386:119b:731c with SMTP id 5a478bee46e88-389e369e73cmr1638509eec.35.1796968338272;
+        Thu, 10 Dec 2026 21:52:18 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e776a346sm2418401eec.14.2026.12.10.21.52.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 21:52:17 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:52:14 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: ernest.borowski.git@proton.me
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 5/5] ntfs: keep the old compression block until the new
+ one is in place
+Message-ID: <axuPjhwroYAeYTBy@hyunchul-PC02>
+References: <20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me>
+ <20261210-b4-ntfs-compress-fix-v1-5-e47c6b90a93d@proton.me>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,85 +99,36 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: rename the extent inode slab cache
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211-b4-ntfs-slab-name-v1-1-046cfbb13253@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261211-b4-ntfs-slab-name-v1-1-046cfbb13253@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nzJnbxtrtfLUNw--.15599S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW3ZFyDAryDuF1DJw4Utwb_yoW5AF1rpF
-	Z7Jr9xXw4xWFyakFWvkr4UWFyI939rJrWayr1UGw4xZa9Yqwn2qFW8tw109FySqrWxXFsF
-	vF4UGw1kWF10vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2zuZUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gmXYmsbb2mMLwAA3D
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210-b4-ntfs-compress-fix-v1-5-e47c6b90a93d@proton.me>
 
+Hi Ernest,
 
+> +
+> +	old_count = ni->runlist.count;
+> +	old_rl = kvmemdup(ni->runlist.rl, old_count * sizeof(*old_rl),
+> +			  GFP_NOFS);
+> +	if (!old_rl) {
+> +		err = -ENOMEM;
+> +		goto unlock;
+> +	}
+> +
+> +	for (cnt = 0; ni->runlist.rl[cnt].length; cnt++)
+> +		;
+> +	rl = ntfs_rl_punch_hole(ni->runlist.rl, cnt + 1, vcn, len, &punch_rl,
+> +				&new_count);
 
-在 2026/12/11 08:49, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> ntfs3 has created a slab cache named "ntfs_inode_cache" since
-> it was merged in v5.15. This driver creates a cache with the same name
-> for its extent inodes. Kconfig allows both drivers at the same time
-> (ntfs built in or as a module, ntfs3 as a module). When both are loaded
-> on a kernel with CONFIG_DEBUG_VM, the one that creates its cache second
-> triggers this warning, added by commit 4c39529663b9 ("slab: Warn
-> on duplicate cache names when DEBUG_VM=y"):
-> 
->    kmem_cache of name 'ntfs_inode_cache' already exists
->    WARNING: mm/slab_common.c:111 at __kmem_cache_create_args+0xb0/0x410
-> 
-> The cache is still created, but /proc/slabinfo and slabtop then show two
-> caches with the same name, even without CONFIG_DEBUG_VM. The classic
-> driver used this name too, but the warning came in v6.12, after
-> the driver was removed in v6.9, so it only appears now that the driver
-> is back.
-> 
-> Rename the cache to "ntfs_extent_inode_cache", after what it holds. Only
-> ntfs_alloc_extent_inode() allocates from it, and inodes for the VFS come
-> from ntfs_big_inode_cache. ntfs3's name is left alone because it has
-> been visible to users for years.
-> 
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
-> Tested on ntfs-next 4c99144c5e44, debug build with ntfs built in and ntfs3 as a module. On ntfs-next the slab_cache_names reproducer [1] sees the duplicate name in /proc/slabinfo and the warning in dmesg. With this patch it passes, and the other fs/ntfs reproducers in the same repository show no regressions.
-> 
-> [1] https://github.com/xerrni/linux-ntfs/blob/03b1e1d92c03/tests/slab_cache_names.sh
-> ---
->   fs/ntfs/super.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index 39ff56cecf6..c091825e2c7 100644
-> --- a/fs/ntfs/super.c
-> +++ b/fs/ntfs/super.c
-> @@ -3045,7 +3045,7 @@ static void ntfs_workqueue_destroy(void)
->   static const char ntfs_index_ctx_cache_name[] = "ntfs_index_ctx_cache";
->   static const char ntfs_attr_ctx_cache_name[] = "ntfs_attr_ctx_cache";
->   static const char ntfs_name_cache_name[] = "ntfs_name_cache";
-> -static const char ntfs_inode_cache_name[] = "ntfs_inode_cache";
-> +static const char ntfs_inode_cache_name[] = "ntfs_extent_inode_cache";
->   static const char ntfs_big_inode_cache_name[] = "ntfs_big_inode_cache";
->   
->   static int __init init_ntfs_fs(void)
-> 
-> ---
-> base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
-> change-id: 20261121-b4-ntfs-slab-name-d1bc8d730a82
-> 
-> Best regards,
-> --
-> Ernest Borowski <ernest.borowski.git@proton.me>
+Could you introduce a variant of ntfs_rl_punch_hole that leaves the input
+to the caller? This would eliminate the need to duplicate ni->runlist as
+old_rl by kvmemdup(). 
 
-Looks good to me,thanks.
+The cnt loop can also be dropped, because ntfs_rl_punch_hole() validate
+it, and this function reuse old_count to restore runlist.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+And we can extract this into a helper and use the helper in
+ntfs_non_resident_attr_punch_hole().
 
+-- 
+Thanks,
+Hyunchul
