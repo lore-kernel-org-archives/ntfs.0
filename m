@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027771;
-	b=HU9F0YifrYUywTYEdgSF0tIJs+fJne0kKGaQCGe9g8D+T9/HUliC8Xj7WqQyvJ/YjM+S
-	 Mgz3jGMaEvWyCVoi//U5MQltaSTuSkHKq4p430yccrxOGSQpPY3KxSfr6udufjCxwYYoh
-	 i1kwGV4U2bt/W8NzFDTyl5BdYywOD43aK8E6cuwLYHcTx+FdEdndVuy0dASlUJR+/hx13
-	 nWrmAhmSMdWoSERVS+BY3WRTGCItxBj2AltG2iFqJVIsHcvF1roZpO0JjGNarSco3TSgG
-	 MvbALFe/StU4krrdTgxEWqUkskBri+0p4TBMzygQygFj9pS7A4xQyKMeeVyCnOM2EyQ==
+	t=1797027837;
+	b=HS+eZmSJRFTA4szdAkRr13c6Tkp6SV2vl88tbSuvxinYX40iyWiNNnuRrxp9axQ5v76N
+	 a/ZH2BpTRLdqyfYUIn0Co9ZC7QpIIYNm9J9iWxAeLKUTAwQvROFrkI/aggBv0dJan2Ir5
+	 lzrktQrWvcNgeOXtBTyds2xLnGC83wwHDN8I7rUgz+VAg12+JzxcwZVgzE2PBQqqR+/1t
+	 4Kav45QCoibZe2oiH8ooOxjpLhv2zNhatdIut78bKsRhrHohzD2hiWgnMMAU89M+5Wh9d
+	 bz2AFwPG8sFd/oX9b3dhQ8xNrRg+ivY5UvyK51PcM5qshmBEQfdDgew2LRW4KlwbwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027837;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OSLS6t50dcQPkbgdS7fNYKdrwCmvxBTJUdWuFDHO/FU=;
-	b=g2E64EGNjIQOl2VwB04Lm9uXO1d6L6zYuSkCkQ4SmJXkDqeeFWuWNYfqbsHkZRKkCs4z
-	 rih/43OHdqSPKFSNX7ACm367aB/9DYMfrWj1FZJQCdhh2cWfeDrT2ZqS7naOZmRnvHEMC
-	 YVxVNgS21VpFZa2Pb/L5KAyvVnEoGI7Uumh6a3JBdWnGOsdTPFkRn9WkVZkFpOgis0YFf
-	 Thcub/fIRRt1oDFemThfSE8WIDbkPNYvQuqRbBH7HL9vhcNcDA4Gc28j6m6ll4P5AW+F9
-	 0l5ZWr2XhDZbw7M1G9rn/yaF6aqMcJZWC0OH3Wf4UzASBXkudA1rLDMy6APWXR5dreg==
+	bh=A2XsQmmV8L4+jZPV4O2zNNl+PWhp59cagCDGYFlbi1Y=;
+	b=HXrw5Kqu4qet/IlcdzQCUjhTwOqwk0fZIhEmvFO1w8m/XwuUySRpJkaRMATa8GtJWVhD
+	 gxfAETJfYFgKicOqd0G6UE4aLWJOTZfk0aH3INWbXzeBeEq0l+UGbzWp6mVltatE3Glms
+	 23XVh2F/7QqGUOUi+kj0Fqqmy98k9B1reEZaHGGKM8/6/Ed16BY2Y9FExGlj4Sp6vz5Rw
+	 gfzmmlEJuVOyWwqNX3iaI9fFTUTOKUM/xO1mH7hxTg1ZMppHb53zU+gCAdvZ3PDtwSfK6
+	 uJ3+HOGg8bZghQenHvrND94isq+EUPbQNEfHV5YoEYBLJojHMqpl2S2sPvXvthH3/2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQBaJHEs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgUnLSCe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2321B606A31D
-	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 22:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75974606A31A
+	for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 22:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQBaJHEs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC2E1F01563;
-	Fri, 11 Dec 2026 22:22:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgUnLSCe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4023D1F01562;
+	Fri, 11 Dec 2026 22:23:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027770;
-	bh=OSLS6t50dcQPkbgdS7fNYKdrwCmvxBTJUdWuFDHO/FU=;
+	s=k20260515; t=1797027837;
+	bh=A2XsQmmV8L4+jZPV4O2zNNl+PWhp59cagCDGYFlbi1Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UQBaJHEs+Ca3uDtILbSccolKYRbU8CKYWi6r93NmyiKwP6y+Ez9bYB5OtiZiiGUAc
-	 TivgxTcdIgkaJnI3IzbuBLpD4pMRs8UF6laPn4QeFwmhpHlzAsiU3Kfia/nQG7ukFN
-	 WMjFOymmszCjAhRiP+dJX1TDFKeykaLKChVavN3GWTie8q+iA8VcsFl8A6DliwcAhI
-	 az72ymjASgpNlxGTS4T3occegAlW8gekTfugrp8I2q9dhN8uLsAf2XnRdBJ+5Z6CfC
-	 vCnEOfSpMnX168GsJf54TE3X/gq543cVn1BR1PRUBuAobUFvLnmzpM8g7C5RyPbg7O
-	 SMP1Y+kBdrgKg==
-Message-ID: <sashiko-outbox-264667@kernel.org>
+	b=RgUnLSCe3rICobUGRWy+GRmZWr6mwGwVNAVPE+hwK+dle59Jbr+Mda13d4BncNE+u
+	 W4LXlpkEIRT49zMHdgMajMymemn6UvRifjHPOmUX78t7VW3nk2sfg88Ofl1roaW80M
+	 AD+T212/vQpgTREHucgc+qfF+nYy4H15Bbl8Ga4lTBjiFJ2zvgcQTgFC2o+iakOGzw
+	 m/1sPLMZ9bSRwIoLTk+2nM29ni8BFksWmYq9OU5HmAunb5RK+8u65Ke4Iu9OrL3a8X
+	 9Ke+vpfie+IU4H/0/KICBtLDrFNOIrEmFbdLba2MHwOYhWFw/fSAC3XyXnPrmh0xqJ
+	 6UauIYf1ga47g==
+Message-ID: <sashiko-outbox-264671@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 09/18] ntfs: zero new delalloc clusters even when
- writeback allocates them
+Subject: Re: [PATCH v9 06/18] ntfs: release the delalloc reservations of an
+ evicted inode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-9-989a44664d2d@proton.me>
+In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-6-989a44664d2d@proton.me>
 References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
- <20261211-b4-ntfs-delalloc-fixes-v9-9-989a44664d2d@proton.me>
+ <20261211-b4-ntfs-delalloc-fixes-v9-6-989a44664d2d@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,73 +61,60 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 22:22:50 +0000
+Date: Fri, 11 Dec 2026 22:23:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ntfs: unconditional invalidate_lock in
-  ntfs_write_iomap_begin_non_resident()
+- [Medium] ntfs: unconditional linear runlist scan on eviction in
+  ntfs_evict_big_inode()
 --
 
-commit 50fe90bc8d70ec3ba14dce8415a631c36f559070
+commit 6f627cb89a75e882f1edc3a1e22c4d6843ab4ad9
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: zero new delalloc clusters even when writeback allocates them
+ntfs: release the delalloc reservations of an evicted inode
 
-This commit holds mapping->invalidate_lock across
-ntfs_write_simple_iomap_begin_non_resident() and switches ntfs_zero_range()
-to the plain seek iomap ops so concurrent writeback does not abort
-partial-cluster zeroing.
+This commit releases delayed-allocation cluster reservations from the
+runlist during ntfs_evict_big_inode() and removes the counter-based
+release from ntfs_non_resident_dealloc_clusters().
 
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index 8cb1524779ed7..ed4c08faeb60d 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 9ce6d028ebe06..a3a114d854278 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
 
 [ ... ]
 
-> @@ -777,16 +740,27 @@ static int ntfs_write_iomap_begin_non_resident(stru=
-ct inode *inode, loff_t offse
->  	struct ntfs_inode *mrec_ni =3D ntfs_inode_is_named_stream(ni) ?
->  			ntfs_base_inode(ni) : ni;
+> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
 > =20
-> -	mutex_lock(&mrec_ni->mrec_lock);
-> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN) {
-> +		int err;
+>  	truncate_inode_pages_final(&vi->i_data);
+> =20
+> +	/*
+> +	 * The dirty folios dropped above never reach writeback.  Give back
+> +	 * the reservations of the delalloc runs they had, for named streams
+> +	 * and attribute inodes as well as for base inodes.
+> +	 */
+> +	if (NInoNonResident(ni) && ni->runlist.rl)
+> +		ntfs_release_delalloc_evicted(ni);
 > +
-> +		/*
-> +		 * A hole becomes delalloc here and the rest of its partial
-> +		 * clusters is zeroed after the locks below are dropped: keep
-> +		 * page faults, which could write into those clusters, out
-> +		 * until then.
-> +		 */
-> +		filemap_invalidate_lock(inode->i_mapping);
-> +		mutex_lock(&mrec_ni->mrec_lock);
-> +		err =3D ntfs_write_simple_iomap_begin_non_resident(inode, offset,
-> +								 length, iomap);
-> +		filemap_invalidate_unlock(inode->i_mapping);
-> +		return err;
-> +	}
+>  	if (!vi->i_nlink) {
+>  		if (!NInoAttr(ni)) {
+>  			/* Never called with extent inodes */
 
 [Severity: Medium]
-Does taking inode->i_mapping->invalidate_lock exclusively on every
-non-resident buffered write add unnecessary contention to overwrites?
+Does this unconditionally walk ni->runlist.rl on every evicted
+non-resident inode, even when it never had delayed allocation?
 
-Partial-cluster zeroing via ntfs_zero_range() only runs for unaligned
-writes into holes below ni->initialized_size.  Overwrites of mapped
-extents, existing delalloc runs, and cluster-aligned writes never zero
-anything, yet still take exclusive invalidate_lock.
+Because ntfs_file_release() keeps ni->runlist.rl mapped until eviction,
+icache reclaim or unmount now faults cold runlist buffers into cache and
+linearly scans them in __ntfs_release_delalloc_from() right before
+__ntfs_clear_inode() frees ni->runlist.rl via kvfree().
 
-Because mmap faults (filemap_fault() and ntfs_filemap_page_mkwrite()) hold
-invalidate_lock shared across I/O without inode_lock, buffered overwrites
-on the same inode now stall behind in-flight faults and block new shared
-readers, while faults wait on ntfs_map_runlist() I/O and dirty throttling.
-
-Could ntfs_write_simple_iomap_begin_non_resident() check the runlist under
-mrec_lock and runlist.lock first, and only drop them to acquire
-filemap_invalidate_lock() and retry when a hole actually needs
-partial-cluster zeroing?
+Only ntfs_write_simple_iomap_begin_non_resident() inserts LCN_DELALLOC
+runs, so read-mostly files and indexed directories never need this scan.
+Gating ntfs_release_delalloc_evicted() on a ni->state bit set when adding
+a delalloc run would keep eviction O(1) without taking ni->runlist.lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-ntfs-de=
-lalloc-fixes-v9-0-989a44664d2d@proton.me?part=3D9
+lalloc-fixes-v9-0-989a44664d2d@proton.me?part=3D6
