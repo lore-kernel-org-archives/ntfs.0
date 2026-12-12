@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057541;
-	b=5m1tVgp8U9+4WXaHJNwcCpMU7CxrmsZpY/68oAfnjyWXI5vTkrLFB5L1GJVfWeNGmA96
-	 NDtX0EwIpn3aO4e5fMxLj/ozg+3aUpyk5WWfl6M+YLOVYH84kzAcxvx2HL0BTOhr557iA
-	 oPKPvLm6Hr5yO5xGhSxSevfa8O1fOOHHCrVhVqoMJ4cq1bEkhOAESPfUjyO9/tVLwp8MN
-	 soFf6PHCrkCbYdVL3JwQQc/gQWxNbs/Re3KHudfJn567LVISXpTznWsa/PB0xtI/MTwww
-	 Ub4IQMsEYfUav4uvthvC3+sQAvEuv7dDHYHDDIY4rW4DxYa2wyfg6M9xidI5/a4Me/Q==
+	t=1797057691;
+	b=C71rhgJqVdf5x6S4bNurxvhfjp2CPVHSB/rdZN/3wPwsY2X8cFLr8pkPF7jenAVnXYWk
+	 lerw2w6Hnv8SzIhGiUSHEFRQqc/fc8Uhl6lOik3pN4Cn+JucZvssUuNFkzQ3dhDd24iBw
+	 EaWWETg1CEs2IGjJL+oxHFPLc7NHi/ULPZM4HUhWNpctLBfr3H3nJap/2sOfWEAL+RsaS
+	 s5csZ1YJMrHQJzixniP5r/wLQQEFd4ox9I4/d9O1Ia2eF3YivQCe6IPf6HOHv2zYCVa2y
+	 YHSKvFW4DofMgRRZjxaTNx+ZU8k9kWxby8ZuOzF9ISFq1lJbW2AazYawA1lYYZtqG0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057691;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=oHlYhA4rb62cC1tbIV6JbwbTyAnWMKVtHwQVQf1sau8=;
-	b=yYsv7HE86/oHgHvjSNivkIuX0w0nX8+ePzXodxDlbLAKhQKXUFiQ4kpVwQqExyvpqel+
-	 RJelnE6glP5+x7Purnvfm9hnnkub+bcIWRqMnIP6K10AR5cMnGG+I+/L2vEoTsvzAnVL3
-	 fUJbm9huxLqb5VeMuQPP5/aK4lQlOgD9xdmCommmtwtaGBPvKKctsH2oFdG0fH2FwjbJb
-	 jemsmuWaYMWdwI/wbl13Hv/eiQTuxh+B39NQusVjZF2yVA+uJnc5aQ7/XREHxX6pvWOHV
-	 pukf2bPqnnLlXLbNXN65I2Kp1KbSt1p5XUuW4OIqqcix3qW3GSyNAPgLnr9Yq9J6raw==
+	bh=VRsT9JCXCfhtNZF/6H7YWEXQ7XeJPRzIIwj4wRbwSwQ=;
+	b=gG/8Qrskhh+yOtqe6MjLyt3ibdQ6fnAP4uN528eRarrjpoLHr3Kvm7dKl8e7x4O4IQ9p
+	 6bWv2xrJulcuvXta2blLvpx8duClQ5LyOUmPXqzX7LGLyeyu6hP6LPk53zW+LM7ty07nN
+	 pS5K0pxzIilNFKtBiC/XMRTsItZybrM2lkxOZJfi7Ks2ZuNvc/IftX4jvZNEIANO3X+Mj
+	 hgJHUJIikg6ReT9W3EVpVkug46/bc6b+OIvLEfNWMHYdXZ2QYZJ11dERjwtY8NlG66dlJ
+	 LvhI8q/G1yV9A1EmV7VJiyaGEDc2Yj/RF5IlO604spMCVoeSAm0SlKEdBsXMEcYFyDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ko9SLJnr;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CVVTR1GZ;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5319606A31A
-	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 06:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5319606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D93606A31A
+	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 06:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D93606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ko9SLJnr
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CVVTR1GZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=oHlYhA4rb62cC1tbIV6JbwbTyAnWMKVtHwQVQf1sau8=;
-	b=ko9SLJnrxLYtVTfaWnZ2NWCcIg2OS74dBsRE/vxuz0NTxqTzzQ8wT6gC1w5JkE
-	i5tcdLc2O2b3BIaPsriAA70PddhlDhaGm9JWK5Gx2MbTGEwYsAIaNB/Il8BMUALp
-	5s61hkJI9HA2tCjeKt6vmoweVphpri9sxfksCTQjhWKAI=
+	Content-Type; bh=VRsT9JCXCfhtNZF/6H7YWEXQ7XeJPRzIIwj4wRbwSwQ=;
+	b=CVVTR1GZkXr54LB00OzjzZJBKyeNMxIpM09g+gjcb7MZe3ltXTfjt9tLQLAM//
+	JJOhgtFmubzN6rMw6S7KHIsOhbt4uLSLwxYGY26fA8Rbo+bbX99XZKvAFCAm1TKN
+	x0magFf0vkDVxPdUQecN8cC+r7YHqA8elMnRtzYLYx8dw=
 Received: from [IPV6:2409:8900:1a93:1297:e020:1c88:87f9:8bec] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wC3kyD86xxrtuzYOA--.52224S2;
-	Sat, 12 Dec 2026 14:38:53 +0800 (CST)
-Message-ID: <f549dd57-1720-4174-b52a-08376fdeb0ee@163.com>
-Date: Sat, 12 Dec 2026 14:38:52 +0800
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnj26K7BxrdKqOLQ--.3160S2;
+	Sat, 12 Dec 2026 14:41:15 +0800 (CST)
+Message-ID: <767d5f37-0f70-4ce5-ad60-34958484311c@163.com>
+Date: Sat, 12 Dec 2026 14:41:14 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -55,79 +55,127 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/6] ntfs: do not consume delalloc reservations for
- compressed writes
+Subject: Re: [PATCH v3 0/6] ntfs: compressed write fixes
 To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
  Hyunchul Lee <hyc.lee@gmail.com>
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
 References: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me>
- <20261211-b4-ntfs-compress-fix-v3-4-bb0a356aa6e2@proton.me>
 Content-Language: en-US
 From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261211-b4-ntfs-compress-fix-v3-4-bb0a356aa6e2@proton.me>
+In-Reply-To: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3kyD86xxrtuzYOA--.52224S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4UCw43Xw4kur13uF4fGrg_yoW8Kr18pr
-	Z3Kw1Sqa1xJr17JwsxAr40gryfWa1rtr4UGw10gr17uFn8XF4Sga4DtrnYvFW8CrWrGw4D
-	ArWUW347uwn0vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UcJ5wUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R0c5msc6-0ZMQAA3H
+X-CM-TRANSID:PygvCgCnj26K7BxrdKqOLQ--.3160S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ar4kJw1UJFyUZr4xCr48JFb_yoW7Ar18pr
+	W3Kr9xtr1kGFnrtwsayw4xKr1Svw4rJ343Xry3tw1fZFn8ur4IqFy8Kr1kZFWjyrWFg3WD
+	Zw45Za4xWryqvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRS38OUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Q1AC2sc7I0sLgAA37
 
 
 
 在 2026/12/12 06:31, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> Writing to a compressed file on a volume whose free space is fragmented
+> overwrote other files, directory index blocks and MFT records.
+> ntfs_write_cb() asked for one contiguous run, got a shorter one, and
+> still wrote the whole compression block there (patch 1). Testing
+> patch 1 found two more bugs. Files could not be created in a compressed
+> directory (patch 2), and an extending write read the pages past
+> the initialized size out of the compressed data and failed with -EIO
+> (patch 3).
 > 
-> ntfs_cb_cluster_alloc() passes true for is_dealloc
-> to ntfs_cluster_alloc() as if the compressed write were writeback
-> converting a delalloc run. Writes to a compressed file never reserve
-> delayed allocation. They go to disk right away in ntfs_write_cb().
-> So the allocation skips the check of the free clusters against
-> vol->dirty_clusters, may take clusters that are promised to the dirty
-> data of other files, and then subtracts what it allocated from
-> vol->dirty_clusters, dropping those files' reservations. Writeback
-> of their data later fails with -ENOSPC and the data is lost.
+> Patches 4 to 6 fix the accounting and the error paths of ntfs_write_cb()
+> and of hole punches. Compressed writes allocated as if they consumed
+> a delayed allocation reservation, which dropped other files'
+> reservations and let their writeback fail with -ENOSPC. A failure after
+> the old compression block was punched lost the block. A hole punch whose
+> mapping pairs could not be written left the hole in the in-memory
+> runlist only, so the range read as zeroes until the inode was read from
+> disk again. This hit fallocate(FALLOC_FL_PUNCH_HOLE) and compressed
+> writes of zeroes alike.
 > 
-> Reproducer: on a 64 MiB volume, a buffered write without sync takes all
-> but 16 free clusters. Then 512 KiB of incompressible data is written
-> into a compressed file. The write succeeds, and after sync and a remount
-> 448 KiB of the buffered data is lost with 4 KiB clusters (504 KiB with
-> 512-byte clusters).
+> The reproducers are in https://github.com/xerrni/linux-ntfs:
+> tests/ntfs_compressed_frag_write.sh, tests/ntfs_compressed_dir.sh,
+> tests/ntfs_compressed_stages.sh, tests/ntfs_compressed_write_errors.sh
+> and tests/ntfs_punch_hole_errors.sh.
 > 
-> Pass false for is_dealloc, as other allocations without a reservation
-> do. The compressed write now fails with -ENOSPC when too few free
-> clusters are left outside the reservations.
+> They fail on ntfs-next. With this series all five pass on a kernel with
+> KASAN, lockdep and UBSAN, with 512-byte and 4 KiB clusters, and the hole
+> punch also with 16 KiB and 64 KiB clusters. They cover
+> the fragmented-volume write (kernel driver alone, and appending
+> to a file ntfs-3g created), operations in a compressed directory,
+> a buffered write that holds the free space next to a compressed write,
+> and allocation failures injected with fail-nth at every fault site
+> of a compressed overwrite, a compressed write of zeroes and a hole
+> punch. The files read back intact in ntfs, ntfs-3g and ntfs3, and ntfsck
+> -n reports no errors. The one check that still fails is the dmesg check
+> in ntfs_compressed_frag_write.sh. Reading the files back in ntfs3 hits
+> a double unlock in ntfs3's ntfs_readdir(). [1] fixes that bug and is now
+> in vfs.fixes.
 > 
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> This series and v9 of my delalloc series [2] each apply to ntfs-next and
+> merge without conflicts, but the merged tree does not build.
+> Patch 6 removes ntfs_rl_punch_hole(), which patch 8 of the delalloc
+> series calls. I will rebase whichever of the two goes in second.
+> 
+> [1] https://lore.kernel.org/all/tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com/
+> [2] https://lore.kernel.org/all/20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me/
+> 
 > ---
->   fs/ntfs/compress.c | 6 +++++-
->   1 file changed, 5 insertions(+), 1 deletion(-)
+> Changes in v3:
+> - Patch 1: each run gets its own bio, and the bios are chained and
+>    submitted before a single wait instead of a wait after each run. All
+>    five reproducers give the same results as in v2.
+> - Link to v2: https://patch.msgid.link/20261211-b4-ntfs-compress-fix-v2-0-58a968045aa7@proton.me
 > 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index eef9a21ac80..1ddfcc395a4 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
-> @@ -1365,9 +1365,13 @@ static struct runlist_element *ntfs_cb_cluster_alloc(struct ntfs_volume *vol,
->   	if (!rlc)
->   		return ERR_PTR(-ENOMEM);
->   
-> +	/*
-> +	 * Compressed data is written right away and never reserved delayed
-> +	 * allocation: the clusters reserved for other files are not free.
-> +	 */
->   	while (got < count) {
->   		rl = ntfs_cluster_alloc(vol, vcn + got, count - got, -1,
-> -					DATA_ZONE, false, true, true);
-> +					DATA_ZONE, false, true, false);
->   		if (IS_ERR(rl)) {
->   			if (n && ntfs_cluster_free_from_rl(vol, rlc))
->   				ntfs_error(vol->sb, "Failed to free hot clusters.");
+> Changes in v2:
+> - Patch 3: check the sizes before the two GFP_NOFS allocations and
+>    return zeroes when a read is entirely past the initialized size,
+>    so that path cannot fail with -ENOMEM.
+> - Patch 4: unchanged. Baolin Liu's large folio series has the same
+>    change, and he will drop it from his v2.
+> - Patch 5: the replacement is now a helper,
+>    ntfs_attr_replace_clusters(), which punches with a new variant
+>    of ntfs_rl_punch_hole() that keeps the old runlist intact
+>    for the caller, so the runlist is no longer copied. It passes
+>    ni->runlist.count instead of counting the runs (Hyunchul Lee).
+>    It returns -EIO, as before, if the runlist is missing or the first vcn
+>    of the range is not in it.
+> - New patch 6: ntfs_non_resident_attr_punch_hole() uses the same helper
+>    (Hyunchul Lee). New reproducer: tests/ntfs_punch_hole_errors.sh.
+> - Not tested: the error path where the old mapping pairs cannot
+>    be written back either.
+> - Link to v1: https://patch.msgid.link/20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me
 > 
+> ---
+> Ernest Borowski (6):
+>        ntfs: allocate and write a compression block run by run
+>        ntfs: allow index root resizes in compressed directories
+>        ntfs: read pages past the initialized size of a compressed file as zeroes
+>        ntfs: do not consume delalloc reservations for compressed writes
+>        ntfs: keep the old compression block until the new one is in place
+>        ntfs: restore the runlist when a hole punch cannot be written
+> 
+>   fs/ntfs/attrib.c   | 145 +++++++++++++++++++++++++++-----------
+>   fs/ntfs/attrib.h   |   2 +
+>   fs/ntfs/compress.c | 200 ++++++++++++++++++++++++++++++++++++-----------------
+>   fs/ntfs/runlist.c  |  22 ++++--
+>   fs/ntfs/runlist.h  |   6 +-
+>   5 files changed, 262 insertions(+), 113 deletions(-)
+> ---
+> base-commit: 188f19c76d418eae9e2f6064ec24f91fbf9aa786
+> change-id: 20261121-b4-ntfs-compress-fix-2e6f17734027
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
-Looks good to me, thanks.
+Hi Ernest,
+    Aside from the issues Sashiko pointed out on patches 1 and 5, I have
+not found any other issues in this series.
+    I have sent Reviewed-by/Tested-by on patches 2 to 4, and will review
+  and test patches 1, 5, and 6 again in v4.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Thanks,
+Baolin.
 
