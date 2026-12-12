@@ -1,99 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797093555;
-	b=bmfnipKZh0ssAd5L3u/hXE6qflzTWRgfCPqFfMNM/Fyo/BGJp3EsI2vRWlH5AS2kcMDE
-	 je0J/8MItOhyYZ4WF4SDG0nUV0D3iOeqYSuCH353hCu8m1nLNClraTa5+UbCtA2EBWdoB
-	 UmijWlctPDh+pZQjQITBgD/2f5H7gbiui3v3VEtbNXhrommv74Sei+9kJrF+96L3K4qfB
-	 dt+nNFNVWRyCIsxWd6aVxSvI4bdEIN5CnbGbKCftDsXkOtDLN73Fuh8fzxjtM0walQEIz
-	 W5/+K2z8wfq2K+JitBh+N8kBIAItCMPaiERbaxaU2K6tmJ4G51a6hX0dqthahCrviqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-	b=m9h5MZSUfmqS+IVxR4n9ZgI5pci66XkMUUpnT05BSk2m39v60flKa2q2uw3x0d5awoFu
-	 ncEfDKjkmvHrmKKhox0BNr6p+DNyzXv2SECca/4mym1PBwZK7FYY7Sqzfx4pY1hmE3luu
-	 u+yoaQINzCmvORi5nkeRAtdZrSpdqNwLWy1zYfHSFy2FtliA/L6Ajv28HNNHF+Dhv0UD9
-	 8eBqRqp5DsVmXDe+DmVSaei3asEchZPLT+gLziaqTjEOuLZe9DclOLH/a20a8OHWW5s3m
-	 zku5myMRiPvFDWhJDfUrI/mNL04eLoSbqRAzGH1GI7aPxfMQS1ZyYHJgCb/Ap+LyvMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4YXpWuD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797094722;
+	b=1dSacn84ZiTOK1BObG5uYVbN8G/qaHJLab3VgdAlJu87EJBfA+YDeWIrO0ILi3XlZESN
+	 /g6U9CVUMsQPRFXx5W656i/EpsZq5CZgEwLv0NnEBOn2TppzKuHUmgPc6eeIAjSHdfvNf
+	 RhzVZgRTwjbb3fGQpupEQvZipt9FXbLZM/a0JrLCvZWRB2B/hu9T8V1hs/3I64WJB4jyb
+	 sMr5z6KXlrC9/MqWVMRzskArhEVluzT/e1PIrNdyaUiODZwJdQEBodY+Ar+HPh0GJAmrm
+	 snwZ6KIDfCgvwLYJ9IFRlCBbVLJXB3Ust1bKgY34Ya/W6NriYpTh6zw9r2fDS8pQkyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094722;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=MEbDu3ew//ETFZ7eiVkSTgQgeTK5eR0a6R2XdLHTW34=;
+	b=uI84MtlpXnN4PWqmiYRPnNRqrJ6PJQ3+n9UaQoZZk4KG7ip0gy+Sk6qvJGK5EcjwSwM/
+	 p5QDZWLx/kQhL0HBbsYW5/4ozbr1812AEe5XfIivi4BNq1AHiokCb/vu+i/tn0hgub3Pk
+	 B+PKumWe/8bv4pj4IbXRXcAUFMofJP9JK4XJ3twPmIyVp0+Ux5TUVJYoG87FyogaaHyv9
+	 G8eniM4hBvufJe+0U78O9r6Xi79nTGf+gzIPIqtGQ21qUQvxWh2+HCXpcStdiILCk2UY+
+	 QUhcFpky84pXZxqVfjxQ7KN7WGKHHWSmhqSWG46gdKOrX+qlZtk7q9xtbKypy8EpY5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XIyrRjLo;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0059606A32D
-	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 16:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0059606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B433B606A31A
+	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 16:58:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B433B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4YXpWuD
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so2201483a12.0
-        for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 08:39:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797093553; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XpDc8bu5u3p2jKaUgOZsTNb3gOnTlRRXDZgjySCjE3rKJfLXmxPxvY+1W3IRkGcOso
-         8XxZFSLau15yvsBb7SvHS0jGP8EdBJOq8sxwRdW1Ms0K6I/7WCefWY+THhjvD7GUbSzc
-         pQwfP9Xv7t3u2Lxg9j5+ruN5y8Hi1XjWT5ABufN3iN9lsxYxKjVcELy5A1Gxa5kMQ19I
-         ELkjEVXutdaLo7nuB/7+zWGP6OMkeFUiimyTUM2OsLVg3Ouk1b5r4G2dLCnx/8A26HVu
-         ZTbvvm273xNTEzpyFhCbwZZHhTIRJOa+L/4oKLjqh4cZGUoXlobwMgG0n9BHtQ3uO01f
-         ysHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        fh=9+++rF50ZOyK1CQJHYaG7tQCwK/EtjVXejCeEP6On6s=;
-        b=SivbJsslGhK6GBNXCeLKDtVVNpytUjPfMTQNQ5xZ9sOzOu0odpaZ3XHT6xmGY4claV
-         BEzSsbsqdOmClMWxbloS0gNuZo3M/YJR1GS2mSid3BFWX2A+52RSnQn6c+8uwK8+b9/6
-         zKzus3ZNIiOqZo2Rn8WmeZMkRlm+dK7oMqKa3YYZ70fUIqbwgOMtKasVk8drLg0CLOF8
-         VkZxOYEyPsQaG5U7wbnJ4/G6Wd6QZLimqJOjL3SUwjdBZFU1jk2GXvKAyaNARaDoMMuq
-         NZW2/X8w1g4mN+L1vAHV3Feuz/VoANJHkv5tglsjAGwgv+MwoPgtyS4O4kq73gOxlzGP
-         NDwg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797093553; x=1797698353; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=Z4YXpWuDMkiduxlGbi57/qAoPCGEoCyh1PF5hI+y7P84x7vfo/5HVqZK3A2FnsQ5e4
-         728/u++v1PPgzZPpIO4YsbGumcrCGMFuiPaBL4DCViocd6B3O+fmNq5jiOaQ1cm/BOhM
-         nBrcaegbPLGa0l1KYwQt2oaOZS8TLODs9KqC1IMyuCpOF7y1hORhcdBDwngVWeDQT0IE
-         fsAf9s/KsKE0nmqVNXAtmws1p+bzRXZbXVOoYbJKuqFid6HFKAVFZieIS8+Nkyx1Ku3K
-         o5bXiTGSGaHxjSYaEJwFb4xp8mWhmwxPSissj+cadyF0PzOt5Iar8KFjfCOnSafFSJs1
-         Nd/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093553; x=1797698353;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=FYik4FgdWOvK8Dgk6p5vtj2ox5l1hUolxMAxulL2/sf5g9IfxBRi35R8J9aYzI9wVk
-         yIFidSBhm9nee4L3LEb1dqdPd079E2HjaaZbV4o1b7ojxMgHKDSmLFDHyzbVODj/E3n9
-         1nPo5XZKtyMQZjf1sUGjK/fYJwVZD9F4E4ZPlw/FV0AIXaZCJVAjvnObEw02NpRg6C9o
-         xVOpsDFGF3m0RNUCkiycQ/y45XnSDFXJyWxwY8fVpEjBtxo5/Hue7LmQZGxsSdsz0cCe
-         ZzS9txEyfxpjw3YSxQxoMpX7igXO+ySk5jocqDYAlLkVnqmbgEkUOKo2nYyOOUlFn7RM
-         LtqA==
-X-Forwarded-Encrypted: i=1; AL+hErGjBQ6tQ+jpTVDXC5i+eLwbBfJMXaDWHM6dbpMvdDcIAqJXMjZJ/1KWxgUD4IgE4aRveReS@lists.linux.dev
-X-Gm-Message-State: AB4q+uHHO1pgOUklXD/Q6Ph5xjhLNuCkr3OA1X1tEo3xReBb11FddZWB
-	PnWGvpkA9ugxY9Ndff5seaOaDoEOlPEJsqn6tx2D1S16lcV8Y68t9mjziDyRqZgWV5HNs7w7jmV
-	r3/4tMXmITS5XkkbB1IqrSDyqDCEEpJY=
-X-Gm-Gg: AZFdTZdh+OVHvV+Jy6eeeAVBD6S/xjiZ9Jt9kcvyAz141YenT+LVsnz7oeo8CzM0sIb
-	TSSvb87RDqfGnDwlN5D7LmOtSq+Z3tCg3IG+QGIJO+qSFxwJpyNI6YiV6Qcd8PSBYsUDF5m8/Wo
-	Fzw5COhcDzLMChgOtPTfxHazmEhaeTAUsnXQjKpqcm9QLadT7igVegD3b/inv6uZrDH9IX96vLp
-	3hPBrl5KUSgmVhCSePLGmfD1SyGxhkZA30UfpU5laLAP7lm4vp4RkU+JMQLGhuJbje3z3O9BhV2
-	7MlOWLSmL3JeITnvcwjgxwxpXR7sY5x7Afi6KJ2tzgEQybtZOWPchnOXbWdnYssIuZnVQj1RPyv
-	3L3MdEfmCopcQV2TYz/CFS8bGAgJ1pREZs9ZzNTXWg/mLrUzc6E7kKutz2k4xWcZ3kIx7Lw==
-X-Received: by 2002:a05:6402:90b:b0:6b7:b872:27a0 with SMTP id
- 4fb4d7f45d1cf-6c3c58fc3e1mr638174a12.21.1797093552760; Sat, 12 Dec 2026
- 08:39:12 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XIyrRjLo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=MEbDu3ew//ETFZ7eiVkSTgQgeTK5eR0a6R2XdLHTW34=;
+	b=XIyrRjLoMdyxJG8mAYyNX9gaysDGF9smabasx5Ns08iCXoEHf3zThIi8VYaQ0n
+	I/M6l/P/vCo3o5HgccliS4y44KylyaMcDaJRxYY4h0K9kXxzYo/0HyzqFRkTQQ4a
+	FIBOLIU3Xrq+yaWZmRJnjKEpVll3RIfRRMOnsJ1OWzGeE=
+Received: from [IPV6:2409:8900:1a93:1297:e020:1c88:87f9:8bec] (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgB3qCcufR1rn3NELg--.24030S2;
+	Sun, 13 Dec 2026 00:58:24 +0800 (CST)
+Message-ID: <4a3302cf-41bc-4d79-8c92-e7f23de61a9e@163.com>
+Date: Sun, 13 Dec 2026 00:58:22 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -103,112 +54,307 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143951.211723-1-koray.fra@gmail.com> <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-In-Reply-To: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 12 Dec 2026 17:39:01 +0100
-X-Gm-Features: Aa3M54quFMqeV_uvHpb82bOvzbqTD8kjieoRRmgl3VYHZKxMpwonLI9AT0-cEo8
-Message-ID: <CAOQ4uxi5Y3_jgt35JiVkAFOEmKnL0e7Q4Z68_tTkZRTdRBDoEQ@mail.gmail.com>
-Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-To: Chuck Lever <cel@kernel.org>
-Cc: koraynilay <koray.fra@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, Theodore Tso <tytso@mit.edu>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7] ntfs: zero up to a page that a shared mapping makes
+ writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, zhanxusheng@xiaomi.com
+References: <20261212090157.2034968-1-zhanxusheng1024@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261212090157.2034968-1-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgB3qCcufR1rn3NELg--.24030S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3tF15Ar13WrW7GryftF4kXrb_yoWkuw4rpr
+	9I9anxGrZIv34UCrnaqw1qqayFg3s5Gr4UCryfCw17u3s5trn0gFW5KrWruFWxJrZ3Aw10
+	qF4q93ykGr1DZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Us6pQUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hKNWGsdfTJXBgAA3F
 
-> These posts are getting to be a nuisance.
->
-> The size of the change logs above suggest this series is not
-> ready to be merged, let alone reviewed.
->
->
-> > 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
->
-> We have a standing policy on linux-nfs@ that states new series
-> versions should be posted at least 24 hours after the previous
-> version to avoid overloading our reviewers.
->
-> Each time your series is posted, it triggers a bunch of LLM
-> reviewing agents that consume tokens someone has to pay for.
->
 
-Hi Chuck,
 
-For my part, sorry for not noticing the linux-nfs spam, but for the most
-part, I think this is definitely fsdevel material.
+在 2026/12/12 17:01, Zhan Xusheng 写道:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> 
+> A write fault on a page of a shared mapping moves the initialized size
+> to the end of that page.  If the page starts past the initialized size,
+> nothing zeroes the range in between.  With clusters larger than a page,
+> the allocated tail of the old last cluster then reads back whatever the
+> disk held.
+> 
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M.
+> After msync() and a remount, [4K, 64K) holds old disk contents.
+> 
+> Zero the gap with ntfs_extend_initialized_size() before the fault, as a
+> write does.  The fault does not hold i_rwsem, so an O_DIRECT read could
+> read the gap from disk once the initialized size covers it.  Write the
+> zeroes back first, and check the writeback error sequence taken before
+> the zeroing, since a direct read that writes them back and fails clears
+> AS_EIO.  mmap() of a shared writable range extends the initialized size
+> without i_rwsem too, so do the same there.
+> 
+> A truncate can lower the file size after the fault looked at it, so
+> check the size again under the invalidate lock.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> ---
+> v7, on Sashiko's review of v6:
+> - Report a write-back error that nobody has seen yet to the fault or
+>    mmap() that writes the zeroes back, and mark it seen there.  v6
+>    marked it seen first and dropped it: after a failed background
+>    write-back, fsync() on a file opened later returned 0.  Now that
+>    mmap() fails with -EIO and a later store goes through.
+> - Keep the page of the fault in the page cache.  v6 dropped it, so
+>    each store past the gap faulted twice.  63 stores 1M apart into a
+>    64M file: 774 and 813 ms with v6, 296 and 385 ms with v7, on 4K and
+>    64K clusters, with 63 and 0 major faults.  This also removes the
+>    addition of PAGE_SIZE that could overflow.
+> - Rebased on Ernest's end-of-file folio patches, now in ntfs-next.
+>    Their two calls pass false.
+> - Not changed:
+>    - The read of the initialized size can still tear on 32-bit, as
+>      most stores to it do not take size_lock.  A torn read can only
+>      skip the zeroing, which is what happens without this patch.
+>      Hongling's size_lock series puts the stores under the lock.
+>    - mmap() still writes the zeroes back under mmap_lock.  Without
+>      the extension in mmap(), the write-back moves into the faults.
+>    - Capping a direct read at the initialized size it saw first would
+>      cover the direct read, but not a failed write-back of the zeroes,
+>      Baolin's case on v3.
+> 
+> v6: https://lore.kernel.org/all/20261211072853.1659836-1-zhanxusheng1024@gmail.com/
+> v5: https://lore.kernel.org/all/20261208034021.349671-1-zhanxusheng1024@gmail.com/
+> v4: https://lore.kernel.org/all/20261205092448.3416486-1-zhanxusheng1024@gmail.com/
+> v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
+> v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
+> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+> 
+> Tested in a VM on ntfs-next d885b1f17f38 with the free space filled
+> with a pattern first.  With 64K clusters, 0 old bytes for the example,
+> for a direct read racing the store or mmap(), and for Baolin's failed
+> write-back, where the store gets SIGBUS.  The truncate race leaves
+> 65536, and 200 gapped writes do no write I/O.  mmap, fsx, insert and
+> collapse range, aio, partial O_DIRECT and the short write cases match
+> the base.  No lockdep or KASAN reports.
+> 
+>   fs/ntfs/file.c  | 26 +++++++++++++++++++++---
+>   fs/ntfs/inode.c | 53 ++++++++++++++++++++++++++++++++++++++++++-------
+>   fs/ntfs/inode.h |  4 ++--
+>   3 files changed, 71 insertions(+), 12 deletions(-)
+> 
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 5a041108cecf8..af8acebff8b41 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1164,13 +1164,13 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+>   		ret = ntfs_expand_for_write(ni, end);
+>   		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
+>   		    end > old_init_size)
+> -			ret = __ntfs_extend_initialized_size(vi, pos, end);
+> +			ret = __ntfs_extend_initialized_size(vi, pos, end, false);
+>   		filemap_invalidate_unlock(vi->i_mapping);
+>   		if (ret < 0)
+>   			goto out;
+>   	} else if (NInoNonResident(ni) && !NInoCompressed(ni) &&
+>   		   end > old_init_size) {
+> -		ret = ntfs_extend_initialized_size(vi, pos, end);
+> +		ret = ntfs_extend_initialized_size(vi, pos, end, false);
+>   		if (ret < 0)
+>   			goto out;
+>   	}
+> @@ -1211,6 +1211,8 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   	struct inode *inode = file_inode(vmf->vma->vm_file);
+>   	struct address_space *mapping = inode->i_mapping;
+>   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
+> +	loff_t pos, init_size;
+> +	unsigned long flags;
+>   	int err;
+>   	vm_fault_t ret;
+>   
+> @@ -1229,6 +1231,24 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   		file_update_time(vmf->vma->vm_file);
+>   	}
+>   
+> +	/*
+> +	 * Making the page writable moves the initialized size up to its end.
+> +	 * If the page starts past the initialized size, zero what lies between
+> +	 * first, as a write there would, or the tail of the last initialized
+> +	 * cluster becomes readable with whatever the disk held.
+> +	 */
+> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
+> +	init_size = NTFS_I(inode)->initialized_size;
+> +	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
+> +	if (NInoNonResident(NTFS_I(inode)) && pos > init_size) {
+> +		err = -EIO;
+> +		if (!NVolShutdown(NTFS_I(inode)->vol))
+> +			err = ntfs_extend_initialized_size(inode, pos, pos, true);
+> +		if (err)
+> +			goto out_error;
+> +	}
+> +
+>   	/*
+>   	 * Serialize against truncate/fallocate which hold the lock
+>   	 * exclusively while invalidating pagecache and changing extents.
+> @@ -1271,7 +1291,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+>   			   from + desc->end - desc->start);
+>   
+>   		if (NTFS_I(inode)->initialized_size < to) {
+> -			err = ntfs_extend_initialized_size(inode, to, to);
+> +			err = ntfs_extend_initialized_size(inode, to, to, true);
+>   			if (err)
+>   				return err;
+>   		}
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 9ce6d028ebe06..250a61c095f1c 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -2608,7 +2608,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
+>    * The caller must hold @vi's mapping invalidate lock.
+>    */
+>   int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+> -				   const loff_t new_size)
+> +				   const loff_t new_size, bool flush)
+>   {
+>   	struct ntfs_inode *ni = NTFS_I(vi);
+>   	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+> @@ -2633,20 +2633,53 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+>   		goto out;
+>   
+>   	if (!NInoCompressed(ni)) {
+> +		/*
+> +		 * Another flush of the range, such as a direct read, can
+> +		 * clear AS_EIO before this one checks it, so check against
+> +		 * the error sequence.
+> +		 */
+> +		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
+> +		bool did_zero = false;
+> +
+>   		/*
+>   		 * Zeroing skips holes, so discard cached uninitialized bytes
+>   		 * before making them visible to writes or shared mappings.
+> +		 * A fault or mmap() makes nothing past @new_size visible, and
+> +		 * the page of the fault holds zeroes, so keep it.
+>   		 */
+> -		clear_size = max_t(loff_t, i_size_read(vi), new_size);
+> +		clear_size = flush ? new_size :
+> +			     max_t(loff_t, i_size_read(vi), new_size);
+>   		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
+>   
+>   		if (old_init_size < offset) {
+>   			err = iomap_zero_range(vi, old_init_size,
+>   					       offset - old_init_size,
+> -					       NULL, ntfs_seek_iomap_next,
+> +					       &did_zero, ntfs_seek_iomap_next,
+>   					       &ntfs_iomap_folio_ops, NULL);
+>   			if (err)
+>   				goto out;
+> +			/*
+> +			 * A direct read that is not excluded by i_rwsem and has
+> +			 * already flushed the page cache would read the gap from
+> +			 * disk once the initialized size covers it.
+> +			 */
+> +			if (flush && did_zero) {
+> +				err = filemap_fdatawrite_range(vi->i_mapping,
+> +							       old_init_size,
+> +							       offset - 1);
+> +				filemap_fdatawait_range_keep_errors(vi->i_mapping,
+> +						old_init_size, offset - 1);
+> +				/*
+> +				 * This reports an earlier error nobody has seen
+> +				 * yet as well, and marks it seen, so that the
+> +				 * next fault does not fail on it again.
+> +				 */
+> +				if (!err)
+> +					err = errseq_check_and_advance(
+> +						&vi->i_mapping->wb_err, &since);
 
-I did ask Koray to slow down a bit and do some offline review cycles
-with me on github before getting back with v9 to the list.
+Hi Xusheng,
+    Thanks for the patch.
+    Here errseq_check_and_advance() reports the writeback error to the
+caller and marks mapping->wb_err as seen, but 
+filemap_fdatawait_range_keep_errors()
+leaves AS_EIO/AS_ENOSPC set in mapping->flags. Unlike
+file_check_and_advance_wb_err(), calling errseq_check_and_advance()
+directly does not clear those legacy bits,so the next caller that goes
+through filemap_check_errors() hits a stale error.
 
-I do have a request specifically from you though.
+    On v7 over d885b1f17f38 with 64K clusters, after [0, 4K) is fsynced
+and a gap flush fails in page_mkwrite() with SIGBUS,turning off
+fail_make_request and doing an O_DIRECT pread() of [0, 4K) fails once
+with -EIO before the second read succeeds.
 
-I have prepared a cleanup series to sort out some of the mess around
-the semantics of the api and the new CASEFOLD xflags [1].
+    Could we use filemap_fdatawait_range() here instead while still
+taking the return value from errseq_check_and_advance()?
+    That clears AS_EIO/AS_ENOSPC once the error is handled here, while a
+concurrent direct read clearing AS_EIO still cannot hide the failure
+from __ntfs_extend_initialized_size(), and already-open fds still see
+the error via wb_err on fsync().
 
-The main point is a change of behavior I wanted to run by you.
-Moving FS_XFLAG_CASEFOLD out of FS_XFLAG_RDONLY_MASK
-so that ext4 etc could set casefold also via the xflags api.
-
-The fs where CASEFOLD cannot be changed already deal with chattr +F/-F,
-and now apply the same rules to the xflags api, so a user trying to set
-it may get an error rather than having the flag silently stripped by
-the vfs.
-
-Below is the full commit message of this change and a link to the cleanup
-series.
-
-Do you see any problem with this change?
+    What do you think? Looking forward to your opinion.
 
 Thanks,
-Amir.
+Baolin.
 
+> +				if (err)
+> +					goto out;
+> +			}
+>   		}
+>   	}
+>   
+> @@ -2658,12 +2691,18 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+>   }
+>   
+>   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+> -				 const loff_t new_size)
+> +				 const loff_t new_size, bool flush)
+>   {
+> -	int err;
+> +	int err = 0;
+>   
+>   	filemap_invalidate_lock(vi->i_mapping);
+> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
+> +	/*
+> +	 * A page fault or mmap() looks at the file size without the lock, so
+> +	 * a truncate may have shrunk the file since: don't initialize past it.
+> +	 */
+> +	if (new_size <= i_size_read(vi))
+> +		err = __ntfs_extend_initialized_size(vi, offset, new_size,
+> +						     flush);
+>   	filemap_invalidate_unlock(vi->i_mapping);
+>   	return err;
+>   }
+> @@ -4189,7 +4228,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+>   		 * invalidate lock.
+>   		 */
+>   		ret = __ntfs_extend_initialized_size(vi, pos + count,
+> -				pos + count);
+> +				pos + count, false);
+>   		modified |= ni->initialized_size != old_init_size;
+>   		if (!ret)
+>   			ret = ntfs_attr_fallocate(ni, pos, count, true);
+> diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+> index f8bb90376846d..8930a0f3fb10d 100644
+> --- a/fs/ntfs/inode.h
+> +++ b/fs/ntfs/inode.h
+> @@ -381,9 +381,9 @@ static inline void ntfs_commit_inode(struct inode *vi)
+>   
+>   int ntfs_inode_sync_filename(struct ntfs_inode *ni);
+>   int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+> -				   const loff_t new_size);
+> +				   const loff_t new_size, bool flush);
+>   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+> -		const loff_t new_size);
+> +				 const loff_t new_size, bool flush);
+>   void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
+>   struct folio *ntfs_get_locked_folio(struct address_space *mapping,
+>   		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
+> 
+> base-commit: d885b1f17f3892fc1a065ddb7399d70e71b3c85e
 
-
-    fs: make FS_XFLAG_CASEFOLD writable via the xflags APIs
-
-    Commit 3035e4454142 ("fs: Add case sensitivity flags to file_kattr")
-    added FS_XFLAG_CASEFOLD as the counterpart of FS_CASEFOLD_FL, but made
-    it read-only in FS_IOC_FSSETXATTR and file_setattr(), "keeping the new
-    xflags strictly a reporting interface", while FS_CASEFOLD_FL can be
-    changed with FS_IOC_SETFLAGS.
-
-    There is no technical reason for that difference.  FS_XFLAG_RDONLY_MASK
-    is meant for flags that are read-only on every filesystem.  Whether
-    casefold can be changed depends on the filesystem: ext4 and f2fs can
-    change it on empty directories, while on other filesystems it reflects
-    the volume or mount state.  Those filesystems already accept an
-    unchanged FS_CASEFOLD_FL and reject a change, because chattr writes back
-    all the flags that it read, and the same applies to an xflags request,
-    which the VFS translates to ->flags for them.
-
-    Remove FS_XFLAG_CASEFOLD from FS_XFLAG_RDONLY_MASK and from the flags
-    that are kept from the old attributes on an xflags request, so that
-    FS_IOC_FSSETXATTR and file_setattr() can change casefold wherever
-    FS_IOC_SETFLAGS can, with the same rules.  In the UAPI header, replace
-    the block comments of the case handling flags, which say that
-    FS_XFLAG_CASEFOLD is read-only, with trailing comments like those of
-    the other flags, and mark FS_XFLAG_CASENONPRESERVING as read-only.
-
-    A read-modify-write of the xflags passes the bit back unchanged, so it
-    keeps the casefold state as before.  A request that sets or clears the
-    bit, which was silently ignored until now, now changes casefold or
-    fails with the same error as FS_IOC_SETFLAGS.
-
-Thanks,
-Amir.
-
-[1] https://github.com/amir73il/linux/commits/fileattr-fixes
