@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039812;
-	b=cp3Syho0kjNnSx56kPGnAxonm23tehWNkeCtI5oGhH3f27N3xMojKERvchgHjrtYOmFj
-	 2G/G04UMV2VMk2vW+J61wtOFxJLfvBDzNGrrsP826CRoZBEdJcq9/0RMzeL7ON29+PurM
-	 /RmuuBmLJWQqRg88butra7iDnVGC/c35XFcx2GWUKx63Re03pc7n3vlb+xSuPawl3DMfR
-	 wYxRWTFq4rnMVN8zcCVKJrjHlSZTvAU/3MnFKHTIDJmtjTfEoRycuiTLdczU8NffsRfAi
-	 lghNASiWv4hXHS4f8Fg1HtkFMJL/gvuY66ZxJWm6kLsEQTZO2ZcaKB2rKupY1xH+mXw==
+	t=1797040389;
+	b=AupF/dOFKzs8sgkErgXW1SMgG3uJ5uf5e2qJBuHPkwHBztvTzTPNewsV4lJB35utR5KS
+	 oezfYBXiEO58GZ+1AcjMKYK3dNpTMXEZLHaMQ0kKeUGm7PFYRTUd7FwO6qrqsSSmEKOhY
+	 CuJyGcfO2YCGd5rehSaVIreWGnEobJSFWz5Vj4dsXMmMI1mKvnqRi+UO3Ht91Ypv00noL
+	 YyyAFLwGKRUS/1A597j1d0tyqCNMWgrTE/gv00XbgdgNYbUHx+iHVpCrNEjgZOwItoXer
+	 Pf4Incu8rR8OZdACeuKXVWpocA8woPXlABNymfmbWxR+h+H3bKYdwoNofQ+45p8x14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039812;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HGTUTGczEXnqyTdv/uYRIWaGzol2h5MUW2uxiBUDqc0=;
-	b=l6NLB8xbLHcl/s2gbnA2fwJFWvNqoCpmthyvTAJuGRsjDP+56XWDO/w+FMrA5G2De5m0
-	 eoBYvDFmbJD1XWLQj0d7yYENWcL/k+6WWbn/0sIl4qjpqpe+vnXaRpelgML80elNDIIGB
-	 X/ti5a6/GVdDpkuJOxk9Y3Y5vP5CHVjbm731fnNF9sJY9eaQyoDcblQpa51tHd9CDEh3i
-	 SUJCtYOqqtfVSqObu4fdp9Q+/n4Bwy1jN7orsIqNOoYV7BIdFZnvIRhRIX3udPhsojrBJ
-	 Rwnk7XtKf4LQMrdMbVc5EH4jQ0nCyohfYXHWccV0eo20LTk9WXx8n2kUnRXVDXLbtvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797040389;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Zj1YDJk/cWlDNPA6g0zXBj040FxbdGD4QakYcM0zKyM=;
+	b=TLb2DBhJp5qOoHabN5EHooh+bIJ/A/In7CBegkg8D1QgWT8MX+G1bi2la+vTP1aGDiHL
+	 oyZBnsXme43gV4SaoRsPvFOht3HAdcmALbl3mB1YBKDS4V6woC0ckRVG+Wh/oV61rhxin
+	 xuzFCQjf1xyJzHVLqw7C7UulhSOsVIxnmYvY9VhgrzCyUezWnJf41pqnVL03ZV5MJQMod
+	 URXX+RX2TpTFhZMEaFmqY5fitE+MtdeNVUAjZ97Q06pp1mGPFTWcgM/we4fgHg7PzraOe
+	 mNO1XMKdZpnuqtPMbItp1YrZEu8chmSnYDTrCUDsMlySWmcykvUpTVe3wDzfAlXNOgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kcivf65Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl+w99Yh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215E1606A329
-	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 01:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0BA606A31A
+	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 01:53:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kcivf65Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D6E1F01564
-	for <ntfs@lists.linux.dev>; Sat, 12 Dec 2026 01:43:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl+w99Yh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772AC1F00936;
+	Sat, 12 Dec 2026 01:53:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039811;
-	bh=HGTUTGczEXnqyTdv/uYRIWaGzol2h5MUW2uxiBUDqc0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Kcivf65QG5i24RAKxGTirbQJXWvbQ/bFxKG9vFNreS0Fa+IKKmLS8Q+cOjDlYvfCM
-	 8EV/Yhhsb59DdOAa2Qh2Dx1iuVvZWJAj7lFkqqXe+Qk8C1uuq2HtjcqeIt8NlufG14
-	 7QMrPK7uiPypPNaC+b5JtNFMiS2nbl380yqgKJc0h4ZC5Wlhq0znRVdGYm+wp85vF4
-	 zfDi1ahOyQKljjX5dHeDFMF+5p1qtGeZEAOKOn0EtV+WqvvVAPwuJ7jcjtMi/4csqL
-	 rA0XMYpj4ILKaz1qlzDfa6StVRv7Cd34gNrkoUU1rBGrPti3qN9hZYAosJ/tRu23MO
-	 lFKU87/Ak5KIw==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso1705368a12.3
-        for <ntfs@lists.linux.dev>; Fri, 11 Dec 2026 17:43:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHn+OJgr5VYo40fKm8U6/O+NULgkvxHcNXqQQj+WzrBBDMK3HgZr/h+gRZt83CyLz1KIN1Y@lists.linux.dev
-X-Gm-Message-State: AB4q+uE9hq096JkytomSIcy6rl5IAXgTB4FTHbppYGJnJf4RpD75Dy4h
-	JcZbMgw0H1HJ0RgUXj+qIatcmQ5A+1te371NgzepTZunAIp9KzA3snogSekkVtop3tCIMgZtrHR
-	ChJOsfXrKBAZO635dXJWu35QmnawoQH0=
-X-Received: by 2002:a05:6402:c51a:20b0:6ba:2b11:9e21 with SMTP id
- 4fb4d7f45d1cf-6c36c66db2emr30135a12.23.1797039810323; Fri, 11 Dec 2026
- 17:43:30 -0800 (PST)
+	s=k20260515; t=1797040389;
+	bh=Zj1YDJk/cWlDNPA6g0zXBj040FxbdGD4QakYcM0zKyM=;
+	h=From:To:Cc:Subject:Date;
+	b=Wl+w99Yh9W/RE53ORu/9vCcYp/3aBSCuKxdgc+ELlcXYmWx7qJk4al8v4PHwAJc2y
+	 +SeDbddWL1q/6A9D18J5u5eVuRhQDNXTx94kG7FZC84ZwbcZBiK04PsWo3Yo/giJt9
+	 B48z0E1C0mOkM9Xta+Kjh0fmU60DKKVQ80ujvTrLHWN/xfpnHJ99EB+/hcnQjHGDph
+	 1Yv56gtUrQpCQd/lsyrR7rccb87pbVxXGZyvNAjabXCrZbXfi1eKilINaZfHKBcX4S
+	 ngg5yr/ScwaTvSjxpJADrcLqp+fenR42XpmE000Stu7Bg3r6t3sLK0qT8zEY+IfMUP
+	 V69z+frOnB7HA==
+From: Namjae Jeon <linkinjeon@kernel.org>
+To: hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	liubaolin@kylinos.cn,
+	ntfs@lists.linux.dev,
+	Namjae Jeon <linkinjeon@kernel.org>
+Subject: [PATCH] ntfs: unmap the temporary MFT record before retrying extent lookup
+Date: Sat, 12 Dec 2026 10:52:55 +0900
+Message-Id: <20261212015255.44306-1-linkinjeon@kernel.org>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,41 +58,35 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211142232.51609-1-joasantonio108@gmail.com>
-In-Reply-To: <20261211142232.51609-1-joasantonio108@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 12 Dec 2026 10:43:17 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_ieqF7NtaLhOmqGR-wVs4xcqk2KeLYRJjGYX4KqcgvRQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pzXfuCLUC-E8MZ8MDbGGSkByARtqdbP6NuSwZWLay8eI-5WTzLLVU2tYg
-Message-ID: <CAKYAXd_ieqF7NtaLhOmqGR-wVs4xcqk2KeLYRJjGYX4KqcgvRQ@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: reload the extent inode array after retaking extent_lock
-To: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Cc: hyc.lee@gmail.com, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 11:22=E2=80=AFPM Joas Antonio dos Santos
-<joasantonio108@gmail.com> wrote:
->
-> map_extent_mft_record() reads base_ni->ext.extent_ntfs_inos into
-> extent_nis under extent_lock, drops the lock to allocate and map a new
-> extent inode, and then retakes the lock to check whether another task
-> attached the same extent in the meantime. That check still walks the
-> extent_nis pointer read before the lock was dropped, up to the current
-> nr_extents.
->
-> If another task attached extents in between, the array may have been
-> reallocated and the old one freed with kvfree(), or it may not have
-> existed at all when nr_extents was 0, so the loop reads freed memory or
-> dereferences NULL.
->
-> Reload the array pointer after retaking the lock.
->
-> Found by code review; build-tested only, not runtime-tested.
->
-> Fixes: 115380f9a2f9 ("ntfs: update mft operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Applied it to #ntfs-next.
-Thanks!
+If another task attaches the extent first, map_extent_mft_record()
+discards the temporary inode without dropping its mapping reference,
+triggering WARN_ON() in ntfs_destroy_extent_inode().
+
+Unmap the record before freeing the inode and reset ni to NULL
+before retrying the lookup.
+
+Fixes: 115380f9a2f9 ("ntfs: update mft operations")
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+---
+ fs/ntfs/mft.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+index 662151ef46b7..c998fc1d1e9a 100644
+--- a/fs/ntfs/mft.c
++++ b/fs/ntfs/mft.c
+@@ -355,7 +355,9 @@ struct mft_record *map_extent_mft_record(struct ntfs_inode *base_ni, u64 mref,
+ 	for (i = 0; i < base_ni->nr_extents; i++) {
+ 		if (mft_no == extent_nis[i]->mft_no) {
+ 			mutex_unlock(&base_ni->extent_lock);
++			unmap_mft_record(ni);
+ 			ntfs_clear_extent_inode(ni);
++			ni = NULL;
+ 			goto retry;
+ 		}
+ 	}
+-- 
+2.25.1
+
