@@ -1,47 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135449;
-	b=ICmoNapphUagY6x8A7o3xxcsYopXfeYTEPDkNURaggfUNmf5ZIm6IAgJqa4I5uAjkU2S
-	 jk8LbtkQJsDC9JS9pf1dVkcI4u6OXfByb9KDR4Ez0M7b1YML85dNxXTWIq8A2aRLGGQBC
-	 gFsuFhsXVavJxbv9/ggHBUpdfj71auzSkkuUee6fOEdB+6YICIWMqFqrXXHwUjWHfuz35
-	 IvZ+lZ5qqjlvTjc7uNDxBZJ62Er5pMrTBqe2ynKs89jB4G3BbR16nTDJ9wNnp3qNfFmI4
-	 +SiJILPns8f07SUjakT4B+Rwjzd9MelYYgD0JN0/1CvSlp5h8yxVhPgxqLnZ/zr8DuQ==
+	t=1797170305;
+	b=4sd5ONqZtx/2eXpTXyRBSh2tgrCWdZOgmctFTe+AW5OkejLIdVUD/kTGTsHtKXGP8N7x
+	 NQ5fDl+CeXw8VQhc3XPrigAtmGJyBWrCA7v3CsbLVHXithn692dFLLLgaIKQpTHSMSwLy
+	 l0854ghXIq3Wck3KYoPw5hAhqbVVYzsWnNR0TDuotyEfZ44Zo4fKlDTo7YX6S9vqAUJ7i
+	 QbLEfiS3koc6kcylfDM9iC9sGtc38Zg/vcYvMj6+vtcrL4i6Q8PkY0gffNPoObq67CLCZ
+	 So4vlYVzaZL2tc/eQzjuX2s6RLzledpvP846GxDdhIqcLR9VFqwvTtkBMLBkcb2I0HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135449;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=2esQWIBnUQWxM/nCoyQcNhd2utP2PT/iwAJrH7qpN/s=;
-	b=tEIB9WjxMiP4IxFh8SRM4R+DiUZW9lItrx0HwJh/eJVaQ24kEAiase5ixZqjJZ0y10cT
-	 xj/Hf9vLv7TMKEw8/BwFFqYtBuJ4GjjEj44JZrFplHC6k8wilItYvlZTfdMFyIRXVJV68
-	 YECRvYwRsJlV7yvPtC7ZaT58SNkVPjQyzn3hgsyi3oUDc9luZrM30PKjHeWHKw2TKHJwB
-	 M0uDrTCwnAX9L0gy/i6G4j4skHusFnyTpPQuDkug1RpKxDHEwWzt6dOTpfK2lRdPbRK1A
-	 QH8/uRiM1ky1qavDO2/2dnvfp79vwR3CYJQJzhwd3i3UVBsgFKHfnsltOb8OZBBzmFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170305;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=R+Mhss49pz+/RkvXf+8V4s8eKglUhhzkOMzEUdburrY=;
+	b=UlNij9kWzPp4zP4pktuLX+SRn833LQZ0HpIK5gMZyHR8Wf4Mv4+JmSAPhWkNhVxklo2j
+	 I3+x7ot/OCvIPLXtLjnTWRnPInqRFYnX1DAW/TIr48cfmuUnu1Tfu0x0e4qJARidVnL21
+	 Yzw7Mj5+mgSwJsrf24PcgU2xg24G4yqrwoWv7HdhE7gFtYB87+dultnPYDwdTp4SkcEeZ
+	 U+eNwwZpPgRd/vefwEgKcRhnfdDhhaf8P/qku2BO915dwoGRgt4ms6EUQQDezRRpsdJxN
+	 fn13THNv8N1bNM1XAIUuSX3BrhlreccRTFaChUyaRKakhpQremF210b3GNjVuKmxfpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1DADQH3;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NW0/Wvds";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1CE606A31D
-	for <ntfs@lists.linux.dev>; Sun, 13 Dec 2026 04:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B1CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6BE606A31D;
+	Sun, 13 Dec 2026 13:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1DADQH3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=2esQWIBnUQWxM/nCoyQcNhd2utP2PT/iwAJrH7qpN/s=;
-	b=H1DADQH3wDDgdfvj4L+Ha4yHZ8lIcdG6J5Kbn61dswhRZ2LjUzWwo7gE3RIM3h
-	+P9AsSlo/SVVXFbKSVe3aqbV/NyhtH/3rK2XK5wIVCuG7nSLPt73O5TjQxrhlVuw
-	TJKhu3W6X8wcC4eX3A+OxXrdR75Oxrd5a1MJc3LOLfwCE=
-Message-ID: <dfb3bc63-9eb5-4da1-96f5-38253a2c9ab3@163.com>
-Date: Sun, 13 Dec 2026 12:17:07 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NW0/Wvds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C341F00936;
+	Sun, 13 Dec 2026 13:58:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797170305;
+	bh=R+Mhss49pz+/RkvXf+8V4s8eKglUhhzkOMzEUdburrY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NW0/WvdshxhQCxC4a06Zd2N/Mnf4VR6X3y3fKX9KgFZaJfxbr6y+McKpnnm2BE7ao
+	 7XFRopwZUHzwVut8hT8oU/FpITiDev4bvMiuzjHJTGLg/s3V99qPTAsQIm3FUYuSKg
+	 50isyjDBjsCdtiAtvOcORFdpBFjISFHeEb+qDF/8cU9AmtDNrL2TaET3KngJaduQ+p
+	 6s8Mw9DFgP3bW+LaRwACThB4Q6/0AOq6fQv7GYJuUO3O6ya633nvFZ1xfVY5syYsBa
+	 oKMzfaqrKQ/eVAsafi8BARQ8VsyWm62O+GXHmwKy9nlA4W11nHemBJbX26niSORO5u
+	 eciQPMPVWLvAg==
+Message-ID: <sashiko-outbox-266836@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v4 2/3] ntfs3, ntfs: extend the initialized size
+ with iomap_zero_range_killable()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christopher Lusk" <clusk@northecho.dev>, "Christian Brauner" <brauner@kernel.org>,
+ =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul
+ Lee" <hyc.lee@gmail.com>, "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>
+Cc: "Christoph Hellwig" <hch@infradead.org>, "Michal Hocko" <mhocko@suse.com>, "Andreas
+ Dilger" <adilger.kernel@dilger.ca>, "Baokun Li" <libaokun@linux.alibaba.com>, "Jan
+ Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
+ =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
+ Maiolino" <cem@kernel.org>, "Andreas Gruenbacher" <agruenba@redhat.com>, "Sungjong
+ Seo" <sj1557.seo@samsung.com>, "Yuezhang Mo" <yuezhang.mo@sony.com>, "Zhan
+ Xusheng" <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
+In-Reply-To: <20261212-b4-ext4-eintr-v4-2-08bf52277046@northecho.dev>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-2-08bf52277046@northecho.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -51,163 +69,74 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: accept inodes whose link count is above their
- number of names
-To: Richard Varone <rich.varone271@gmail.com>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev
-References: <20261213025856.1980788-1-rich.varone271@gmail.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261213025856.1980788-1-rich.varone271@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDnP5BDHB5rzv7tLQ--.1242S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Ww43CF1DWr17AFW3tw4ktFb_yoW7tFW3pr
-	ZxGrnxtrZ7t3429as2vF4UZrya9a48Gw4UXr1UG348Ja1Fqr1fKr45tr1Yvry0yrZ5G34j
-	qF4jg3y3ua98ZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uj-erUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QR6RWseHETgBAAA3b
+Date: Sun, 13 Dec 2026 13:58:23 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs3: ntfs_fallocate() punch-hole head zeroing not converted
+  to killable
+--
 
+commit 3255ccb34f33f73537fb2394b60bb4e19a51203a
+Author: Christopher Lusk <clusk@northecho.dev>
 
-在 2026/12/13 10:58, Richard Varone 写道:
-> Commit 43d83fe1c083 ("ntfs: prevent modification of $Extend system
-> metadata") calls ntfs_is_extended_system_file() for every user inode.
-> Before, it only ran for a file without an unnamed $DATA attribute. The
-> function returns -EIO when the link count in the MFT record differs from
-> the number of $FILE_NAME attributes.
-> 
-> Windows volumes can hold files that fail this check. On one Windows 11
-> system volume, 179 of 5,000 sampled files can no longer be opened. With
-> errors=remount-ro the first one also turns the volume read-only:
-> 
->    ntfs_is_extended_system_file(): Inode hard link count doesn't match number of name attributes. You should run chkdsk.
->    ntfs_read_locked_inode(): Failed with error code -5.  Marking corrupt inode 0x25 as bad.  Run chkdsk.
-> 
-> In the six failing records that were decoded, the count is too high: 3,
-> 3, 4, 4, 7 and 9, with 2, 2, 2, 3, 4 and 4 names. The cause is not known,
-> and it was not checked whether chkdsk corrects the count.
-> 
-> Accepting such a count as it is would not be safe. The count then never
-> reaches zero, so deleting the last name does not free the clusters, and
-> ntfs_check_unlinkable_dir() takes a non-empty directory for one that has
-> another hard link and lets rmdir remove it. The driver had both problems
-> before that change too.
-> 
-> When the count is too high and at least one name was found, use the number
-> of names as the link count, in the in-memory MFT record and in i_nlink.
-> ntfs3 corrects the count in a similar way. The record is the inode's
-> private copy and is not marked dirty, so reading a file writes nothing,
-> and the disk gets the new count when the record is next written for
-> another reason. Still refuse a count that is too low, because unlink would
-> free the record while a name points to it, and a record without a name.
-> 
-> One limit: if a directory entry exists whose name is missing from the MFT
-> record, deleting the last name in the record now frees the data, and the
-> leftover entry gives an error.
-> 
-> Tested in a virtual machine on small images made with mkfs.ntfs and edited
-> to have wrong counts, with the driver built as a module for a 7.3.0
-> kernel: open, unlink, rmdir, rename and link, names in extent records, DOS
-> and WIN32 name pairs, a read-only mount, and free space after a delete.
-> On the Windows volume above, used as a read-only backing file, all 5,000
-> files open, and the 4,999 that Ubuntu's 7.3.0 driver can read have the same
-> checksums. Not tested: sparse, xfstests, lockdep or KASAN kernels, memory
-> failures, concurrent access and other architectures.
-> 
-> An AI assistant (Claude, in Claude Code) found the cause, wrote the
-> patch, the tests and this text, and ran the tests.
-> 
-> Fixes: 43d83fe1c083 ("ntfs: prevent modification of $Extend system metadata")
-> Signed-off-by: Richard Varone <rich.varone271@gmail.com>
-> ---
->   fs/ntfs/inode.c | 25 +++++++++++++++++++++----
->   1 file changed, 21 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 9ce6d028e..1d7de550e 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -592,6 +592,11 @@ inline struct ntfs_inode *ntfs_new_extent_inode(struct super_block *sb,
->    * search context @ctx and check if any of the names are in the $Extend system
->    * directory.
->    *
-> + * Windows volumes can hold files with a link count above their number of
-> + * names. Use the number of names found as the link count of such an inode, so
-> + * that unlink and rmdir see when the last name goes. The record on disk keeps
-> + * the old count until it is written for another reason.
-> + *
->    * Return values:
->    *	   3: file is $ObjId in $Extend directory
->    *	   2: file is $Reparse in $Extend directory
-> @@ -601,13 +606,19 @@ inline struct ntfs_inode *ntfs_new_extent_inode(struct super_block *sb,
->    */
->   static int ntfs_is_extended_system_file(struct ntfs_attr_search_ctx *ctx)
->   {
-> -	int nr_links, err;
-> +	struct ntfs_inode *ni;
-> +	struct mft_record *m;
-> +	int nr_links, nr_names = 0, err;
->   
->   	/* Restart search. */
->   	ntfs_attr_reinit_search_ctx(ctx);
->   
-> +	/* The search can leave @ctx at an extent record, keep the base one. */
-> +	ni = ctx->ntfs_ino;
-> +	m = ctx->mrec;
-> +
->   	/* Get number of hard links. */
-> -	nr_links = le16_to_cpu(ctx->mrec->link_count);
-> +	nr_links = le16_to_cpu(m->link_count);
->   
->   	/* Loop through all hard links. */
->   	while (!(err = ntfs_attr_lookup(AT_FILE_NAME, NULL, 0, 0, 0, NULL, 0,
-> @@ -616,7 +627,7 @@ static int ntfs_is_extended_system_file(struct ntfs_attr_search_ctx *ctx)
->   		struct attr_record *attr = ctx->attr;
->   		u8 *p, *p2;
->   
-> -		nr_links--;
-> +		nr_names++;
->   		/*
->   		 * Maximum sanity checking as we are called on an inode that
->   		 * we suspect might be corrupt.
-> @@ -672,11 +683,17 @@ static int ntfs_is_extended_system_file(struct ntfs_attr_search_ctx *ctx)
->   	}
->   	if (unlikely(err != -ENOENT))
->   		return err;
-> -	if (unlikely(nr_links)) {
-> +	if (unlikely(!nr_names || nr_links < nr_names)) {
->   		ntfs_error(ctx->ntfs_ino->vol->sb,
->   			"Inode hard link count doesn't match number of name attributes. You should run chkdsk.");
->   		return -EIO;
->   	}
-> +	if (unlikely(nr_links > nr_names)) {
-> +		ntfs_debug("Inode 0x%llx: correct link count from %d to %d.",
-> +			   ni->mft_no, nr_links, nr_names);
-> +		m->link_count = cpu_to_le16(nr_names);
-> +		set_nlink(VFS_I(ni), nr_names);
-> +	}
->   	return 0;	/* NO, it is not an extended system file. */
->   }
->   
-> 
-> base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
+ntfs3, ntfs: extend the initialized size with iomap_zero_range_killable()
 
-Looks good to me,thanks.
+This commit converts ntfs_extend_initialized_size() in ntfs3 and
+__ntfs_extend_initialized_size() in ntfs from iomap_zero_range() to
+iomap_zero_range_killable() so zeroing past the initialized size remains
+interruptible by fatal signals.
 
-Tested on d885b1f17f38 (lockdep, UBSAN, 4 KiB clusters) in a VM,
-running your reproduce.sh.
-Without the patch the two checks for a count that is too high fail
-with -EIO and errors=remount-ro turns the volume read-only;
-with it all three checks pass, and a count that is too low is still 
-refused. 
-  
+> diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+> index 6c84a3e1c7fea..9866c2e1b055b 100644
+> --- a/fs/ntfs3/file.c
+> +++ b/fs/ntfs3/file.c
+> @@ -318,8 +318,9 @@ static int ntfs_extend_initialized_size(struct file *=
+file,
+>  		return 0;
+>  	}
+> =20
+> -	err =3D iomap_zero_range(inode, valid, new_valid - valid, NULL,
+> -			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
+> +	err =3D iomap_zero_range_killable(inode, valid, new_valid - valid, NULL,
+> +					ntfs_iomap_next, &ntfs_iomap_folio_ops,
+> +					NULL);
+>  	if (err) {
+>  		ni->i_valid =3D valid;
+>  		ntfs_inode_warn(inode,
 
-  
-  
+[Severity: Medium]
+Should the head-zeroing call in ntfs_fallocate() also be converted to
+iomap_zero_range_killable()?
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+fs/ntfs3/file.c:ntfs_fallocate() {
+    ...
+		tmp =3D min(vbo_a, end);
+		from =3D min_t(loff_t, ni->i_valid, vbo);
+		/* Zero head of punch. */
+		if (tmp > from) {
+			err =3D iomap_zero_range(inode, from, tmp - from, NULL,
+					       ntfs_iomap_next,
+					       &ntfs_iomap_folio_ops, NULL);
+			if (err)
+				goto out;
+		}
+    ...
+}
 
+On a sparse file, fallocate(fd, 0, 0, N) allocates clusters while leaving
+ni->i_valid at 0.  A subsequent unaligned FALLOC_FL_PUNCH_HOLE near the end
+of the file zeroes from ni->i_valid up to min(vbo_a, end), advancing
+ni->i_valid across the entire range via ntfs_iomap_end().
+
+After commit "iomap: don't stop zeroing for a fatal signal", this path will
+no longer stop for a fatal signal while zeroing an arbitrarily large range
+under inode_lock() and filemap_invalidate_lock(), blocking process
+termination and stalling other waiters on the inode until zeroing finishes.
+
+Because no clusters have been punched yet at this point, returning -EINTR
+via goto out backs out cleanly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-ext4-ei=
+ntr-v4-0-08bf52277046@northecho.dev?part=3D2
