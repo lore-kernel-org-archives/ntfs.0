@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797226809;
-	b=ZPy8bKE5OwqkKSWQBHTfLsFMl7Oj5slkAjIlWnvdjkAJiltAeyg5vcqZRHcrXfr7MY9i
-	 JiXLj3UgcSyDd0+JqwMmgH2i2OOag1H0YufNov0PSA99mGpI0xY+Eexvka5fO9SQzFxNQ
-	 KtY1v1WDLpHSc8xFzi+QlEFDWuQXNJBQ5iMYWzUDzbREH3cTk9pNsFzgHH/X20H/kNXTk
-	 ojFMFannmPKpkwsJiGE4bPnoLq3E33SNLtSlX6HtAE+LsVsPRig22WA4p2QlW/BedqQIC
-	 IeXqNqEp8on83TtPNUU4zgFhHVMqanOcX+Fi94sYk9NnY0ncQmKNgE1FrTfJdW5GeRA==
+	t=1797227285;
+	b=oUlApjE6Xabg9S3k74pR0qIA7Y2NhaYFzJe8JEnk3mNoLPsMozAsW87lbAbsWPO7SQwS
+	 LA6ufCaF7KVRfT/2TkjCCWy1Z7a3ePKGGiqr6Ten5nF1e2xkY+9UR+aVGTIrjz+1v31Rj
+	 l7W3+2Q8Izk9zeyUNr6ewJ46C4GnxhxQ18EhZRoLkvnut/xEK9khen54Prm7eQX4VzTp0
+	 YqhM/bRENxuV9ptMIdLDgoapQeOZLQ8StdTFJGzzUDm0r4Uie04u6spBboSIHv7giaQTX
+	 dX4IIj07buH//vJCl3/PpTOXT4IWTvnKmj94/y1nbwjPNUHNN630a7AU8kcfcsx988A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226809;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ae9dxsGTlNCg6tst2zc1/zIY0YrWog1QvXGxo9N/464=;
-	b=jUJo6amSRVGtd1zEHAJU0dw0JeNjGOm4gWat68qlFMc+nmGrTC6rt7oRFRxb/k7Iv/xu
-	 jr7BdLTEgO4tBAceu4NYjR9QgK9qrqPV9bzpJ3EgB3UAIAkoYOEKOpVHmpcFBH2bNGN/k
-	 tOSs7rczb0TdnhZVegeXsjKl6htzXobNgrbyzXiQLSoWY+up0wlInvBaY9BfYJCieuYWX
-	 1XEhNhYkczKzt3UOowB0cIAVQUZyRWD1e4iucpS0/gW4btQQwK5UOIpcLvVrxg7+ZwWep
-	 0Eq5JozELrUerQ2fdf9hqFLtJw/APrd+M5iR76dULEkur3rPLvzjn/NV8wdEysfGD1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227285;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Q5r+eQFEd8bHzc/dGHxwBwfQ0V4Iu0Fg9Ym2W1DNKEQ=;
+	b=PPvE8GIxTadeHKrZ+i14ls0yEYaJzbK85ELB9+NlUoP27ArLrZi0NZbLouaR8nIKW3Sg
+	 ebYjjY/FK9cpiF4F+R3kbemMVriHrPaZfhF5c6eP1/1zMIWR+eca+kHztxgCRpFrOVEsN
+	 9p0TP5+Sru5K3dI2PXoSFmnFSxpwtboBlTwhPe4KlMLnqm2t7lumJ22L1Z3HmaRCmwDh5
+	 ExEap1UVI2DirqKr2QIR5E2KBjEdrUS8O8i2I6WuH8oJHbMlPgmBM96/BC4Ybe+GMFVvI
+	 2y9g4N6D3a5lggcAEJHsEJ8vhjt8FYD3IesQ35FkZ0yqO4AmdlV+cCMQK2I5ftkhT9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="gTIeU/RA";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQrj+yQ+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8B4606A31D
-	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C8B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7075E606A31D
+	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTIeU/RA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ae
-	9dxsGTlNCg6tst2zc1/zIY0YrWog1QvXGxo9N/464=; b=gTIeU/RATl0UaKOhXw
-	WdfwmXxGx5XvQbGGyd1tf6jHBX8NIvvknvkgGdys6Z5GrwpTapvApy7JXZGpYWr1
-	mJl6PI3y43xb0HoLZhvA0tppbYaOvc1aEr2CM+7jCCRZY4r0bG+NFAGTp+q+mGEi
-	pAgN7kSWoEL630YEWXf7jFFOk=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fyckgR9rkPGNOg--.48528S2;
-	Mon, 14 Dec 2026 13:39:52 +0800 (CST)
-From: Dandan Wu <dand_wu@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	dand_wu@163.com,
-	Dandan Wu <wudandan@kylinos.cn>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v3 16/16] ntfs: document trace event coverage and interpretation
-Date: Mon, 14 Dec 2026 13:37:15 +0800
-Message-Id: <20261214053715.1367049-17-dand_wu@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261214053715.1367049-1-dand_wu@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQrj+yQ+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4381F00936;
+	Mon, 14 Dec 2026 05:48:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797227285;
+	bh=Q5r+eQFEd8bHzc/dGHxwBwfQ0V4Iu0Fg9Ym2W1DNKEQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XQrj+yQ+BHfOEElndPk24oEnACrCMm96PJFDE5pqNGj8Xju7vzqr+Q8b610FnLHAa
+	 484DiG5daKXg0aprEwk6wJqksmbJbJnne8yWMqbOf7t6Kjaem39aBFqGGC5G4VuHXU
+	 a7eLdOVfSyZN1BFK3NYBmfY/7xWt8lKewzv5RX4eXoFBiRvZDFd5miOMORq3XeAfxE
+	 QZANHAWPYCfRid9Z8VRteGYzPyjvrtke48uZ3rRqrjGxv2G/sS9d52vjNYdehYWxNM
+	 0FATZMdKNilIQC/QISjcT7ZfonCtiKVa7O9On4fbG32QvkUCM9IOt6+7CkmsT1MGfi
+	 wQFtS42xKP0WQ==
+Message-ID: <sashiko-outbox-267852@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 02/16] ntfs: trace cluster allocation and freeing
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dandan Wu" <dand_wu@163.com>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261214053715.1367049-3-dand_wu@163.com>
 References: <20261214053715.1367049-1-dand_wu@163.com>
+ <20261214053715.1367049-3-dand_wu@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -66,121 +60,70 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fyckgR9rkPGNOg--.48528S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXFyxCw4DZw4UAFyDAF1kXwb_yoWrtw48pF
-	Z8u34fKrn7Ja4xKws3Ka129F1ruFWrA3yUJr1kJ347XF1DJF1jqr43Kr15Z3s5GryrAa42
-	qr4jvry7WryUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEhiSgUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6QgNpGsfgShEFwAA3G
+Date: Mon, 14 Dec 2026 05:48:04 +0000
 
-From: Dandan Wu <wudandan@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: ntfs_cluster_free_exit omits rollback flag and conflates
+  rollbacks
+--
 
-Describe the NTFS event groups and fields, with a tracefs collection
-example. Explain how to combine them with iomap/writeback events and
-check for lost records.
+commit 161cac867acf5a8e1be75aec4b23011743256349
+Author: Dandan Wu <wudandan@kylinos.cn>
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
----
- Documentation/filesystems/ntfs.rst | 67 ++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ntfs: trace cluster allocation and freeing
 
-diff --git a/Documentation/filesystems/ntfs.rst b/Documentation/filesystems/ntfs.rst
-index 635301117807..6c47ddaf001c 100644
---- a/Documentation/filesystems/ntfs.rst
-+++ b/Documentation/filesystems/ntfs.rst
-@@ -8,12 +8,13 @@ The Linux NTFS filesystem driver
- .. Table of contents
- 
-    - Overview
-    - Utilities support
-    - Linux file attributes
-    - Temporary files
-+   - Trace events
-    - Supported mount options
- 
- 
- Overview
- ========
- 
-@@ -75,12 +76,78 @@ directory's default ACL. Unpublished files are reclaimed when their last
- reference is released.
- 
- Named stream ioctls cannot create or open streams on an unpublished
- temporary file. They can be used after the file has been linked.
- 
- 
-+Trace events
-+============
-+
-+NTFS defines events in ``fs/ntfs/ntfs_trace.h`` and instantiates them in
-+``fs/ntfs/ntfs_trace.c``. With event tracing enabled and the driver loaded,
-+they appear under ``events/ntfs`` in tracefs. ``CONFIG_NTFS_DEBUG`` is not
-+required.
-+
-+Events cover fsync, cluster allocation, inode/MFT operations,
-+namespace/index/attribute operations, LZNT1 compression and volume state.
-+
-+Device, MFT record number and attribute type/name identify NTFS streams.
-+Attribute and index names are hexadecimal UTF-16LE bytes. No file data,
-+EA values or index keys are recorded.
-+
-+Reservation events set ``has_inode`` when stream identity is available.
-+Allocator-side releases have ``has_inode=0`` and zero/empty identity fields.
-+Release counts are the actual decrease in the volume reservation counter,
-+including the count cleared when allocation failure resets it.
-+
-+File ranges and compression sizes are bytes; allocation/runlist VCNs,
-+LCNs and lengths are volume clusters. Index VCNs use a cluster, or 512
-+bytes when a cluster is larger than an index block. Readdir positions
-+are directory cookies.
-+
-+Entry events record requests; exit events record identity and results.
-+Requests do not imply success. Result events use ``int error`` for status;
-+successful cluster-free, compressed-write and EA-get counts have separate
-+fields. LogFile boolean failures and short index writes report ``-EIO``.
-+Allocation and mapping outputs are valid only when ``error`` is zero. Stored LZNT1 sizes include allocation
-+padding; check errors before using them.
-+``ntfs_mft_write_end_io`` reports the containing folio range, not transferred
-+bytes. ``ntfs_stream_create`` records attribute creation attempts through
-+both pathname and stream-write ioctl interfaces.
-+``ntfs_mft_map`` and ``ntfs_stream_validate`` record failures only.
-+``base_mft_no`` is ``0xffffffffffffffff`` when no base inode is
-+supplied to MFT allocation; allocation errors use the same value for
-+``mft_no``. ``ntfs_volume_flags`` omits requests that leave flags unchanged.
-+``ntfs_error`` includes the error policy and read-only state before error
-+handling, together with the function and unexpanded message format.
-+
-+Use the generic iomap and writeback events for ordinary buffered/direct I/O,
-+mapping results and writeback progress.
-+
-+As root, with tracefs mounted at ``/sys/kernel/tracing``, collect events in
-+a separate tracing instance::
-+
-+    mkdir /sys/kernel/tracing/instances/ntfs
-+    cd /sys/kernel/tracing/instances/ntfs
-+    echo 1 > events/ntfs/enable
-+    echo 1 > tracing_on
-+    # Run the workload on an NTFS mount.
-+    echo 0 > tracing_on
-+    cat trace
-+    echo 0 > events/ntfs/enable
-+
-+Enable events before mounting to capture inode loading and LogFile checks.
-+Select individual events through ``events/ntfs/<event>/enable`` and use
-+filters on numeric fields such as ``ino`` to limit output. Raw UTF-16LE
-+name arrays do not support tracefs string filters; dentry and EA string
-+names do. Check ``per_cpu/cpu*/stats`` for lost events.
-+Event names and fields may change between kernel versions; tracing tools
-+should check the running kernel's event formats. See
-+Documentation/trace/events.rst for filtering and trigger syntax.
-+
-+
- Supported mount options
- =======================
- 
- The NTFS driver supports the following mount options:
- 
- ======================= ====================================================
+This patch adds tracepoints for cluster allocation, cluster freeing, and
+per-run cluster freeing in fs/ntfs/lcnalloc.c.
 
+> diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
+> index b77d99f7a87a6..ebaa5dc1319fd 100644
+> --- a/fs/ntfs/ntfs_trace.h
+> +++ b/fs/ntfs/ntfs_trace.h
+> @@ -82,6 +82,142 @@ TRACE_EVENT(ntfs_file_fsync_exit,
+
+[ ... ]
+
+> +TRACE_EVENT(ntfs_cluster_free_exit,
+> +	TP_PROTO(struct ntfs_inode *ni, s64 ret),
+> +	TP_ARGS(ni, ret),
+> +	TP_STRUCT__entry(
+> +		__field(u64, ino)
+> +		__field(s64, freed)
+> +		__field(dev_t, dev)
+> +		__field(u32, attr_type)
+> +		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
+> +		__field(int, error)
+> +	),
+> +	TP_fast_assign(
+> +		__entry->dev =3D ni->vol->sb->s_dev;
+> +		__entry->ino =3D ni->mft_no;
+> +		__entry->attr_type =3D le32_to_cpu(ni->type);
+> +		if (ni->name_len)
+> +			memcpy(__get_dynamic_array(name), ni->name,
+> +			       ni->name_len * sizeof(__le16));
+> +		__entry->freed =3D ret < 0 ? 0 : ret;
+> +		__entry->error =3D ret < 0 ? ret : 0;
+> +	),
+> +	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s freed %lld error=
+ %d",
+> +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
+> +		  __entry->attr_type,
+> +		  __print_hex_str(__get_dynamic_array(name),
+> +				  __get_dynamic_array_len(name)), __entry->freed,
+> +		  __entry->error)
+> +);
+
+[Severity: Low]
+Should ntfs_cluster_free_exit also record the rollback flag like
+ntfs_cluster_free_enter does?
+
+When __ntfs_cluster_free() hits an error and recursively rolls back with
+is_rollback set to true, it sets the bitmap bits back to 1 and exits through
+out_success with error 0.  Without rollback in the exit event, tools enabli=
+ng
+ntfs_cluster_free_exit alone will miscount re-allocated clusters as freed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214053715.1367=
+049-1-dand_wu@163.com?part=3D2
