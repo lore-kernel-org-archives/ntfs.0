@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.90
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233335;
-	b=dhks9FKTUewUYQF6ylb2oiAvIpThRes+v9coNyJDRCx/qUAYXHxE6mBtra5eSwaE6sUy
-	 CX0FvFKI/rEZ7aOM0sKn3KSGsyrJ8Nb6aKTK8S7k4atJ1/uMQUdpadFBuwrCOZbR+uJth
-	 EuH/lPjrWRTFy442D1V5xWf8aPYTbaCNk8sWM/+nvnH5BT9GQ0QIGF/6tGXqMh7yveh1H
-	 q2FocpZUDUXH9GvKeWiAzMZ+1PEmxDsf4zWMckkfDVyMn17WaqktsruHa2tAKvZ1b+3KB
-	 ud/iCXmMKJpsq+K7r6v9HlkMDKW65W1L7coTE0XBKrHqbbSqLxkbpoqXQVNKaNjD30Q==
+	t=1797233341;
+	b=cNfTlPRFYcNiDPNcFisCDod0veyUn4pdP7eAJRrqjaclrfdP4HGn3QE62vQ74dy/KQvY
+	 8ujYnExxRKZ0AzYvFiPJCvZQJkC4GGcpLuM2vmCFMad6pm+LwV8u3MZkmFHbb3DQmYSKE
+	 IfGmpeP9zIjOOzsTmYsyFRtRqgZhvUcUmaNAibrsfu4KxdHUW6xkGsERP4CFTAUs3tp9E
+	 0ahOzTZIZKF6w+2BzjyNK5mYn6zI+13CQ/6jI/9BeSGkFiTCb01KwXJQv2sOEpUWqIdho
+	 0E4huuHiieGDgc+6bzg58bvjgkkQm6vp41piXS60a6w44WAeDx3xJvLVfdNDQuXYmiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233341;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WEox2pxjefU/lxY6oQ0CNPsBiyaFeXX/chPalfipXGU=;
-	b=4hG7Bj9RbSoXRwvkzP3+x8D4GZk2k2scEB1iHmuYK3AjnoRGPETYSoBDTwMze3JIwlNI
-	 4l9p5hMkojc0ZJ/LUGSXFcueti2Du5zhIamsklq/pKrcI14yT65eADTqQv9si9LrO+HGV
-	 B2PB6nlC52nibIlaVdvrtnnekXu6DJ6fuWU57IBJjQoSzU80Jvo9lAFuC2/6rq6d18sJv
-	 Yeyu9q+TCAkvGdZ8bvxCjRCexgbw39PDoCCCMfuy61QldgHtI/+Cv0cD4BZTvHEGuzOnl
-	 D93iiDQOiNdgsrg/cwJFrCMfIPZOtyN0Ra0CCIvas/jIQ5zbfqdHmmW7V5NffHaz3ew==
+	bh=RCgG1qbYKzAVDY0Vv3rOvQNImDEKXOHBprHQhgY1q7M=;
+	b=ftW+8E3+5bDHCYv91HougYiBr6vjn8XLbNfa7MZcPTsEP9m6Hjv1xH0Ed1NlCF1ePqDe
+	 jtuyTBvqI2p/KJP38cphyEdWlwfU0KU3RTw6zUseWLZsDU+a2jAFKBuGv4hp+5R4EjSwo
+	 HxquvFdl/CJYcoxmn+i9J9OLdYbd5gW6LfTHWp2KapjH0ts9ef+MVwdDgWXVoUdUkabWX
+	 Ly9ZdIMbdDMDwF2S/keBPWti0+Cev/oRwlBFs1GB3w6suBMCefnmaGfNcnMLoGm0AGT0J
+	 fNdal3PPw9tP53w/oewxmBfa2b+3oaJv3AT9BVI4Si0BhglYkpC/qbaQCtnuCOO1A3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wD6gt9it;
-	arc=none smtp.remote-ip=91.218.175.146
-Received: from mta0.migadu.com (out-146.mta0.migadu.com [91.218.175.146])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rF+DURm0;
+	arc=none smtp.remote-ip=95.215.58.90
+Received: from mta1.migadu.com (out-90.mta1.migadu.com [95.215.58.90])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A9A2606A32D
-	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 07:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A9A2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE02560A2602
+	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 07:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE02560A2602
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wD6gt9it
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rF+DURm0
 X-Envelope-To: ntfs@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=2ano9wbUYNT7eNxQOQ7FB8KuW9GHBkOeqqGSupKcUq0=;
+DKIM-Signature: a=rsa-sha256; bh=qyvw7ohQLTOKq5fYqC5bnhTb3RwgwZysRSBq20vPsOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797233332; v=1; x=1797838132;
- b=wD6gt9it7Eo71i7bM3jyTQR/PrvXclmSLzP2ZYpLFonjK7yqAceBXw5j/wXi0hWtB29PFNMy
- oJ4GTj+XFx2VUI9luKuu1Uxq9GjsdJyJZmbTA0kFGZxC3VWH6kQ5qRyK2gK+M82m1bGctI0ywzQ
- VHQdonh5HmlQcW4GCPIcwFiU=
+ t=1797233338; v=1; x=1797838138;
+ b=rF+DURm0d6R1l35TFr7QTZxf/mL4Yq2H6BgmL68owtAKYcRJ+aNvRftnp57jNcaCdWWbbZnU
+ 6WPfl+LUJnHW1zzuhSnDU3dObNo6Xm3iIzGZ1Rlnv8AW3ieAqxvidgD+EIo2h1i4s/GHWRjcRJ5
+ pw3wytz39nyYkLN6IBLhfIDc=
 X-Envelope-To: ntfs@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 135744433d498a26;
-	Mon, 14 Dec 2026 07:28:52 +0000
-X-Mizu-Trace-ID: 135744433d498a26
+Received: by smtp.migadu.com with ESMTPS id f2342d5c188dc79b;
+	Mon, 14 Dec 2026 07:28:58 +0000
+X-Mizu-Trace-ID: f2342d5c188dc79b
 X-Migadu-Flow: FLOW_OUT
 From: baolin.liu@linux.dev
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
 Cc: ntfs@lists.linux.dev,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v2 3/9] ntfs: allow vmalloc for large runlist backups
-Date: Mon, 14 Dec 2026 15:28:12 +0800
-Message-ID: <20261214072818.1026045-4-baolin.liu@linux.dev>
+Subject: [PATCH v2 4/9] ntfs: reset the bitmap search origin when abandoning an allocation hint
+Date: Mon, 14 Dec 2026 15:28:13 +0800
+Message-ID: <20261214072818.1026045-5-baolin.liu@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214072818.1026045-1-baolin.liu@linux.dev>
 References: <20261214072818.1026045-1-baolin.liu@linux.dev>
@@ -71,35 +71,30 @@ Content-Transfer-Encoding: 8bit
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-ntfs_attr_map_cluster() backs up the runlist before merging an allocation.
-With sufficient fragmentation, the backup exceeds KMALLOC_MAX_SIZE and
-kmemdup() triggers an allocation warning. generic/299 with 512-byte
-clusters reproduces this with both order-0 and large-folio kernels.
+When an allocation hint is exhausted, restart the bitmap scan from the
+zone cursor with a matching bmp_initial_pos. Leaving the old hint there
+can prevent the zone cursor from advancing after the restarted search
+wraps, causing later allocations to rescan exhausted regions.
 
-Use kvmemdup() because the backup need not be physically contiguous.
-Both normal cleanup and rollback already support kvfree().
-
-Fixes: 91709ba5d6d7 ("ntfs: protect runlist updates with the runlist lock")
+Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
+Link: https://sashiko.dev/#/bug/linux-307af4d3-d8a7-4fea-98ec-7e5382fd3e91
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/attrib.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/ntfs/lcnalloc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 33ce9b81ff..75b86aa092 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -5598,8 +5598,8 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
- 	lcn = rlc->lcn;
- 	clu_count = rlc->length;
- 	old_rl_count = ni->runlist.count;
--	old_rl = kmemdup(ni->runlist.rl,
--			 old_rl_count * sizeof(*old_rl), GFP_NOFS);
-+	old_rl = kvmemdup(ni->runlist.rl,
-+			  old_rl_count * sizeof(*old_rl), GFP_NOFS);
- 	if (!old_rl) {
- 		err = -ENOMEM;
- 		if (ntfs_cluster_free_from_rl(vol, rlc)) {
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 7e00016f42..fb2dc76577 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -547,6 +547,7 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
+ 			    zone_start == vol->mft_zone_end)
+ 				pass = 2;
+ 			bmp_pos = zone_start;
++			bmp_initial_pos = zone_start;
+ 		} else {
+ next_bmp_pos:
+ 			bmp_pos += buf_size;
 -- 
 2.53.0
 
