@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227334;
-	b=NbuN501oNKprRy20WWiMafkremVWqeSxNmkslIchBwu2xL+9hFAEcBr0jLCpPHuUvXwo
-	 t63SyPYN4nk/LjqevCXN2eZMdw9sbyvIn/qxLBKpBaFygPsrZApHufO/vR6275leFJYFl
-	 D38wGnNRBwKSPUHZRanohL61wHhJxUPiUBUMuMbxHSkklzT2hucqboJPk3/HGLIwO2VJN
-	 LcyWhfZN9VZWn1KIodN4Rrg70F5A8uVj6pTwpwfnUvXPNsDoSu7dZSbmDU5ZN8D8lOcci
-	 jBhgq7r04BDR17avZMPAO+nXf6p9YUpEJV3Y37r5+6T6QCQm01b3S0BxfQN+4vC+NqQ==
+	t=1797227493;
+	b=OzjX2agtoFxnKp5cBwP/Dx+qQ45Eyl4fjG54Xq4NgNmBHEP5jBHBxHNQmRJHQumWgnMu
+	 51ewyPSWO9ROc2K/Vv98GhwGMl6Nih+mL9m6emESHSfKJjMZ7QoWHIAq6PrBiV7smntk8
+	 p7VtnBPnKvuxpIjsHlsMwl1MeRWB3vowhJMN3VWOzDwvJeMeIb+UmEsNcH7M7OpUOJu0u
+	 4Pl+1tWO1H8c82UywgxfyHeXAJUjzyRqD/014XUKGKvJtFheyFxNpv9IBON6y0s89LpeA
+	 ro0cBHzf9XOPB4C9I2/F4IABsq7AGsnWRQgqfocOANjhFS5e9KDSv6PpJh9Dg0ggI+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227493;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qeoPKWFXkj+Rcnn/yg2DBy1Lw38IxkR/y3U04+f4vso=;
-	b=kKqc98SYEDzN4u19ltnH6WEDbeOn7vKSeicv7M/YxoyTVcW28wcbnKDfxFN2rEMXL9k3
-	 FW3SwL9s1M6mKyokV7YJM9yVpA38nnfz6gX4ZhKA5Ttjs1FjQ+VoJnviTGKZLreFrN9F2
-	 4qEt7kJHoGaeUJ7vH8UFoK/gV5qLNLLWID3vSBbPoqJ7dhfe7FcB3Y2zncbVFl57mLmat
-	 W5UGNcjACwL6RctCX7U09IYco24gUzwv9xo+loKF3Ou1k5Xngd/hbKawoS/ByRl2bsOiK
-	 KlvOyga3vEL2u0SpEXEIxiHzI5xstFvcfUjCxWmcmUFehYDtvt4zYufKUsAgZM/BKtg==
+	bh=0KFKCInPgE59lRWLdS65kZoFJ3c1OehuaHe43b14MFw=;
+	b=1QjYMvbvOIIietHSiBbV82j+Ch22i5UD1bi0q4aBi88MI7VOZlX7bhErONoLHWEIn0UC
+	 dB96PAZLh0yrR7/2Ht/Ttdw7A4UKPkKItGse16OFffI4VnX4qz+Luk/dQRA+E/bLQjCPc
+	 w5vJbxZx24Q6aZqhepZmOJFOhv+PvmvcuSbVldQWD/3SEe08r/PlOgqAqsP4Y2QWjyHPJ
+	 pBoPRO/p1uzFKZ5c+Z4BaU5fwMr1bTs53kN6EzVw3o3WcUtGtoSlDXHY6dw74QgLgvYNt
+	 qyfWk3xPmKOefOm5HeB2WuLqIQwC/B7YgfahvhzuNoaDvs+Sl0UgvYwF773GawOU5UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRr6bkzO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3sfdnPb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356A0606A31D
-	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08361606A31D
+	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRr6bkzO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2F81F01577;
-	Mon, 14 Dec 2026 05:48:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3sfdnPb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C31061F00936;
+	Mon, 14 Dec 2026 05:51:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797227333;
-	bh=qeoPKWFXkj+Rcnn/yg2DBy1Lw38IxkR/y3U04+f4vso=;
+	s=k20260515; t=1797227492;
+	bh=0KFKCInPgE59lRWLdS65kZoFJ3c1OehuaHe43b14MFw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eRr6bkzODI145GbauKyXRoiaJP9bFR2w8VKmhhv7KDUsD0VbSB7d/BmEbz7TjvjD9
-	 mfkBpW+FUU5pQSLD8iYTfPdc2S9IISdABeybne+BLrmTQ1ToFZ1hpbkzziVMGSffMP
-	 oERflTfgJ6lauwktn/TAvMHjZg6w/DLiHRos3caoRiVx3vR5pRabC/TjPfDSJg3R2Y
-	 T247sSBdqf8vMW4VNretLV6Yf73TeF/Lt6THDqt9nKc97tMx/wQ6TSEmFDo/YN4yC8
-	 cYqYv+IX43kEeAXWN4aL+w1vTtjhPo2kNJrqKSJbhUiFQ65Xsr789xhZ6jqrTxJBRQ
-	 VQOB3/C91tLQw==
-Message-ID: <sashiko-outbox-267855@kernel.org>
+	b=M3sfdnPbORKNs2SMMnQgtLwLqCxnfzeVZiTSgsLAnw1IrRWBWMC6+jAEF3chu96kO
+	 QDiiKUOE2OElojoVwhpdcWIj6XqTxoITDFf9TywxCsX3J5uBBCmPlRTfKptKzrzjj5
+	 S0N++QTQB536MJHChmCntwtH08bcZJne7TTV1765qcaw87OsRTFf3rarirwLQaA7Eu
+	 tweQQBE5GSUCXKMagysaaEgVe9cEYz2KRip5A+D8BkY/WIt9+zbP06qtI/8/+VSNea
+	 s5EmlwWD1cBCAhCLsdLgS0loejgX296TFklEkzUtLd+HNKZ8FksPCQMqyIy88NXIL5
+	 zKq4JXu4PkeLg==
+Message-ID: <sashiko-outbox-267859@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 03/16] ntfs: trace file size changes and fallocate
- operations
+Subject: Re: [PATCH v3 13/16] ntfs: trace LogFile checking and emptying
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dandan Wu" <dand_wu@163.com>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261214053715.1367049-4-dand_wu@163.com>
+In-Reply-To: <20261214053715.1367049-14-dand_wu@163.com>
 References: <20261214053715.1367049-1-dand_wu@163.com>
- <20261214053715.1367049-4-dand_wu@163.com>
+ <20261214053715.1367049-14-dand_wu@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,72 +60,69 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:48:53 +0000
+Date: Mon, 14 Dec 2026 05:51:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ntfs: ntfs_inode_error_class duplicates ntfs_file_fsync_exit
-  trace event
+- [Low] ntfs: ntfs_check_logfile_class duplicates
+  ntfs_volume_error_class
 --
 
-commit f69f74c6b23c9b69a555f7ac1bbc2560adc60c4e
+commit ed19a540441aed18d58f7a19735eec3eb22986b9
 Author: Dandan Wu <wudandan@kylinos.cn>
 
-ntfs: trace file size changes and fallocate operations
+ntfs: trace LogFile checking and emptying
 
-This commit adds trace events for ntfs_setattr_size() and
-ntfs_fallocate() entry and exit, including early error paths, and
-introduces ntfs_inode_error_class for inode-plus-error exit events.
+This commit adds tracepoints to ntfs_check_logfile() and
+ntfs_empty_logfile() to record their boolean outcomes as 0 or -EIO.
 
 > diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-> index ebaa5dc1319fd..c299f13a56431 100644
+> index 68b0ef4b746ff..f2b43ef011715 100644
 > --- a/fs/ntfs/ntfs_trace.h
 > +++ b/fs/ntfs/ntfs_trace.h
-> @@ -195,6 +195,33 @@ TRACE_EVENT(ntfs_cluster_free_exit,
->  		  __entry->error)
+> @@ -1360,6 +1360,32 @@ TRACE_EVENT(ntfs_volume_flags,
+>  		 __entry->error)
 >  );
 > =20
-> +DECLARE_EVENT_CLASS(ntfs_inode_error_class,
-> +	TP_PROTO(struct ntfs_inode *ni, int error),
-> +	TP_ARGS(ni, error),
+> +DECLARE_EVENT_CLASS(ntfs_check_logfile_class,
+> +	TP_PROTO(struct ntfs_volume *vol, bool success),
+> +	TP_ARGS(vol, success),
 > +	TP_STRUCT__entry(
-> +		__field(u64, ino)
 > +		__field(dev_t, dev)
-> +		__field(u32, attr_type)
-> +		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
 > +		__field(int, error)
 > +	),
 > +	TP_fast_assign(
-> +		__entry->dev =3D ni->vol->sb->s_dev;
-> +		__entry->ino =3D ni->mft_no;
-> +		__entry->attr_type =3D le32_to_cpu(ni->type);
-> +		if (ni->name_len)
-> +			memcpy(__get_dynamic_array(name), ni->name,
-> +			       ni->name_len * sizeof(__le16));
-> +		__entry->error =3D error;
+> +		__entry->dev =3D vol->sb->s_dev;
+> +		__entry->error =3D success ? 0 : -EIO;
 > +	),
-> +	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s error %d",
-> +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-> +		  __entry->attr_type,
-> +		  __print_hex_str(__get_dynamic_array(name),
-> +				  __get_dynamic_array_len(name)),
+> +	TP_printk("dev %d:%d error %d",
+> +		  MAJOR(__entry->dev), MINOR(__entry->dev),
 > +		  __entry->error)
 > +);
 > +
+> +DEFINE_EVENT(ntfs_check_logfile_class, ntfs_check_logfile,
+> +	TP_PROTO(struct ntfs_volume *vol, bool success),
+> +	TP_ARGS(vol, success)
+> +);
+> +
+> +DEFINE_EVENT(ntfs_check_logfile_class, ntfs_empty_logfile,
+> +	TP_PROTO(struct ntfs_volume *vol, bool success),
+> +	TP_ARGS(vol, success)
+> +);
 
 [Severity: Low]
-Can ntfs_file_fsync_exit reuse ntfs_inode_error_class via DEFINE_EVENT()?
+Can ntfs_check_logfile and ntfs_empty_logfile reuse the existing
+ntfs_volume_error_class instead of adding ntfs_check_logfile_class?
 
-ntfs_file_fsync_exit in the same header defines the exact same entry
-fields, assignment logic, and printk format after resolving
-NTFS_I(file->f_mapping->host).  Keeping it as a separate TRACE_EVENT()
-duplicates the event class, probe callback, and formatter in ntfs.ko.
+ntfs_volume_error_class in fs/ntfs/ntfs_trace.h already has the same dev
+and error fields and identical TP_printk output.  Defining a separate
+event class only to map bool success to 0 or -EIO duplicates the generated
+ftrace, perf, and BPF class callbacks and metadata in ntfs_trace.o.
 
-Switching ntfs_file_fsync_exit to DEFINE_EVENT() and passing
-NTFS_I(filp->f_mapping->host) at its sole call site in ntfs_file_fsync()
-preserves the stream inode identity (since the local ni is reassigned to
-the base inode for named streams) while removing the duplication.
+Passing success ? 0 : -EIO at the two call sites in ntfs_check_logfile()
+and ntfs_empty_logfile() lets both events use
+DEFINE_EVENT(ntfs_volume_error_class, ...) directly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214053715.1367=
-049-1-dand_wu@163.com?part=3D3
+049-1-dand_wu@163.com?part=3D13
