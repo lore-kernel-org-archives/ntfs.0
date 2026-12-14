@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227285;
-	b=oUlApjE6Xabg9S3k74pR0qIA7Y2NhaYFzJe8JEnk3mNoLPsMozAsW87lbAbsWPO7SQwS
-	 LA6ufCaF7KVRfT/2TkjCCWy1Z7a3ePKGGiqr6Ten5nF1e2xkY+9UR+aVGTIrjz+1v31Rj
-	 l7W3+2Q8Izk9zeyUNr6ewJ46C4GnxhxQ18EhZRoLkvnut/xEK9khen54Prm7eQX4VzTp0
-	 YqhM/bRENxuV9ptMIdLDgoapQeOZLQ8StdTFJGzzUDm0r4Uie04u6spBboSIHv7giaQTX
-	 dX4IIj07buH//vJCl3/PpTOXT4IWTvnKmj94/y1nbwjPNUHNN630a7AU8kcfcsx988A==
+	t=1797227301;
+	b=4daj6GlrvsNyfM6ES2EIJMPZkp79BCYfv2rsGUx1IjVgV4RhHy0naQ+GHLwTVra8MIoL
+	 wXOUZAToAkPqkJxZKLrHErTl6kvbe0cT/1J3cmOMlExywAZ4c5Kt89SRRx5TXIdHgxb+1
+	 IOc7VMwxMCnvGOEKNER4CbrG91v7I8LhPTlZEidvhgxPN/iIfHiwuXk5Ggvil8bDJLQ4E
+	 FJL+qTfmtO2tfM6mfuFbeQ0ElKVDoA7AfSTY9fno7CRnWsQTw+rD6tLQL7+d7Vr1SqAoh
+	 gaepdxjDkWSHRZQ1ZFwUlzbi3Y5voa1irAW3rqzkDAVtIRzssRMJmH6zarAlrmIvVLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227301;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Q5r+eQFEd8bHzc/dGHxwBwfQ0V4Iu0Fg9Ym2W1DNKEQ=;
-	b=PPvE8GIxTadeHKrZ+i14ls0yEYaJzbK85ELB9+NlUoP27ArLrZi0NZbLouaR8nIKW3Sg
-	 ebYjjY/FK9cpiF4F+R3kbemMVriHrPaZfhF5c6eP1/1zMIWR+eca+kHztxgCRpFrOVEsN
-	 9p0TP5+Sru5K3dI2PXoSFmnFSxpwtboBlTwhPe4KlMLnqm2t7lumJ22L1Z3HmaRCmwDh5
-	 ExEap1UVI2DirqKr2QIR5E2KBjEdrUS8O8i2I6WuH8oJHbMlPgmBM96/BC4Ybe+GMFVvI
-	 2y9g4N6D3a5lggcAEJHsEJ8vhjt8FYD3IesQ35FkZ0yqO4AmdlV+cCMQK2I5ftkhT9Q==
+	bh=tMsX4q9s7MJZhG06GSgMOHFrDUaDg6sxzI8bJvyavu8=;
+	b=LKof0Ysd2LKGkz7JUp7o3kYxqm/+R5wCiUlH1elqXzUXmp6LHKH33+mqlqzf0eDZ539P
+	 77X7mM/YMH+y2o7iMmggXGGXVJ533X8oYsA14Gu0v3S5fyTXqiDIheZbZUH+Tve9N0uPQ
+	 MUmnWSk8DH9cTcYiQFkGOSHx7N4f1Hdi9qUHThBW7sfSicN0njj76Lo1K0I1bumV4W03w
+	 RNGrLV+iXK2oWrqkH1vPhr+w+b1di99tihxv8IMZlkIIL1YlOyMkiA1R/LET1Ziay04AY
+	 xJxsdN2R139HFC2l80yyqMUAv4O2B7f/rv5OsDRoDCzz2Jq5O3AUvzSUhJTZ9RzzC0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQrj+yQ+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeADsf5p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7075E606A31D
-	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8564606A31D
+	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQrj+yQ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4381F00936;
-	Mon, 14 Dec 2026 05:48:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeADsf5p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502CC1F00936;
+	Mon, 14 Dec 2026 05:48:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797227285;
-	bh=Q5r+eQFEd8bHzc/dGHxwBwfQ0V4Iu0Fg9Ym2W1DNKEQ=;
+	s=k20260515; t=1797227301;
+	bh=tMsX4q9s7MJZhG06GSgMOHFrDUaDg6sxzI8bJvyavu8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XQrj+yQ+BHfOEElndPk24oEnACrCMm96PJFDE5pqNGj8Xju7vzqr+Q8b610FnLHAa
-	 484DiG5daKXg0aprEwk6wJqksmbJbJnne8yWMqbOf7t6Kjaem39aBFqGGC5G4VuHXU
-	 a7eLdOVfSyZN1BFK3NYBmfY/7xWt8lKewzv5RX4eXoFBiRvZDFd5miOMORq3XeAfxE
-	 QZANHAWPYCfRid9Z8VRteGYzPyjvrtke48uZ3rRqrjGxv2G/sS9d52vjNYdehYWxNM
-	 0FATZMdKNilIQC/QISjcT7ZfonCtiKVa7O9On4fbG32QvkUCM9IOt6+7CkmsT1MGfi
-	 wQFtS42xKP0WQ==
-Message-ID: <sashiko-outbox-267852@kernel.org>
+	b=FeADsf5px3TtSyhMjkgn85WEXkzTPAjxgDk7iRXv9bUKR/eQV5aCBiCO3nFRT2x1z
+	 WTzNxb590DioAv2Xhfvc6uARgaqQG0DIdx9hOvkXNtY2Ut3sbQORVdJNHrhIjNug3U
+	 6PnMOXT0uYgQuoA6chkv9vSuu1QVT+NeNPC/N6QKe/aIG2ECa3WwegAeA8hqz73gQO
+	 ra+cNzF7opBN5A8Emfe/hsRq10D3M+QOyJiHzoe8P8lUNpSRHOpFoBnp2jRhssWvMg
+	 m6YTfb67YYaHSmZMlsARKx1pPxZkjfZEbR1fXTs65GIs/Tl+UTnS/Stzged57gaTvB
+	 X2lMMeWK4uLdw==
+Message-ID: <sashiko-outbox-267853@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 02/16] ntfs: trace cluster allocation and freeing
+Subject: Re: [PATCH v3 05/16] ntfs: trace MFT record allocation and I/O
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dandan Wu" <dand_wu@163.com>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261214053715.1367049-3-dand_wu@163.com>
+In-Reply-To: <20261214053715.1367049-6-dand_wu@163.com>
 References: <20261214053715.1367049-1-dand_wu@163.com>
- <20261214053715.1367049-3-dand_wu@163.com>
+ <20261214053715.1367049-6-dand_wu@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -60,70 +60,67 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:48:04 +0000
+Date: Mon, 14 Dec 2026 05:48:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ntfs: ntfs_cluster_free_exit omits rollback flag and conflates
-  rollbacks
+- [Low] ntfs: overly complex 5-argument ntfs_mft_error_class trace event
+  signature
 --
 
-commit 161cac867acf5a8e1be75aec4b23011743256349
+commit 3f299644777cb6991cd05e7d3fc9325b6db4a596
 Author: Dandan Wu <wudandan@kylinos.cn>
 
-ntfs: trace cluster allocation and freeing
+ntfs: trace MFT record allocation and I/O
 
-This patch adds tracepoints for cluster allocation, cluster freeing, and
-per-run cluster freeing in fs/ntfs/lcnalloc.c.
+This commit adds tracepoints for MFT record mapping failures, allocation,
+freeing, writes, and write I/O completion.
 
 > diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-> index b77d99f7a87a6..ebaa5dc1319fd 100644
+> index 35ba1df9cb326..c9f8270135a38 100644
 > --- a/fs/ntfs/ntfs_trace.h
 > +++ b/fs/ntfs/ntfs_trace.h
-> @@ -82,6 +82,142 @@ TRACE_EVENT(ntfs_file_fsync_exit,
-
-[ ... ]
-
-> +TRACE_EVENT(ntfs_cluster_free_exit,
-> +	TP_PROTO(struct ntfs_inode *ni, s64 ret),
-> +	TP_ARGS(ni, ret),
+> @@ -424,6 +424,128 @@ TRACE_EVENT(ntfs_write_inode_enter,
+>  		  __entry->sync)
+>  );
+> =20
+> +/*
+> + * Use inode identity when supplied, otherwise the explicit volume/MFT n=
+umber.
+> + * Mapping passes its pointer result; other operations pass an errno.
+> + */
+> +DECLARE_EVENT_CLASS(ntfs_mft_error_class,
+> +	TP_PROTO(struct ntfs_volume *vol, const struct ntfs_inode *ni,
+> +		 u64 mft_no, const struct mft_record *mrec, int error),
+> +	TP_ARGS(vol, ni, mft_no, mrec, error),
 > +	TP_STRUCT__entry(
-> +		__field(u64, ino)
-> +		__field(s64, freed)
+> +		__field(u64, mft_no)
 > +		__field(dev_t, dev)
-> +		__field(u32, attr_type)
-> +		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
 > +		__field(int, error)
 > +	),
 > +	TP_fast_assign(
-> +		__entry->dev =3D ni->vol->sb->s_dev;
-> +		__entry->ino =3D ni->mft_no;
-> +		__entry->attr_type =3D le32_to_cpu(ni->type);
-> +		if (ni->name_len)
-> +			memcpy(__get_dynamic_array(name), ni->name,
-> +			       ni->name_len * sizeof(__le16));
-> +		__entry->freed =3D ret < 0 ? 0 : ret;
-> +		__entry->error =3D ret < 0 ? ret : 0;
+> +		__entry->dev =3D ni ? ni->vol->sb->s_dev : vol->sb->s_dev;
+> +		__entry->mft_no =3D ni ? ni->mft_no : mft_no;
+> +		__entry->error =3D mrec ? PTR_ERR_OR_ZERO(mrec) : error;
 > +	),
-> +	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s freed %lld error=
- %d",
-> +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-> +		  __entry->attr_type,
-> +		  __print_hex_str(__get_dynamic_array(name),
-> +				  __get_dynamic_array_len(name)), __entry->freed,
-> +		  __entry->error)
+> +	TP_printk("dev %d:%d mft_no 0x%llx error %d",
+> +		  MAJOR(__entry->dev), MINOR(__entry->dev),
+> +		  __entry->mft_no, __entry->error)
 > +);
 
 [Severity: Low]
-Should ntfs_cluster_free_exit also record the rollback flag like
-ntfs_cluster_free_enter does?
+Could ntfs_mft_error_class take (struct ntfs_volume *vol, u64 mft_no,
+int error) instead of five arguments?
 
-When __ntfs_cluster_free() hits an error and recursively rolls back with
-is_rollback set to true, it sets the bitmap bits back to 1 and exits through
-out_success with error 0.  Without rollback in the exit event, tools enabli=
-ng
-ntfs_cluster_free_exit alone will miscount re-allocated clusters as freed.
+Every caller in fs/ntfs/mft.c already has vol, mft_no, and the integer
+errno in scope (map_mft_record() only traces on the IS_ERR(m) path), so
+all call sites end up passing two or three dummy NULL/0 placeholders.
+
+The nullable pairs in TP_fast_assign are also easy to misuse, since a
+NULL ni and vol dereferences NULL and a non-error mrec silently masks
+error.  Simplifying the signature to (vol, mft_no, error) removes the
+placeholders and branches, and matches ntfs_mft_free_enter().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214053715.1367=
-049-1-dand_wu@163.com?part=3D2
+049-1-dand_wu@163.com?part=3D5
