@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797226660;
-	b=ggQ7DQGnohruL0wRZmbXf2nRXraHGWrMzJEn8e1rK0YZnzhLAIXqkZ9/T5pL2rIF/geS
-	 udMW1pndMe0Hf/Vz6fEyPNWKHZbaQUBugXEsxrQI1pm5lfYy1FPalzgEFo1ktx8+l7xKw
-	 iCGS9Rwoxeh0pIHj7hcej4bdmr2XPfH+Y+ulN7rwR/RXALq4RWem482rulfdWnV5j87Ib
-	 izKuQkqRey7oFdkElTJXtbgMxVdH3Iv8qkFiCddaVgm2r5ebgknJWcv1es4PMJOhyWzlQ
-	 ofYCMH9inBhy6jZDle4S0ssuPpi5jWKvfI+RzvwRn+qB3CM9d2nJjQD+Whjuhe6T28A==
+	b=kEQDsfH4vYfaHtBSJ6QGWRIvdId4H8vFfGKpth8yNn39TTZLh0ag+E0xgTviJVmrlA9N
+	 X8cbjTsCwdKpE05Yn52ExdjxGO0Ee9Y0UCvODSbzjccM/2lf2cKOe21QBRSDpB6SJUJxC
+	 g66EroYO4rPWf7xirvlRTt9Q34bpsrTDrCkFhUz0Nl7mkDMLEp706FaZtX4WlImmTI+BZ
+	 VzuOb8JmjgeC4xDWAGODfwzzRdUQtuHQ5mCmsW1NsOxLaEjo/7CDPgj2QEMkyzYUYcsd9
+	 AaqMIJq0KLEaJTewTxQ5/8umEse0lMzxh+mFtuaEgJbF9oR6/6LTt34NO7q8Clef0qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797226660;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=/yEY+f1U0EtIoWdA8SY6g64lRTi+4zvj0/UMrEtzMBw=;
-	b=WHdvRwx2r/8Jk0VzSCLHyMnyYfDNd6z/4VIQXAtru/DKBifLfieN8eBgsdThAvfvDs+X
-	 /VyeL118k5szrh9GLLU/FUV5QJH/TYWhazHaN7IKEBoPP0U0Aift8ZbSn5kK60v32cKZX
-	 hDbTKEd7kF4c+3TIQEPF6GrzIdTo0/ofNjaDlstyfnrbNAKuG20Oq4e2Rz3Z9bEocyKvw
-	 LuqdpwhRqww7y7tKDkwGKY2U7JL+lOh9hw7iQRpx2OevkwP7wpafAO8A9gBXCOrqDRTGz
-	 q3Gu6IhY5qWNNaBs15oBwXotiUDtHk4rr6WPaJ776ra0Ia2Iz8ulsQ5nhWfrcgmEPdQ==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=+sjl1Zce87bPfrFjLmY1dBWMu6cb2yI5A44qZy2fwtg=;
+	b=fBd7EGGNau3NucnI71/MUyrRPVTUFHv+ABY5St4lJ/vR1yt10vTyppn5V+Li7ckzbge7
+	 3/vsd3zK62EsMh3xpfhKdBLJZIKboEpl0fkA2zmEcxjSv6hnrAeZVgAx23rF64zhyiWx0
+	 30QpqFY42FUDyJEIMPrAGPpAtef+3e34AiWaso0l2g2d+ep+SjEHQoj2285G8dOKi5u5Y
+	 VJIiIdeR3lMXicEsAdhWDFFhosdHcGi96Yceipk1+sEF7/+fmViy6owfJiw78R41Zqw+P
+	 vHaS2QSm/WIm6xDdWcq/slXlZ64T6QSqmXgbV+b7BawyThkEz0q0rDRzj3YPb+DEKgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cdBOjBt1;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yvv8NNIX;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8524606A329
-	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8524606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6691606A32C
+	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 05:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6691606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cdBOjBt1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yvv8NNIX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=/y
-	EY+f1U0EtIoWdA8SY6g64lRTi+4zvj0/UMrEtzMBw=; b=cdBOjBt1MMkA105wPn
-	yzOL7mWtBdeaLH0RShTB/8p+U+oW0euPbGOE0gFNV5WEs8ROcJ3NJkqz08pz426O
-	VWLK3DZ9ihkByVnP3ne04JOOtx2P9r3p39BqMuTDpzl1UTtyawrMBBaLu/3N+03r
-	hd8ns670I7dY7SzOSrf/+4O6g=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+s
+	jl1Zce87bPfrFjLmY1dBWMu6cb2yI5A44qZy2fwtg=; b=Yvv8NNIXUKAXs3Lcct
+	TIF374vTWvHXukOgQSuI24SS6M4FdAt0yw0zaNa8aEEyds+rGfRFuuslwCkCBcM5
+	m75f8PJefMRX7+5wV3JvbB5ot+WV5CvXOHAaSbNsMn+GlrIHO8aIkpx6qSJ74Vxe
+	2tK05eO3o4ki8Tpzfk5i6S9og=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3v9iNgB9ro2RNOQ--.64028S3;
-	Mon, 14 Dec 2026 13:37:24 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3v9iNgB9ro2RNOQ--.64028S2;
+	Mon, 14 Dec 2026 13:37:20 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	dand_wu@163.com,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v3 01/16] ntfs: add local trace events for fsync
-Date: Mon, 14 Dec 2026 13:37:00 +0800
-Message-Id: <20261214053715.1367049-2-dand_wu@163.com>
+	Dandan Wu <wudandan@kylinos.cn>
+Subject: [PATCH v3 00/16] ntfs: add local trace events for filesystem-specific operations
+Date: Mon, 14 Dec 2026 13:36:59 +0800
+Message-Id: <20261214053715.1367049-1-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261214053715.1367049-1-dand_wu@163.com>
-References: <20261214053715.1367049-1-dand_wu@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -66,241 +63,111 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v9iNgB9ro2RNOQ--.64028S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AFW3tr4xKF45Cr1fuFyDWrg_yoWxKrykpF
-	9xAa4rKws5Jr47Kwsaya1Yqr4S9ws3urWUKr9rW34fAF1Iqr1DKrsrKr40vr95trZ5Aryr
-	XF4UKrW5CFyUZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMKZGiUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RXnf2sfgJUoKgAA3H
+X-CM-TRANSID:_____wD3v9iNgB9ro2RNOQ--.64028S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrW8XFW3Xr1fXF4rKrWkXrb_yoWrZr4kpF
+	ZrC3s5tws3Jr4xtrZa9ayUtFy8uas3G3y7tr4jg34xZFn3XF18tF43Kw10vF95Cryfta4q
+	vr4Uuw47uryUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piasUtUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RLmfmsfgJInrQAA3P
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+From: Dandan Wu <wudandan@kylinos.cn>
 
-Add fsync entry and exit events to identify the stream being synced.
-Record the range and datasync at entry and the return value at exit.
+This series adds 75 local NTFS trace events to connect fsync and file
+changes to cluster allocation, attributes, directory indices and MFT
+activity. It also covers named streams, EAs, LZNT1 compression, volume
+state and LogFile handling. Definitions and instantiation stay in
+fs/ntfs, following XFS's local trace layout.
 
-Keep the trace definitions and instantiation in fs/ntfs, following XFS.
+Ordinary buffered/direct I/O, iomap results and writeback progress use
+the existing iomap and writeback events. NTFS events provide attribute
+and stream identity, filesystem-specific requests and results, and
+namespace attempts that fail before a successful-operation notification.
 
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
----
- fs/ntfs/Makefile     |  5 ++-
- fs/ntfs/file.c       | 22 ++++++++---
- fs/ntfs/ntfs_trace.c |  6 +++
- fs/ntfs/ntfs_trace.h | 91 ++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 117 insertions(+), 7 deletions(-)
+Attribute and stream names are recorded as UTF-16LE bytes; dentry and EA
+names are strings. File data, EA values and index keys are not recorded.
+Event names and fields may change between kernel versions, so tracing
+tools should check the running kernel's formats.
+
+The series contains 15 code patches followed by a documentation patch,
+based on ntfs-next at b327e561ac1e6a63d6a718ea05534089d68a1534. Each code
+patch adds its event definitions and call sites together.
+
+Changes since v2:
+
+  - Rebase onto the updated ntfs-next. Keep the attribute expansion
+    entry event in ntfs_attr_expand_locked() after the truncate refactor.
+  - Pass the runlist pointer and run count directly to the allocation
+    exit event. Initialize the count and clear the pointer after rollback;
+    keep error checks and runlist reads inside the event.
+  - Share one class for MFT mapping, allocation, free and write results.
+    Derive identity and errors inside the class, and use u64/U64_MAX
+    consistently for MFT record numbers.
+  - Trace the actual reservation counter decrease for releases and
+    allocator resets, including releases clamped to zero.
+  - Use int error consistently for status, with separate fields for
+    successful byte and cluster counts.
+  - Fold error policy and read-only state into ntfs_error, removing
+    the duplicate ntfs_error_action event.
+  - Trace MFT mapping and stream validation only on failure. Skip volume
+    flag events when the requested state is unchanged.
+  - Document reservation resets and the revised event semantics.
+
+Changes since v1:
+
+  - Drop 15 events covered by generic I/O and writeback tracing, reducing
+    the series from 18 to 16 patches.
+  - Separate entry and exit fields, order fields to avoid padding, and
+    move output dereferences and conversions into the events.
+  - Cover stream creation through NTFS_IOC_STREAM_WRITE, the MFT free
+    error path, and omit cached MFT mapping events.
+  - Clarify inode identifiers, event naming and name-filter limitations.
+
+v2: https://lore.kernel.org/ntfs/20261209023610.1469006-1-dand_wu@163.com/
+
+Baolin Liu (1):
+  ntfs: add local trace events for fsync
+
+Dandan Wu (15):
+  ntfs: trace cluster allocation and freeing
+  ntfs: trace file size changes and fallocate operations
+  ntfs: trace inode lookup, eviction and metadata writeback
+  ntfs: trace MFT record allocation and I/O
+  ntfs: trace directory and namespace operations
+  ntfs: trace attribute lookup, resizing and residency changes
+  ntfs: trace cluster mapping and mapping-pair updates
+  ntfs: trace delayed allocation reservation accounting
+  ntfs: trace index lookup, updates and block splits
+  ntfs: trace LZNT1 compressed reads and writes
+  ntfs: trace volume synchronization, shutdown and errors
+  ntfs: trace LogFile checking and emptying
+  ntfs: trace named stream operations and validation
+  ntfs: trace extended attribute get and set results
+  ntfs: document trace event coverage and interpretation
+
+ Documentation/filesystems/ntfs.rst |   67 ++
+ fs/ntfs/Makefile                   |    5 +-
+ fs/ntfs/attrib.c                   |   94 +-
+ fs/ntfs/compress.c                 |   45 +-
+ fs/ntfs/debug.c                    |    2 +
+ fs/ntfs/dir.c                      |    2 +
+ fs/ntfs/ea.c                       |   60 +-
+ fs/ntfs/file.c                     |   60 +-
+ fs/ntfs/index.c                    |   53 +-
+ fs/ntfs/inode.c                    |   45 +-
+ fs/ntfs/iomap.c                    |   11 +-
+ fs/ntfs/lcnalloc.c                 |   54 +-
+ fs/ntfs/logfile.c                  |   31 +-
+ fs/ntfs/mft.c                      |   59 +-
+ fs/ntfs/named_stream.c             |   36 +-
+ fs/ntfs/namei.c                    |   11 +
+ fs/ntfs/ntfs_trace.c               |    6 +
+ fs/ntfs/ntfs_trace.h               | 1511 ++++++++++++++++++++++++++++
+ fs/ntfs/super.c                    |   45 +-
+ fs/ntfs/volume.h                   |   15 +-
+ 20 files changed, 2043 insertions(+), 169 deletions(-)
  create mode 100644 fs/ntfs/ntfs_trace.c
  create mode 100644 fs/ntfs/ntfs_trace.h
 
-diff --git a/fs/ntfs/Makefile b/fs/ntfs/Makefile
-index 3e8549577653..47a84ebc6f8f 100644
---- a/fs/ntfs/Makefile
-+++ b/fs/ntfs/Makefile
-@@ -1,13 +1,16 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- obj-$(CONFIG_NTFS_FS) += ntfs.o
- 
-+ccflags-y += -I $(src)		# needed for trace events
-+
- ntfs-y := aops.o attrib.o collate.o dir.o file.o index.o inode.o \
- 	  mft.o mst.o namei.o runlist.o super.o unistr.o attrlist.o ea.o \
- 	  upcase.o bitmap.o lcnalloc.o logfile.o reparse.o compress.o \
--	  iomap.o debug.o sysctl.o object_id.o bdev-io.o named_stream.o
-+	  iomap.o debug.o sysctl.o object_id.o bdev-io.o named_stream.o \
-+	  ntfs_trace.o
- 
- ntfs-$(CONFIG_NTFS_FS_WOF_COMPRESSION) += wof.o \
- 	lib/decompress_common.o lib/lzx_decompress.o lib/xpress_decompress.o
- 
- ccflags-$(CONFIG_NTFS_DEBUG) += -DDEBUG
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a041108cecf..3f062eb74132 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -32,12 +32,13 @@
- #include "ea.h"
- #include "iomap.h"
- #include "bitmap.h"
- #include "volume.h"
- #include "mft.h"
- #include "stream.h"
-+#include "ntfs_trace.h"
- 
- /*
-  * ntfs_file_open - called when an inode is about to be opened
-  * @vi:		inode to be opened
-  * @filp:	file structure describing the inode
-  *
-@@ -306,20 +307,25 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 	struct inode *parent_vi, *ia_vi;
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct ntfs_fsync_attr *attr, *next;
- 	LIST_HEAD(attrs);
- 	bool non_resident, stream;
- 
-+	trace_ntfs_file_fsync_enter(filp, start, end, datasync);
- 	ntfs_debug("Entering for inode 0x%llx.", ni->mft_no);
- 
--	if (NVolShutdown(vol))
--		return -EIO;
-+	if (NVolShutdown(vol)) {
-+		ret = -EIO;
-+		goto out;
-+	}
- 
- 	err = file_write_and_wait_range(filp, start, end);
--	if (err)
--		return err;
-+	if (err) {
-+		ret = err;
-+		goto out;
-+	}
- 
- 	stream = ntfs_inode_is_named_stream(ni);
- 	non_resident = NInoNonResident(ni);
- 	if (stream) {
- 		ni = ni->ext.base_ntfs_ino;
- 		vi = VFS_I(ni);
-@@ -327,14 +333,16 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 
- 	if (!datasync || !non_resident)
- 		ret = __ntfs_write_inode(vi, 1);
- 	write_inode_now(vi, !datasync);
- 
- 	ctx = ntfs_attr_get_search_ctx(ni, NULL);
--	if (IS_ERR(ctx))
--		return PTR_ERR(ctx);
-+	if (IS_ERR(ctx)) {
-+		ret = PTR_ERR(ctx);
-+		goto out;
-+	}
- 
- 	mutex_lock_nested(&ni->mrec_lock, NTFS_INODE_MUTEX_NORMAL_CHILD);
- 	while (!(err = ntfs_attr_lookup(AT_UNUSED, NULL, 0, 0, 0, NULL, 0, ctx))) {
- 		if (ctx->attr->type == AT_FILE_NAME) {
- 			struct file_name_attr *fn = (struct file_name_attr *)((u8 *)ctx->attr +
- 					le16_to_cpu(ctx->attr->data.resident.value_offset));
-@@ -430,12 +438,14 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 	if (likely(!ret))
- 		ntfs_debug("Done.");
- 	else
- 		ntfs_warning(vi->i_sb,
- 				"Failed to f%ssync inode 0x%llx.  Error %u.",
- 				datasync ? "data" : "", ni->mft_no, -ret);
-+out:
-+	trace_ntfs_file_fsync_exit(filp, ret);
- 	return ret;
- }
- 
- /*
-  * Prepare the folio that holds the end of file @vi had before its size is
-  * raised to @to: write-protect it in every shared mapping and zero it from
-diff --git a/fs/ntfs/ntfs_trace.c b/fs/ntfs/ntfs_trace.c
-new file mode 100644
-index 000000000000..02fbf73e9326
---- /dev/null
-+++ b/fs/ntfs/ntfs_trace.c
-@@ -0,0 +1,6 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "ntfs.h"
-+
-+#define CREATE_TRACE_POINTS
-+#include "ntfs_trace.h"
-diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-new file mode 100644
-index 000000000000..b77d99f7a87a
---- /dev/null
-+++ b/fs/ntfs/ntfs_trace.h
-@@ -0,0 +1,91 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * NTFS trace events are not a stable ABI.
-+ *
-+ * File offsets and lengths are in bytes; VCNs, LCNs and cluster counts are
-+ * in volume clusters, except index block VCNs, which use the index VCN unit.
-+ * Attribute names are recorded as raw UTF-16LE bytes to distinguish streams
-+ * sharing an MFT record and attribute type.
-+ */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM ntfs
-+
-+#if !defined(_NTFS_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _NTFS_TRACE_H
-+
-+#include <linux/tracepoint.h>
-+
-+#include "ntfs.h"
-+#include "index.h"
-+
-+TRACE_EVENT(ntfs_file_fsync_enter,
-+	TP_PROTO(struct file *file, loff_t start, loff_t end, int datasync),
-+	TP_ARGS(file, start, end, datasync),
-+	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(loff_t, start)
-+		__field(loff_t, end)
-+		__field(dev_t, dev)
-+		__field(u32, attr_type)
-+		__dynamic_array(u8, name,
-+				NTFS_I(file->f_mapping->host)->name_len * sizeof(__le16))
-+		__field(int, datasync)
-+	),
-+	TP_fast_assign(
-+		struct ntfs_inode *ni = NTFS_I(file->f_mapping->host);
-+
-+		__entry->dev = ni->vol->sb->s_dev;
-+		__entry->ino = ni->mft_no;
-+		__entry->attr_type = le32_to_cpu(ni->type);
-+		if (ni->name_len)
-+			memcpy(__get_dynamic_array(name), ni->name,
-+			       ni->name_len * sizeof(__le16));
-+		__entry->start = start;
-+		__entry->end = end;
-+		__entry->datasync = datasync;
-+	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s start %lld end %lld datasync %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __entry->attr_type,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->start, __entry->end, __entry->datasync)
-+);
-+
-+TRACE_EVENT(ntfs_file_fsync_exit,
-+	TP_PROTO(struct file *file, int error),
-+	TP_ARGS(file, error),
-+	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(dev_t, dev)
-+		__field(u32, attr_type)
-+		__dynamic_array(u8, name,
-+				NTFS_I(file->f_mapping->host)->name_len * sizeof(__le16))
-+		__field(int, error)
-+	),
-+	TP_fast_assign(
-+		struct ntfs_inode *ni = NTFS_I(file->f_mapping->host);
-+
-+		__entry->dev = ni->vol->sb->s_dev;
-+		__entry->ino = ni->mft_no;
-+		__entry->attr_type = le32_to_cpu(ni->type);
-+		if (ni->name_len)
-+			memcpy(__get_dynamic_array(name), ni->name,
-+			       ni->name_len * sizeof(__le16));
-+		__entry->error = error;
-+	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s error %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __entry->attr_type,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->error)
-+);
-+
-+#endif /* _NTFS_TRACE_H */
-+
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH .
-+#undef TRACE_INCLUDE_FILE
-+#define TRACE_INCLUDE_FILE ntfs_trace
-+#include <trace/define_trace.h>
+
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
 
