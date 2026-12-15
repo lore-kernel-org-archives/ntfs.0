@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297486;
-	b=EA461KKRrt6WScffccKpNWp0IJrB/6OF0b9zRe+ep259JqYK7xM/+hw1cMr40m84Truo
-	 EKhQT3ZLUy8AiapD8P2KgVzhOi3Y4Ap5m2dcEySP7jz2s0HYICXdxcGoFT2k0qhayyN8x
-	 tgtZYIVGD9h/TdP0O8uihduI5vJsaAsg+f/qjm/yvM5D6Efw18aFyR3q5cUoF9IYyALuh
-	 l+FNX0r0Ha4buqyN7pmUIKtT78kNCY2XhcP4L1DM1Dvs3V7UGNFGCqVf03mpsOAsGaPHE
-	 65NkF7kk0RU14lsSRqJZmA07o1OubqEDwZAYZaTC2WJvLQguieUYO2RGAUokYdbfwzg==
+	t=1797297532;
+	b=eCc96o58tt1dy2K5k4VjVlrchGYylG0elWBP4QBTPcguOAKrRu8C9Hm6lCd+ZcTaonBo
+	 StjS+8YMqDgD894lSk1NyrEPKWwHuNtZPQCaedAW8uA8WabR2ZV8cWIA/nONRqREhekza
+	 /zmRfYa7W6ojhuHpctbn4/L8kkr/3iDfeIKHofG/WMKmJ3inj8ySpUaYsa52B3GsDsWT2
+	 i7BwiY1ceygCCqnBjk2k7RhWADQXA5s8+4lfO6baHCqzjEJEtjIKS+DEsmPELEEMoNsYZ
+	 VoZX/Kl9S6e41ljxwnSMmJdaD5AAeq4vsI+4aDLKCuRRPpCzvOaJE+Kja05HQeJy4fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297532;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=iwkCOS6Tlh9iNNOg/RYfNn0/oAN5RrvxazcADRDFY4c=;
-	b=z4RmxE1hJ032zqFyQV0OsypwSaGoU4vC2W3WTAE3cp22end94oTT0Jn29vdlQzKcw3VM
-	 2KKNaauduTZ8wkUqHAnxBu6wf5AOPUrdhodeotMhLt+MnpezqPOYpaV8LrCMPcKxmpLr4
-	 xWpgfeD2HGmT08IXfAUKHMAYPdpXQ19gOBGcwB0iAUg91FWXawrGs/VlWdPyfRc3bEAec
-	 6VGk6rB5vSvEnICDAEXUuQetiLJHKUp8ZVL/UQAqmqGp14610k7GnTGn9tR0tQcKP8SVT
-	 zV6MJeIo9RERy6SBKT1nSwAICZtdhAsuYFhjluWh+yYqME6BYt875HYSc7wVum8mGUA==
+	bh=B6K6tymuHpJ3RTZ3mkY9HmmzfIm0kBIFKtJ9Ke6lasQ=;
+	b=3GDFuxzjNodL7zbQSY7jErG2misImZmWJvdq+1XXBc0zdlpfJSuCtnb11Zsfqb2I9Taf
+	 N8FfKqG+0ni7nBrZBqHQ+DZYU00O8twCKuevZOsjourMssoinxAFiR7updmE+qVYhFY/4
+	 Q20v+qCTzlVzn7kMbV20JGtfd6iG9O6bQF0BS4UB1tLDOi/YkZJpGHpNrBqROQHFZeLZN
+	 x8arNvrMrgPS4SXvShde/rwExX8lpym9BcuMFH6pZS4asGtMaT/gIqQKXK6h+ghbSlliW
+	 agXgRmMKpzK0br34Q3Ye+oSfAwv7f26BYRVFYACl2mYZ32nQbeSnVCQgWcxfTQWg5Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=nnix56md6zh4jjavubu4q34jam.protonmail2 header.b=FCYuuaL8;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fiv3rbg2;
+	arc=none smtp.remote-ip=109.224.244.24
+Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6640C606A336
-	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 01:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6640C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC24606A31F
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 01:18:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC24606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=nnix56md6zh4jjavubu4q34jam.protonmail2 header.b=FCYuuaL8
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fiv3rbg2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=nnix56md6zh4jjavubu4q34jam.protonmail2; t=1797297484;
-	x=1797556684; bh=iwkCOS6Tlh9iNNOg/RYfNn0/oAN5RrvxazcADRDFY4c=;
+	s=protonmail2; t=1797297529; x=1797556729;
+	bh=B6K6tymuHpJ3RTZ3mkY9HmmzfIm0kBIFKtJ9Ke6lasQ=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=FCYuuaL8Ul6SdxG/vEIL9KMqUdRgIWxNS2jtTU2bepzjeWwkQZhiJwA14xwb33H3Z
-	 Zp78LeDv5O5TGtBm7yxOAOKpI6VuSp2zku3V4/QVHLOYbLh4U1d+kn2g69hzGHJTu7
-	 bug9ua/sAKG/irBN2P/6i10+Cp27VK3uyzGvMxdaXpGOhtJ6aznz3A6QJuOHicckW7
-	 XqN0InoMhIQltq8Gump0G52M/oW1PwywROw/wutQPHyWnn5LhJAID5FY3/AeL6fsjE
-	 DMPEoqftDD9hyFwqVtw/t9Jv1Km/dGcvdW+zz6zxK5DkJ2TL2nMLR+E/kAslvpvgLz
-	 q3YogTb9dlU0A==
-Date: Tue, 15 Dec 2026 01:18:00 +0000
+	b=fiv3rbg28Ux31pyxQXHoobe6HNdK5is/8mHwoa0SW2umJ+MxHk9HbU9S2vcUPhtrV
+	 +eX8fdX3FMzNelKbevIab1reKl7BmMyCAJYMlYMNtG8jIYv8/WVWt5F3me4DbNtC/5
+	 NGCQoNdklVCe02Vxt2W4K5mqIF08PLu+IwZ4ku7SxarkNNddKvhKZsQj2U0VR6xteT
+	 r8hNMcLq56JUT1XxGEf7kfdnLWYqoFeVr1IwKlq6WaWrNCCWftL9oI2cU2ykskTYJc
+	 lvzm98C5Q8PDzvQkL4WWEmRH6xPKCwREOWnqBVarc/h2u617Sdk5FoaWYQhzhr5iDU
+	 IhQCqMwZwybLA==
+Date: Tue, 15 Dec 2026 01:18:43 +0000
 To: liubaolin <liubaolin12138@163.com>
 From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v9 16/18] ntfs: write through the page cache when direct I/O hits a hole
-Message-ID: <179729747704.1294763.6544279161872705338.b4-reply@b4>
-In-Reply-To: <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
-References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-16-989a44664d2d@proton.me> <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v9 18/18] ntfs: check and reserve free clusters in one step
+Message-ID: <179729751328.1302536.7003727731836310568.b4-reply@b4>
+In-Reply-To: <91afc923-e7da-445b-88b6-b74953b56f9f@163.com>
+References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-18-989a44664d2d@proton.me> <91afc923-e7da-445b-88b6-b74953b56f9f@163.com>
 Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 954200b0c2843fb7553dc4cbc96ec0b6ab2b3d2b
+X-Pm-Message-ID: a4d98561f34cfc4a22b06137e566ee070a4cabfd
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -69,9 +69,10 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Baolin,
 
-You are right, the check above returns -EAGAIN for such a write under
-the same hold of the lock. v10 returns -ENOTBLK there and has a new
-comment.
+Agreed. v10 has one helper, ntfs_take_reserved_clusters(), which takes
+only the number of clusters taken and keeps the clamp.
+ntfs_cluster_alloc() now calls it in one place for both kinds
+of allocation.
 
 Thanks,
 Ernest
