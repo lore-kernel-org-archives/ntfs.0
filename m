@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332994;
-	b=dPPgUYubLFTrjh2OllUXkQjykDMVzaia1laYqq3u2cl7O7Cl4Rm2i7+eWLnofAP9zo9S
-	 QFuQm8EFEi4K93Qpny8DOQnBCpSybu5ywVZ52mXiUfUBaFrfDglAD5MUZQnRi0+6R4u9M
-	 LjkXJnnKjNrYFMI9nQ3rox0ypMpc7FEjkNsAFC63rnhnl353u2E2hl9HQwL58Ra5xJ9IC
-	 8TwSaf0SoxMsnDvGcLfxZch4EGVPoWexOXwoAGbldb8ESMr1GnNTe70oMeqKpkqA4TBCE
-	 FwGsSYY3tqe1qJpzu8ZdyC1SzQJoSozPfTDjwL38ungFExoq5WaH+TqSS93R4D5Oyeg==
+	t=1797333367;
+	b=uOqBf3IslSQrj9UZco4xwpPxGoOT0Fjc8SaJm1ZBsOmqRtrXC+2HEmTTz3bOnboWm9wR
+	 PhmDhEu+/gxVZpeIgmdWDG1hrJi7lBKBXZLfKKloy59gS/0rPPpvvXzTr33mxhNbt6+l0
+	 KebtdSt5A7d0AR/I2EA0YRxNvYW9f7tHwZsfNara6efEW2fx1zon/+FV0pTKWAt6HpbyB
+	 CEu5l3UFRsTnInaXs1QgocQRKGhPuPQHuPCgdwY02volUHmvQTiC5EAf8VV0vRRnHLUia
+	 FHkq8qi6tDKUzs+gE9R6qBuVmW++HvY6N9CAUsCR2niRw6MtTszsVJzY+1K/Pkydptg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333367;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aySlZBma3JwMfs9rhNJ5sbgyZn5ozKM85X/84zgXUkw=;
-	b=sX9887ertKXq1q/1q0wwgFf8RYrgPpcmHzuc6TxRVMB0v5VmCLYCf43hLtv6XUYjlq1x
-	 Dumn+y5fF/oLlyo73vcp21uqAcKOKnjUJ3ZvNSahlVHyGO06w5A+a7TzkUNzbmICIuK4i
-	 VaYXI85tHwR1Pn1zll24Pg6WA65oeOXij2GR14AB7hMQ1ijOZWukDUl1igCMA3AYWhgWz
-	 ieiPG9yszHHE+mZ++adUvOVyB713QEL/47juXnrngTwS7BaEwdpIIB/x0mVFom32YRdld
-	 Wd+QVXRXXej/w2+jj95ITj+UY9UHwwzwdf0uzYnu5e/wUXYhmzhaouWKbZUd3RNKESg==
+	bh=XirFZY0NpNBC9c/Dkp9g4H8Sb9FDN68elbCol2sJG8E=;
+	b=T90UqgHpgb7/7Qoj/CSu108jm1xJSFksRwBGHDFDImbuV/e3BbFaam2EuEpeXFYcaj3G
+	 mPqxC3zU3G1KnApJfRYvnot7FfS28LJwNTIcKEmo0KOHrlARj8RjutWFYcCILsUF239n8
+	 YdvuFJ/HjproFSAu1bo+kwiIvdY0ip4md4YwwaOi8CkxEHqlDV+zP13om6J2XfU8KleXt
+	 CwROl3ejYrugmv983ewZ3mDY+Wca1KwYPpb9MXW+g1EgMmj0P++/tvvhzIaNNQ3Xqu9rE
+	 97knKcTbKM/8grbJSvhwkn7+hh7F11ZOrBzLnb345R8mTr6BmUVNfN8lUOLP8zIeiAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFRpmbw6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBEByYCf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F6B606A31D
-	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 11:09:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04553606A31D
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 11:16:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFRpmbw6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FCB51F01565
-	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 11:09:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBEByYCf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C29D1F01566
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 11:16:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332993;
-	bh=aySlZBma3JwMfs9rhNJ5sbgyZn5ozKM85X/84zgXUkw=;
+	s=k20260515; t=1797333366;
+	bh=XirFZY0NpNBC9c/Dkp9g4H8Sb9FDN68elbCol2sJG8E=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DFRpmbw6AGCrcp7Um8tD+6WhY5dRLxQlkLHz8nWyvjKp1xU7U2/N9az7yegs6cSP7
-	 uvB4C/ClshAAE4/56KJXcN2tdPM8C5mlWXa7wMpZiNaCQ1g4h7ZAw95QWcMtsI6mGe
-	 RfzgWseWUqcRzuLBMDk1y9etAtx+yFj5mg87wpX4HzMmH0w842qgg5OEd895M2oEQ7
-	 fZGpwD5phzjuMVTdRiDVqlejkikF5AaVRBylMjoo1fCxXL3+QMXmQ5X/A5WVaRqFtD
-	 rXJTjP/xZp89Yd55U2LPTAkAALW7C9EP+I/Zy+4SWANXYss41+KDOkr7VoSgZ8iI9J
-	 0rJ9VtMBsyUzA==
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso617126a12.1
-        for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 03:09:53 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6iN6tzYyaZrn5XUP/5pg6msTSXOE+fdLamgnDVbxZasPwqDPJ4PbX1ZVyfn9EF+k0A73e@lists.linux.dev
-X-Gm-Message-State: AB4q+uG5fNAmKbs7HXOn/HCqx9SlmC3SA7pANWHVnilX7McX/PaEJXwZ
-	Tx3XIDAczhdZMVAa3eyojCgIaOoSleGVQyerFkW6C8imJwfyeDPMCHGQb64Rm7qvE5VRgnb4PPF
-	hftTGuTSbfjkie8vui60KoyxQglVEM0U=
-X-Received: by 2002:a05:6402:4505:b0:6ba:85c8:9fd3 with SMTP id
- 4fb4d7f45d1cf-6c3c6f42632mr5573396a12.31.1797332991943; Tue, 15 Dec 2026
- 03:09:51 -0800 (PST)
+	b=OBEByYCfRWVag4+2EKDvp2V3snRL/LyBUwnfT7omAwyPXLKfJJ4jbIqiTejS8sqNq
+	 RzY2obdwf6DbbZOED9cBfvS7QguwTyb+iTcqarLwYWnSsP12g0ioiYPzTNfLMXrGhW
+	 vPOWNlnH+Q1gbCOqpuRiF1plb/Kgtsep0rDWH1eMT68Ga7wVbhbG/KIaUNAzhOVDMt
+	 9O1MNTXWFrycq/LoaicWa/EMR/2s7UFKR7I8L5J29yYh27D8sFl25uvktqhBnNlg6B
+	 qhG+5VQmuhATv+SRQHwGKlHjiDyPfc6942c3B51N2C4kCOb+4Tqc56CbNz28LR2oya
+	 eLaQYuqZqpSKA==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c516a574bffso111931366b.3
+        for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 03:16:06 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG4hc3ly9Hs90AAQwZBAuzSqrHe+ruVg6CR/EtcwUjTrAvaJbZ7YSs/3VwMtkAlI2cTxC9q@lists.linux.dev
+X-Gm-Message-State: AB4q+uGzB34QAauoPym5BZhoKPAolxsveBLLQY0NaAYZI5pHeur9gAFb
+	Wydih7ekoJTKHZULZs0ve2lASVNCzhhDSjYQ4W+y1qQ+IxxneNVU3346n75TX59MvJ10DBny2wd
+	CH+eMN1yxYC4lHLTdhr91FfsFNW3YdJ4=
+X-Received: by 2002:a17:907:72cb:b0:c3f:98d4:dfe2 with SMTP id
+ a640c23a62f3a-c55f39a3cbcmr676586766b.18.1797333365096; Tue, 15 Dec 2026
+ 03:16:05 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,36 +59,38 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215052156.581038-1-hyc.lee@gmail.com>
-In-Reply-To: <20261215052156.581038-1-hyc.lee@gmail.com>
+References: <20261215061615.798860-1-hyc.lee@gmail.com>
+In-Reply-To: <20261215061615.798860-1-hyc.lee@gmail.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 15 Dec 2026 20:09:39 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9yYq4FXJ=kq1hJNGjMh_eh+zc_eFbtpmSpopuaEAtfRw@mail.gmail.com>
-X-Gm-Features: Aa3M54qgWWWBNAtjCJXJfuf2v3BNjsggYdeiPu2Fa82qERBWqXjJ1EysX8oy_2A
-Message-ID: <CAKYAXd9yYq4FXJ=kq1hJNGjMh_eh+zc_eFbtpmSpopuaEAtfRw@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: preserve the runlist on insert range allocation failure
+Date: Tue, 15 Dec 2026 20:15:52 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9-4_V=6HTBik39w+LHnsxk=sr4BsbgQq2HO3nrV+_uzA@mail.gmail.com>
+X-Gm-Features: Aa3M54oR5xpTdQYDeKsud68PDhhftzRx9lFEJC_rY8GkbWCBu2TaqtA9C99evC4
+Message-ID: <CAKYAXd9-4_V=6HTBik39w+LHnsxk=sr4BsbgQq2HO3nrV+_uzA@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: insert a hole directly into the runlist
 To: Hyunchul Lee <hyc.lee@gmail.com>
 Cc: Baolin Liu <liubaolin@kylinos.cn>, ntfs@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 2:22=E2=80=AFPM Hyunchul Lee <hyc.lee@gmail.com> wr=
+On Tue, Dec 15, 2026 at 3:16=E2=80=AFPM Hyunchul Lee <hyc.lee@gmail.com> wr=
 ote:
 >
-> ntfs_rl_insert_range() splits a run or extends an adjacent run before
-> allocating the replacement runlist. If allocation fails, the caller
-> keeps the modified runlist, leaving a gap or overlap in the inode's
-> VCN mappings.
+> FALLOC_FL_INSERT_RANGE always inserts a single hole. The attribute
+> code allocates two temporary runlist elements and looks up the
+> insertion point before ntfs_rl_insert_range() looks it up again.
+> Splitting a run also adds the split offset to the right half's LCN
+> even when the LCN is a delayed allocation marker.
 >
-> Record the merge lengths while sizing the replacement. Apply the split
-> and merge adjustments only to the copied runs, then let the existing
-> VCN update loop set the start of the trailing runs. This keeps the
-> original runlist intact on error without changing the allocation size.
+> Pass the VCN and length directly to ntfs_rl_insert_hole(). Locate the
+> insertion point while validating the mapped runs and terminator under
+> the runlist write lock. Extend an existing hole in place when possible.
+> Otherwise allocate one replacement array, copy the prefix and suffix
+> and adjust only physical LCNs when splitting a run. This keeps the
+> original mappings intact if allocation fails.
 >
-> Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator=
-")
-> Closes: https://sashiko.dev/#/bug/linux-7a64c565-8f09-42fb-94dc-65e2b64ff=
-c2b
+> Shift the trailing VCNs including the terminator and invalidate the
+> lookup hint before returning to the attribute code.
+>
 > Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
 Applied it with Baolin's tag to #ntfs-next.
 Thanks!
