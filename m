@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298228;
-	b=IQ0aaDwJrBuEyoyVdktUNY/4Lq9D6FFKadeWU4Hc7co20H7c6bJDl4h2gnKasNRjOI+y
-	 m93rKAq7YQTVNEcvCrsuS/gbaHaG4ytAoXbAk7iSs/5LoVO3I54k6lmnloLPn4E5EDzQ+
-	 1cou5OGZDPQYDXQSXxCXCcgmZhyvxEWPTtFH4AVB1UZ9BVD8qz1vtpFSZAADsZyF5OZ+w
-	 VySRfhhx9ZchLmYpL0Y0AMB7DkcKGSHBYHt1S9kAYDSBpAe77EdJCJryVgX4tvi0/NOJa
-	 vhIzA3xSMkyVxG0cW3GHf83HEH6qxsFT3m7wGbmdI96FvdpPWZgyPzfFYEE0g8fW2VQ==
+	t=1797298271;
+	b=45CSQDB7HZtnkJP9vuJbMAJeAXiJ6lBduyxUAEpNP/NfDvN9qh/Bt7yx2oiRjSvCbWAV
+	 ydmz9NNEaCw/3dRTXi6avIcl3MLXnGFEM1FHSc3FXawsgPpyX9v+QzjuPfFUX0Knn6U98
+	 NKY3vGVumDP9D5Gi0tYz5rfJ/LLz7VbYjPO682ti7PEmxxZA78uW2emw9VpVVb0rvTdLq
+	 9eZHE5hP66bJXXZandbfqm/ywxwVoyXe6YVknsPz9lESdbkA/igEFq8R4aGFPytXzA4wJ
+	 +yiBWYW85zvJZANlyEAYibBLvEUPNzka+LTplz/2ZryKn3ap716oPQakUp667vhtnpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298228;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u4zdd4GoZVVgn8QZdWWkJlr6ZxZTWd7kg8lyrBRwwRA=;
-	b=E6XV8irwICFgcICv/CSgOLO2RFTmrOD/FuBLJ6lNoH2aO4/vQ3YKQ7YxqP8KhGSp0gbk
-	 8uorOdSU8vorY+KYenHcHWpLnnnUc38LD2YCx171ZU/3tvjAufTPSQ8gCWhafEz5oGhwd
-	 33fal1Nt2zDiijnnp/OC4GtH3m1ZZZwDwSe4khyi1uQpwmLNL6wld61jRTs1v8F9NKX7O
-	 gUX7kEUoVyUgW0cXRrB2x2atxjsJy6N9GwVojCatZrS0/Aojab4XjDxtfRxMH4Q0jDsgg
-	 uEvRXEOmVd0zTjawZQ9zhLugCTnR2ERWhZ+xw4LZUpPnPq74TRLppm2EeuBU+9okrBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298271;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=SgR0hsGjXz5Je7fCcU9wlDde16dKlaDcZu4VMLUad7o=;
+	b=jzsBp6qtUKRH7KWi2QuMnfR/rIRh584IPn+MWKDfSKT+L4/GVTeVHz68MWdkQJcGA048
+	 /kIXPOAtVLc5M+oBeorhP7taZeVLw7pQRFEPbBgKh6xEsqyGgp7LduJTL7G2ISL21Otmx
+	 7L5TBfP5Cjw+phxzFUGkv/NARhC/s0souNNUyLKCIbWOlQqDRy5tZrDG/To+bzzkgseP4
+	 Ib4ECyM1Nc6Nr8sF/k/Y8TrgcL58MMQj8IqVIiu8Z5INCZ/bRGYYweu8oPpDGqL477Thj
+	 jgXbncRlWpGFPCWftaDyUouovOy2FAr6LFUlboxzGMWfvQkbMcbKKKk+J2mgHPRwV6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFUvgaZD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="OewP/YvN";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8F0606A31D;
-	Tue, 15 Dec 2026 01:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6D9606A31D
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 01:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D6D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFUvgaZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B7F1F00936;
-	Tue, 15 Dec 2026 01:30:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298227;
-	bh=u4zdd4GoZVVgn8QZdWWkJlr6ZxZTWd7kg8lyrBRwwRA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iFUvgaZDJ/R9eScb0/EIDVT1XnhLQJpDhefwGALLZKHFAWtxYPly+iJnB7mkM6sN9
-	 k/ZxkPXnVKCqA6ofXc6nxDkgAIgU317wH21QCfL4K/aGro1NsDRJiNGO8DFP20vYje
-	 TOu1mlrZMz1z11kkB+oBzuC4PcclA/M8wLD3z6YdlfGzd1WmEX6iV9MqfffcYmj1XB
-	 crAH3hyyygnIFaZFs/YSbjcmGJM/XkC88vnRK9Kyd4eNYhsvgEqX98cAlyHXPMdW1/
-	 CaHhyXAVSTK8Ifhr9px/cUKpsKlXDqMyUtszuC1/j3E3UXoRps8JfEULlDnBcb7wRY
-	 rTHIZnaVi0d2A==
-Message-ID: <sashiko-outbox-269781@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 06/18] ntfs: release the delalloc reservations of an
- evicted inode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-6-0ddc527ea7b8@proton.me>
-References: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
- <20261215-b4-ntfs-delalloc-fixes-v10-6-0ddc527ea7b8@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OewP/YvN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=SgR0hsGjXz5Je7fCcU9wlDde16dKlaDcZu4VMLUad7o=;
+	b=OewP/YvNh1h5Hun6QTu/Db8JcXehYUWeQOp1KKN4gFJUKqJk/b4wloOBZbnR0s
+	qrwCmMYQ7DsVOiX4dWSlEdqlW8KT1siZ4dCFJQVtCchv5LKQ1x3h+n6gUpFHf0CL
+	M3x+n+W+IFqrAWFCLmOGQKNvcCPh7B/7rZo0Qp5LXJP7c=
+Received: from [IPV6:2409:8900:1e87:de41:c08:e3cb:b9c0:d79e] (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3Py5HmCBrSUNROw--.39932S2;
+	Tue, 15 Dec 2026 09:30:49 +0800 (CST)
+Message-ID: <89a06c5a-cf6c-405c-9d2a-32b84a8412ca@163.com>
+Date: Tue, 15 Dec 2026 09:30:47 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -61,59 +54,56 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:30:27 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/9] ntfs: add large folio support for ordinary files
+To: Ernest Borowski <ernest.borowski.git@proton.me>, baolin.liu@linux.dev
+Cc: linkinjeon@kernel.org, hyc.lee@gmail.com, ntfs@lists.linux.dev,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261214072818.1026045-1-baolin.liu@linux.dev>
+ <179729762640.1327242.1379901258067870064.b4-reply@b4>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <179729762640.1327242.1379901258067870064.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3Py5HmCBrSUNROw--.39932S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr15CFyDZw1UWFWkAFy3XFb_yoWDtrg_ua
+	yj9ry3Jr45Xw1jkF47KF48Jr4rKryFqas5Gr98W39a9ryfAa1Uu395KF9xZ3s3ZFyktF17
+	tF4UJ39Y9rnrujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUj0ztUUUUUU==
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Qkb5WsgmEmdOAAA3h
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: unconditional linear runlist scan on eviction in
-  ntfs_evict_big_inode()
---
 
-commit bc3f84511cb845ded200726fe538237799dc8361
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: release the delalloc reservations of an evicted inode
+在 2026/12/15 09:20, Ernest Borowski 写道:
+> Hi Baolin,
+> 
+> Thanks for basing v2 on ntfs-next and for dropping the patches that
+> duplicate mine. v2 conflicts with my two series in two places:
+> 
+> - Your patch 7 and patch 3 of compress v4 both change
+>    ntfs_read_compressed_block(), in two hunks.
+> - Your patch 5 conflicts with patch 18 of delalloc v10 in the cluster
+>    accounting in attrib.c, lcnalloc.c, mft.c, super.c and volume.h, and
+>    with patch 5 of delalloc v10 in lcnalloc.c.
+> 
+> Both are on the list now:
+> 
+> https://lore.kernel.org/all/20261215-b4-ntfs-compress-fix-v4-0-e1a889d07151@proton.me/
+> https://lore.kernel.org/all/20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me/
+> 
+> Whichever lands second has to be rebased; I am happy to do it for mine.
+> 
+> Thanks,
+> Ernest
 
-This commit releases delayed allocation cluster reservations from
-ni->runlist.rl during inode eviction in ntfs_evict_big_inode() and removes
-the counter-based release from ntfs_non_resident_dealloc_clusters().
+Hi Ernest,
+    Thanks for your note.
+    I agree that whichever series lands first, the other should be
+rebased against the latest ntfs-next to resolve the conflicts and
+resubmitted.
+    Please go ahead with review and merging of your two series.
 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 9ce6d028ebe06..a3a114d854278 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-[ ... ]
-> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
-> =20
->  	truncate_inode_pages_final(&vi->i_data);
-> =20
-> +	/*
-> +	 * The dirty folios dropped above never reach writeback.  Give back
-> +	 * the reservations of the delalloc runs they had, for named streams
-> +	 * and attribute inodes as well as for base inodes.
-> +	 */
-> +	if (NInoNonResident(ni) && ni->runlist.rl)
-> +		ntfs_release_delalloc_evicted(ni);
+Thanks,
+Baolin
 
-[Severity: Medium]
-Can this unconditional scan of ni->runlist.rl cause a performance regression
-during inode cache reclaim and unmount?
-
-ntfs_release_delalloc_evicted() calls __ntfs_release_delalloc_from() to walk
-every element of ni->runlist.rl right before __ntfs_clear_inode() frees it.
-Previously, evicting clean linked inodes freed ni->runlist.rl via kvfree()
-in O(1) without touching its memory.
-
-Because ntfs_file_release() keeps mapped runlists attached until eviction a=
-nd
-NInoNonResident(ni) is also set on indexed directories and read-only files,
-eviction now faults cold runlist cachelines across fragmented files and
-directory trees that never used delayed allocation.
-
-Since ntfs_write_simple_iomap_begin_non_resident() is the only place that
-inserts LCN_DELALLOC runs, could a flag in ni->state gate this call so
-inodes without delalloc runs skip the scan?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-ntfs-de=
-lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D6
