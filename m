@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288504;
-	b=28oKAKrlDXLiM2tsCXxok9x+DxDJvwm9hvhR/4W+/5nU2QBHJmg/ctdChUR47ObVrFHK
-	 oHNPCzLQHYqtEYaWX1cxifx63xKHfeSQntwfqeIhNYIsWI2dvVtfv8PGz5Ppfb9THsSJi
-	 uyHM3aQhVZQ+uKre1MWO55sug5cCQ55hr58IeqhR1eBOIJnUkK6UnNyQ9xkMk+lax1Qo0
-	 xLSQBGFOuyve+PRe/5w8iwoZ7Kp9vTb9C1DPPypczjLxpQ7Q5kUSLZrT16Pxh6bGdCnqS
-	 iOoF7ngAESZjKpKgumi5eQL6InSZk2BbPx1if+VFvV1/P5nkoIk0ctAIR8mvl1Xwv2A==
+	t=1797294773;
+	b=PBJdJ7uM58x7yW4GWymE01iKg1A0OfTY/hslBP8G5kZB0A4D0W+6+T8HttoqjnfY3QOk
+	 0+0cZX6hBkxJ/Gf30rgsn3Va6ZIwkF/D4Z0qKlBfWf8zt4M67gEdKCNMFWT8AL+JcbYeF
+	 JpHWRi89CjG/TYPQC7i20cTGI9XLTkZFvRBPg7t9YAD9k1iXAZTC37FVkUhfgQin01lu6
+	 R3Q15iAEF8PLwWtQojGkdcRipQMgA+mI2LCW99E8yMbNbz9/eFfH6rtXYlqn+Q++Rfofi
+	 ib7ZCvWiGWPZyf7otWECN+qOR+LM58pIy8lw3TPU3zcgt6eKeuDQfqNRcg/Blah1T0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288504;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=P7eJBXRIiN7WAhlGDBzAabPhVoXThn+zf0Nh9YfOE0c=;
-	b=orm1RlrRJB0hqmYWvWIBYWkDQRpxtb09oHLiPVmh9fo2DixNVlsfShdfYEKlkQ5K2uku
-	 AzEdpXr0BUy0t6Duq4zlZHDtEnyUf36fdiNH6/WZZEU/QYErTKgvXsqhaNj6LTwHqtvsI
-	 GIOgZXX4Z51zj+PPQM5cqUkDKYAsoMoi3e4ouHlvQAdAxbg9xyI9sxV74X5pZog3zkSpo
-	 S0ZNhcj2fRbpeJQFALKc4uBdbF++44n0fMtWs9ykzANSWR2+C4PJH0cOxkBAgMOpmmoTA
-	 f3+dpweCxK3z+IE3sJne7lyEixEnIrFOAef1ZRwzwUlUSC39HkWdXxlua+A5/Hn3TKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BFAY487cdotb+pVadB0z2s3qkIXX3rXYfnAzppjPn6k=;
+	b=g/MDlD+oSZFrCRUytycfJ/Oc863VcAAbES7ioVSMRVulNUIShD6tD7UyClh825HrHBm3
+	 I5cecgFsT1M+4cf1+fbhAxWM4tFHvYCTfvqdcZitfB73L0ZYmySvQJ1UT4Lihtm2TsgSS
+	 0fHDhBZvyJSjlDja7TYsmNzwZfGGxxtwhbsosJnkwxj8+oPPNd267c+b8oETdovthWa9p
+	 Y63LKQcxD9Xy4iPqC28rFC1Hv1v67nxdhgGjqGGv33evkBCFMh63qCNab54+w2o86jrDg
+	 zDoq0Dss6Dfv5DB80yuvKrI7sPn0MpuLE4QkovZuPdfLDUr9ivv0+P0eoDEwuAhMzig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVVQw0dB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GbnEKAKd;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8D7606A31D
-	for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 22:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104F4606A31F
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 00:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104F4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVVQw0dB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07F41F00936;
-	Mon, 14 Dec 2026 22:48:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288503;
-	bh=P7eJBXRIiN7WAhlGDBzAabPhVoXThn+zf0Nh9YfOE0c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mVVQw0dB3H6SWsHALiB33vQCT+TT1oB/u/k7sp9jOB7geGtYZt9fktkHUAB9JizaX
-	 BuUxwmtHzrr82MaPPQHb8E4m8IUj2r4USc77cEnvPpW5mx38l4f5OGKZBBwwVTxuge
-	 oYETzUv6pHOp+icyAAMEhQU5vj/Q3yqXzs63wsTpvu4YhPmiqN9r9RoGAXxeUdFw9V
-	 oXug0630vQHGrgzhMYZDy6D00bmj0T8D1YxF2DaTL4YqfhJ+Hv2AxMqWYtLyw7p+Ky
-	 6IwxYZiHhbEToTzJD8x8/YXhppd3HJCXSTFpo7wqzZnq+KPGK+PueoXXlIHc2i3eTU
-	 xNT9+WzVi968g==
-Message-ID: <sashiko-outbox-269577@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: apply the mount options of a remount
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifan Feng" <evanfengff@gmail.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261214223409.44282-1-evanfengff@gmail.com>
-References: <20261214223409.44282-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GbnEKAKd
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389abda70cbso233085eec.0
+        for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 16:32:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797294772; x=1797899572; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BFAY487cdotb+pVadB0z2s3qkIXX3rXYfnAzppjPn6k=;
+        b=GbnEKAKdtSdZoH4vXWbJAOyHFd8bCFyOrSuut9kCQ3R7vB/3Q5hp3yu3jAqnVF5OdR
+         U5Cg7d8kNuLspV4dPxukWBKK068e/ODjW8wi3aBNVYv220FhW0cZhWWA7YxwbsxDRdEW
+         gN8Dfw5MTP+Qc0G7CgYXYYmnb+0/2pWNGY+pi9iwsqRJEXOnAPTv7ilCc45wJCY+BQRL
+         9VrggYa3i/NyNY0FqPlkqbeH8U5YASnojGsTS2wVlj1OX3U/RAdDmoLkKF/P5Y2NzcGx
+         naWVw1Q1oLlYM639yoJXgQOoBsLcVsgYJn8Kjmry+2u5Wd5O2lsqZpCfWoB2wM2DXRF9
+         jzyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797294772; x=1797899572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BFAY487cdotb+pVadB0z2s3qkIXX3rXYfnAzppjPn6k=;
+        b=LKuNo3XqXZZDYi/A3hDxrzZwMncMNj8NOAMtrePr2UDARBH9ljHDUI889BgmGeSnZT
+         Dkp7RhMv3REoiAJ45MmowoyHSNdVlWSHyvlktpF8Tp0NusaThOxPgughuSKU51ZEaKnf
+         RlqnRjwKrI6+u0IYlv0jOftgMPLVUiWfZwf/YFMavAdEQ64AVPfK0o5H06jcF2JI+5+R
+         uNE27AUKIR5nCIZGHbX1Tr9yMdzmNo8sDMc2gMgD+0NGibU8wAFUIr3vhSw3mZ9+p82N
+         AkRozz2j7NGAYm8GJb9ixJ2owfEZ59FFCz+XAXY0v4a4AyMmjdR/rsOzCFBV2ASeN/m8
+         1VCg==
+X-Forwarded-Encrypted: i=1; AL+hErGODL1pSS1gnFM5nuiLYifszqNdmb6Er4pjiriYHKz/+buRB1GIKEhlDi3Q+IbvzxkSU92z@lists.linux.dev
+X-Gm-Message-State: AB4q+uFM23r1Hk28s81Hg27+Wo/BS6ZpX6jKcGPIk+Fk/GjkjrDfyu6H
+	qWHqGKrropSp7nM8AZpCXUT6Uyv1UeMRTjGGxq9LTj3O8Bfx961E5/Q5
+X-Gm-Gg: AZFdTZecUDU++sSgTYvf/Io7wqobS96oNrU5bCk73JVDtN3lddXS62RhsAwXR18Kur1
+	jYm/9MJJxPX9z7rxo/9zEl6MMDFSukfm7xjBcKcQJcNwmCyRaDmPWkuqMBxc7A7vzjWU5MX/z5t
+	iLuKLxREU7qKX0LUEdztC6tSeVnOr6NNBK8BCbhB7Anennu59OLvXr7keSQvYBpe0TkOPJsEpC1
+	foW6DvUcncY+ccCk0cPOVbHBscMFo22rNWKCRQ6/zRFuRKxIbO8Mh8xeZXJREHlXn6aL9x/ftXK
+	OzeFU74LoDyGlSpxN9v6TE1CXKSOOP+FlC96LMcVznV/ilTuNiw5oNhbCgDLk0jCFUtBcSxAtFB
+	aKpwm445mgHa1UwcgnkYFUU5KYwfxvRvG9qKs895NPrvf680OVV8S+nt1K68EeBYIrUtnVLIjo1
+	0J9/bQoJb/8XUSjGk8A7G4J8H7PhPdfveTuR4pKCZGaTnFHdoU8jd+Bs45JDRuHfXMKIk0D+vuQ
+	6cZBz3wB/TEaLOYPXFXVDnlUfuConF9/GDTsHrDQmRDK8I0lkE0qWCSa6I4CQvrO4d5vK+YHSSp
+	Z1ITAT+FD9e4FaGMgK4RBp8M4TD7+aWrXgWFQZm9JfjzexTOb8lC2BeJmBZhbhIHWZ67sqVybrB
+	y4a7xa2FHLd1KshczHOTKJD+XXBT8wI+pFBLtcA==
+X-Received: by 2002:a05:7300:5388:b0:36f:2e77:93e2 with SMTP id 5a478bee46e88-38a40b4216emr492754eec.28.1797294771964;
+        Mon, 14 Dec 2026 16:32:51 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a025f0sm572379eec.15.2026.12.14.16.32.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 16:32:51 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] ntfs: discard the clusters of deleted files and punched holes
+Date: Mon, 14 Dec 2026 16:32:42 -0800
+Message-Id: <20261215003242.89205-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,273 +99,80 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:48:23 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] ntfs: vol->preallocated_size race corrupts MFT data_size vs
-  allocated_size
-- [Medium] ntfs: ntfs_parse_param() rejects valid NLS charset aliases on
-  remount
-- [Medium] ntfs: remount boolean flags latch one-way and Opt_sparse is a
-  no-op
-- [Medium] ntfs: ntfs_reconfigure() sets SB_POSIXACL without
-  CONFIG_NTFS_FS_POSIX_ACL
-- [Medium] ntfs: unchecked nls_map dereference in ntfs_parse_param() on
-  remount
-- [Medium] ntfs: unlocked option snapshot in ntfs_init_fs_context()
-  loses remounts
-- [Medium] ntfs: unsynchronized sb->s_flags |=3D SB_POSIXACL races in
-  ntfs_reconfigure()
-- [Medium] ntfs: unlocked option stores in ntfs_copy_options() race with
-  readers
-- [Medium] ntfs: ntfs_reconfigure() leaves cached system inodes and
-  root_ino stale
-- [Low] ntfs: ntfs_reconfigure() transiently exposes NV_Discard on
-  non-discard bdev
---
+With the mount option discard, only a truncate discards the clusters it
+frees, in __ntfs_cluster_free().  The clusters of a deleted file, of a
+punched hole and of a collapsed range are freed through
+ntfs_cluster_free_from_rl(), which never discards, although the
+documentation promises a discard "for clusters freed on file
+deletion/truncation":
 
-commit 4ac8dc7094c99f241a8d114c778648526d253038
-Author: Yifan Feng <evanfengff@gmail.com>
+  # mount -t ntfs -o discard /dev/vda /mnt
+  # dd if=/dev/urandom of=/mnt/f bs=1M count=8 status=none
+  # sync; rm /mnt/f; sync
+  # awk '{ print $12, $14 }' /sys/block/vda/stat
+  0 0
 
-ntfs: apply the mount options of a remount
+Discard each run in ntfs_cluster_free_from_rl_nolock() once its bits
+are cleared.  Its callers hold lcnbmp_lock, so the clusters cannot be
+allocated again before the discard is done.
 
-This patch initializes a remount fs_context from the mounted volume's
-options, copies the parsed options back to the live volume in
-ntfs_reconfigure(), and rejects iocharset and case-sensitivity changes on
-remount.
+Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+On ntfs-next (b327e561ac1e). Tested in QEMU (arm64, virtio-blk with
+discard) on a volume made by mkntfs, mounted with discard. Before:
+rm, fallocate -p and fallocate -c send no discard. After: rm of an
+8 MiB file sends 1 request for 16384 sectors, a punched 4 MiB hole
+8192 sectors, a collapsed 1 MiB range 2048 sectors, rm of a file with
+40 runs 40 requests; the rest of a punched or collapsed file reads
+back unchanged after a remount. Without the option nothing is sent.
+A file of 1500 runs deleted while another process writes and fsyncs
+1200 files into the freed clusters: all 1200 read back as written.
+Four writers and fstrim for 40 seconds, and all of the above on a
+kernel with KASAN and lockdep: no report, no hang.
+Independent of "ntfs: discard freed clusters before releasing
+lcnbmp_lock" (sent 2026-12-13): the two apply in any order.
+Found and written with the help of an AI coding assistant.
 
-> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index c091825e2c706..dd0bb7fcc3ef9 100644
-> --- a/fs/ntfs/super.c
-> +++ b/fs/ntfs/super.c
-> @@ -168,6 +168,14 @@ static int ntfs_parse_param(struct fs_context *fc, s=
-truct fs_parameter *param)
->  		break;
->  	case Opt_nls:
->  	case Opt_charset:
-> +		if (fc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE) {
-> +			if (!strcmp(param->string,
-> +				    NTFS_SB(fc->root->d_sb)->nls_map->charset))
-> +				break;
-> +			ntfs_warning(fc->root->d_sb,
-> +				     "Cannot change iocharset on remount.");
-> +			return -EINVAL;
-> +		}
->  		if (vol->nls_map)
->  			unload_nls(vol->nls_map);
->  		vol->nls_map =3D load_nls(param->string);
+ fs/ntfs/lcnalloc.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-[Severity: Medium]
-Will this reject valid NLS charset aliases on remount?
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 7e00016f42ad..d1e8a3569f7a 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -19,6 +19,18 @@
+ #include "bitmap.h"
+ #include "ntfs.h"
+ 
++static void ntfs_discard_clusters(struct ntfs_volume *vol, s64 lcn, s64 count)
++{
++	u32 gran = bdev_discard_granularity(vol->sb->s_bdev);
++	sector_t start = ALIGN(NTFS_CLU_TO_B(vol, lcn), gran) >> SECTOR_SHIFT;
++	sector_t end = ALIGN_DOWN(NTFS_CLU_TO_B(vol, lcn + count), gran) >>
++		       SECTOR_SHIFT;
++
++	if (start < end)
++		blkdev_issue_discard(vol->sb->s_bdev, start, end - start,
++				     GFP_NOFS);
++}
++
+ /*
+  * ntfs_cluster_free_from_rl_nolock - free clusters from runlist
+  * @vol:	mounted ntfs volume on which to free the clusters
+@@ -57,6 +69,8 @@ int ntfs_cluster_free_from_rl_nolock(struct ntfs_volume *vol,
+ 			nr_freed += rl->length;
+ 		else if (!ret || ret == -ENOMEM)
+ 			ret = err;
++		if (!err && NVolDiscard(vol))
++			ntfs_discard_clusters(vol, rl->lcn, rl->length);
+ 	}
+ 	ntfs_inc_free_clusters(vol, nr_freed);
+ 	ntfs_debug("Done.");
 
-On initial mount, load_nls() -> find_nls() matches both nls->charset and
-nls->alias (for example, iocharset=3Dsjis loads cp932 with alias sjis).
-Comparing param->string only against nls_map->charset fails a remount with
--EINVAL whenever it passes the same alias used at mount time.
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
+-- 
+2.39.3 (Apple Git-146)
 
-[Severity: Medium]
-Can NTFS_SB(fc->root->d_sb)->nls_map be NULL here?
-
-During mount via fsopen()/fsconfig(), a failed iocharset parse unloads
-vol->nls_map and leaves it NULL while vfs_fsconfig_locked() stays in
-FS_CONTEXT_CREATE_PARAMS.  ntfs_fill_super() tolerates vol->nls_map =3D=3D =
-NULL
-and mounts a volume without a volume label cleanly, so a later remount with
-iocharset or nls triggers a NULL pointer dereference.
-
-> @@ -295,6 +303,30 @@ static int ntfs_parse_param(struct fs_context *fc, s=
-truct fs_parameter *param)
->  	return 0;
->  }
-> =20
-> +static const unsigned int ntfs_option_flags[] =3D {
-> +	NV_ShowSystemFiles, NV_CaseSensitive, NV_SysImmutable,
-> +	NV_ShowHiddenFiles, NV_HideDotFiles, NV_CheckWindowsNames, NV_Discard,
-> +	NV_DisableSparse, NV_NativeSymlinkRel, NV_SymlinkNative,
-> +	NV_StreamsWindows,
-> +};
-> +
-> +static void ntfs_copy_options(struct ntfs_volume *to,
-> +			      const struct ntfs_volume *from)
-> +{
-> +	int i;
-> +
-> +	to->uid =3D from->uid;
-> +	to->gid =3D from->gid;
-> +	to->fmask =3D from->fmask;
-> +	to->dmask =3D from->dmask;
-> +	to->on_errors =3D from->on_errors;
-> +	to->mft_zone_multiplier =3D from->mft_zone_multiplier;
-> +	to->preallocated_size =3D from->preallocated_size;
-> +	for (i =3D 0; i < ARRAY_SIZE(ntfs_option_flags); i++)
-> +		assign_bit(ntfs_option_flags[i], &to->flags,
-> +			   test_bit(ntfs_option_flags[i], &from->flags));
-> +}
-
-[Severity: Medium]
-Do these unlocked stores race with concurrent readers of vol->uid, vol->gid,
-vol->on_errors, and the masks?
-
-Previously these fields were immutable after mount, so readers do not hold
-sb->s_umount or use READ_ONCE().  ntfs_read_locked_inode() checks
-uid_valid(vol->uid) and then reads vol->uid again, so a concurrent remount
-setting INVALID_UID (such as uid=3D4294967295) can assign INVALID_UID to a
-live inode.  ntfs_handle_error() also reads vol->on_errors up to three times
-in an if/else-if chain and can skip all branches if the policy changes
-mid-check, while ntfs_show_options() can emit inconsistent /proc/mounts
-output.
-
-[ ... ]
-
-> @@ -415,6 +452,17 @@ static int ntfs_reconfigure(struct fs_context *fc)
->  		}
->  	}
-> =20
-> +	ntfs_copy_options(vol, fc->s_fs_info);
-
-[Severity: Medium]
-Does updating vol without refreshing cached inodes leave FILE_ATTR_SYSTEM
-inodes and vol->root_ino out of sync with the remount options?
-
-S_IMMUTABLE for FILE_ATTR_SYSTEM inodes is only set in
-ntfs_read_locked_inode(), so any open or referenced system inode remains
-mutable via VFS after remount,sys_immutable even while ntfs_fileattr_set()
-checks NVolSysImmutable() directly.  In addition, vol->root_ino is pinned by
-ihold() and sb->s_root for the lifetime of the mount, so remount changes to
-uid, gid, or dmask never take effect on the root directory.
-
-> +	if (fc->sb_flags & SB_POSIXACL)
-> +		sb->s_flags |=3D SB_POSIXACL;
-
-[Severity: Medium]
-Should setting SB_POSIXACL here be guarded by CONFIG_NTFS_FS_POSIX_ACL?
-
-A legacy mount(NULL, target, NULL, MS_REMOUNT | MS_POSIXACL, NULL) keeps
-SB_POSIXACL in fc->sb_flags without calling ntfs_parse_param().  When
-CONFIG_FS_POSIX_ACL=3Dy and CONFIG_NTFS_FS_POSIX_ACL=3Dn, inode->i_op->set_=
-acl
-is NULL, so every later ntfs_setattr() on a non-symlink fails with
--EOPNOTSUPP in posix_acl_chmod() after ntfs_setattr_size() and
-setattr_copy() have already modified the inode.
-
-[Severity: Medium]
-Can this non-atomic read-modify-write on sb->s_flags drop SB_RDONLY set
-concurrently by ntfs_handle_error()?
-
-CPU0                              CPU1
-ntfs_reconfigure()                ntfs_handle_error()
-  load sb->s_flags
-                                    sb->s_flags |=3D SB_RDONLY
-  store sb->s_flags | SB_POSIXACL <-- SB_RDONLY lost
-
-ntfs_handle_error() modifies sb->s_flags without holding sb->s_umount, so
-the lost update can leave a corrupted volume writable despite
-errors=3Dremount-ro.  This also races with the two unsynchronized checks of
-sb->s_flags & SB_POSIXACL in __ntfs_create(), which can skip default ACL
-inheritance while leaving S_NOSEC unset.
-
-> +	if (NVolDisableSparse(vol))
-> +		vol->preallocated_size =3D 0;
-
-[Severity: High]
-Can updating vol->preallocated_size on a live writable mount corrupt on-disk
-MFT metadata?
-
-During an rw-to-rw remount, reconfigure_super() does not quiesce writers,
-and ntfs_expand_for_write() reads vol->preallocated_size twice without
-READ_ONCE() or locking:
-
-CPU0 (extending write)            CPU1 (remount)
-ntfs_expand_for_write()
-  check end < allocated +
-        vol->preallocated_size
-                                  ntfs_reconfigure()
-                                    vol->preallocated_size =3D 0
-  prealloc_size =3D allocated +
-        vol->preallocated_size    <-- non-zero, but < end
-  ntfs_non_resident_attr_expand()
-    first_free_vcn from
-      prealloc_size (skips alloc)
-    write data_size =3D end to MFT  <-- data_size > allocated_size
-
-Because prealloc_size is non-zero yet smaller than end,
-ntfs_non_resident_attr_expand() skips cluster allocation while still writing
-data_size =3D end into the MFT record.  vol->preallocated_size is also a
-64-bit loff_t subject to tearing on 32-bit architectures, and between
-ntfs_copy_options() and the zeroing here, NV_DisableSparse is set while
-preallocated_size is still non-zero.
-
-> +	if (NVolDiscard(vol) && !bdev_max_discard_sectors(sb->s_bdev)) {
-> +		ntfs_warning(sb,
-> +			"Discard requested but device does not support discard.  Discard disa=
-bled.");
-> +		NVolClearDiscard(vol);
-> +	}
-
-[Severity: Low]
-Does copying options to vol before checking bdev_max_discard_sectors()
-transiently expose NV_Discard on devices without discard support?
-
-Between ntfs_copy_options() and NVolClearDiscard(vol), concurrent cluster
-frees in ntfs_cluster_free_from_rl_nolock() can observe NVolDiscard(vol)
-and pass bdev_discard_granularity() =3D=3D 0 into ALIGN()/ALIGN_DOWN(), and=
- a
-concurrent ntfs_init_fs_context() can snapshot NV_Discard for a later
-remount.  Normalizing NV_Discard (and preallocated_size) on fc->s_fs_info
-before copying to vol avoids this window.
-
-[ ... ]
-
-> @@ -3008,6 +3056,8 @@ static int ntfs_init_fs_context(struct fs_context *=
-fc)
-> =20
->  	NVolSetShowHiddenFiles(vol);
->  	NVolSetCaseSensitive(vol);
-> +	if (fc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE)
-> +		ntfs_copy_options(vol, NTFS_SB(fc->root->d_sb));
->  	init_rwsem(&vol->mftbmp_lock);
->  	init_rwsem(&vol->lcnbmp_lock);
->  	mutex_init(&vol->volume_label_lock);
-
-[Severity: Medium]
-Does copying the mounted flags into the reconfigure context turn every
-boolean mount flag into a one-way latch?
-
-Because ntfs_parameters[] declares flag options (show_sys_files,
-disable_sparse, sys_immutable, nohidden, hide_dot_files, windows_names, acl,
-discard, etc.) with fsparam_flag instead of fsparam_flag_no, fs_parse()
-rejects negated forms with -EINVAL and the clearing branches in
-ntfs_parse_param() are unreachable.  In addition, Opt_sparse is an empty
-break rather than clearing NV_DisableSparse, so once disable_sparse is set,
-remount,sparse and remount,preallocated_size=3DN succeed silently while
-vol->preallocated_size stays forced to 0; similarly, ntfs_reconfigure() only
-ORs SB_POSIXACL and never clears it.
-
-[Severity: Medium]
-Can snapshotting the live volume options in ntfs_init_fs_context() without
-sb->s_umount lose concurrent remount updates?
-
-CPU0 (remount,uid=3D1000)           CPU1 (remount,windows_names)
-do_remount()                      do_remount()
-  ntfs_init_fs_context()            ntfs_init_fs_context()
-    snapshot old options              snapshot old options
-  down_write(&sb->s_umount)
-  ntfs_reconfigure()
-    vol->uid =3D 1000
-  up_write(&sb->s_umount)
-                                    down_write(&sb->s_umount)
-                                    ntfs_reconfigure()
-                                      ntfs_copy_options(vol, stale)
-                                      <-- vol->uid reverted to INVALID_UID
-
-Both do_remount() and fspick() call ntfs_init_fs_context() before taking
-sb->s_umount, and an fspick() descriptor can hold a stale snapshot across
-any number of intervening remounts.  The unlocked reads in
-ntfs_init_fs_context() also race with concurrent stores in
-ntfs_reconfigure(), including 64-bit tearing of preallocated_size on 32-bit
-architectures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214223409.4428=
-2-1-evanfengff@gmail.com?part=3D1
