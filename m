@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319578;
-	b=kQgiQdbAi2uQqyE1pmG0T6wsYWe3czcvGKHu48DzP4ac2Y6+C2/VgKeZWAMO+adj/sqc
-	 EiEYgAT/9wcfMe4I2XZe4jawxNKwtDxCObUgKD9UElzq9X9EM0TcMSACGk5P8Bw/Eqbm4
-	 0QoeqVUxheHjG+7AblEzWG0Qn1j1usTtsKHXIUbcoqcT83f8LUtq9Pfp9wZSKSnD9DbxN
-	 7+uKGY/5flQ/0VUSDUDOnZp7EG9VNChIf2RQNJVrer7Ux28XHXQgM4NzHTRS/TI2H4RDN
-	 ECAkdXhIt934NFPDmFfidn3G7mabihk9Tdjm0SGmygLFtYUmFZYxtKQX5t24oFGFLNw==
+	t=1797320574;
+	b=3Jo0V1butgua7KwZmxVKBW4aYm+NFvcsDVjBt/OSESOQ+Np5dax6o359dJtBESCmkYS2
+	 3vPAsoIUMX2IAjmXUspm6ncphSuKR/iOAOkL6xQ/CdUA2BXcEbV1luWCa55ajViGU7paP
+	 CP1L20K7JP0sxwUQwjnmEAb5uACh++zlx1FypHHrD1+HTWvmKgjPn6/AQ4noU5iHKa2J7
+	 ykFbsEy5/oa26Y7IJZDc5dbBy+Xp4IVUuRozef5rZTZvHVyjD5K2RWPlfEwGGf/R/nbqi
+	 HQGBo5CzIF9BdI0bAGDDZ4YAxJ4suRICnB3IsoYtq3RGjSRlfZ5eruqdttC5nm8OABA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GbnnHVOdVk37Ib9QFvwKat90IepXasLMvC04YmTsgY=;
-	b=ty80k4u9YzgWoVMncaiVyq2vj57e0DY5zb02ZVM6dMta47W6MIqqLd4S35OUN77B/ax2
-	 YNSiWQynqIScJoVkiIxen9pg2iBNceWs/KDUtCv0cP3i8p/7rM3EJJWDoSZZvzPdcY//Q
-	 ye7/ljoNqcDT8hIKTpYAuhz4KNpxgplXgkaS9MBn0oa4rdiwmtqzZepXbzMtnlOwT6lGw
-	 qonJa+dgwBXkgHfjGCuJyC7eeG7cYqnJlNjG5FwdXPm6PD27ZKbbEDjJMMDVzRRrctOb1
-	 f7DzGLBVGuhTlhdnsLuqnLE0KjsRETELgJe6OKM9M3ly6OdioxkZ8rJqtbkgyI0oycw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320574;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=afDj7RCPtc5Jm1jbPDeCjh33wRbA/SK0v38xiKSgqnM=;
+	b=Sn2osIK0FiL45NxgtgxnzvHYm18u4mKHPoW9oJaIh42kQwXmLPSFhWfiDFG9KEavRqs0
+	 fOYB+6tqH+DhfIdIcBJs7MnuCptW5ASIExqphZQISX+QMDzRIJL6beBFWw6FBJB1acaJB
+	 +SIxueUpJDTl1/VIT2zuif+TvA4OsvL/QRMJoXpM3pzJXGjEO9pCaWmHtQAveIwOz8vEX
+	 B0FuVuj++gEpigBlomGuq5GJoOUkLX6BvoobP0apze45z8qFDxxgMFEiWSAsooZdUiqCo
+	 ssnGc2X0g03S/LKlyqg6Qqs0J+bY3zO0X14PE/f0gHGvV/8eVkxTLiUXU1ZYtAfVl/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mljg55P4;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPtyzgnJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93771606A32E
-	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 07:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93771606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA88606A31D
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 07:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mljg55P4
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f4b1592265so2795835ad.3
-        for <ntfs@lists.linux.dev>; Mon, 14 Dec 2026 23:26:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797319577; x=1797924377; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1GbnnHVOdVk37Ib9QFvwKat90IepXasLMvC04YmTsgY=;
-        b=Mljg55P4gJqNOrRPsiiptiDDWfmIsY4I+YL3ha+n0dqeTBjlh8oxo4/b+qgmrWyhRN
-         CS2ZoU6wKjQAiI6+v5OwRqc29Ua0PhgZA5Ckw6RBljhRpMZrOHPj+QkxPxO6brpbJ/IK
-         fn0YzHZAVw13MSx9RZFGylgVr9NgI+F4SmRofawNBtRFjSaaFvBtMGoIbyEucRguieLR
-         7rQxlUcroQyEAlsJZ+wkeZp94W1MeF/8Rfpv12YSSJvDVqdCNPJwoALbIN5cHBimUgMc
-         DbjGirnYfNs3zelbMrXkpV6uKfI4U0Z0zcICEQC8pitwKuGhWi6C7bsJYX55ytpiHp/n
-         RFrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319577; x=1797924377;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1GbnnHVOdVk37Ib9QFvwKat90IepXasLMvC04YmTsgY=;
-        b=xBRwV456G5ZksWMHxWIkjTbHeiM91QguKnpOMzyVyXQ4BAjga6ImRg+UU9+bK4u8tw
-         HuNuL+YBw3p6q1LZSCnWSNOfktAiVkPXU7oQ25GzF7rUDtM04Y+HnEslhqpqw+aN6q5c
-         XM/iigRHGfzknXAm+PQaBiZQQRptklckgvpQ6EiCuncJiD2OUGgRrEHz/ZLWOCzsAlWy
-         1AJO8TDhaK2HQbc/WA4Te39XdjpmMDUck6pJBCm8jaS3Mi3jnKKbL0ftUs5MOZJ3PW+I
-         OI7a/FQtW/F5yNAxvTB+SiWmpfTedSYzbEVOaReDozRpbRDXHgedhajNGH3YRPES49dz
-         dvag==
-X-Forwarded-Encrypted: i=1; AL+hErHRS/6rTxIjPF+V88EEHKN9kl/2yp3s/8thdVZrCCMiOD+u+LLqmTYt51BSBXcJ1ZT5cxBo@lists.linux.dev
-X-Gm-Message-State: AB4q+uEcHYiryAHvf2A7UjxyI0dwobt19PL6gZ0nhjkxSJGznaxleKG6
-	LiM44PnkC53rswAK56g5AxvDQ6to640feaby3m9GT+9SCdWany+fvKT69RSAuw==
-X-Gm-Gg: AZFdTZeyKPaXSGH7cDXxjPAFDxCt4sHNQmUbKMWBaYXE6SmNa6QgViCiMaSO6PYYbel
-	vDirJy1KrEd8qN6+0izXpOdEo/DXmjDGHIJ/UvICr71XemeZyZ6osAycbR+heVA6Gb+kZluxpl0
-	CfHSLbgVKxZthUSv5kJkcz/4rmugEMzKfQoFA/9r5B0bm1HKlzWsfBYLENdPIf45QYgZVxHR4rY
-	TgQWmAU73IhjFHioMAWhVQwxijKqxkKTM9w7o6NkHoLhxN8S6rWDzo7bw4ZhyWBFt2uP++k6ekv
-	1W67RGWIJuJRvu/vFEDZgZsqHtxeutWXEtD1TI6jQ2nVUsr79qymyMhER9I1aGd9vE4Qf8T79Qc
-	4gGftc4RWd0Bd3RAEtM8zv8+eYKa2PJlmlH2Lh8PIn3tPMJLOS/ui/Kozc/hOPF1IX+ur8MdUrp
-	SdMiAETmkmS/AelKwgIDEjbRlLqRE9CBlaM+BJrZfV6/H0rfpwBAXJT7rxgKS+KMAi7UslQXAVE
-	fNI2QvaPVvhxFUq/WdICU3+eXqqaHQBbD5qpBitmiNA+DUxhTEA+sWmIB+O6u+cyEoNRfjYpsYS
-	WNOE0bfbdVp/cUoFaz6v/EvJuKPjVfC+BSn8EwKf80tAi7EUP4j10GeIIR0Sy+ORZU4=
-X-Received: by 2002:a17:902:ecce:b0:2f2:f9e:3abf with SMTP id d9443c01a7336-2f50459f8e9mr12409405ad.13.1797319576851;
-        Mon, 14 Dec 2026 23:26:16 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfd1d0sm9392995ad.76.2026.12.14.23.26.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:26:16 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: [PATCH v9 2/2] ntfs: write back the zeroes before a fault initializes them
-Date: Tue, 15 Dec 2026 15:26:05 +0800
-Message-ID: <20261215072605.3052861-3-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215072605.3052861-1-zhanxusheng1024@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPtyzgnJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFCC1F01565;
+	Tue, 15 Dec 2026 07:42:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797320574;
+	bh=afDj7RCPtc5Jm1jbPDeCjh33wRbA/SK0v38xiKSgqnM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gPtyzgnJxdG8jlBcmbtctw2Zg3l1YDPpTAlcXKjY/uxkeIWPGkDAbSOhY+hyjCZ7m
+	 GkTkrmQo+afOezmVeuLjoHfboC6bSMMUmTtRZ444LDytuwQkWcJmv0Mfg0CWI7wP64
+	 9/2Bdwa7ct2HpAOffbrf19YfiSA4ZNvp4dJhmtdGlmcbyL43C7hN11+du26NkZ5dqq
+	 gCXwm7f3hRiB3K7vcKPr+6WPhQIt9Mg6jk/ZZCP3nK+R1FAlp1sh4e2ATTsriF/scE
+	 aeHZn3q7kTl3kxUbFC29htoIHsLh2PIrg/nRwTDHYHPlScRVeBoxSDp6e8MS2JKiKl
+	 +D6fZjCGYMk8g==
+Message-ID: <sashiko-outbox-270143@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 1/2] ntfs: zero up to a page that a shared mapping
+ makes writable
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhan Xusheng" <zhanxusheng1024@gmail.com>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261215072605.3052861-2-zhanxusheng1024@gmail.com>
 References: <20261215072605.3052861-1-zhanxusheng1024@gmail.com>
+ <20261215072605.3052861-2-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -102,162 +61,206 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 07:42:53 +0000
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Critical] ntfs: TOCTOU in ntfs_filemap_page_mkwrite() bypasses gap
+  zeroing
+- [High] ntfs: missing mrec_lock around ntfs_attr_vcn_to_rl() in
+  ntfs_init_size_limit()
+- [Medium] ntfs: unconditional size_lock rwlock in
+  ntfs_filemap_page_mkwrite()
+- [Medium] ntfs: asymmetric size_lock allows 32-bit torn
+  initialized_size reads
+- [Medium] ntfs: repeated O(E) linear runlist scans in
+  ntfs_init_size_limit()
+--
 
-A write fault does not hold i_rwsem, so an O_DIRECT read can run while
-the fault zeroes the gap in the page cache.  If that read has written
-back the page cache before the zeroing, it reads the gap from disk once
-the initialized size covers it.  The zeroes also reach the
-disk only when writeback runs; if that writeback fails, the initialized
-size on disk still covers the old contents.
+commit cda54abf2a573cfa0d7497e8d19fba838373f7d0
+Author: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-For example, with 64K clusters, map a 4K file 48M shared, fallocate()
-it to 48M and store at 32M while another thread does O_DIRECT reads of
-[0, 64K) that fail: after a remount, [4K, 64K) holds old disk contents
-in 2 of 4 runs.
+ntfs: zero up to a page that a shared mapping makes writable
 
-Write the zeroes back before raising the initialized size, and fail the
-fault if that write-back fails.  A direct read that writes them back
-itself and fails clears AS_EIO, so take the error from the writeback
-error sequence sampled before the zeroing.  Clear AS_EIO and AS_ENOSPC
-there as well, as fsync() does, so the next flush of the file does not
-fail on them again.
+This commit extends initialized_size and zeroes the gap before
+iomap_page_mkwrite() when a shared-mapping write fault lands past
+initialized_size, stopping at the start of an unallocated cluster.
 
-mmap() of a shared writable range extends the initialized size without
-i_rwsem too.  Do the same there, inside sb_start_pagefault() like a
-fault, and skip the extension on a read-only volume.
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 5a041108cecf8..b3393147c962b 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
- fs/ntfs/file.c  | 17 ++++++++++++++---
- fs/ntfs/inode.c | 49 ++++++++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 56 insertions(+), 10 deletions(-)
+[ ... ]
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index b3393147c962..c9ce2522cfad 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1272,7 +1272,9 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 			return VM_FAULT_NOPAGE;
- 		}
- 		err = -EIO;
--		if (!NVolShutdown(NTFS_I(inode)->vol))
-+		if (sb_rdonly(inode->i_sb))
-+			err = -EROFS;
-+		else if (!NVolShutdown(NTFS_I(inode)->vol))
- 			err = ntfs_extend_initialized_size(inode, pos, pos, true);
- 		if (err)
- 			goto out_error;
-@@ -1316,8 +1318,17 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
--			err = ntfs_extend_initialized_size(inode, to, to, false);
-+		/*
-+		 * This writes to the disk like a write fault does, so take the
-+		 * same freeze protection, which nests inside mmap_lock.  On a
-+		 * read-only volume leave the range to the write faults, which
-+		 * fail.
-+		 */
-+		if (NTFS_I(inode)->initialized_size < to &&
-+		    !sb_rdonly(inode->i_sb)) {
-+			sb_start_pagefault(inode->i_sb);
-+			err = ntfs_extend_initialized_size(inode, to, to, true);
-+			sb_end_pagefault(inode->i_sb);
- 			if (err)
- 				return err;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 8eecb5e007e0..21234983c3ce 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2605,7 +2605,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
- }
- 
- /**
-- * ntfs_init_size_limit - how far a write fault may initialize
-+ * ntfs_init_size_limit - how far a fault or mmap() may initialize
-  * @vi: non-resident inode
-  * @size: the initialized size wanted
-  *
-@@ -2662,11 +2662,19 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 		goto out;
- 
- 	if (!NInoCompressed(ni)) {
-+		/*
-+		 * Another flush of the range, such as a direct read, can
-+		 * clear AS_EIO before this one checks it, so check against
-+		 * the error sequence.
-+		 */
-+		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
-+		bool did_zero = false;
-+
- 		/*
- 		 * Zeroing skips holes, so discard cached uninitialized bytes
- 		 * before making them visible to writes or shared mappings.
--		 * A fault makes nothing past @new_size visible, and its own
--		 * page holds zeroes, so keep it.
-+		 * A fault or mmap() makes nothing past @new_size visible, and
-+		 * the page of the fault holds zeroes, so keep it.
- 		 */
- 		clear_size = fault ? new_size :
- 			     max_t(loff_t, i_size_read(vi), new_size);
-@@ -2675,10 +2683,37 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 		if (old_init_size < offset) {
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
--					       NULL, ntfs_seek_iomap_next,
-+					       &did_zero, ntfs_seek_iomap_next,
- 					       &ntfs_iomap_folio_ops, NULL);
- 			if (err)
- 				goto out;
-+			/*
-+			 * A direct read that is not excluded by i_rwsem and has
-+			 * already flushed the page cache would read the gap from
-+			 * disk once the initialized size covers it.
-+			 */
-+			if (fault && did_zero) {
-+				int err2;
-+
-+				err = filemap_fdatawrite_range(vi->i_mapping,
-+							       old_init_size,
-+							       offset - 1);
-+				/*
-+				 * Report the error through the error sequence,
-+				 * which also catches an earlier one that nobody
-+				 * has seen yet, and mark it seen.  Clear AS_EIO
-+				 * and AS_ENOSPC as well, as fsync() does, or the
-+				 * next flush of the file fails on them again.
-+				 */
-+				filemap_fdatawait_range(vi->i_mapping,
-+							old_init_size, offset - 1);
-+				err2 = errseq_check_and_advance(&vi->i_mapping->wb_err,
-+								&since);
-+				if (!err)
-+					err = err2;
-+				if (err)
-+					goto out;
-+			}
- 		}
- 	}
- 
-@@ -2696,9 +2731,9 @@ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 
- 	filemap_invalidate_lock(vi->i_mapping);
- 	/*
--	 * A write fault looks at the file without this lock, so a truncate
--	 * may have shrunk it since, or made it resident: don't initialize
--	 * past the end or a resident attribute.
-+	 * A page fault or mmap() looks at the file without the lock, so a
-+	 * truncate may have shrunk it since, or made it resident: don't
-+	 * initialize past the end or a resident attribute.
- 	 */
- 	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi)) {
- 		loff_t size = new_size;
--- 
-2.43.0
+> @@ -1229,11 +1232,54 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struc=
+t vm_fault *vmf)
+>  		file_update_time(vmf->vma->vm_file);
+>  	}
+> =20
+> +	pos =3D (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +retry:
+>  	/*
+>  	 * Serialize against truncate/fallocate which hold the lock
+>  	 * exclusively while invalidating pagecache and changing extents.
+>  	 */
+>  	filemap_invalidate_lock_shared(mapping);
 
+[ ... ]
+
+> +	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
+> +	init_size =3D NTFS_I(inode)->initialized_size;
+> +	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
+
+[Severity: Medium]
+Does every shared-mapping write fault need to disable local interrupts and
+take ni->size_lock here?
+
+This runs unconditionally before checking NInoNonResident() or
+!NInoCompressed() and on the common pos <=3D init_size fast path.  Because
+size_lock sits at offset 0 of struct ntfs_inode alongside hot read-mostly
+fields, the atomic read-modify-write pair causes cacheline bouncing across
+concurrent write faults, while primary writers such as
+ntfs_attr_set_initialized_size() do not acquire size_lock at all.
+
+[Severity: Medium]
+Can this read of ni->initialized_size tear on 32-bit SMP kernels?
+
+ntfs_attr_set_initialized_size() updates the 64-bit ni->initialized_size
+without taking write_lock_irqsave(&ni->size_lock), and
+ntfs_write_da_iomap_begin_non_resident() calls it during a concurrent
+page_mkwrite under filemap_invalidate_lock_shared().
+
+When a concurrent write fault advances initialized_size across a 4 GiB
+boundary on a 32-bit kernel, a torn read here can falsely see
+pos <=3D init_size, skip ntfs_extend_initialized_size(), and let
+iomap_page_mkwrite() expose unzeroed clusters.  ntfs_file_mmap_prepare()
+also reads NTFS_I(inode)->initialized_size without locking or READ_ONCE().
+
+> +	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
+> +	    pos > init_size && pos < i_size_read(inode)) {
+> +		limit =3D ntfs_init_size_limit(inode, pos);
+> +		if (limit < 0) {
+> +			filemap_invalidate_unlock_shared(mapping);
+> +			err =3D limit;
+> +			goto out_error;
+> +		}
+> +	} else {
+> +		limit =3D 0;
+> +	}
+> +	if (limit > init_size) {
+> +		filemap_invalidate_unlock_shared(mapping);
+> +		/* lowered again meanwhile: let the fault be retried */
+> +		if (extended) {
+> +			sb_end_pagefault(inode->i_sb);
+> +			return VM_FAULT_NOPAGE;
+> +		}
+> +		err =3D -EIO;
+> +		if (!NVolShutdown(NTFS_I(inode)->vol))
+> +			err =3D ntfs_extend_initialized_size(inode, pos, pos, true);
+> +		if (err)
+> +			goto out_error;
+> +		extended =3D true;
+> +		goto retry;
+> +	}
+> +
+>  	ret =3D iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
+
+[Severity: Critical]
+Can a concurrent cluster allocation race between ntfs_init_size_limit()
+and iomap_page_mkwrite() and leave an intra-cluster gap unzeroed on disk?
+
+With 64 KiB clusters, 4 KiB pages, init_size =3D=3D 64 KiB, i_size =3D=3D 4=
+ MiB,
+and cluster 1 [64 KiB, 128 KiB) unallocated, two concurrent write faults
+both hold only filemap_invalidate_lock_shared():
+
+CPU0 (pos =3D 64 KiB)                CPU1 (pos =3D 72 KiB)
+ntfs_filemap_page_mkwrite()        ntfs_filemap_page_mkwrite()
+  filemap_invalidate_lock_shared()   filemap_invalidate_lock_shared()
+  pos > init_size is false           ntfs_init_size_limit() -> 64 KiB
+  iomap_page_mkwrite()               limit > init_size is false
+    ...                              iomap_page_mkwrite()
+    ntfs_attr_map_cluster()            ...
+      allocates cluster, balloc=3Dtrue
+    skips ntfs_dio_zero_range()
+    sets initialized_size =3D 68 KiB
+                                       ntfs_attr_map_cluster()
+                                         already mapped, balloc=3Dfalse
+                                       skips ntfs_dio_zero_range()
+                                       sets initialized_size =3D 76 KiB
+                                         <-- [68 KiB, 72 KiB) unzeroed
+
+In ntfs_write_da_iomap_begin_non_resident(), CPU0 skips
+ntfs_dio_zero_range() because vcn_ofs =3D=3D 0 and end >=3D ni->initialized=
+_size,
+while CPU1 receives balloc =3D=3D false and skips zeroing altogether before
+advancing ni->initialized_size.  Bytes [68 KiB, 72 KiB) then permanently
+expose stale on-disk data.
+
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 9ce6d028ebe06..8eecb5e007e0b 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+
+[ ... ]
+
+> +loff_t ntfs_init_size_limit(struct inode *vi, loff_t size)
+> +{
+> +	struct ntfs_inode *ni =3D NTFS_I(vi);
+> +	struct ntfs_volume *vol =3D ni->vol;
+> +	struct runlist_element *rl;
+> +	s64 vcn =3D ntfs_bytes_to_cluster(vol, size);
+> +	s64 lcn;
+> +
+> +	if (!ntfs_bytes_to_cluster_off(vol, size))
+> +		return size;
+> +
+> +	down_write(&ni->runlist.lock);
+> +	rl =3D ntfs_attr_vcn_to_rl(ni, vcn, &lcn);
+> +	up_write(&ni->runlist.lock);
+> +	if (IS_ERR(rl))
+> +		return PTR_ERR(rl);
+> +	return lcn < 0 ? ntfs_cluster_to_bytes(vol, vcn) : size;
+> +}
+
+[Severity: High]
+Does ntfs_attr_vcn_to_rl() here need ntfs_base_inode(ni)->mrec_lock?
+
+Neither ntfs_filemap_page_mkwrite() nor ntfs_extend_initialized_size()
+holds mrec_lock.  When the runlist is unmapped or vcn resolves to
+LCN_RL_NOT_MAPPED, ntfs_attr_vcn_to_rl() maps the base MFT record and
+searches base_ni->mrec and base_ni->attr_list without mrec_lock, which
+can race with base-inode mutations that only take mrec_lock:
+
+CPU0                                CPU1
+ntfs_filemap_page_mkwrite()         setxattr() / unlink()
+  ntfs_init_size_limit()              mutex_lock(&base_ni->mrec_lock)
+    down_write(&ni->runlist.lock)     ntfs_attrlist_entry_rm()
+    ntfs_attr_vcn_to_rl()
+      ntfs_map_runlist_nolock()
+        ntfs_attr_lookup()
+          reads base_ni->attr_list      kvfree(base_ni->attr_list)
+            <-- use-after-free
+
+Acquiring ntfs_base_inode(ni)->mrec_lock before
+down_write(&ni->runlist.lock) matches the existing
+invalidate_lock -> mrec_lock -> runlist.lock ordering.
+
+[Severity: Medium]
+Is an unconditional exclusive runlist.lock and linear scan in
+ntfs_attr_vcn_to_rl() necessary on every non-cluster-aligned fault past
+initialized_size?
+
+ntfs_attr_vcn_to_rl() walks the runlist linearly from rl[0] under
+down_write(&ni->runlist.lock), whereas __ntfs_attr_find_vcn_nolock()
+provides a hinted or binary-search lookup under down_read().  For a
+non-cluster-aligned fault into an unallocated cluster past init_size,
+ntfs_init_size_limit() runs three times per fault (before extension,
+inside ntfs_extend_initialized_size(), and again after goto retry),
+degrading lookup cost on fragmented or sparse files to quadratic while
+blocking concurrent readers and writeback on runlist.lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215072605.3052=
+861-1-zhanxusheng1024@gmail.com?part=3D1
