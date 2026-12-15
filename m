@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298271;
-	b=45CSQDB7HZtnkJP9vuJbMAJeAXiJ6lBduyxUAEpNP/NfDvN9qh/Bt7yx2oiRjSvCbWAV
-	 ydmz9NNEaCw/3dRTXi6avIcl3MLXnGFEM1FHSc3FXawsgPpyX9v+QzjuPfFUX0Knn6U98
-	 NKY3vGVumDP9D5Gi0tYz5rfJ/LLz7VbYjPO682ti7PEmxxZA78uW2emw9VpVVb0rvTdLq
-	 9eZHE5hP66bJXXZandbfqm/ywxwVoyXe6YVknsPz9lESdbkA/igEFq8R4aGFPytXzA4wJ
-	 +yiBWYW85zvJZANlyEAYibBLvEUPNzka+LTplz/2ZryKn3ap716oPQakUp667vhtnpQ==
+	t=1797298367;
+	b=QXERLn4mqLoDp3jipIGuZPWP8NScSapxaRVNcpzVqr+BDlM9JNO7wwEhar/805HA9GWK
+	 4p/QEKjULOTII/mLgmjTB47rQQFSYjmSegJuA+eIaLRgrrRZPAtY46XI3uInCZLPA4kOL
+	 /ySQ8IIBznelBK3LyGLijvCEUwtlc75WGchBOuBQIbTf7BzS5/R3Y3DzrEUhLktgafvZW
+	 vIKwRB/hIYLaE6JhPA+urz0csDSXRtgoRt8Glk2xzNT1XEMmBvkwPfA5JP8joDLoNrXTX
+	 LvCBU9+0cLtCBiUdcfBZxPJkEC6zRy2oSXYq7yd7vTdZ01nw9PKulDzqY3RFQsz+uCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298271;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=SgR0hsGjXz5Je7fCcU9wlDde16dKlaDcZu4VMLUad7o=;
-	b=jzsBp6qtUKRH7KWi2QuMnfR/rIRh584IPn+MWKDfSKT+L4/GVTeVHz68MWdkQJcGA048
-	 /kIXPOAtVLc5M+oBeorhP7taZeVLw7pQRFEPbBgKh6xEsqyGgp7LduJTL7G2ISL21Otmx
-	 7L5TBfP5Cjw+phxzFUGkv/NARhC/s0souNNUyLKCIbWOlQqDRy5tZrDG/To+bzzkgseP4
-	 Ib4ECyM1Nc6Nr8sF/k/Y8TrgcL58MMQj8IqVIiu8Z5INCZ/bRGYYweu8oPpDGqL477Thj
-	 jgXbncRlWpGFPCWftaDyUouovOy2FAr6LFUlboxzGMWfvQkbMcbKKKk+J2mgHPRwV6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298367;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Oe/8MO9u4Wqy1q7YxMNd5pVykXxEfuX/oOUe4wNOP30=;
+	b=nfV6Wm6C7L47PU4PR13Yw4b4ZixsUWJjYGvsUjwII7RUe853LBqE0r2Hgo727R52yFV0
+	 Q+UlivtMmbn99Pm+RcCDSzYf/FSb+ZkOrdoMzeFU9PxMCBljbCMLRVTNGxMgP10cOWuaS
+	 jpC7IzBGxIkd28FPb/nFd+hxrQQQZjxU73P0PUj6Avt5YYOE9eqq0cBkhxeVRgIuSl1aj
+	 6YhveJa70AxH9Vxse8anGPsYd7410VZ6hsH67oeJ5l2qQlPZuyxKliFPrQgAT/LCPt/e+
+	 6PcUTCX9kXJ0KR2lVekefQM7r5p9lVRUpT15lz2qM1Qzlq7nE0Bcuurfb1Q8WB3VHtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="OewP/YvN";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGox1Znw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6D9606A31D
-	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 01:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D6D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2FA606A31D;
+	Tue, 15 Dec 2026 01:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OewP/YvN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=SgR0hsGjXz5Je7fCcU9wlDde16dKlaDcZu4VMLUad7o=;
-	b=OewP/YvNh1h5Hun6QTu/Db8JcXehYUWeQOp1KKN4gFJUKqJk/b4wloOBZbnR0s
-	qrwCmMYQ7DsVOiX4dWSlEdqlW8KT1siZ4dCFJQVtCchv5LKQ1x3h+n6gUpFHf0CL
-	M3x+n+W+IFqrAWFCLmOGQKNvcCPh7B/7rZo0Qp5LXJP7c=
-Received: from [IPV6:2409:8900:1e87:de41:c08:e3cb:b9c0:d79e] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3Py5HmCBrSUNROw--.39932S2;
-	Tue, 15 Dec 2026 09:30:49 +0800 (CST)
-Message-ID: <89a06c5a-cf6c-405c-9d2a-32b84a8412ca@163.com>
-Date: Tue, 15 Dec 2026 09:30:47 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGox1Znw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 709051F00936;
+	Tue, 15 Dec 2026 01:32:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797298367;
+	bh=Oe/8MO9u4Wqy1q7YxMNd5pVykXxEfuX/oOUe4wNOP30=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SGox1ZnwihZmz+qq59xghFMJ6n8R8tP+ox9Vj7b+sdj5gUeAh5tQl2wxk1uFNg8ls
+	 paTNKdeZtfSsmN2oWQhAb041Z6K1WHTbOhVX1cIR8z4pHUh8r/+XZrPS/8BJOc/Pxv
+	 3mXvBxl0lmkk/w6omvsV3mNjMigEhIyJvVgmzBfQV8Wz30kR1/Jguduv9lKB6NEBZ/
+	 KQ7SZ4WkJhMv0J3gEjLBGHaoMi8/6lj7UzbIQoC9DK7mA4LAMZ1Vl5aJIN2IvmMa6H
+	 ixWUveiNBnb1xFmtIMNL85A70EG17rR+CJpiDK7iptAIneVPhgTUS46VUPQ9s2XF8d
+	 UW0WWEnoObmmw==
+Message-ID: <sashiko-outbox-269785@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 11/18] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-11-0ddc527ea7b8@proton.me>
+References: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
+ <20261215-b4-ntfs-delalloc-fixes-v10-11-0ddc527ea7b8@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,56 +61,79 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/9] ntfs: add large folio support for ordinary files
-To: Ernest Borowski <ernest.borowski.git@proton.me>, baolin.liu@linux.dev
-Cc: linkinjeon@kernel.org, hyc.lee@gmail.com, ntfs@lists.linux.dev,
- Baolin Liu <liubaolin@kylinos.cn>
-References: <20261214072818.1026045-1-baolin.liu@linux.dev>
- <179729762640.1327242.1379901258067870064.b4-reply@b4>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <179729762640.1327242.1379901258067870064.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Py5HmCBrSUNROw--.39932S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr15CFyDZw1UWFWkAFy3XFb_yoWDtrg_ua
-	yj9ry3Jr45Xw1jkF47KF48Jr4rKryFqas5Gr98W39a9ryfAa1Uu395KF9xZ3s3ZFyktF17
-	tF4UJ39Y9rnrujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUj0ztUUUUUU==
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Qkb5WsgmEmdOAAA3h
+Date: Tue, 15 Dec 2026 01:32:47 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: persistent per-folio runlist.lock slow path in
+  ntfs_iomap_valid()
+--
 
+commit f733f64e32d16cf7b06f00c2bae88c1f5ef470a7
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-在 2026/12/15 09:20, Ernest Borowski 写道:
-> Hi Baolin,
-> 
-> Thanks for basing v2 on ntfs-next and for dropping the patches that
-> duplicate mine. v2 conflicts with my two series in two places:
-> 
-> - Your patch 7 and patch 3 of compress v4 both change
->    ntfs_read_compressed_block(), in two hunks.
-> - Your patch 5 conflicts with patch 18 of delalloc v10 in the cluster
->    accounting in attrib.c, lcnalloc.c, mft.c, super.c and volume.h, and
->    with patch 5 of delalloc v10 in lcnalloc.c.
-> 
-> Both are on the list now:
-> 
-> https://lore.kernel.org/all/20261215-b4-ntfs-compress-fix-v4-0-e1a889d07151@proton.me/
-> https://lore.kernel.org/all/20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me/
-> 
-> Whichever lands second has to be rebased; I am happy to do it for mine.
-> 
-> Thanks,
-> Ernest
+ntfs: revalidate a buffered write's mapping after its clusters were allocat=
+ed
 
-Hi Ernest,
-    Thanks for your note.
-    I agree that whichever series lands first, the other should be
-rebased against the latest ntfs-next to resolve the conflicts and
-resubmitted.
-    Please go ahead with review and merging of your two series.
+This commit adds an ->iomap_valid() callback backed by a per-inode
+allocation sequence counter so buffered writes revalidate delalloc
+mappings when clusters are allocated concurrently.
 
-Thanks,
-Baolin
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 105898dfc66e2..f376af343f712 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, =
+loff_t pos,
+[ ... ]
+> +static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *io=
+map)
+> +{
+> +	struct ntfs_inode *ni =3D NTFS_I(inode);
+> +	struct ntfs_volume *vol =3D ni->vol;
+> +	struct runlist_element *rl;
+> +	s64 vcn, end;
+> +	bool valid =3D true;
+> +
+> +	if (!iomap->validity_cookie ||
+> +	    iomap->validity_cookie =3D=3D ntfs_alloc_cookie(ni))
+> +		return true;
+> +
+> +	vcn =3D ntfs_bytes_to_cluster(vol, iomap->offset);
+> +	end =3D ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->leng=
+th,
+> +						  vol->cluster_size));
+> +	down_read(&ni->runlist.lock);
+> +	rl =3D __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
+> +	if (IS_ERR(rl))
+> +		valid =3D false;
+> +	for (; valid && vcn < end; rl++) {
+> +		if (!rl->length || rl->lcn !=3D LCN_DELALLOC)
+> +			valid =3D false;
+> +		vcn =3D rl->vcn + rl->length;
+> +	}
+> +	up_read(&ni->runlist.lock);
+> +	return valid;
+> +}
 
+[Severity: Medium]
+Does returning true after a cookie mismatch leave the rest of the mapping
+stuck on the ni->runlist.lock slow path?
+
+Whenever concurrent writeback or a write fault allocates clusters anywhere
+in the same inode, ntfs_attr_map_cluster() bumps ni->alloc_seq.  Because
+iomap is const, returning true leaves iomap->validity_cookie stale for the
+remaining folios in the mapping.
+
+Because ntfs uses 4 KiB folios and iomap_write_begin() calls
+ntfs_iomap_valid() per folio under folio_lock(), a large buffered write
+takes down_read(&ni->runlist.lock) on every remaining folio, contending
+with writeback in ntfs_write_da_iomap_begin_non_resident().
+
+Returning false on a cookie mismatch (as xfs and ext4 do) would force a
+single remap with a fresh cookie instead of repeating the runlist lookup on
+every folio.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-ntfs-de=
+lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D11
