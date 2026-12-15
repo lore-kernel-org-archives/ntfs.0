@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298805;
-	b=b/UrFt0IncFsGOs8i0bNgMIG//jdarXUyXWYJRzKj7XZ52/0kV9xWBuxaODBz+0uuMNZ
-	 iw8j2X95RMnTzkwBSlO7j+83sww0dUfT3vNTolNwo0KimTt6dl4kjvy83ARrU/0ne5xUG
-	 WSNk+mDl/BiHLhXyeF6zptCVNuFDVD4eE8wePXS7LZ9JvMriGMIxR+tculhFZWD+GBgRK
-	 uZu2Ykcxpn0EmOuWO2rUTB2rdCPhfHpxWxMdck874SotwKZ/58JyEWZNz6bttR+IJdqp3
-	 qagjAOo7B1K3iMd6XhMER0BBMAW9nhjmhPk6K5TIpm30HkbigpAylvTxWPnIIyQrC8g==
+	t=1797298871;
+	b=ljh+367R4+87ZQpJrUWxSZ2+hcZMTkeLFegcIfP83hCl8tG1ANZa12JFUnq7WrcN7Y98
+	 i5+fgMnlVfffdSGSxD3ueLthsTQNEzZcV45JAY5f2j2G+B6pPl71hWLZHxuSBu+omXN1y
+	 GV554j2LijS5h19gzs7d3aBqQx2EujTx+ebLD1ow/ne+dtPxVJh3bIqg9sdV6UcqYTVj/
+	 7vo0ZBY5o3zo8SYG5Jj2CHmn1wyqes22SSN+h3wzYZoYgEA/IMjIST6/qilpWgu312EjO
+	 sdfV9trNj3dRdkS1Wuht869tGm+TNWlF/oN4JJ6IMIeFlQkfTvwtlpScH7bEOWZC8eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298871;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AqRVw/7m0XsuBlFlQWsE3fZUcWgW8v+Sx5S07uzcYlo=;
-	b=jCqPJqLH/f0pwRH2c+/bdumVik21Qwjb9shg0PRk1s6U3fRE4278qIhlfJ9JX8jiYKu5
-	 5wkY+IYAXx7o91jRfikA11Do1RrHM8XZ4uffHkcE2P14R1DVUi3qqglJKIlSvNqvqM8Lx
-	 Y6nURJBZ5sCMMonB0NSRyT73V1mbj7qBclH0cZLHOtIm1cEZrD+AfowZn+q3ijaH77hCr
-	 DHe1PG62v8QlyVRNnMi9sDTfJ8yHcrWUTpiSX3PSvgvFuwgCZMrThWl8FBl86PAr1Tpj/
-	 ++Q7vqBaKPTRm3pNgyWP82vcRKBO/II6dKSQtw1PzJEuk0H13EQbCVyA9mMa+9xmLyA==
+	bh=nRMM+NUEe06nV+r3v7Nogg35ZFKuj8owe9u1pEODbSg=;
+	b=lViGVt8yDci9pFiXRKL83HBz6mMpBxKpumbbZP2nKzXqAPW1odeg/tIMcw2JOyheocPy
+	 0LX4OUABT8QE6efn+QosfDP1k6jkgPumRFcT05RRvj0H3reDs7gBV3Pf/RMagCc5jI3cd
+	 o51/nmGdOEZt5CgM6EQpCof+hXX4G3S505ohZ6J6Czl5vQqPM2V0qn+Cwx0K8LF8k0x5M
+	 ARJkB5TrgttfmfPOGbxPcklMmx8C/3BZlAucawToRp3ZOrP2xSOMZmHMd94kU8YPfWIgn
+	 spITwUjtR0vh5ATx1P0Z3Tm/8VIio0eeXrqwhryLKqBhrsNJOK98KEKkb/VaO5To9BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgFaAehS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFFN3Swi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED59606A31D;
-	Tue, 15 Dec 2026 01:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D60606A31D
+	for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 01:41:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgFaAehS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4609D1F00936;
-	Tue, 15 Dec 2026 01:40:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFFN3Swi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 021E71F00936;
+	Tue, 15 Dec 2026 01:41:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298805;
-	bh=AqRVw/7m0XsuBlFlQWsE3fZUcWgW8v+Sx5S07uzcYlo=;
+	s=k20260515; t=1797298871;
+	bh=nRMM+NUEe06nV+r3v7Nogg35ZFKuj8owe9u1pEODbSg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EgFaAehSOBU2vhLTuH6hn/OE22sktgSD5sh5+lkBIQqOAf9CjWAnrstNPwQF3Em+P
-	 KUZTItVxxmWff9YYkNu2U6NszT/587RGAM80fPh9sgh634nh9D9e/jAPbrE//3fbVg
-	 56lm8PWMJhcV+dDwoZd6Mli/Xul3MpRBbvebVk+WuL7Vls5gTOYxksZgBWgU8kyWeJ
-	 FOz4+boY+j3kOnc2Kbiy4MeGfTVSD7k6X5DfOBjGrXgkSW1sW7B2qjVVwaAHGForhk
-	 VJsV/t8u5/O9LptFykXJRczQkELBFWgEMcgX07tqc63NOCiDBIjebOreC6AfWX0pBW
-	 cmPVaKIylN1Ng==
-Message-ID: <sashiko-outbox-269791@kernel.org>
+	b=cFFN3SwifzLrf8g38NZIIEQRTZUz+vQ43rDkpaK81nbZLOAvGKUSM0wr+UfoCup1M
+	 h08Kf79RlO6heBkmR0WKryl2uGxF/cyLBPFev441aWHZuXfZLFpfcSAFzNimLGye9O
+	 p7w3tn+gIBGtqnHfWEiTx1nqDaDUS3NjGkQveesaCdvlu9wE8twjXv2BsHeUOB8onP
+	 50Bp11aYz3rIBk8r+qj709Z+XCLxXK6YRsIDmtE5PInLubCgcVTfcF13X152NcZpuV
+	 2agFuzu2FYcWVDxengXI6ZW32cERJSbwJmIWm3qQgt+LtJnMY6D0KqSsjw8ARkCU3I
+	 x+wS91dnaMXbA==
+Message-ID: <sashiko-outbox-269792@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 15/18] ntfs: keep the allocation of a named stream
- on the stream inode
+Subject: Re: [PATCH v4 7/8] ntfs: keep the old compression block until the
+ new one is in place
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-15-0ddc527ea7b8@proton.me>
-References: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
- <20261215-b4-ntfs-delalloc-fixes-v10-15-0ddc527ea7b8@proton.me>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261215-b4-ntfs-compress-fix-v4-7-e1a889d07151@proton.me>
+References: <20261215-b4-ntfs-compress-fix-v4-0-e1a889d07151@proton.me>
+ <20261215-b4-ntfs-compress-fix-v4-7-e1a889d07151@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,75 +61,100 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:40:04 +0000
+Date: Tue, 15 Dec 2026 01:41:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ntfs: ntfs_attr_update_i_blocks() clobbers base i_blocks for
-  non-stream attrs
+- [High] ntfs: unclamped hole length in ntfs_attr_replace_clusters()
+  corrupts runlist
 --
 
-commit 9c0baa20d68e4e17705a0cdc133e2d3a85974619
+commit 62686e50328c3144022f3893fd9791754d32adc9
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: keep the allocation of a named stream on the stream inode
+ntfs: keep the old compression block until the new one is in place
 
-This commit introduces ntfs_attr_update_i_blocks() so that updates to a
-named stream's runlist write i_blocks on the stream inode instead of the
-base inode.
+This commit adds ntfs_attr_replace_clusters() and
+ntfs_rl_punch_hole_keep_dst() so ntfs_write_cb() replaces a compression
+block's runs and updates the mapping pairs under a single hold of the
+runlist lock before freeing the old clusters.
 
 > diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 60fe4a7d4e80d..9d09277bc3120 100644
+> index 607caca193a57..0e2290efd692e 100644
 > --- a/fs/ntfs/attrib.c
 > +++ b/fs/ntfs/attrib.c
-> @@ -3771,6 +3771,22 @@ int ntfs_attr_record_move_away(struct ntfs_attr_se=
-arch_ctx *ctx, int extra)
->  	return err;
->  }
-> =20
-> +/*
-> + * Set i_blocks from the allocation of the attribute @ni.  A named stream
-> + * reports its own allocation, like ntfs_read_locked_attr_inode() sets i=
-t;
-> + * other attribute inodes (the directory index) report on @base_ni.
-> + */
-> +static void ntfs_attr_update_i_blocks(struct ntfs_inode *ni,
-> +				      struct ntfs_inode *base_ni)
+> @@ -6064,6 +6064,104 @@ int ntfs_non_resident_attr_collapse_range(struct =
+ntfs_inode *ni, s64 start_vcn,
+
+[ ... ]
+
+> +int ntfs_attr_replace_clusters(struct ntfs_inode *ni, s64 vcn, s64 len,
+> +			       struct runlist_element *new_rl, bool *keep_new)
 > +{
-> +	struct inode *vi =3D VFS_I(ntfs_inode_is_named_stream(ni) ? ni : base_n=
-i);
+
+[ ... ]
+
+> +	old_rl =3D ni->runlist.rl;
+> +	old_count =3D ni->runlist.count;
+> +	if (!old_rl || !ntfs_rl_find_vcn_nolock(old_rl, vcn)) {
+> +		err =3D -EIO;
+> +		goto unlock;
+> +	}
 > +
-> +	if (NInoSparse(ni) || NInoCompressed(ni))
-> +		vi->i_blocks =3D ni->itype.compressed.size >> 9;
-> +	else
-> +		vi->i_blocks =3D ni->allocated_size >> 9;
-> +}
+> +	rl =3D ntfs_rl_punch_hole_keep_dst(old_rl, (int)old_count, vcn, len,
+> +					 &punch_rl, &new_count);
+> +	if (IS_ERR(rl)) {
+> +		err =3D PTR_ERR(rl);
+> +		goto unlock;
+> +	}
+> +	ni->runlist.rl =3D rl;
+> +	ni->runlist.count =3D new_count;
 > +
->  /*
->   * If we are in the first extent, then set/clean sparse bit,
->   * update allocated and compressed size.
+> +	if (new_rl) {
+> +		rl =3D ntfs_runlists_merge_keep_src(&ni->runlist, new_rl, 0,
+> +						  &new_count);
 
-[Severity: Medium]
-Can non-resident metadata attributes other than the directory index still
-overwrite base_ni's i_blocks here?
+[Severity: High]
+Can passing len unclamped and ni->runlist.count as dst_cnt to
+ntfs_rl_punch_hole_keep_dst() corrupt the runlist and lead to a slab
+out-of-bounds read?
 
-ntfs_inode_is_named_stream(ni) is false for AT_ATTRIBUTE_LIST, AT_EA, and
-AT_BITMAP inodes opened via ntfs_attr_iget().
+ntfs_rl_punch_hole_keep_dst() clamps end_vcn to the end of dst_rl, but still
+writes the unclamped len into the replacement hole:
 
-When __ntfs_attr_update_mapping_pairs() calls ntfs_attrlist_update_locked()
-on a non-resident AT_ATTRIBUTE_LIST, ntfs_attr_truncate_i_locked() reaches
-ntfs_attr_update_i_blocks() and overwrites VFS_I(base_ni)->i_blocks with the
-attribute list's allocation, corrupting st_blocks on the base file.
+fs/ntfs/runlist.c:ntfs_rl_punch_hole_keep_dst() {
+	...
+	end_vcn =3D min(start_vcn + len - 1,
+		      dst_rl[dst_cnt - 2].vcn + dst_rl[dst_cnt - 2].length - 1);
+	...
+	hole_rl[0].vcn =3D start_vcn;
+	hole_rl[0].length =3D (s64)len;
+	hole_rl[0].lcn =3D LCN_HOLE;
+	...
+}
 
-The comment also assumes other attribute inodes are the directory index
-reporting on base_ni, but ntfs_read_locked_inode() initializes a directory's
-i_blocks from resident AT_INDEX_ROOT while ntfs_read_locked_index_inode()
-sets AT_INDEX_ALLOCATION's size on the index inode itself.
+When vcn + len exceeds the attribute's allocated clusters, this creates a
+hole extending past the LCN_ENOENT terminator.  An unprivileged user can
+reach this by calling fallocate(FALLOC_FL_KEEP_SIZE) for one 4 KiB cluster
+on an empty file and setting FILE_ATTR_COMPRESSED via system.ntfs_attrib.
 
-Updating base_ni->i_blocks only when !NInoAttr(ni) (or explicitly for
-AT_INDEX_ALLOCATION if directory reporting on base_ni is intended) would
-avoid clobbering the base inode from auxiliary attributes.
+That leaves allocated_size at 1 cluster while block_clusters is 16.  On a
+4 KiB compressible write, ntfs_runlists_merge_keep_src() -> ntfs_rl_insert()
+computes a zero-length trailing LCN_HOLE against the terminator at vcn 1.
+
+A second 4 KiB write at offset 4096 then causes
+ntfs_non_resident_attr_expand() to stop scanning at that zero-length hole
+and reallocate ni->runlist.rl smaller than ni->runlist.count.  The next
+ntfs_attr_replace_clusters() reads out of bounds at dst_rl[dst_cnt - 1].
+
+Depending on the compressed length, ntfs_rl_insert() can also produce a
+negative trailing hole length causing -EINVAL, or ntfs_rl_replace() can
+advance LCN_ENOENT past allocated_size and write inconsistent highest_vcn
+and compressed_size metadata to disk.
+
+Should ntfs_rl_punch_hole_keep_dst() set hole_rl[0].length to
+end_vcn - start_vcn + 1 (and ntfs_attr_replace_clusters() clamp len)?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-ntfs-de=
-lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D15
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-ntfs-co=
+mpress-fix-v4-0-e1a889d07151@proton.me?part=3D7
