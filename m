@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379835;
-	b=NRtoqezpGwFr+Et8L2HWipIN7zSDlQg0EUHCWUKrmdE1Y+IY0Kg+1ByJXp0WMY/i9PSa
-	 ES+XtgpXCBwU+2tXKsc4TcaguyXBRGtuL3+Byezm5p9uzM0PIa+2Tppa1OO5KNq3yMjxi
-	 HqyHS6btySjr+VRSKsTUq73gyMel7OMFiPSdGQNavCCIFnyp5VrxTKWU6v4TNrtZf3X2B
-	 DxxMExSPB6z27UY4pqYQze1IuX2ozbxUnVjC/uPkXAsUV+vL9UKr/uQ/G6dh2RnN44UL5
-	 gSg+yRvZFSPtb52iREHlD2iO8YyJ+ZvI8AzHbso440mtwhb4Dxh67nvoSCLG+5eJbIA==
+	t=1797383442;
+	b=vsm/CzHA8w3fwCFK5ttiN4t0sIccrSCH7l5Oa1xrKwKJTMTN4J4WGes7JHKd3z8aeUkB
+	 G+OC3ml1tSD9XYnU5M0UgI4RNwajXxmHmIYS8aTQBicLHtki+nYBiAIPpNiNuNO0qTxvq
+	 SglrUSBWrN9Y+WubYsZcDf6hm+TYbv6Tzf1aHpTbvViZ6NRCWkhdknFmNleIo0IoGb6Qo
+	 U2VXo4iNcoWReXplleT4094QOnhzxlf0bdFn3MECndirDBCXu4yJlFA+kE2QlVcZZmDgC
+	 vUD5J0SkVauNbcJC0tmmw61a+UYsHhBGIHVdR7r9BrY0DsFVsdkzbaq8ZXo7BgMftMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JLY4pO2aldQgWRAEhpcZUHtOoBeLFxvJsnQko5gl57s=;
-	b=mXeSpKz5iG53YHtQcqoSgg6mfpKS+XLBY6sPnQrWvcs3prSkDE5AvQcz9QuoTPeBx18r
-	 IMwKgEVmlxq17kxzKT/rbQWAu+86oNibKG86cYW6PRAc0vLHxcASYMWnvGx6Z3i1yL46x
-	 ZpY4Keu9W3LQK3wtoNCh3g8c343HUdFXj35QESgM6B9DHMde4nBpiw/3sejPkK/w7/U1y
-	 AQbiV8JWgHAxeLGswNJ04SeuATxlxfLrcZGNheMKtWqEVd9nTdAderdWvDJ898J0H/ctb
-	 8UwYvnt6b/H6Z98aOfbta6Z+QY2QriBrlRDU/OdfYc/SxDkBYxDyxX6lAe5m0Ll8dkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383442;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=e4FEFIo86gFkGIJ/Rt++Sy77+WWMcvoWm+Qt284jbqw=;
+	b=1mKT5W/oenKlr8dvIW31Bm+dQNHS9+Fo0GOCe5qFTcbuxkLDlFXV2I1Xz5wfRF8tLegg
+	 m+AX+Q0b6ZY4vrQGvvrud2v/oFQOgYu6kyhKlq8db6iHVcFexllkIoi1AACa/w2FlKpPu
+	 9as4Dr0By7HYcPYVlO6Tfy/RW8VJcS6nLToC5oivfPAcFUs7WE9rTuOiZtiKoX9w/obfU
+	 VTAUR/BcKwA6Ij8HTALHaEk55N/Fh8iOSMfxA7d2d8113zuQKH7nyUYq1bflcrzeIV+Sy
+	 Iv5ncTRW/qp3CXFZ++meo3icJNNG6P1wdhz6X+xbdMixW/T/5LLNivN19+chsoNJWlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0eCWxJo;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lTvwWNXR;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF6E606A31F
-	for <ntfs@lists.linux.dev>; Wed, 16 Dec 2026 00:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A321606A31D
+	for <ntfs@lists.linux.dev>; Wed, 16 Dec 2026 01:10:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A321606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0eCWxJo
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f03920c477so10767325ad.2
-        for <ntfs@lists.linux.dev>; Tue, 15 Dec 2026 16:10:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379834; x=1797984634; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JLY4pO2aldQgWRAEhpcZUHtOoBeLFxvJsnQko5gl57s=;
-        b=s0eCWxJo58RGGqassyvoxKqHw30ZOsKfzJIhbjVrrW+HMewkulDx+aEwtaD8UmapIH
-         bOcOjT/yfe9UuqhLHjZPuP1cIQFk+hJk9cWwectFtdXUtX8DPHv3ACSdtE2UIgnuarzp
-         cF1ZuxmagY/EZlAmZw++BtntbcbZK+dPYHiKzSmT51YuPGr3R4zDrqGgbN7cftw/otad
-         isH6dHFSDhUMEmAuNxBsTxXY37M3ztyUZnwyPJdcaVwbHeiTsuJX9K7je5UZRtp3HdNM
-         OCmxI9MC+SXny7YqCe6SN0CDXEJzjJvM7Ym3G0snS/ZwEOy1Bvqy54RaXP2XkbUVTXRz
-         tWgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379834; x=1797984634;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JLY4pO2aldQgWRAEhpcZUHtOoBeLFxvJsnQko5gl57s=;
-        b=0aSuyP4guPC5ujVVZ74ClnQ88AQsVL0SmUwudPZN/elfSP2UdKlwdULt70bEAOFKhR
-         f8WD7sEpuc70If4p4Ceix2ci0FFgPugx1L4uQJJukMBMyBchKwBDhrY6Y6LGTqv9AvP9
-         gFHMfOh98r7yNLIxMzjzNjDpn9G8zkUCNlXlhmhcqSeyAvR1WfQ/SGDKA1IpngDaVM9m
-         ZvgBOfntxfLrMFvC5+wuNgCzIspQD3e7HD5HHqL0vO6PkXYPqW9pb/U/MnLD/76CuUsJ
-         ApY+OUh5AqhULF7vDDEHsRoI+eH4EMp76rGffbXdaCoufMpQHDBF3vRnDZVKeVuZMaEw
-         6ISw==
-X-Forwarded-Encrypted: i=1; AL+hErHgQoVsOUzFdU+TVc4puFgkZgG691Mh6Ta4cfHs/MPIcJHsdgJUrp8ApdOx2OcVMU8y/4Aq@lists.linux.dev
-X-Gm-Message-State: AB4q+uFmN34BHrJ1WiBZRTPmlRcAgLhOIZBCGjJi5GsoBYHb0sgq2VxV
-	eGzXSoBgENLNQ/Z9Sgg3ZLc7grbMfuZ6FTeYg+qwEzZ29lddZDzCgfAB
-X-Gm-Gg: AZFdTZeg5J8jsgG4CSHxXqfrtMn67hhz+svezggCG01VhEEFivwsQjucVFHEfjpoK0G
-	YvfQHjdU8dDqMjy2yrAGmhZ6aqrmgP3cKXZGSyIePgobkXXivpGY2dgGL105zToIZkkKGegciha
-	xRnpZe4d3Myyqm4fcMr+mVKljpY1zM2/mq5yZgm7pPABcNFqBCVH0m873eGLwWgQqtPrh2aPL9V
-	RFVV6yw/xjY/BzPcED7tZ0tlydhZUsYa5VmoO6w7PxaH6alQk74/EP43aCn336pg0C5+sYM2uaG
-	qHI9gtUOxcg1YXh+iryPGNi861vl/vYiNhz9qyBk2YG3faa3DAiv3DtWwXeQbTsgamk6L8cxseJ
-	q1Ee06aRf+gaNgnt9i6c86ILhsZPkBJfjZdYVo5OtT4n8lwtG1vCV/UxpJZt7Hwi7IvGR0MC0rD
-	Nbfs1L9JrccXQ6R9JnBgusWWDpJuGrDtMoPHqR5xNG8Lax7TFWTNbWzIDB2jotpJaYWY20/shZt
-	x3Kxl7EuudckkF03yTPPAis4+tD9VkFDD1RgWTnW3en96oy/rGQG4Uo9/XEd6FRHiP/X+qzV7vK
-	6PBc3evwcKAw8b0kAXbFAlalQ8E29GFEtkPS3g7APyRqf6vV9nvdCjg/Jh4=
-X-Received: by 2002:a17:902:ebc3:b0:2e6:1c21:158d with SMTP id d9443c01a7336-2f521276d5emr5300465ad.50.1797379834158;
-        Tue, 15 Dec 2026 16:10:34 -0800 (PST)
-Received: from localhost ([211.173.3.137])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9aebesm30225835ad.43.2026.12.15.16.10.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:10:33 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:10:29 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Forest Huang <foresthhys@163.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Hongling Zeng <zenghongling@kylinos.cn>, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ntfs: require ownership for system xattr changes
-Message-ID: <ayHW9a79lyGUtPbC@hyunchul-PC01>
-References: <20261215162040.4109321-1-foresthhys@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lTvwWNXR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=e4FEFIo86gFkGIJ/Rt++Sy77+WWMcvoWm+Qt284jbqw=;
+	b=lTvwWNXRkqtfDSkN4+lmWV0cYlYLI4T9QC35SkN1nBclrQAN2bob3TXOPmxxPe
+	eSHIrwlxS43JVBKP303o1YJkZ5FMLd+g9PVZzkvSvgXiA812j0nlNkrvfZGbMKBt
+	pngj6z0YtBrWp/muF7CuH2eePKXM9va0zSEzGOkIlp98E=
+Received: from [IPV6:2409:8900:1e87:de41:1d6b:232f:3a97:dae5] (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCHtaQA5SFr9gQgMA--.6003S2;
+	Wed, 16 Dec 2026 09:10:26 +0800 (CST)
+Message-ID: <13a81f99-d284-4b49-9b03-e0d1c7325ba4@163.com>
+Date: Wed, 16 Dec 2026 09:10:23 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -97,10 +54,28 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: require ownership for system xattr changes
+To: Forest Huang <foresthhys@163.com>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Hongling Zeng
+ <zenghongling@kylinos.cn>, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215162040.4109321-1-foresthhys@163.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
 In-Reply-To: <20261215162040.4109321-1-foresthhys@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgCHtaQA5SFr9gQgMA--.6003S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1DCrW5XFWxAr45KFy8Xwb_yoW5AF4rpF
+	ZYyFn8Kw4UKr4Ik3Z29F4jvay09r1kC3yUGF98X34vy3WDX34fKr9agryjvwnrJryfWan8
+	XF4UX3y7W3yYvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UTKZAUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QKcZ2sh5QIDkwAA3t
 
+
+
+在 2026/12/16 00:20, Forest Huang 写道:
 > ntfs: require ownership for system xattr changes
 > 
 > The VFS delegates permission checks for system.* xattrs to the
@@ -128,11 +103,50 @@ In-Reply-To: <20261215162040.4109321-1-foresthhys@163.com>
 > Cc: stable@vger.kernel.org
 > 
 > Signed-off-by: Forest Huang <foresthhys@163.com>
+> 
+> ---
+> Environment:
+> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> - Kernel: Linux 7.4.0-rc7, x86-64.
+> - Compiler: GCC 14.2.0.
+> 
+> Testing:
+> - Unpatched: uid 1000 changed a root-owned 0444 file to mode 0666.
+> - Patched: the xattr write was rejected and the file stayed 0444.
+> 
+> Reproducer and logs:
+> https://gist.github.com/ForestHYS/1bff3471e024ed20dcebd66dd2c40d55
+> 
+> The patch was prepared with assistance from DeepSeek.
+> 
+> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+> index 68397b2a4..ec4b4ae57 100644
+> --- a/fs/ntfs/ea.c
+> +++ b/fs/ntfs/ea.c
+> @@ -922,6 +922,15 @@ static int ntfs_setxattr(const struct xattr_handler *handler,
+>   	if (ntfs_is_reserved_lxattr(name) && !capable(CAP_SYS_ADMIN))
+>   		return -EPERM;
+>   
+> +	/*
+> +	 * VFS leaves authorization of system.* attributes to the filesystem.
+> +	 * Changing system attributes can alter file flags and POSIX write
+> +	 * permissions, so require metadata ownership or CAP_FOWNER.
+> +	 */
+> +	if (!strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) &&
+> +	    !inode_owner_or_capable(idmap, inode))
+> +		return -EPERM;
+> +
+>   	if (!strcmp(name, SYSTEM_DOS_ATTRIB)) {
+>   		if (sizeof(u8) != size) {
+>   			err = -EINVAL;
 
-Looks good to me.
+Looks good to me, thanks.
+Tested on ntfs-next and with the patch:
+as uid 1000 I could set and clear the read-only flag on a root-owned
+file and then write into it.
+With the patch both setxattr() calls fail with EPERM,and the owner and
+root are not affected.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
---
-Thanks,
-Hyunchul Lee
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+
