@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508094;
-	b=gCdRB5q0rzcoFtz9GNxgTUQCiaUiDzgh9NOBL5pD3mnwq0Rm8xrV5SGA2j5Vp+Dsy7cH
-	 JJYlVnkdmuo8ih+n9Z2GUgusUYN6uh3/c0z/AGJQctTo4JabSsInG+0ijWgRHvuauQOvx
-	 RMyKYvh5mDtQXuWTBcpZl7IzB2Mh7KXRLtGgGDxcgDgrUZ0onLJ7HATyfWXP28o655X1m
-	 iBYPJKdKW8zU3mklTMC5e035bVBa0CEWd65Cm1bdqYnvQfaPz+/QRhC2tK+QK76J/8Z94
-	 9QjYQiGsT8TMxunYRJlkD8YDz/2qw3QOpFrU8x7vblwYw+7CkOdM/wdgxbeVCA77+cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508094;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EEuY9kuLwcHcy238l6+Xl13y4A6NpggMM9fZ5Rh59BI=;
-	b=rUMB+AoEznYCE0DPdpVJC7OT3CnNOIOwXYmz1qmhMafKOwOhzlG5AK2l4Hf7V8Xo/XV7
-	 URWQnpsPfGlQ6eQk5RYLeaXvSeIs+JZfVQ3H2NvuYwxfSRNSRJX0PFOvo316Uwcrv3f4g
-	 N76YCy6qVhjVXcndD5nfqHxWNKmEKF8XrKojK8Ph/sKrpXNkXexohdonVNBWBAH5aWsVY
-	 iF6hP/5naQowiIo/wo/F9Y8l/IWiQaj+c3lphNeQHznlAl5J0OhgL9aZMi1u96IorW3X8
-	 4Mtsr92rKB2H0VhuHr7NcsjRaFOkwG2+HEJIeaqEs8pw33YNky57GxWSo3k84TyH+dA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEZQyG6h;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797514506;
+	b=JweG/OAHPRHfkklg0kkJlxx4ycpy+7ouUsTHeFrsG9yACKusSbVh+VcvciWFi7/7L+cU
+	 /dW6c/cBYO0hesxwZjzmQEsZR9Uc8i5/IXABu3hNsPHhXgiGr1rL1Qw02kRoxa/kV6iYq
+	 5RUK4xxFjqwJbxA+peblffXym/iH4q9k+ChtHlXRGE3kHIqrd8ltR/AGtgh6goS1fFaOg
+	 tKpRKMFzKwVZJ7IjRv/0b2VFgjgTWW7383f6qAEkdHXVJ5ci1cRjrMoVtHPslXokYm5tI
+	 6TbK2XfGgAucLIRLmn+07fpyIxvv6/a3IYPKu7Xnbc71HosM0k6KKgt0PhVfuQd6zLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514506;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7XxsQ4gMhYn4KExwRJ9SaWZe69Sqm0pCb64pp/S7gnk=;
+	b=2VDIQGZO+jQWl40arViJ+aJFauMm/Hdg2H5w8etRrlswMM7weP2LXQ2zPG0kZKUrW88B
+	 wkbz2UcDt9eIx0Coz7POaX2oo1entykgjX7H2P56HsVb3dp8AdNn+5z4TXZkDvoimtAIh
+	 ocHd3QJ3PqtQmBlFxdEm5DL/a/dIOycpogF1J1I5jfUrywRzZvutULNuM4+dodVvYAD/z
+	 dzhTlKcQs+ILkfyzA01DuxeOi6zJfFRInraA3cY1W1SwnavdlepYdv+baSVHYiwfEenu+
+	 DXrh10n6pqq/PYOWqCpBJwEi977jWR8bnFmfK3vjAKX2/6MD++Gad/JqO0kb/HN/SEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjfcuTfp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF11606A31D
-	for <ntfs@lists.linux.dev>; Thu, 17 Dec 2026 11:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7691606A32D;
+	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEZQyG6h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FC51F00936;
-	Thu, 17 Dec 2026 11:48:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjfcuTfp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797514505;
+	b=2kOG0P8tAAcK/NfO6A2yhTAyt3soX4fAj61GvpSjx74BWvYAwRXUo2q97S9oaWtaDgaV
+	 zZmsnLVB5gjC+C6WDQezn9+fsNdeZrESlxgaeK8DpL5QA6FvPH8YbEOqXPAmfnTc2wm6J
+	 kBybQHGYrmHU+XptkN7iLijF0kdQBxzGEozL0tk9nAOQQ3MXyfETqnzGZl1xdyiOPLmpK
+	 QVCsBGvNlTwcbmCzmOEejkFXwI1IYnFVSOGHwqTE01qdNrlP2hV33p5Tjl7J7QJ63iUsw
+	 1jQU7lTMo9uPS4gYS9BbddwgUt0Bl70YyNwCsDOTbZnCXnVjyWs6d/vV3BGwlZiCcdQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797514505;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7XxsQ4gMhYn4KExwRJ9SaWZe69Sqm0pCb64pp/S7gnk=;
+	b=UGcDhEGoEEbaHMU50mrDCdIItdrksQ60ze5pZRyfaTkPbun94JlwPS/6Lefh3UUNKxcp
+	 HvGX4m7zLyDPeUqyW/IoIZMFcXlcuOer7DXFW7hLT9OTG83HDPxBP+Y0wGmer+BU2SOc8
+	 ZBn7cWKCb787EBCJvvM24ebpRFwIhq8hw1VQSvgk7Mo0jDOIDIlaziaSIp5u9/16avRn1
+	 hdRTEUfCUtocX6Kd4w/nOZBbznNpHgUBHSiyhb7H6ZPn1Ci9ITrnK/pUhozMeltHkibV5
+	 7IhJJC8ccNMM9gcSEzrSStlG4j5DlCu8td9OAqhwx4cmG012/mkHR9lvOhOMhWrtx9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2103D1F00936;
+	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797508093;
-	bh=EEuY9kuLwcHcy238l6+Xl13y4A6NpggMM9fZ5Rh59BI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lEZQyG6h3GnAgk5dkFKP7yMf1AGxfWUMpcBTN30HT28ntdkLsV19MddNbwViEc2TT
-	 Gqb8PHJjz3sT+L0MO6QDHQUynMCen6NYZFnCvpzfO83z28hZjQiQ4hzQHsSfOim1Tf
-	 AkVBSrj+RqO1kYGddJKl30SYvGGu1BxLCUOujrg4iiSTjcMcpnnT/7tngKDoLioEYJ
-	 T86MiEuEn2njrJn8a4tmKgnoxDnLUSDkRMsGwndeU5w/lu9q8QLVtTs1c1NbZ/tyzQ
-	 NQTOAD8Q37PzYSqIl/zvCYiZQQe4rFdOvWi/1mn43psTA64r9tBrcdaJrJ7DMW+Aaa
-	 R6wH7oPoSrvPA==
-Message-ID: <sashiko-outbox-275154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: fix bio sector and length for unaligned
- synchronous attribute writes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyungjae Lee" <holyting07@gmail.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261217113513.568-1-holyting07@gmail.com>
-References: <20261217113513.568-1-holyting07@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797514505;
+	bh=7XxsQ4gMhYn4KExwRJ9SaWZe69Sqm0pCb64pp/S7gnk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JjfcuTfpOHgrgFSehHtrCfVtXoRZlza9qq4OXJX7uG6fynMyqIB8e1xs6qQON82oO
+	 Uc39kmVE8K625MhHvVodqk6hXpXQDYNJnW0RmMjA/J3hQPwB4pB7Yu1NSyyQ4tYkJa
+	 GSs1hzYPsp4Ohf3CIVv4awyCJkcQloVDV3BSYNGMbzHJyfJfw5x2WiPXvNpnJ8l9u7
+	 bZnsBqLgG/3JDzGOSxxMfA8322s965IvF771NgUR7FWUVbASj4iQYAVxY+In7HkDHk
+	 6Cum6i+k8and1DFB3J0sq+1r07TgVuSLh1W92rhpvo2sGb3pD11CZuk7aWokRX4LVF
+	 c/nyT/m3GNJnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A35CF54CCA;
+	Thu, 17 Dec 2026 13:35:04 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Subject: [PATCH v6 0/4] iomap: don't stop zeroing for a fatal signal unless
+ requested
+Date: Thu, 17 Dec 2026 08:34:54 -0500
+Message-Id: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,97 +84,149 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:48:13 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMS2qEQBAA0Ks0tbZCV/XfVe4xZKF2GXujoNJMG
+ Lz7QDYRMQd47wWbrEU2aNULVqllK8sMrfKNgmHq5m/BkqFVwJo9EUfsLcpztyhl3lfMMficRhv
+ ZeWgUTGXbl/Xnt6sErXr8JyshYR5M7HqTMkn4nJd1n2SYlo8sFb4aBZX/BtbhOjBqdGSo653rj
+ Oa7wZyHdB0MEiZ2QXw2Q5TxbrCngfg6WNSoYz865hC09XeDOw/2OjjUGG3gHK1LlPJ1OI7jDY4
+ 9Cs6mAQAA
+X-Change-ID: 20261128-b4-ext4-eintr-d876d9f48256
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>, Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514504; l=4901;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=+2rgQR01b8EWNpnZ87WCmzwcO56XTfIt+c5A1F2Lslc=;
+ b=/Y3gHOwlpIfz7MCi4HlT/FjXHzBQCQ3QhK4fNsj2YP7X3CQHM8aAh6FbGGlwMqPniv0CH0VCM
+ OFqDAzPZFHqAmQwxKW5CR3h5z5+t5LS9EJj30iw4QobymIbYaAhG0PR
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: unaligned sync bio I/O in
-  __ntfs_inode_non_resident_attr_pwrite()
---
+With buffered_iomap, a SIGKILLed ext4 truncate can get -EINTR from
+iomap zeroing after the new size is recorded, and ext4 reports it as a
+filesystem error.
 
-commit 243bad37e0eb646425a43659a9a31c24db570044
-Author: Kyungjae Lee <holyting07@gmail.com>
+iomap_zero_range() now takes a flags argument, and iomap_write_begin()
+stops for a fatal signal only when IOMAP_KILLABLE is set. Buffered
+writes and unshares always set it. Three zeroing callers pass it,
+because the user controls how much they zero: ntfs3's
+ntfs_extend_initialized_size() and punch head, and ntfs's
+__ntfs_extend_initialized_size(). All other zeroing, including XFS,
+becomes unkillable.
 
-ntfs: fix bio sector and length for unaligned synchronous attribute writes
+Michal Hocko, ntfs/ntfs3 maintainers: is opting in those three callers
+enough?
 
-This commit updates the synchronous write path in
-__ntfs_inode_non_resident_attr_pwrite() to derive the VCN, cluster offset,
-and bio length from the byte position folio_pos(folio) + offset instead of
-the start of the folio.
+linux-next (next-20261216) has three more iomap_zero_range() callers
+that need the new argument: two behind ntfs_zero_range_unkillable(),
+which can then drop its worker, and one in exfat_finish_dio_gap(). I'd
+pass 0 in all three. exfat maintainers: that zeroing runs after the
+direct write has completed, over a range the user controls. Should it
+stay unkillable?
 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 9ce6d028ebe06..1e94056836578 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -4022,7 +4022,8 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(st=
-ruct inode *vi,
->  		if (sync) {
->  			struct ntfs_volume *vol =3D ni->vol;
->  			s64 lcn, lcn_count;
-> -			unsigned int lcn_folio_off =3D 0;
-> +			u64 wpos =3D folio_pos(folio) + offset;
-> +			unsigned int lcn_folio_off =3D wpos & vol->cluster_size_mask;
->  			struct bio *bio;
->  			u64 rl_length =3D 0;
->  			s64 vcn;
-> @@ -4030,9 +4031,9 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(st=
-ruct inode *vi,
->  			int bio_err;
-> =20
->  			lcn_count =3D max_t(s64, 1,
-> -					  ntfs_bytes_to_cluster(vol, attr_len +
-> +					  ntfs_bytes_to_cluster(vol, lcn_folio_off + attr_len +
->  								vol->cluster_size - 1));
-> -			vcn =3D ntfs_pidx_to_cluster(vol, folio->index);
-> +			vcn =3D ntfs_bytes_to_cluster(vol, wpos);
-> =20
->  			do {
->  				down_write(&ni->runlist.lock);
-> @@ -4052,11 +4053,6 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(s=
-truct inode *vi,
->  				}
->  				up_write(&ni->runlist.lock);
-> =20
-> -				if (vol->cluster_size_bits > PAGE_SHIFT) {
-> -					lcn_folio_off =3D folio->index << PAGE_SHIFT;
-> -					lcn_folio_off &=3D vol->cluster_size_mask;
-> -				}
-> -
->  				bio =3D bio_alloc(vol->sb->s_bdev, 1, REQ_OP_WRITE,
->  						GFP_NOIO);
->  				bio->bi_iter.bi_sector =3D
-> @@ -4064,8 +4060,10 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(s=
-truct inode *vi,
->  							lcn_folio_off);
-> =20
->  				length =3D min_t(unsigned long,
-> -					       ntfs_cluster_to_bytes(vol, rl_length),
-> -					       folio_size(folio));
-> +					       ntfs_cluster_to_bytes(vol, rl_length) -
-> +					       lcn_folio_off,
-> +					       folio_size(folio) - offset);
-> +				lcn_folio_off =3D 0;
->  				if (!bio_add_folio(bio, folio, length, offset)) {
+Patches 1 and 3 conflict with Zhan Xusheng's "ntfs: zero up to a page
+that a shared mapping makes writable" (v9) at one iomap_zero_range()
+call; keep both changes.
 
-[Severity: Medium]
-Can this submit an unaligned bio when offset is not aligned to the device
-logical block size?
+Testing (KVM, ext4 dev aceadbccd428):
+- ext4 buffered_iomap: generic/816 fails 10/10 without the series and
+  passes 10/10 with it; killed truncates and punch leave e2fsck clean,
+  also under KASAN.
+- ntfs3: a killed punch that zeroes 640 MiB exits 3-7 ms after the
+  kill (v4: 152-160 ms). The killed write and mmap results match v4.
+- xfs: killed truncate, punch and zero range complete, xfs_repair
+  clean.
+- xfstests truncate lists and quick group (ext4 buffered_iomap, xfs):
+  same results as without the series.
 
-On a 4Kn device, ntfs_index_lookup() still allows 512-byte index blocks
-and VCNs when vol->cluster_size > icx->block_size.  Synchronous writeback
-via ntfs_inode_sync_filename() -> ntfs_ib_write() at a non-4K-aligned
-offset then fails bio_unaligned() in blk_mq_submit_bio() with -EIO.
+The patches and tests were drafted with LLM assistance; I reviewed,
+tested and edited them.
 
-For sub-512-byte writes where ntfs_inode_attr_pwrite() forces sync =3D true
-(such as 1-byte $BITMAP updates in ntfs_ibm_modify() when i_nlink is 0),
-ntfs_bytes_to_bio_sector() also drops the low 9 bits of lcn_folio_off
-while bio_add_folio() passes the unaligned offset and length.
+---
+Changes in v6:
+- Patch 4: add "unless requested" to the subject (Christoph Hellwig).
+- Add Reviewed-by tags; drop RFC.
+- Link to v5: https://lore.kernel.org/r/20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev
 
-Since non-full-page writes already read and lock the entire folio before
-memcpy_to_folio(), rounding the bio start offset down to vol->sector_size
-before computing wpos, lcn_folio_off, lcn_count, and length would keep
-bi_sector, bi_size, and the folio offset aligned.
+Changes in v5:
+- iomap_zero_range() takes a flags argument, with a WARN_ON_ONCE() for
+  flags it doesn't allow; iomap_zero_range_killable() is gone
+  (Christoph Hellwig).
+- Writes and unshares set IOMAP_KILLABLE, so the check tests only that
+  flag (Christoph Hellwig).
+- ntfs3: the punch head passes IOMAP_KILLABLE (Sashiko).
+- Link to v4: https://lore.kernel.org/r/20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217113513.568-=
-1-holyting07@gmail.com?part=3D1
+Changes in v4:
+- Add iomap_zero_range_killable() for ntfs3 and ntfs (Sashiko,
+  Christoph Hellwig).
+- Split into three patches; shorter commit messages.
+- Link to v3: https://lore.kernel.org/r/20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev
+
+Changes in v3:
+- Drop iomap_zero_range_nosigcheck() and the ext4 patch: zeroing no
+  longer stops at iomap_write_begin()'s fatal signal check, and writes
+  and unshares keep it (Christoph Hellwig, Zhang Yi). Now a single
+  iomap patch.
+- An fstests reproducer, posted separately.
+- Link to v2: https://lore.kernel.org/r/20261207-b4-ext4-eintr-v2-0-5131ab55a302@northecho.dev
+
+Changes in v2:
+- Add iomap_zero_range_nosigcheck() and use it for ext4's EOF zeroing
+  after a truncate-down has committed, instead of hiding the error in
+  __ext4_std_error() (Sashiko review); a truncate-up or same-size
+  truncate that gets the -EINTR now returns it without reporting it. Now
+  a two-patch series with new recipients.
+- v1 described the interrupted path as truncate-up; a truncate in any
+  direction whose EOF isn't block-aligned is affected.
+- Link to v1: https://lore.kernel.org/r/20261128-b4-ext4-eintr-v1-1-dc38ab39d1e7@northecho.dev
+
+---
+Christopher Lusk (4):
+      iomap: add a flags argument to iomap_zero_range()
+      iomap: add IOMAP_KILLABLE
+      ntfs3, ntfs: pass IOMAP_KILLABLE when zeroing from the initialized size
+      iomap: don't stop zeroing for a fatal signal unless requested
+
+ Documentation/filesystems/iomap/design.rst     |  6 ++++++
+ Documentation/filesystems/iomap/operations.rst | 10 +++++-----
+ fs/ext4/inode.c                                |  2 +-
+ fs/gfs2/bmap.c                                 |  2 +-
+ fs/iomap/buffered-io.c                         | 16 ++++++++++------
+ fs/iomap/trace.h                               |  3 ++-
+ fs/ntfs/file.c                                 |  4 ++--
+ fs/ntfs/inode.c                                |  3 ++-
+ fs/ntfs/iomap.c                                |  2 +-
+ fs/ntfs3/file.c                                |  8 +++++---
+ fs/xfs/xfs_iomap.c                             |  2 +-
+ include/linux/iomap.h                          |  4 +++-
+ 12 files changed, 39 insertions(+), 23 deletions(-)
+---
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+change-id: 20261128-b4-ext4-eintr-d876d9f48256
+
+Best regards,
+-- 
+Christopher Lusk <clusk@northecho.dev>
+
+
