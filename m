@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582534;
-	b=dM8WlE70O5OnwDNcAcPCvH753ja8FctDjILoANAm+UJOSKo0i71OGEr3Ucen41AAm6qq
-	 xyKPTia1VZ4Fzl5HL8dy7tY5qWmLFUFx2pDGQDjJufJfzdFaytYHkQf2AO7qTeyVz31DX
-	 AV1m2wScJew+ZnAvu1ZtgTYgxJN5rvaF60i0dRI0OTH2GfelyZKAWjfn/aeNzvgZIrOFR
-	 vQRCynURCb5TzwP/VvRQ3uc7ctVkg8w5JPe0sqXEiO/yuZuaO/W026CuYTgmO4QfA/rc5
-	 zZp4tCcT/qDcJtDNgCjLWpkfZROXvRkH3o/66lMWQW/JA4SSQ20MONhwb5Ovt0MmXzg==
+	t=1797586285;
+	b=HMqODKxQFPXGqYpHBg/8p5iUN+o0D/5eLR0mfkQ58BW2J7ZyjdSsCyK0F59fSQjaiF/Z
+	 OALlhi0cL1vAWUFsHXr/ozmQjmdGYNv/RH3D0lOLC7WoveoV8GGlxl8TDIYK5uDpiU2UQ
+	 1lloRtvtU7rjRfVn+lPQ3HgsLKkT2t4vNGCG8bdtmlNUfWj4HRiPFRxy5h4lxjwUZs5DW
+	 KtyOp0sBR3zCgynkhakljFWUrN2GLlnP5dMMe7L6ukcpHJ0VrFxA3af/KezZAqjR+qugv
+	 I21Rhp7wdwnPPJnHnmcUr/f+SOhlvu7FgBmbHbOxOyC5ezgByMs2TyluJPNFFJgrL2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582534;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4++gwxCvfGwdXfFYhy2aScPFGVWltZeMcC1BjC4GRYg=;
-	b=XRECPNLAq+QX5Ekg99HNpAmywOIOFVGICAh6qJod5xUkuOo1kjAup3dDS9M1sRHCuwwV
-	 mn8RBfSmU3HL/M8r/zX14YZJvVcu6v9EuidX7NSl+AmWLoSRrbCwTO/O1l3DpF1NrbOCK
-	 OEt5uWm+D1drmJGiLFJ6DBg1+xE4YxNbQYQHOOogfqvOoBRrg1KSEFas83nNmP+FF8qMT
-	 XwNfpvVtxcDFEhfiLiJKfgpe3OeEfbzJ3h1TPbR/yM5lfGhW+UvssDWhfKnGF06Ogs9XN
-	 fTPPsz6Hskt+V6Ea3SqKhFRzdIokfaXirnjzbvdKsAxdladsQio5u/tqcrUmeG7dfRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586285;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=2wJWGZ6Up+egbF611kCIrWhDsOefGgSo+lzWy1HutqI=;
+	b=kTIx5Nalnnw8ajMKTsqMoudERb9VSEEJhzDdlFnAi+awatuR3gmuyUKqgWHhGSXH8uJs
+	 ngHZFw5z7dPD4wC3URY298NLOe1/8jbKGU9o5rCkrRi5vWkVaqko9LqEwfLig2fWTDt/s
+	 +aQa9x0+iwBKysDcAzKKwSKlv4WSfmuK0UyaJ99jTyBpAJLc5z/GMVNi2JKZPvXhsZuzE
+	 5ODuaZFFGnVRGzR5NtduhRnaDFKCElofkodoJSvJMf+ug8c93MPNlCTcKFIUsWQx6hzBC
+	 lGWOvfBazjr30ygHTeitrt48S/uk5IwIt9Bs2eJx6LEA0TzHOgywQ62I2dW6at3JPJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4JfXbUE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LQ8rMVx2;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801C0606A32D
-	for <ntfs@lists.linux.dev>; Fri, 18 Dec 2026 08:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388C3606A337
+	for <ntfs@lists.linux.dev>; Fri, 18 Dec 2026 09:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388C3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4JfXbUE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 066BC1F000DA;
-	Fri, 18 Dec 2026 08:28:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797582534;
-	bh=4++gwxCvfGwdXfFYhy2aScPFGVWltZeMcC1BjC4GRYg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m4JfXbUEQOYygjJJgTiZ5XLmJH0w3nvosdbMw8gJorUjLztJIMKCt3Fv+wCPBDJ0D
-	 UXb8aau7acYWE80Vhlnv3REp88aW1QLbIwHRTSJON+/EM8+CQRDOa4MTHp4aO78mem
-	 6NUeoRLSvrv7sWWneL05Ck5CHyvue5ooaBXCXQr4UAbr3EjUuU6eyB9k7xHmy5WMzK
-	 sztV30sZAr37ZcilZ9coFA6kE1LUcKgTxPcfwDoAfGkd2iR/xHe+MP21mFzyP/X5u2
-	 8+dYYviq9uaB9g4yFGw7x+iZr19UfKdA1FmMJedM4IE9AU19h+vYAF9SXFgCtWrxtp
-	 IILHKazCCL79w==
-Message-ID: <sashiko-outbox-276996@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 0/6] ntfs: synchronize the in-memory size handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongling Zeng" <zenghongling@kylinos.cn>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261218080422.2282795-1-zenghongling@kylinos.cn>
-References: <20261218080422.2282795-1-zenghongling@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LQ8rMVx2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=2wJWGZ6Up+egbF611kCIrWhDsOefGgSo+lzWy1HutqI=;
+	b=LQ8rMVx2j7YV4g2mEivTroN98Ykm7OheMkxa3L/EOm2C4Z9+bdoFBnlUI/A8YB
+	84UOP9AhmZx/Sbh6rah7oTr7IaGBDj2iDb2+Dltc/2KOlYg56MkiyTTl3TRhlr+R
+	cyql3yR+h5fxnB2yFU8v51u3XI2Ss4F9sJVzOcSUmngUk=
+Received: from [IPV6:2409:8951:5e1a:701:3fcf:3aae:9640:4cbe] (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3f5VP_SRrCvydPw--.48953S2;
+	Fri, 18 Dec 2026 17:30:56 +0800 (CST)
+Message-ID: <107a7c54-ef47-4409-9465-7a9b6245aec5@163.com>
+Date: Fri, 18 Dec 2026 17:30:55 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,18 +54,54 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:28:53 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: use ERR_CAST() in ntfs_attr_readall()
+To: Namjae Jeon <linkinjeon@kernel.org>, hyc.lee@gmail.com
+Cc: liubaolin@kylinos.cn, ntfs@lists.linux.dev,
+ kernel test robot <lkp@intel.com>
+References: <20261218080911.91536-1-linkinjeon@kernel.org>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261218080911.91536-1-linkinjeon@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f5VP_SRrCvydPw--.48953S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7GrWUCrWUZryDAr15ur4rZrb_yoWkZrg_u3
+	WIvF1vgFWDtF9Fka1DZr1ayrZ8Gw1xKF93WrW3KF4aka1Dtw43ZF90gws8AFWDXrnYgFnI
+	kF90qFnF9Fy3ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xREPl1tUUUUU==
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hB3Qmsk-VAs+AAA35
 
-Sashiko has finished reviewing this 6-patch series:
 
-- Patches 3-6: no issues found.
-- Patch 1 ("ntfs: roll back the size update when the attribute l..."): 1
-  potential issue (1 Low)
-- Patch 2 ("ntfs: read initialized_size under size_lock in the i..."): 2
-  potential issues (2 Medium)
 
-Detailed reviews have been sent as separate replies to patches 1 and 2.
+在 2026/12/18 16:09, Namjae Jeon 写道:
+> When ntfs_attr_iget() fails, bmp_vi already holds an error pointer.
+> Use ERR_CAST() to propagate it directly without converting it to an
+> error code and back, as suggested by Coccinelle's err_cast.cocci.
+> 
+> Fixes: 56cc42a7b387 ("ntfs: return errors from ntfs_attr_readall")
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261218085258.jNEbDpik-lkp@intel.com/
+> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+> ---
+>   fs/ntfs/attrib.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index ced5665ccc0f..6ab27cc1dc78 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -5843,7 +5843,7 @@ void *ntfs_attr_readall(struct ntfs_inode *ni, const __le32 type,
+>   
+>   	bmp_vi = ntfs_attr_iget(VFS_I(ni), type, name, name_len);
+>   	if (IS_ERR(bmp_vi)) {
+> -		ret = ERR_PTR(PTR_ERR(bmp_vi));
+> +		ret = ERR_CAST(bmp_vi);
+>   		ntfs_debug("ntfs_attr_iget failed");
+>   		goto err_exit;
+>   	}
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218080422.2282=
-795-1-zenghongling@kylinos.cn
+Looks good to me, thanks.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+
