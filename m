@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581501;
-	b=mA2I8ycGsmnsnVwz7U8SB0h3nkITyX9Vt5mjxgGqmBHoH1NxmUiivfJojAlAMNqX78Uc
-	 L8o6BUkGzNFgNg1Bkd601AHOWuTK75ERPGhY/P62+3FcsKjLcjHtN0xDqqRjXrmgU7fj0
-	 Ts/G7AqBwnQZ/NvYxxSOdxdvLn9PSTy/Tnl/GVCLd5Jf1hxvHP+TqBBcADvwRYZplOCTz
-	 GpOB1esWrM4YrhMng8w5umMZRKbKve+EAPz/2AoAlvFxkoOdvXv6mi4sdAPtBBjs5ETJQ
-	 xmMafmXNC58Gp2mGS461eVa0zV2zdWWuQSZxZilMc3Ldb8N9Z4IHKaJebYjSH6Yx32Q==
+	t=1797581985;
+	b=2zNjMHbO3gasZ1OQCUmXFxMrf2mNR6YWUVXdXTnqHg8gBpJERyJe471RK11o3OhSuRU1
+	 mk24Qxf7rnW+++1fYUCJi7xu3sXzJxoEsumjqJsJyF8ISMGJrjbTmsR2GebYvQt5BuiUI
+	 v9t7D/pNOVwX83WoB3CISdbN2E935OXZ2xiBRvdQBEQat5INQAcmq4D+LWOoImyIEU38Q
+	 eyai+SIXfteW1AO2h13oKk1I7HuMaayzkXIWvQ+BiYE1syWdjhSVwAaA11EpQgI4VWA3D
+	 y21JlYxNGK8ofxz8nNYL5+aO3eAkhmtT3qypSeIzVP06WCRHGI2rgUuSg1oS40OlVrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581501;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FAk4kJ5p6S3koDksQQqEdex3vR52Ojcs+hauwg/YEs0=;
-	b=wEmMLrf36zCKW+d7lBjFiUGSsgE+xMHtu5Rdh8fNqXyIwLgeYeC+Tif/G5dIMXj+Cu7R
-	 4IvLt14y1VOXymuiYtI4J5x2HZN8sxkpyaJGAjFSjv/WSDRDWR4RgL11ePYDCSlQLRoxA
-	 rlVE9ucdKjaixBDDG1EvYrfmEQdjkhL+3yddZqSYafAG92dRzYJmB1kFrPmKkOTZ1pFl3
-	 eSQV6OW897B2BvVdetsu6XU3LkStuw9ySsKKg0ozEy9GTr54Fkq0u1k9sdRZSz1NNfXnT
-	 5nx4/Oi2ip1S2lJBVr9mzZUhiaXkigqMJygvIQGMLOFKberjkGK9oTnXGe2wh0TUpaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581985;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FZQu5h8bJI3FMsvDZXUUNSP4zy/ofo/M50ivySVb5nw=;
+	b=D7e9xtcpmnhYmJUd0l8pweg/nGpheLS/mqiEfBhuvb7l3OsmsF5TIGwzexARJ6+LxbUG
+	 ZUxeWwf2U3qwNHea3407mLR7oKx8OZPLHfmp/vUoe72ODVlGmy+M6/+4r8J7f846eGBGA
+	 IMBg2Pbu5JXGz7l+EuSIai8r/gEgzLSAmiRr6V70TKa+09A6X7vBOh6BryTEqNGpW4WHZ
+	 hqYI4VfZMcSB1iUjgSPvQahK83B1UslWajJH2hdnqeXGcgBNJBaAXiSouYCsmn03jniDK
+	 9EsjVWwO5zwfnBCeRPk7xY4dzzbGnEf7AjlIpKCZVPGF/KYdMiWX5TYhU+XFe5IFUgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opKRQ37g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hlHz/igz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65560606A32D
-	for <ntfs@lists.linux.dev>; Fri, 18 Dec 2026 08:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CEA606A32D
+	for <ntfs@lists.linux.dev>; Fri, 18 Dec 2026 08:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opKRQ37g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE3F1F000D9;
-	Fri, 18 Dec 2026 08:11:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hlHz/igz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036611F000DD
+	for <ntfs@lists.linux.dev>; Fri, 18 Dec 2026 08:19:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581501;
-	bh=FAk4kJ5p6S3koDksQQqEdex3vR52Ojcs+hauwg/YEs0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=opKRQ37gnpo70oOfhWCDpVwUneKWkcGKuwiXdTho3KQp1KexGbbQ9JoICT2QNQToP
-	 9z/iwG07Nl7vFVGnEgaJLOBNx/4GgMUQ7pNiGNyuR8eeK82UdO8baBPstcwk/YBIRE
-	 iQEq6V4uDoaCym2jEPeuPBwRATK+RyWKA/8y1aMfUYjksa0FU/QR4MiAetMNeV4Jjt
-	 RTRYs6ZP6y44kui77le/5ILfXUzJl5vdn3qmfPuAUAf4iTLdhQCUMi2zylBb7Q4Fiw
-	 JgXuNVO0jWjLd2qBIKRBdkxCn946Rb7Fsezugd6NAQBhP78+/PQVb6OA+afzsOZ9O6
-	 PK7fh2vRu74Gw==
-Message-ID: <sashiko-outbox-276970@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: use ERR_CAST() in ntfs_attr_readall()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Namjae Jeon" <linkinjeon@kernel.org>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261218080911.91536-1-linkinjeon@kernel.org>
-References: <20261218080911.91536-1-linkinjeon@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797581984;
+	bh=FZQu5h8bJI3FMsvDZXUUNSP4zy/ofo/M50ivySVb5nw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hlHz/igzKTwdrYoWvc8lbnThA7VmCdXPTipoeQHYrTgiegJ4faE+Fchh05ZTDUqgT
+	 ipqSB58aHFI3FRCPqROzc2p8/tPEc7ctRYrePYxKVI74jwC/cML0kD7HUqE+iJ/+N4
+	 MqCTpR+h7QZJjnIXK7U10zyJGaZ+rNXEFM5T3NOYoC2Ces30rB5RnXYFtLtd+0gGPJ
+	 UQltF/x6mweX7sIOOd5luGeurpiZxdJWUE+1yz9Bwlk2StVIPFRWYENlf8t4J4tuEt
+	 vAnEGhX+ShDVUj9b8lVAPShscUai2mYpFk3aXvxtGMPuUKqQu+8IC1XuCermp+h67w
+	 Z29xdywIHvphQ==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c56b64846dbso95655966b.1
+        for <ntfs@lists.linux.dev>; Fri, 18 Dec 2026 00:19:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHvQbNzvPJK1AlwazwoIi9RJ5wuvaj9GIpESKZu/0rnNf5xYHVyA0C6/ZGbn7C3RnSJSwRu@lists.linux.dev
+X-Gm-Message-State: AB4q+uH4bqKWMEGRq0SkxHfy2AglHC1KvaGQ3wwKtLyHfb4xITopUSDH
+	bPlEHKlYFO3OrBRpLEA2ThoqP/g2HKWtvYf9WId4X45AZtKqq6v+vBuVJDfrfSjzH750tzGPACR
+	LnKrTRtIH3qeAQNkYWzvc/WzTZ2J2xQI=
+X-Received: by 2002:a17:906:794e:b0:c56:854f:f80 with SMTP id
+ a640c23a62f3a-c56a36d9d72mr336945566b.10.1797581982604; Fri, 18 Dec 2026
+ 00:19:42 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,20 +59,36 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:11:40 +0000
+References: <20261217113513.568-1-holyting07@gmail.com> <20261217145211.213495-1-holyting07@gmail.com>
+ <07521e4c-f627-4f9a-8b94-b0d5f89ad776@163.com> <CAMB6_ZgSiP6gvheyF3f17QMx3whNhSqmmWCCY1-H+xAm=frk=Q@mail.gmail.com>
+In-Reply-To: <CAMB6_ZgSiP6gvheyF3f17QMx3whNhSqmmWCCY1-H+xAm=frk=Q@mail.gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 18 Dec 2026 17:19:29 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_Acf7xtehw4v_3b7XR5yMzAXJQ35cvrsf0QdvFOgZfOQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pMUp7dnA-rVbA4MBI4hswUnm6E6N3RTXp_UarOzpd5kNEKf_vRb3FZyx8
+Message-ID: <CAKYAXd_Acf7xtehw4v_3b7XR5yMzAXJQ35cvrsf0QdvFOgZfOQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: fix bio sector and length for unaligned
+ synchronous attribute writes
+To: =?UTF-8?B?7J206rK97J6s?= <holyting07@gmail.com>
+Cc: liubaolin <liubaolin12138@163.com>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> When ntfs_attr_iget() fails, bmp_vi already holds an error pointer.
-> Use ERR_CAST() to propagate it directly without converting it to an
-> error code and back, as suggested by Coccinelle's err_cast.cocci.
->=20
-> Fixes: 56cc42a7b387 ("ntfs: return errors from ntfs_attr_readall")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261218085258.jNEbDpik-lkp=
-@intel.com/
-> Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218080911.9153=
-6-1-linkinjeon@kernel.org?part=3D1
+On Fri, Dec 18, 2026 at 3:36=E2=80=AFPM =EC=9D=B4=EA=B2=BD=EC=9E=AC <holyti=
+ng07@gmail.com> wrote:
+>
+> Hi Baolin,
+>
+> Thanks for the review. Agreed, ntfs_pidx_to_cluster() has no users left
+> after this patch.
+>
+> I'd rather drop it in a separate patch, though. This fix is tagged for
+> stable, and on 7.1.y and 7.2.y the helper is still used in fs/ntfs/mft.c,
+> so removing it here would break the backport there.
+>
+> I'll send a follow-up patch on top of this one that removes it, without
+> a stable tag. If Namjae prefers it folded into a v3 instead, I can do
+> that.
+Agreed. You can send a follow-up patch to the list. I will apply the
+current version to #ntfs-next.
+Thanks!
