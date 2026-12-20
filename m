@@ -1,50 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697148;
-	b=2BYOx/UvUU23NZG4YEBa+vZNDNbWzlcST8BgAVSvAepmom4+Uy1eL/ysPQ8aygCVAHeE
-	 qyxORao+DoHgTgaInkrac/46c61e7FKL/Ed79iFfRmd6i1Icex6aE5ha48ww3WYVYpAQg
-	 MGHLpNfvz1i8wuir//5L914ogr1bbeN+Ie79NajpeZ91qfMIVPRYWXkB+SSgAB11mcEM8
-	 b4BzKk/j8drbDWII7IfnO6eFwNJhVFOF4ycQu+zj22IqIlK7FJVEPnzcDlLbjz43FsT55
-	 i5M88j2FD+v0pXdhrGHygvOZPoMCXS5srn4/U5eIBRsSujrJhEIrQpDVcueHDULmw6A==
+	t=1797734847;
+	b=D12T0jETvRie+tR/bzbSUO3/phzmZsb8KuA9N15uz+Iu9Gktp91UMp6hMySKZCV4ijes
+	 4eUQGXsZmRDvgOVTYhUpgTJWTwnu0c9qPUKRnqzhT61Z1qNNAhLmAe06LhsXUPM4yQTV1
+	 xm8spc7zTcikNYNlPBB04ZRY2HFR+N14TLOku86xYaL7KfI/xA1xcWeg/q7lairbw2Vyl
+	 b06WPrgdn8/S1k/Ey4FZ+bptXG3ulAuC+xDOkIx5zv3mOJRIi4DJuCoalHOnHRW7/LVWI
+	 qoW9mfw3aSR3hM3Fs+tLeepZwf8/5ntzDsCyw+1HM+Ga4P8YES/zNdP2ssZclHeJIfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697148;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=wJBlo5r5gJiBoJ6ODiF0b1wBZDiduq5ZOUACIHLto6U=;
-	b=DY8RLUF7gsVQCiU7eub0XPYrpetzCgGfdLrucBLPt3nOf3dMEcUeU4LFFARGGpn+/um8
-	 KR7TcMaYfRkIipIR0Fj301jd5sDHGXwrQWQBNSKvye9vHj9dOFo2CinQSkz7dgEZ/nHII
-	 H+m/HKrmwhpoKy2tFsMtspt1fQYgQwLPOHp1Vw2vY9WKmGRur7E++bG+dbOFgGlLbD5sS
-	 5GlwwC27v5mK1ZSXDhM27MWpvpXEgPWVZv8G3c3Tz3uZ1O7kLZfmdaiZbfdJkbofCS4Rl
-	 HbieXJV1v2J9XsfHlkEw1yHoC9jDxeThI9y0J2L2vfPkwJvn8kgJ3xgK9VICFOEBR5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XZ4N3EFbAL236s1EIyR3xTYD3v5SD8fqRs7/KFgZMwQ=;
+	b=OOPFsD76BQqGMU5W9mUOcmqem44MrbjWV2RovmGY58Ep/KnBErGvtoqvcuPe9+cnXvf8
+	 2F6ACNwQHWueRikfqYBgkjYpIEn9qOETEWaPyZIvBXDAKf1kmBnxViMj99wqZbOiwoxCI
+	 z9vGGSEaMRQz5kXU0qH7NdFj19o3LwjR+CEjedmTe3TrzdpfvQJwwfO+3dI9hCwPl37MI
+	 HDsdVDrmKfO8pjx9gJ0qlctaYWwqUSf3davumOLKPPTJlTh4elEW9sbpT1/aZG3wFyAip
+	 zWrH1MnF+vvETAlHGCAA3Noi0LvU5qFss0OrF0vGrAjiqwoeHV+rhkESEd6XrPlGyUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AJMIhIPJ;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiyvpJL9;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96F5606A32F
-	for <ntfs@lists.linux.dev>; Sat, 19 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C96F5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EEF606A31A
+	for <ntfs@lists.linux.dev>; Sun, 20 Dec 2026 02:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15EEF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AJMIhIPJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=wJBlo5r5gJiBoJ6ODiF0b1wBZDiduq5ZOUACIHLto6U=;
-	b=AJMIhIPJVEkyPrhkLSv+B7BUMDCVWzamTSI+dpDiPYeh7WMwEKBaJeiyMiHg9G
-	PrX3Ms3PgmmNKRbE28I2VFDIcpyZ6ANL4Er/dOKF6FUXBkJ7g68zO8N/8th9xYlW
-	7opuNjgsAENZlrhZz7RkQkRUBvhVhvx1//hf+LsBQUEb0=
-Received: from [IPV6:2409:8950:db7d:1741:b3d9:1803:1b36:4f7d] (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXaXNkriZrFZi+LQ--.1559S2;
-	Sun, 20 Dec 2026 00:18:44 +0800 (CST)
-Message-ID: <ee044861-0438-4532-87f5-388d1875ac60@163.com>
-Date: Sun, 20 Dec 2026 00:18:43 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiyvpJL9
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso5267227c88.0
+        for <ntfs@lists.linux.dev>; Sat, 19 Dec 2026 18:47:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797734846; x=1798339646; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XZ4N3EFbAL236s1EIyR3xTYD3v5SD8fqRs7/KFgZMwQ=;
+        b=uiyvpJL9iwCa0uGDnfHPfgIK5NUnJ5kd0FJou9osrwkk8X6STxP3FWnfZJxUOFkWGZ
+         8H68aDWHKaCi2Lz8VkX0er4wo829Qce4MDfg9SwJesbtdx0TWW+gpyB1Ul87vKjMNUxH
+         hGYwDfdTIcnc5rfg6Gyd4eG3+/xA1I9dSJNrwTc6YD0b2qVGAqb+5tofbL3QPGjv56lq
+         RZrdUwRh7iGsmum5NwRjBnz2Dx7kYllMPyw/NEjlLBlwZ0Q85+Lt8TIgkyAKgjlWOCj/
+         E1htuvYCE+YZ1TgzhhnYj/jZUm3DxPcFwN130xdGwtiOmOqLgpzt6jv12lGv/K4u7siw
+         exIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797734846; x=1798339646;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XZ4N3EFbAL236s1EIyR3xTYD3v5SD8fqRs7/KFgZMwQ=;
+        b=dILGg947W5mH6V9P8sQ+lKgjrIUhf2Z0kGGrPA7bjRkeEGQJxm2TFn5oMxyiCIW82E
+         MaaO93raZwveC4/0NOBPzSzxuuUNSe3kivRtwOMDZ619TazhB6K0JEdKvIj7kd1nb/u4
+         MmIfa94fWY2YeZmgn4qfn0DSkr/t5M1LcHjIci8RnmKbbUTxeAoONCVBcZNfYauKTomb
+         Bk3Mt0YgLY+xgoKkHueJ9P5i/JtUkKNdybjme9QfmFF/hxrLCOLBACeVm94zdDLec9QS
+         OSa/4BLgafRuOCRdww0MkEdgxL3NgGIb02UkeXwhOIn6wKY5jqbQjAzIt7ZOh6FhKxOs
+         IWYg==
+X-Forwarded-Encrypted: i=1; AL+hErGGGOla68ABqzuAlrPkZdx6r462mpFXEvQ2dGalXnU7txL+T1Ry5Xon3lBXuTxmz7LWyvMB@lists.linux.dev
+X-Gm-Message-State: AB4q+uF3sx8LKsiFKzz+tlD+wQLUcbHitTEYK0topJq627ALEh52sPxR
+	wZlMc+pAhICvq4smpVusChtkWUfK1v8Tofzo4FsRqr9EwWx/cS3zQAfg
+X-Gm-Gg: AZFdTZeKUSFvtt2YyeUkuJtjW8ZcX9YxMwXV74cvYR4jWBRkiZW6aw04Q2eoP9ISQsf
+	b+T2BL0WfYKirwvVRNPeB5ZWH52pP2UXVapZWOG4vUEWG9CFx3tfRgcEAk7Y+vVOAKIImBLIC2I
+	82Y0NAVKOhKgCABvVUhXi9u7hhZH2cYgu/XH6+8rK+8CYH0BNi5mFGlYBONLt+KawA8Vp0YM/z3
+	5MznOWdZ1HLwsLN3MixdfbXAAyrIUFKpPK02mQOG+xz6CJxSzJ7bWmJH/k3sROuTnuQ+DiLpIve
+	wrFDzI0TXxXuu7id/nvXATYzl71K4uMePjTlCIO5BEw0Buptgslq3/HGvXQO/NLKTgUN3aXC4wG
+	KwiX9rj0Eos/27vlODfoUpKl6Iat5rQUdIjokL59s+zCb1EzEJXW2kzFWgbru+H2kX5vrkOd3ZH
+	imv5RAvr5uIZ0Q2haIU+rbWnFpa6w503Qfk1UmW+ehVBTzxaUFLPHyIPYli1mWzrGdDddRV/M+7
+	mdNUMxZdNxbtgNNnmlWdWTXcdKadn6z1egyTKkJdOeIWYL+l9MMyp7ny3tHDxwlMfAxLS7aVgTi
+	Bo1/SBiGveIBxNPNZ9IUSeDpkc+mV+ffOzqoEPmDvMOQj8lHc1CLTyaT4VUAHf5EH1SgQ+dmwMd
+	bwJuGRT5gbEGPPtabjYA8EFN3C4hzQ1F8elQPxpg6
+X-Received: by 2002:a05:7022:ea81:20b0:1b6:2693:9d52 with SMTP id a92af1059eb24-1c14e8d8043mr3368824c88.15.1797734845882;
+        Sat, 19 Dec 2026 18:47:25 -0800 (PST)
+Received: from Soun.skbroadband ([211.176.214.155])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm10757492c88.9.2026.12.19.18.47.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 18:47:25 -0800 (PST)
+From: Kyungjae Lee <holyting07@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	liubaolin@kylinos.cn,
+	ntfs@lists.linux.dev
+Subject: [PATCH] ntfs: do not write a compression block past its allocated clusters
+Date: Sun, 20 Dec 2026 11:47:16 +0900
+Message-ID: <20261220024716.399508-1-holyting07@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,151 +97,145 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: strip directory set-id bits from named streams
-To: Forest Huang <foresthhys@163.com>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
-References: <20261218142114.154851-1-foresthhys@163.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261218142114.154851-1-foresthhys@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgAXaXNkriZrFZi+LQ--.1559S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtr1xKFWkZr1kKr1ruF13CFg_yoW7Xr1xpF
-	n7C3yfKrsayFykJa1kta4YgFyI9w1xC3y7Krs3Xa1xCrsYgF1FgFWIkr1xJry8trZ8Za1j
-	qa1UX3srur4UXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U1nQbUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gUp82smrmU-WwAA3X
 
+ntfs_write_cb() allocates the clusters for a compression block with
+ntfs_cluster_alloc(..., is_contig = true, ...) and then writes the whole
+block in one bio starting at the first cluster it got, without looking
+at the length of that run.  A contiguous request can come back shorter
+than asked: within a bitmap page the allocator ends the run at the first
+cluster in use, and ntfs_attr_map_cluster() and ntfs_attrlist_repack()
+handle that.  ntfs_write_cb() does not, so the rest of the block is
+written over the clusters that follow the run, which are in use by
+other files or by metadata.  The run is normally short because the next
+cluster is allocated, so this happens when free space is fragmented.
 
+The overwritten clusters can hold other users' file data, directory
+index blocks or $MFT records.
 
-在 2026/12/18 22:21, Forest Huang 写道:
-> ntfs: strip directory set-id bits from named streams
-> 
-> A named stream inode is synthesized from its base inode by
-> replacing S_IFMT but retaining the rest of the mode.  Set-ID bits
-> on a directory therefore become active set-user-ID or set-group-ID
-> bits on the regular stream inode.  Writing the stream through the
-> directory ioctl does not strip those bits, and executing the stream
-> can assume the directory owner or group.
-> 
-> Sanitize directory-inert set-ID bits before exposing the stream as
-> a regular file, and keep refresh and getattr paths consistent with
-> the same mode conversion.
-> 
-> Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
-> Signed-off-by: Forest Huang <foresthhys@163.com>
-> 
-> ---
-> Environment:
-> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> - Kernel: Linux 7.4.0-rc7, x86-64.
-> - Compiler: GCC 14.2.0.
-> 
-> Testing:
-> - Unpatched: an unprivileged user executed streams with euid 0 or egid 1001.
-> - Patched: stream execution retained the caller's euid and egid.
-> 
-> Reproducer and logs:
-> https://gist.github.com/ForestHYS/bef1f74e5fd3bdcbc8d6acc7550577e1
-> 
-> The patch was prepared with assistance from DeepSeek.
-> 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 6a9f488e2..2c0c2e8b8 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -1398,11 +1398,12 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
->   	vi->i_generation = ni->seq_no = base_ni->seq_no;
->   
->   	/* Named data streams are regular files throughout initialization. */
-> -	vi->i_mode = base_vi->i_mode & ~S_IFMT;
->   	if (ni->type == AT_DATA && ni->name_len) {
-> -		vi->i_mode |= S_IFREG;
-> +		vi->i_mode = ntfs_stream_mode_from_base(base_vi->i_mode);
->   		vi->i_flags = base_vi->i_flags;
-> -	}
-> +	} else {
-> +		vi->i_mode = base_vi->i_mode & ~S_IFMT;
-> +	}
->   
->   	m = map_mft_record(base_ni);
->   	if (IS_ERR(m)) {
-> diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-> index 70c589207..42f09e2ce 100644
-> --- a/fs/ntfs/named_stream.c
-> +++ b/fs/ntfs/named_stream.c
-> @@ -74,7 +74,7 @@ void ntfs_stream_inode_refresh(struct inode *vi)
->   	base_vi = VFS_I(ni->ext.base_ntfs_ino);
->   	vi->i_uid = base_vi->i_uid;
->   	vi->i_gid = base_vi->i_gid;
-> -	vi->i_mode = (base_vi->i_mode & ~S_IFMT) | S_IFREG;
-> +	vi->i_mode = ntfs_stream_mode_from_base(base_vi->i_mode);
->   	vi->i_flags = base_vi->i_flags;
->   	inode_set_mtime_to_ts(vi, inode_get_mtime(base_vi));
->   	inode_set_ctime_to_ts(vi, inode_get_ctime(base_vi));
-> @@ -830,7 +830,7 @@ static int ntfs_stream_getattr(const struct mnt_idmap *idmap,
->   		stat->attributes |= STATX_ATTR_APPEND;
->   	stat->attributes_mask |= STATX_ATTR_COMPRESSED | STATX_ATTR_ENCRYPTED |
->   			STATX_ATTR_IMMUTABLE | STATX_ATTR_APPEND;
-> -	stat->mode = (stat->mode & ~S_IFMT) | S_IFREG;
-> +	stat->mode = ntfs_stream_mode_from_base(base_vi->i_mode);
->   
->   	if (request_mask & STATX_DIOALIGN) {
->   		unsigned int align =
-> diff --git a/fs/ntfs/stream.h b/fs/ntfs/stream.h
-> index 76b6c9cca..fb28036e4 100644
-> --- a/fs/ntfs/stream.h
-> +++ b/fs/ntfs/stream.h
-> @@ -14,6 +14,22 @@ struct ntfs_stream_path {
->   	unsigned int stream_len;
->   };
->   
-> +/*
-> + * Compute the VFS mode of a named-stream inode from its base inode mode.
-> + *
-> + * Named streams are regular files, but directory-inert set-ID bits on a
-> + * non-regular base must not become active regular-file privilege bits. Only a
-> + * regular-file base can contribute regular-file set-ID semantics.
-> + */
-> +static inline umode_t ntfs_stream_mode_from_base(umode_t base_mode)
-> +{
-> +	umode_t mode = (base_mode & ~S_IFMT) | S_IFREG;
-> +
-> +	if (!S_ISREG(base_mode))
-> +		mode &= ~(S_ISUID | S_ISGID);
-> +	return mode;
+When the run is short, ask again for the rest, and write each run with
+its own bio, so the block lands only on the clusters allocated for it.
+Asking for a non-contiguous allocation instead is not enough: on a
+volume whose free space is in one-cluster pieces it fails with -ENOSPC
+although enough clusters are free.
 
-Hi Forest,
-    Thanks for the patch.
-    I tried it on ntfs-next with streams_interface=windows: the directory
-case is gone.
-    Both of sashiko's points hold, but I think one change covers them
-better than two.  Keeping the set-ID bits of a non-regular base in
-ntfs_stream_setattr_common(), as it suggests for the Medium, fixes the
-relative chmod but not chown: chown adds ATTR_KILL_SUID for the
-stream, so a 4777 directory still ends up at 777.  And the Low is
-exploitable: with prog root:dev 0775, a dev member writes prog:payload,
-root later runs "chmod 4755 prog", and the member runs prog:payload with
-euid 0.
-   What worked for me: a stream never carries the set-ID bits of its
-base, and chmod and chown through a stream leave those bits alone:
+The problem was found by code review with an AI assistant and confirmed
+under QEMU on x86_64 on v7.4-rc7 and on ntfs-next.
 
-	return (base_mode & ~(S_IFMT | S_ISUID | S_ISGID)) | S_IFREG;
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+---
+ fs/ntfs/compress.c | 80 +++++++++++++++++++++++++++++++---------------
+ 1 file changed, 55 insertions(+), 25 deletions(-)
 
-plus dropping ATTR_KILL_SUID and ATTR_KILL_SGID in 
-ntfs_stream_setattr_common()
-and merging the permission bits into the base's mode under its i_rwsem.
-    Could you check whether this makes sense to you?
-    What do you think? Looking forward to your opinion.
+diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+index 688d132..5b06e19 100644
+--- a/fs/ntfs/compress.c
++++ b/fs/ntfs/compress.c
+@@ -1356,9 +1356,10 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 	static char twozeroes[] = {0x02, 0xb0, 0x00, 0x00, 0x00};
+ 	/* more compressed zeroes, to be followed by some count */
+ 	static char morezeroes[] = {0x03, 0xb0, 0x02, 0x00};
+-	s64 bio_lcn, bio_pos;
+-	struct runlist_element *rlc, *rl;
+-	int i, err;
++	struct runlist_element *rlc, *rl, *run, *piece;
++	int i, err, nr_runs;
++	s64 got;
++	u32 done;
+ 	u32 cb_clusters = ni->itype.compressed.block_clusters;
+ 	size_t new_rl_count;
+ 	struct bio *bio = NULL;
+@@ -1431,34 +1432,63 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 
+ 	new_length = ntfs_bytes_to_cluster(vol, round_up(bio_size, vol->cluster_size));
+ 
+-	rlc = ntfs_cluster_alloc(vol, new_vcn, new_length, -1, DATA_ZONE,
+-			false, true, true);
+-	if (IS_ERR(rlc)) {
+-		err = PTR_ERR(rlc);
++	/*
++	 * A contiguous request comes back shorter when the next cluster is in
++	 * use.  Ask again for the rest, and write each run on its own, never
++	 * past the clusters allocated here.
++	 */
++	rlc = kvcalloc(new_length + 1, sizeof(*rlc), GFP_NOFS);
++	if (!rlc) {
++		err = -ENOMEM;
+ 		goto out;
+ 	}
+-
+-	bio_lcn = rlc->lcn;
+-	bio_pos = ntfs_cluster_to_bytes(vol, bio_lcn);
+-	bio = bio_alloc(vol->sb->s_bdev, DIV_ROUND_UP(bio_size, PAGE_SIZE),
+-			REQ_OP_WRITE, GFP_NOIO);
+-	bio->bi_iter.bi_sector = ntfs_bytes_to_bio_sector(bio_pos);
+-
+-	for (i = 0; bio_size; i++) {
+-		unsigned int len = min_t(unsigned int, bio_size, PAGE_SIZE);
+-
+-		if (bio_add_page(bio, ws->pages[i], len, 0) != len) {
+-			err = -EIO;
+-			bio_put(bio);
++	rlc[0].vcn = new_vcn;
++	rlc[0].lcn = LCN_RL_NOT_MAPPED;
++	for (got = 0, nr_runs = 0; got < new_length; ) {
++		piece = ntfs_cluster_alloc(vol, new_vcn + got, new_length - got,
++					   -1, DATA_ZONE, false, true, true);
++		if (IS_ERR(piece)) {
++			err = PTR_ERR(piece);
+ 			goto free_rlc;
+ 		}
+-		bio_size -= len;
++		for (run = piece; run->length && got < new_length; run++) {
++			rlc[nr_runs++] = *run;
++			got += run->length;
++		}
++		kvfree(piece);
++		rlc[nr_runs].vcn = new_vcn + got;
++		rlc[nr_runs].lcn = LCN_RL_NOT_MAPPED;
++		rlc[nr_runs].length = 0;
+ 	}
+ 
+-	err = submit_bio_wait(bio);
+-	bio_put(bio);
+-	if (err)
+-		goto free_rlc;
++	for (run = rlc, done = 0; done < (u32)bio_size; run++) {
++		u32 run_end = min_t(u32, bio_size,
++				    done + ntfs_cluster_to_bytes(vol, run->length));
++
++		bio = bio_alloc(vol->sb->s_bdev,
++				DIV_ROUND_UP(run_end - done, PAGE_SIZE) + 1,
++				REQ_OP_WRITE, GFP_NOIO);
++		bio->bi_iter.bi_sector =
++			ntfs_bytes_to_bio_sector(ntfs_cluster_to_bytes(vol, run->lcn));
++		for (i = done; i < run_end; ) {
++			unsigned int pofs = offset_in_page(i);
++			unsigned int len = min_t(unsigned int, PAGE_SIZE - pofs,
++						 run_end - i);
++
++			if (bio_add_page(bio, ws->pages[i >> PAGE_SHIFT], len,
++					 pofs) != len) {
++				err = -EIO;
++				bio_put(bio);
++				goto free_rlc;
++			}
++			i += len;
++		}
++		err = submit_bio_wait(bio);
++		bio_put(bio);
++		if (err)
++			goto free_rlc;
++		done = run_end;
++	}
+ 
+ 	/* Do not discard the old compression block until the new one is safe. */
+ 	err = ntfs_non_resident_attr_punch_hole(ni, new_vcn, cb_clusters);
 
-Thanks，
-Baolin.
-
-> +}
-> +
->   int ntfs_check_bad_windows_name(struct ntfs_volume *vol,
->   		const __le16 *name, unsigned int name_len);
->   int ntfs_check_stream_name(const __le16 *name, unsigned int name_len);
+base-commit: 2b1076d090983d56320f6054f2b6c2141997429a
+-- 
+2.52.0.windows.1
 
