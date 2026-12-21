@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843021;
-	b=5idRTMFr1ePew7NOrbbGcdhVngXLo+hzP6SFueDZ76FhwxGX0XPjy5ajUhAj/uADl2/Y
-	 skDOAvhKW21ekCfEjWz9gN/yxSVDtq8cjxSVhH/aGIMm3MUumvPeIj8rnvboDL+LiJdJt
-	 md3o48Pbe8XQw+knzauzuQ8yQFdxTKgIfzbCteIqso/QBUbKiS41ORsnnX4+0UKnFfeBa
-	 WBtcjL3K740cmbAqgbtM0Ba+pGKGIvqK2LMJKTe5t+Zh3yL1OlHriKjtqAeDuLenXnGkI
-	 tOzYhG7gvjWRAHUZL4b48kBkcr0RkLZ64UZsjiDy1vPUrnYBTI/ytlWNBTa6rWqFgTw==
+	t=1797843264;
+	b=XYENJdZa+Ly49Rl+anx6oskV+9FNGLDDlg2rNtsGAvrp4UNI6kVkzIqFYp+BtlLzGPTz
+	 pAEKkz5l6M6osrSnsYt4NqigjINY1N0+T1lljHyMeKRG5s2j/tk9lLNkivQ1m46v/wOx1
+	 ahxE9IuShbEXvU+bCbxZd2yWM4GVsPxCIK0ID2Vx35vUjwczcpKAs3HpSqYOrIc1Au+oc
+	 k1hR0M6G5mKtqPe/9Yxcz6bWn34FV1fSf29dlDYNO58S7bKIbYUTSgxcrAR9z5OCO6qzA
+	 OvbrCCJQXco+hgnlO30xgXvwcs9QBPuuL+IWcbnmGMeDVgQwMoKbBDJA8uDeBScUs+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843264;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cKU6HMImQfCdAL45TyRYksdBobUs0i/CXL2hKFtRjW8=;
-	b=4wl9Y56WaHouN8lY1dcyeOthOmaON4pYEXy53hfV5ow3aVaxx9SjN0vK/0Ny38W4uAx9
-	 HnudKs69y0eCiNod5MvxU1FmabHHucFC4JSyg/KyRcTRqZ9cW5WV+zc08mhaX2pwgVyLp
-	 2+VhP11Rc9tEYdKSdhnwbKeTwwevpfaGWMtGCvjQovMNYDSf5vNG3R/yPiQBYZgTMHPjJ
-	 XOTKptC1XjdV8V12MT/pdrbN2o0VM3G19PLSpjC6mvYd/DsBU9DyY5ZN+ACGUmQdp5Aly
-	 tkVKeUPGrnox9srF6lprcO7Bgv6kog7JMrd/iXFWMUChcltPkPP4O+RjDelWuLYvOkA==
+	bh=F9qaz9+KW/ot/FgUmG9wd1uAxQCA2PEIezuQOTiwTZw=;
+	b=zpsXjF3W60nOC8RzlgQ1a3hL5rCqVCPhDypfx/U/hQpabaNbcCVWfdl3Z938wX3W88WQ
+	 jR2ZZHYE0LA5J0VSaJvK7l1gXiMn3S9rBQnLX8iQt4p2yt0TNaZ8b4qXN/ffnZIUc5oCB
+	 W8PcQ82XTnIgjZ2by0oAMN22tmGRBlEl2cqgTIAbUPtxPk9EzWYmgA7LX2KWpHNgHhCQJ
+	 eDcWyelqbrGeFV/rkMcWH2uLZkWt2fwZRNsx0xIseReYMYCn4P0fT0xLrN8cd4FgIX35S
+	 cDxNrvLDl6sk6gio0lyUFmEpeM67F54XlxAqfFy0uSqrGZ2xC7IVe/3Y5P7mcYy6DzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir4x3BOA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvMzQT6p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597E1606A31A;
-	Mon, 21 Dec 2026 08:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F7A606A31A
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 08:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir4x3BOA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D681A1F000D9;
-	Mon, 21 Dec 2026 08:50:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvMzQT6p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679041F000D9;
+	Mon, 21 Dec 2026 08:54:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797843021;
-	bh=cKU6HMImQfCdAL45TyRYksdBobUs0i/CXL2hKFtRjW8=;
+	s=k20260515; t=1797843264;
+	bh=F9qaz9+KW/ot/FgUmG9wd1uAxQCA2PEIezuQOTiwTZw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ir4x3BOAG69+SPAKmSnqWEHxd23C7DMc9QlLV0186t9DnEJJotqmsJOMNXWcaMOgw
-	 4IjWCr+r2fjKEE9hoCnt2uY2Uywenku/kZHVfq+z7emKoydZBO54XamT8PVFCW41h0
-	 C3qp2UjBQyNTBgr97QaaWMKqd94WPioLQzLBeKKLiEYYWjjVXlROP9xNIMPBwy7ozB
-	 S6XlhZhJVNJRA/GXwHgy26tkTn413eJ48rT2SQ6ywAbsJVqxDGWhzKYvLp5t8zK6To
-	 cKb/lnGyKjobWyIXSZG8/JpheuDsu0J2nu2qRT1jsP1AyZa83cYk7B8EAUHC5QR+nY
-	 eirW9Fwo4mXUw==
-Message-ID: <sashiko-outbox-281271@kernel.org>
+	b=WvMzQT6pe0PlXuwmirAmU1nVabdLnDYo9jpn8hs1YCc7JmyFIWBHd5ECfsuCNhd4y
+	 LViJxc/Okc8LWRBTgV1iJsKkJUepxE1iAh9maCopv5sgE052ylqWwkXGMhqoha9SUa
+	 i/hpS6IGwuxzlmKF+iFVL73GvI/hKRn1+fvTbZ9V/bjXha5n59AfuBsudg1ZgB38nv
+	 b8zy6Myj9unvUizPT3lEBVugrdIqRjQDLHteGKWuHqpC3uQSZeCQx1JiKGys/4h/q6
+	 W/IPBm9U/C/yYGMtGkCzo1brVwwDDLhyC0WMvXMfZsVDWA24TJlVmChgdKiOSQzwB8
+	 u+ZvxMWSfK1Xg==
+Message-ID: <sashiko-outbox-281280@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 18/21] ntfs: check and reserve free clusters in one
- step
+Subject: Re: [PATCH v12 6/6] ntfs: share the size trim between the write
+ path rollbacks
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-18-a08e6c1855ee@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
- <20261221-b4-ntfs-delalloc-fixes-v12-18-a08e6c1855ee@proton.me>
+To: "Hongling Zeng" <zenghongling@kylinos.cn>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261221083243.603671-7-zenghongling@kylinos.cn>
+References: <20261221083243.603671-1-zenghongling@kylinos.cn>
+ <20261221083243.603671-7-zenghongling@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,133 +61,89 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:50:20 +0000
+Date: Mon, 21 Dec 2026 08:54:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ntfs: global cluster_count_lock contention, redundant
-  atomics, split locks
-- [Low] ntfs: delalloc error rollback in ntfs_cluster_alloc()
-  double-counts clusters
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: named-stream i_size desync in
+  ntfs_inode_rollback_enlarge()
 --
 
-commit 06b21e40c7c279f83b22f11965faebd67569777b
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
+commit 8332076c0394cf82a13eac3b5dfe4e807daaa06c
+Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-ntfs: check and reserve free clusters in one step
+ntfs: share the size trim between the write path rollbacks
 
-This commit replaces ntfs_available_clusters_count() with
-ntfs_reserve_clusters() and serializes updates to vol->free_clusters and
-vol->dirty_clusters under a new cluster_count_lock spinlock.  It also
-updates cluster allocation, MFT bitmap extension, and cluster free rollback
-to reserve and account for clusters atomically.
-
-> diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
-> index 2fbc24e4c6410..d2ece29357f97 100644
-> --- a/fs/ntfs/lcnalloc.c
-> +++ b/fs/ntfs/lcnalloc.c
+This commit extracts the non-resident attribute size-trimming logic shared
+by ntfs_write_rollback() and ntfs_inode_rollback_enlarge() into a new
+ntfs_attr_trim_size() helper and makes ntfs_attr_set_data_size() static.
 
 [ ... ]
 
-> @@ -749,6 +755,17 @@ switch_to_data1_zone:		search_zone =3D 2;
->  	ntfs_debug("After outer while loop.");
->  out:
->  	ntfs_debug("At out.");
-> +	/*
-> +	 * Count what the bitmap search took in one step, after it: lowering
-> +	 * the free clusters cluster by cluster would make an allocation that
-> +	 * reserves meanwhile see the delalloc clusters of this one twice.
-> +	 * A failed delalloc allocation keeps its reservation, and the
-> +	 * rollback below adds the clusters to the free ones again.
-> +	 */
-> +	if (is_dealloc && err)
-> +		ntfs_dec_free_clusters(vol, taken);
-> +	else
-> +		ntfs_take_reserved_clusters(vol, taken);
-
-[Severity: Low]
-Does this ntfs_dec_free_clusters() call double-count the taken clusters
-while rollback runs?
-
-When is_dealloc is true and the bitmap search fails after allocating some
-clusters (for example on -EIO or -ENOMEM from ntfs_read_metadata_folio()),
-those clusters are still reserved in vol->dirty_clusters.  Decrementing
-vol->free_clusters before ntfs_cluster_free_from_rl_nolock() clears the
-bitmap folios and calls ntfs_inc_free_clusters() lowers free_clusters minus
-dirty_clusters by taken across sleeping folio I/O:
-
-CPU0                                  CPU1
-ntfs_cluster_alloc(is_dealloc=3Dtrue)
-  ... (taken > 0, hits err)
-  ntfs_dec_free_clusters(vol, taken)
-  ntfs_cluster_free_from_rl_nolock()
-    ... (clears bitmap folios)
-                                      ntfs_reserve_clusters()
-                                        avail =3D free - dirty
-                                        return -ENOSPC  <-- spurious
-    ntfs_inc_free_clusters(vol, ...)
-
-Because ntfs_reserve_clusters() does not take vol->lcnbmp_lock, a concurrent
-reservation during that rollback window can fail spuriously with -ENOSPC.
-Leaving vol->free_clusters unchanged for clusters cleared by rollback and
-only decrementing any clusters that fail to roll back would avoid the dip.
-
-[ ... ]
-
-> diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
-> index ed5c0ccb9cd9f..1bf80054f0f56 100644
-> --- a/fs/ntfs/volume.h
-> +++ b/fs/ntfs/volume.h
-> @@ -163,6 +165,7 @@ struct ntfs_volume {
->  	atomic64_t free_clusters;
->  	atomic64_t free_mft_records;
->  	atomic64_t dirty_clusters;
-> +	spinlock_t cluster_count_lock;	/* free_clusters, dirty_clusters */
->  	u8 sparse_compression_unit;
->  	unsigned int *lcn_empty_bits_per_page;
->  	struct work_struct precalc_work;
-
-[ ... ]
-
-> +static inline void ntfs_take_reserved_clusters(struct ntfs_volume *vol,
-> +					       s64 nr_clusters)
-> +{
-> +	spin_lock(&vol->cluster_count_lock);
-> +	atomic64_sub(nr_clusters, &vol->free_clusters);
-> +	if (atomic64_read(&vol->dirty_clusters) < nr_clusters)
-> +		atomic64_set(&vol->dirty_clusters, 0);
-> +	else
-> +		atomic64_sub(nr_clusters, &vol->dirty_clusters);
-> +	spin_unlock(&vol->cluster_count_lock);
-> +}
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index dd994f5aaee38..93a613bc74d68 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -4194,13 +4194,8 @@ static void ntfs_inode_rollback_enlarge(struct ino=
+de *vi,
+>  	read_unlock_irqrestore(&ni->size_lock, flags);
+>  	if (current_data_size =3D=3D new_data_size &&
+>  	    current_init_size =3D=3D old_init_size) {
+> -		/* Free only what the write allocated. */
+> -		if (ni->allocated_size > keep)
+> -			rollback_err =3D __ntfs_attr_truncate_vfs(ni, keep,
+> -					keep);
+> -		if (!rollback_err && ni->data_size !=3D old_data_size)
+> -			rollback_err =3D ntfs_attr_set_data_size(ni,
+> -					old_data_size);
+> +		rollback_err =3D ntfs_attr_trim_size(ni, old_data_size,
+> +						   old_alloc_size);
+>  	}
+>  	if (rollback_err) {
+>  		/* The sizes may be inconsistent now. */
 
 [Severity: Medium]
-Will the volume-wide vol->cluster_count_lock become a scalability bottleneck
-for concurrent buffered writes across unrelated files?
+Can ntfs_inode_rollback_enlarge() leave vi->i_size desynchronized from
+ni->data_size for a named stream?
 
-ntfs_write_simple_iomap_begin_non_resident() now takes cluster_count_lock on
-every buffered write into a hole or past EOF while holding
-filemap_invalidate_lock, mrec_ni->mrec_lock, and write-locked
-ni->runlist.lock, serializing independent writers that previously used
-lockless atomic updates.  Using a percpu_counter for the common non-ENOSPC
-fast path could avoid taking a global spinlock on every write.
+Right above this hunk (introduced in commit "ntfs: roll back the size
+update when the attribute lookup fails"), a named stream lowers vi->i_size
+without writing back its partial tail folio, then aborts before
+ntfs_attr_trim_size() if filemap_range_has_writeback() returns true:
 
-Since all writers to vol->free_clusters and vol->dirty_clusters now hold
-cluster_count_lock, the locked atomic64_add() and atomic64_sub() RMWs inside
-ntfs_reserve_clusters(), ntfs_take_reserved_clusters(), and the other
-counter helpers could also use non-RMW atomic64_set() updates instead.
+fs/ntfs/inode.c:ntfs_inode_rollback_enlarge() {
+	...
+	if (stream) {
+		truncate_setsize(vi, old_data_size);
+	} else if (NInoNonResident(ni)) {
+		if (filemap_write_and_wait_range(vi->i_mapping, keep, LLONG_MAX))
+			return;
+	}
 
-On partial contiguous non-delalloc allocations (taken < count),
-ntfs_cluster_alloc() takes cluster_count_lock twice under vol->lcnbmp_lock
-(in ntfs_take_reserved_clusters() and ntfs_release_dirty_clusters()), and
-ntfs_mft_bitmap_extend_allocation_nolock() similarly takes it twice in five
-lines while holding lcnbmp_lock and folio_lock(folio).
+	mutex_lock(&mrec_ni->mrec_lock);
+	if (filemap_range_has_writeback(vi->i_mapping, keep, LLONG_MAX)) {
+		mutex_unlock(&mrec_ni->mrec_lock);
+		return;
+	}
+	...
+}
 
-Placing cluster_count_lock next to free_mft_records and
-lcn_empty_bits_per_page in struct ntfs_volume without cacheline isolation
-also introduces false sharing between buffered writes, MFT record updates,
-and bitmap scans.
+When a non-empty resident named stream (0 < old_data_size < PAGE_SIZE) is
+converted to non-resident and ntfs_attr_lookup() fails, old_alloc_size is
+0 so keep equals old_data_size.  __ntfs_attr_make_non_resident() runs with
+sync =3D=3D false for named streams and dirties folio 0 via iomap_dirty_fol=
+io().
+
+filemap_range_has_writeback() scans from keep >> PAGE_SHIFT and treats
+dirty, locked, or writeback folios as active writeback, so it returns
+without trimming or restoring vi->i_size.  That leaves ni->data_size and
+on-disk data_size at new_data_size while vi->i_size stays at old_data_size.
+
+Later reads then see the smaller i_size, and a smaller write between
+old_data_size and ni->data_size skips truncation and jumps vi->i_size to
+the stale new_data_size.  Should the early return either be skipped for
+named streams or restore i_size_write(vi, ni->data_size) before unlocking?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
-lalloc-fixes-v12-0-a08e6c1855ee@proton.me?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221083243.6036=
+71-1-zenghongling@kylinos.cn?part=3D6
