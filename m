@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797811788;
-	b=4M2FaYhzaX3ct4ldAmElmFVQiEJOOrrS3bq05jOSJeG/QnQBPgVExGCGGnPmj5jKKZQI
-	 EXhgWg6UpdcTa/LzYCXnQ42xjW+BYSM+USSZbt2T1t1TsLMeHg9/szXJQcZdmKImvYShl
-	 dVp6O0Lfp7StyA6L2V1nqi3OGrBWeMiJskoIDTZlHFgekrsU7AvFo8HUpWDw0KEkkbMio
-	 QoTMOCno6x9fhj71csRhZ3Q8HN0wT0HB2j7lkFl4vpjB4t5/RvIwIZQTCktcniJlXgmNT
-	 hNODRiA892pLDz+mqkqiFI+m2cIU1UndOJq9IP2PfIBa4iE77nZiLDvb+rbLbswF54Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811788;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E2+IpjJTktDGKki+pzwK1712Hq3VL92qwyUVg63vru0=;
-	b=JOyb9Xv+5jAJ4h1WBM0ffy9geBO9cyZYp4tozOVm0HfrP9V9UTVd0i3dDSwxKcj29EE8
-	 R03EIAQ8qCrKtUuSi62pzlzYQYaOxFl68THWkH1jgZAfY0Huo0OE7RjZxRpBibodXveBz
-	 7FRcZRxWqYkdeWMhYDB/2gqnu9QatG0SdoQHaY5oJzLHmycKcH6rZ6FNKnn8y2xJMdtJy
-	 xyOhMDrtmrfvhNdJwjplLYxOe4UoFdXUoVTU3SmTrHCqMTLYoQDk1i9DljZEJ19B3PIjx
-	 y/GVfYciMJCilGceIvPyqZ6eD+3ABhVbtxORnUdDZHodZ8Co2T760wzgD4y+2HbV9Ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FQ6bvoK/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A46606A31A
-	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 00:09:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQ6bvoK/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797811788;
-	b=KTE1pUoAD0PUoY75OPPbKpjFIqV7pS5B5co+fMs2Dtn93bGynil+DzhAWk0/de+drBhN
-	 qbfA1CFWATYOFt/HMTNQc6CAH+qjYg6HIhMoSlPLvkoS9ixEdYVuBOJqs1cwQPgKumtBb
-	 yqNm3mCL2ATV4wmFuT2XfYzTKG7lH+t/4T4wZl85ciQX43uZZhMN05jPX5+7uoJWafTR/
-	 kLcUO8Thb0HXSY5vpd4c3En95+5GNCHenLE6BCOQ4t3naa1gctgvFb3K3n4icKXPb7guM
-	 jULsSbH2uSdRIuVYx8M1w+byZEevET0wMFJB9qWQooCrEDHfHajQ65fovbb4ZuDw/cQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797811788;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E2+IpjJTktDGKki+pzwK1712Hq3VL92qwyUVg63vru0=;
-	b=iDfMXqByObQJ1FBcZg73CKgp/THp8SHkve1dLKf4e4jEw1kMhRj1XpaYvDFjIT+uBmXt
-	 JMqWdxtoKbonO/UrnjQtea2wvEfd9A/wjHCGgsu5D6LK/wRyNIYEB7J8ix1yHeTQZ5eR1
-	 RmrYpP+6iRTYrXlyA7UwMD7CkNAa9Rbl9AjhMNZ4LcUelN2DsumA9Lk4wxvOssPjFGvMY
-	 XP2wARPgUjw7E1luqMCZ7x+NV6n75b9Tr4pS1ploE8wtCIOsNLe7zidbH/HvZGn4R9HAm
-	 MzMLmMRTpxVAdPBwQvaH9uYwHTHKcaYGrjdlKde42xHmfA9BkAyQ+GIV9Y9szqE/o0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797811813;
+	b=PjwHB64Dme21GeGHX4mdk+RvzDFuaCcRpXJnDR+nfa1x/9DAJjBpwMAOKndf8P4jWmtC
+	 T4WMNIYm32RERJn8jX1vp70tMi0MI/fFLcqa8QX1NlVm1EULYSE3LgGdZt5XsE4fXzeWT
+	 vFqoJ7LHL2OXV+CIlUWWxptpa8XK6rrs0zZ59V41LuylkjAp0nOwGizlUUiiwyp0BMZ+R
+	 Yj6Xm8JvvC/6u5GzHOPkpoOtpw0Gghwjfp6j1thPyYKEI8wjDoOVZdFJvoCIpXIXlS05Z
+	 RlcZeUWKALLsVp6LEtCt5aDtrc/DeifPEAUa2RnlBF4CZRG7qMkcah03nBDOVfS/KKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811813;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PHr/1hFOSz0RBtE22adcSAfebXdLZYZBiiR4eGd1hDs=;
+	b=V7yvU1DGdEQlo3Ns9lpc78n8dbHxHt33lPVeIef3X19++edP8pg/kDK9yzGA8INyoi/N
+	 GmVJDf/ZY2gPFQdYb8EtMhizlC+NECBm1ux0RFSiPb8J5Kjh9BnioqVd7ksnRsWC0tRKK
+	 of2U371GttLRcES3o7PQ2z1A9k1U85XXEDMPcsnTY40OpYeEgAAxpWjAfp2Jy8fRfIX7A
+	 bUCmXO0rIz+qcoB5wLDhUVtHupEcpbp8gfs3p/xaniJ8cNzZGBxaDQeNUPpJgyxPCbUIp
+	 D/Rn6o66HXl3o/+U9FU2pMgTWXEOh9ErWjyRaGZItdHObWFShtjrjHafQ5REX1Oy+rg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jWJXJ4xf;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C43B51F000DD;
-	Mon, 21 Dec 2026 00:09:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811788;
-	bh=E2+IpjJTktDGKki+pzwK1712Hq3VL92qwyUVg63vru0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FQ6bvoK/8nMUcKuL20/SXya5VKix7P/i9R2N90T8RVyV5ZsuvpmblYs/b5QxqBfgz
-	 PuTCglTfyvklOL9g44AJxIQyIjJy+9YkVW/UOWcEE1dPu4rtNq0By7oFoL7RnR7Iz7
-	 bkAOd9wqLKtQmYO5koeUJTAE4dXrHRjf8KdOQJ8W9gZgE+J/yWpaYwg5JX9owLU4Sr
-	 MCq0snbkCl7gFoYvBSpZ9R5VmiHPuDUfuIpc6Wp32zPI5hbskQqQ8k21Dm3G4LZpKc
-	 hSENBYXPm4VA+cwS0UasrTVkygBTKhHRG1BwNV74EMPFcwKTOMBVSqR9dwMFU3AlPp
-	 KdMn/pWUMRK4w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 50B5F55E38;
-	Mon, 21 Dec 2026 00:09:47 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 01:09:47 +0100
-Subject: [PATCH v2 3/3] ntfs: keep readdir out of filesystem reclaim
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0836606A333
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 00:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0836606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jWJXJ4xf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797811808; x=1798071008;
+	bh=PHr/1hFOSz0RBtE22adcSAfebXdLZYZBiiR4eGd1hDs=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=jWJXJ4xf7wvngwrNktp6X2UdkVZTG6Hk9gWDqw3M+b191NB1BvVVRLc2MCRmiGynQ
+	 e4dTRatTkMc3siyXMZuZJxp4QLJ1s4q3fmsgr4tMZJxBIvjsjCTMuIpasPRg3n1FKB
+	 lno9XkmJnvWgLPmpCzdPnq0HtlB6CSdmwVBNP7ObQPBZxR6/KMMypVNV13gw2U2jRO
+	 QjV2gxLuFqcNgOxZAHRM1LNG9bM40OcO0cxHwILjT4ttji3lsZuheuiK0E5e/4ZrU0
+	 EZXzjstFM1qJcjl7HCqc6iGA+xk9J99ebBWb7Sz4RfshDoSlPfZNB0wAu6tXNf1MBC
+	 RcRTqz7W2Kj0w==
+Date: Mon, 21 Dec 2026 00:10:05 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH] ntfs: zero the clusters fallocate() adds before the runlist shows them
+Message-ID: <179781179813.3380454.6471133251084987057.b4-reply@b4>
+In-Reply-To: <51f19aa9-bd06-43fa-85c7-4c7a66471f00@163.com>
+References: <20261215-ntfs-fallocate-zero-v1-1-6f331bc982b8@proton.me> <51f19aa9-bd06-43fa-85c7-4c7a66471f00@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: de0d81c95962aa416142798c60f562cf39bdd52e
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -82,106 +64,18 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ntfs-metadata-folio-nofs-v2-3-ca82a275acf3@proton.me>
-References: <20261221-ntfs-metadata-folio-nofs-v2-0-ca82a275acf3@proton.me>
-In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v2-0-ca82a275acf3@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: ntfs@lists.linux.dev, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2690;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=kySbH99sUZ04Vm0kOGKvNvaaJ7yVaNgN8aMnneZQok4=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNPM8ItlKv+bbFt+ZqSce/vnZ8y6aFn+6fkex6fTFm2
- b+8I7uLO0pZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjCR15MZ/jt1TYkw3+tdcigq
- fdtE3m1qX2ty55gwnrYKWHxDMujAHXmgijPsj8OtW/0915+TlXhh08f472nzntO7Kp4ox055Fi/
- NDgA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Hi Baolin,
 
-ntfs_readdir() holds the directory's mrec_lock while it allocates
-the file's private data, the readahead records and the saved key with
-GFP_KERNEL, while page_cache_sync_readahead() reads ahead mft records
-with the gfp mask of the mapping, and while ntfs_filldir() copies names
-to the user buffer, where a page fault can allocate with __GFP_FS.
-Reclaim from any of these can evict an inode whose mft record is still
-dirty and take its mrec_lock inside reclaim.
+Thanks for checking. Yes, it needs patch 13 of the delalloc series,
+as the notes under the --- line say, so it cannot go in first.
 
-Run the locked part of ntfs_readdir() in a memalloc_nofs_save() scope
-instead of changing each gfp mask, so that the allocations of user page
-faults stay out of filesystem reclaim as well.
+I will fold it into the next revision of that series as its last patch,
+so the two cannot be applied out of order. Until then please treat this
+one as part of the series.
 
-Reported-by: Baolin Liu <liubaolin12138@163.com>
-Closes: https://lore.kernel.org/all/377e2874-b139-4bb4-8b2b-fbaf2b4b3843@163.com/
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/dir.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-index 2ff90852bcc..50e0c670039 100644
---- a/fs/ntfs/dir.c
-+++ b/fs/ntfs/dir.c
-@@ -8,6 +8,7 @@
-  */
- 
- #include <linux/blkdev.h>
-+#include <linux/sched/mm.h>
- #include <linux/string.h>
- 
- #include "dir.h"
-@@ -761,6 +762,7 @@ static int ntfs_readdir(struct file *file, struct dir_context *actor)
- 	unsigned long index;
- 	struct rb_root ra_root = RB_ROOT;
- 	struct file_ra_state *ra;
-+	unsigned int nofs_flags;
- 
- 	ntfs_debug("Entering for inode 0x%llx, fpos 0x%llx.",
- 			ndir->mft_no, actor->pos);
-@@ -798,9 +800,17 @@ static int ntfs_readdir(struct file *file, struct dir_context *actor)
- 		return -ENOMEM;
- 
- 	mutex_lock_nested(&ndir->mrec_lock, NTFS_INODE_MUTEX_PARENT);
-+	/*
-+	 * Reclaim takes an mrec_lock when it evicts an inode whose mft record
-+	 * is still dirty. Keep every allocation made under the lock out of the
-+	 * filesystem, including those of the readahead below and of the page
-+	 * faults when ntfs_filldir() copies names to the user buffer.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
- 	ictx = ntfs_index_ctx_get(ndir, I30, 4);
- 	if (!ictx) {
- 		kfree(name);
-+		memalloc_nofs_restore(nofs_flags);
- 		mutex_unlock(&ndir->mrec_lock);
- 		return -ENOMEM;
- 	}
-@@ -809,6 +819,7 @@ static int ntfs_readdir(struct file *file, struct dir_context *actor)
- 	if (!ra) {
- 		kfree(name);
- 		ntfs_index_ctx_put(ictx);
-+		memalloc_nofs_restore(nofs_flags);
- 		mutex_unlock(&ndir->mrec_lock);
- 		return -ENOMEM;
- 	}
-@@ -1040,6 +1051,7 @@ static int ntfs_readdir(struct file *file, struct dir_context *actor)
- 	kfree(name);
- 	kfree(nir);
- 	kfree(ra);
-+	memalloc_nofs_restore(nofs_flags);
- 	mutex_unlock(&ndir->mrec_lock);
- 	return err;
- }
-
--- 
-2.56.1
-
+Thanks,
+Ernest
 
