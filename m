@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811813;
-	b=PjwHB64Dme21GeGHX4mdk+RvzDFuaCcRpXJnDR+nfa1x/9DAJjBpwMAOKndf8P4jWmtC
-	 T4WMNIYm32RERJn8jX1vp70tMi0MI/fFLcqa8QX1NlVm1EULYSE3LgGdZt5XsE4fXzeWT
-	 vFqoJ7LHL2OXV+CIlUWWxptpa8XK6rrs0zZ59V41LuylkjAp0nOwGizlUUiiwyp0BMZ+R
-	 Yj6Xm8JvvC/6u5GzHOPkpoOtpw0Gghwjfp6j1thPyYKEI8wjDoOVZdFJvoCIpXIXlS05Z
-	 RlcZeUWKALLsVp6LEtCt5aDtrc/DeifPEAUa2RnlBF4CZRG7qMkcah03nBDOVfS/KKg==
+	t=1797812490;
+	b=USbqqSRZBCIRNe0GqFk4Rd/6UGoQf2+oalZyV3gC5hFUvS1Vq/c2A7/uoSob8jg/OzZy
+	 zE61A1oAU5TpMpdH11IJbjKV7W6XWeRnWLfm0XPcF3qk5+NBpCmo2BEn7Jpx4GIVK039k
+	 qr7/9Dnz3j1MMaambCXwW2DeieFPdMm+VPKZetLdr604YDTIOXITKaP6ywXhWSoe++drL
+	 hxlUOw68Su8UoCktdEVVgvdbaUmQ+VPLclOuj2OAjA6/ZFjk3jhFYnm2LQwA/PkSOq8a8
+	 XgSAq7EEqGhXXit0vcIyDMU+N+fiIsD728ciMUJ0CKXGxAejxI8mpR8rO4GOjz3UUfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811813;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PHr/1hFOSz0RBtE22adcSAfebXdLZYZBiiR4eGd1hDs=;
-	b=V7yvU1DGdEQlo3Ns9lpc78n8dbHxHt33lPVeIef3X19++edP8pg/kDK9yzGA8INyoi/N
-	 GmVJDf/ZY2gPFQdYb8EtMhizlC+NECBm1ux0RFSiPb8J5Kjh9BnioqVd7ksnRsWC0tRKK
-	 of2U371GttLRcES3o7PQ2z1A9k1U85XXEDMPcsnTY40OpYeEgAAxpWjAfp2Jy8fRfIX7A
-	 bUCmXO0rIz+qcoB5wLDhUVtHupEcpbp8gfs3p/xaniJ8cNzZGBxaDQeNUPpJgyxPCbUIp
-	 D/Rn6o66HXl3o/+U9FU2pMgTWXEOh9ErWjyRaGZItdHObWFShtjrjHafQ5REX1Oy+rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812490;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4FV56dWF4xsGB0Gb6h/ZuaRenEAdqkETmTNAlokgd0g=;
+	b=zc/LMs7bo1PD6oEaEcjK5Y8FKdW4ljrrAjlZAOFzrKGYXZPLtHmAfNW6cbwN8espG1E8
+	 URNsi1GqQh6WKjvl3b/vitNxHYucpy+i4eZ7mfVw2kPdGE1ZZzfM6E1ZYkr/39HtpBTKH
+	 VJVkuNDhV8LZaxU22JDrrMolY9jF9L/PEXrmpOZGPm8Bx7iIGgBA+HrohQQcw5fF/m7QB
+	 h93UKwjEG3vZTLOkY7M7/NzARDgUfmgwot3W7juJsaPjYSlk4PhkkV+tU6AZFh+O6Ytkq
+	 eTecYr+24FndyY5GVBF5+YTzC6gZAR2cHnZez0HBDMEcVbdALgs2zklMzKw18OrIOZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jWJXJ4xf;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqKQkb3g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0836606A333
-	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 00:10:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0836606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF859606A31A
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 00:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jWJXJ4xf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797811808; x=1798071008;
-	bh=PHr/1hFOSz0RBtE22adcSAfebXdLZYZBiiR4eGd1hDs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=jWJXJ4xf7wvngwrNktp6X2UdkVZTG6Hk9gWDqw3M+b191NB1BvVVRLc2MCRmiGynQ
-	 e4dTRatTkMc3siyXMZuZJxp4QLJ1s4q3fmsgr4tMZJxBIvjsjCTMuIpasPRg3n1FKB
-	 lno9XkmJnvWgLPmpCzdPnq0HtlB6CSdmwVBNP7ObQPBZxR6/KMMypVNV13gw2U2jRO
-	 QjV2gxLuFqcNgOxZAHRM1LNG9bM40OcO0cxHwILjT4ttji3lsZuheuiK0E5e/4ZrU0
-	 EZXzjstFM1qJcjl7HCqc6iGA+xk9J99ebBWb7Sz4RfshDoSlPfZNB0wAu6tXNf1MBC
-	 RcRTqz7W2Kj0w==
-Date: Mon, 21 Dec 2026 00:10:05 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH] ntfs: zero the clusters fallocate() adds before the runlist shows them
-Message-ID: <179781179813.3380454.6471133251084987057.b4-reply@b4>
-In-Reply-To: <51f19aa9-bd06-43fa-85c7-4c7a66471f00@163.com>
-References: <20261215-ntfs-fallocate-zero-v1-1-6f331bc982b8@proton.me> <51f19aa9-bd06-43fa-85c7-4c7a66471f00@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: de0d81c95962aa416142798c60f562cf39bdd52e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqKQkb3g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AAF1F000D9;
+	Mon, 21 Dec 2026 00:21:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797812490;
+	bh=4FV56dWF4xsGB0Gb6h/ZuaRenEAdqkETmTNAlokgd0g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FqKQkb3gthUILOKSYC6s4giKF4FJKlNKC48/s3x1Ry0zMiij4Fef5R2tewEh2/Rrd
+	 4gBlJQxxrsOz9e1qSEHVPQ/2ZUClRc3cu9a2m0wZCLYM8LuH4GKKmEX35QBXd7FKur
+	 QK0vQTb9WcFrxhuYttppCQutyUW1keCPMbdNHPA2jfbgMPd0RgeQBkWo38bvGoq268
+	 CyLAfGvWPOxgOyp/FUeWk87lMHiks5pdBPHwSf6oC1C0c52fgABvQEWRWeuSK+IHJS
+	 fhzQQk7MBwH2m7VSVC5c9lb+T5IGzKTv2DPtgy1m/p438bI78qAuCOJmjzyFUIyEO6
+	 VVUithPv/q5ig==
+Message-ID: <sashiko-outbox-280742@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] ntfs: keep attribute writes out of filesystem
+ reclaim
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v2-2-ca82a275acf3@proton.me>
+References: <20261221-ntfs-metadata-folio-nofs-v2-0-ca82a275acf3@proton.me>
+ <20261221-ntfs-metadata-folio-nofs-v2-2-ca82a275acf3@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -64,18 +61,43 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 21 Dec 2026 00:21:29 +0000
 
-Hi Baolin,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: missing Fixes trailer for ntfs_inode_attr_pwrite()
+  deadlock fix
+--
 
-Thanks for checking. Yes, it needs patch 13 of the delalloc series,
-as the notes under the --- line say, so it cannot go in first.
+commit 08917290e2f35031d88fddf80efdcffdc847e3e6
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-I will fold it into the next revision of that series as its last patch,
-so the two cannot be applied out of order. Until then please treat this
-one as part of the series.
+> ntfs: keep attribute writes out of filesystem reclaim
+>
+> ntfs_inode_attr_pwrite() writes an attribute through its page cache and
+> allocates the folios with the gfp mask of the mapping, which allows
+> __GFP_FS. Most callers hold the mrec_lock of the inode that owns
+> the attribute; __ntfs_create() and __ntfs_link(), for example, hold
+> the directory's mrec_lock while ntfs_ie_add() writes an index block.
+> Reclaim from such an allocation can evict an unused inode whose mft
+> record is still dirty after a failed write and take that inode's
+> mrec_lock inside reclaim. This is the same mrec_lock -> fs_reclaim ->
+> mrec_lock cycle that "ntfs: keep metadata folio reads out of filesystem
+> reclaim" removes for metadata reads.
+>
+> Run the whole write in a memalloc_nofs_save() scope.
+>
+> Reported-by: Baolin Liu <liubaolin12138@163.com>
+> Link: https://lore.kernel.org/all/377e2874-b139-4bb4-8b2b-fbaf2b4b3843@16=
+3.com/
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Thanks,
-Ernest
+[Severity: Low]
+This fixes a reclaim deadlock in ntfs_inode_attr_pwrite().  Should this
+include:
 
+  Fixes: af0db57d4293 ("ntfs: update inode operations")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-ntfs-metad=
+ata-folio-nofs-v2-0-ca82a275acf3@proton.me?part=3D2
