@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856280;
-	b=KBZgMeSuqGXiiwZv8lnpyWeN5AetD5zD7juaLzwQgaXbdWBGG4r5qQoaZKZbGODQgx//
-	 0NcemK6H5ebCQmeFRD+p83BKeboE8rEyRv3VB6uPusSq0OMxuqEq5V9E4Nc1YXbmNWHKZ
-	 2U5HHsHq/yeVMLg+vOQ4iVfppg7deCQ3xo2YinadaRKZ+KRCETDCm61pbTwA4EmdJ7o9I
-	 defDZMOLGt+8JPaRwa0fH7x9LKWigvqoRPBBR2KcF3FZzGx3JU4bbiQQsA8VlvIQNOurh
-	 dXTtXwIdG4sDY/SXoLkybjkm8+5AzRgCZWLGC9/6PrYdjlwZTpwr02M7jRFJzrcPWWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856280;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/kaMRFgee/7NN7msXZy/adE+Sj9J/l6Z/muLCbp1Hsw=;
-	b=Xd54/9/A0H1d97kOyuNqlFvcGZ2pwN97d6Dwt72Cp8M48/yhtcMu57P/fyYOHG46h5FL
-	 c9qysMZJRNYgUVPvnNUXvdM13k6deuVeEcIVZhOmeeVoryntH7mrEJtbL1RYYRZRtM6V2
-	 EiFEIzJe1CRTGhJBrJXULxZW2zRYq5aaflSgndslucGqfHwo+t6S0/KEpLUYnwMJ2SJXi
-	 /YJbTpfEatAw6jqFLs5qVLvF5f9sUZqIW4xkUj8HqODOOJVht0ovzQNW5uqoXDMLC7wxQ
-	 Miqfl0ip16SU9Wwv1FApWatNwjMkBNYMq/Xq23Fp7D66a3nyG0AT/+DEYEUGFHvZd/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0PpdJQQ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797882710;
+	b=mGR4J+RXGkcz/nFz8ZCTHPdxJNYjiIiI81+lXRmqh+FhzFZBbZzaNJDJ9hQDo6cqiimH
+	 TsiRZuP0HTSLhbzLpw25WNOqWsydNEKNpqVKcMc1oknu59/RdmifbLN1Nv6C+Bd2jY1xm
+	 uTtCzyIgWKw24Oe4b8Djihh21Z8iqNsRORuF6vrzEHPA3hqFL+cuIogYIBrnjGfNm4up1
+	 U511FatWhB4Z11TIr1VQdRPPq9OVP73h27J/6wXzSLKyxxZEC1oLO32vP4BWef86CuCEq
+	 lC5OSGGCcrmwoLkx3iQdzfyOcNI/NS5DCZv6K9b3NPs/ROuWFrR5kaI2DtAW3ceVNPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882710;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CVF5zOtJ9s31uDddLcutv4i+0Tnx+weO8aZnlIPieDA=;
+	b=oNTBbHyGY8/v5stWRg5oNEzhH3IUszPIWMHZnMTuS3Jmd2C1y8yTwnyL8Vyee+u+mi2X
+	 z6o5qOt+UBES2IzJOnXkkkgzamXdUnAreMWh4/gfNL6YSOGzVUHkrKJ+F4uMxdXqT2yuy
+	 wPJpuW+kRoL0nZw1Skk5KBgMJIezdIBBvnw/Reyr/pfEU3OMWlFkfpYLoZYuJQAJMeMlx
+	 hXCE9jTfzcTIzeZPsKy2I89UtLOVmQ4pPDbgy8BfEfXLUB+OBRKHA4oFfmN60W5jf2Y/W
+	 K9KMhZMygC9I9ILS7qsVq9uvlp6rUkPkkZ1OGWNgLDE0OODrgcO3sKlgpFL32VaaGAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsFMDMZM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E153E606A31A;
-	Mon, 21 Dec 2026 12:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29079606A31A
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 19:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0PpdJQQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9750F1F000D9;
-	Mon, 21 Dec 2026 12:31:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsFMDMZM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797882710;
+	b=g5LsLN2rXM83/XBkwYeS9eCuVK8de/s5lLWtAH9pe7ZcPSvc8rfiWoZc2yov/j6Md5De
+	 MwMbfM37xd67dVAGUezLSS7i6Zey9NyRjfBB355LG2N5iXHE3zknRaTPBNJNEvhBXN11Q
+	 DiKt7IsS+VeqXdNM6nrJITVe2JrYQgSGj6xRgRmXAuTfclcrtroFiSVp0zXjJyVpC248W
+	 8PFYTKB8M5PZSJkQi0BQDc/QkWHq4FKCXOz8ZSsLyKdy+k8eUCRTirYUBNMZ/k8jtI/RD
+	 k+zjE2dU0eklx+A1XdVnqkdhS3MAfv0LnTGXhEBDAve32gEuLisC8RxK+f8V8YgLm/A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797882710;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CVF5zOtJ9s31uDddLcutv4i+0Tnx+weO8aZnlIPieDA=;
+	b=RjdusxE90lDT3Zgt5RJzXbedQ3fqNTZSSiR8hiGB8bF6xjPCNIzH4P8QcPOPIpzFy8G5
+	 qvtmD1So8VpVdeRAdmNGNRm/ohK6J0H9SM2HF5h75EAzWp5kAO3p29SVqtbDDRHqbuvm8
+	 T01B5pdL1l5+d19wsF8Uj8E/K8jutKhRu4GwZ6yS+TX9Et3gd+TH2XLH2cp1PyrcAOGN7
+	 +UosyAcMHTo19eRTNv948AV0RBPJYYw0rZMu1jRqGDm8c+yE6zCwKKnNQX86O7VQOIOAe
+	 3BszUCymVSKOaa6zWgnQ/tWydWgpgJzMT9mU+7IH8UFOxoOVgX0LvyxVwPZZBXvJ5AA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 766181F000DA;
+	Mon, 21 Dec 2026 19:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797856279;
-	bh=/kaMRFgee/7NN7msXZy/adE+Sj9J/l6Z/muLCbp1Hsw=;
-	h=From:To:Cc:Subject:Date;
-	b=T0PpdJQQOaa0X4ZAcNJFXkJEuFCZU8y0DkCrdpfuIBZKaT2fSxvwLGX0MDtaHP0jN
-	 cR6mJ9PN4K7eIgH1LvdDjOrhP38fT0hW3mNglsfwA//QnVH1Ml901rfa7OgkA26dFH
-	 z9jYexVszmAdX5nft3ivb8h21pc5xNdSlVVO7Gm9B6fY39gF6iOjuFsHy+W59t4yUP
-	 9bnURaGA3W7SDt2vsEPasJgCsEBCNGibs60uAZbfpbBjMmihtPKL7GCW/gr96WV5ly
-	 JmWiGI7nZevhjKm0jchrB77nUrTppW1rGzfrijEpDIafoR40QGSHQGW9Woy5E5lrGI
-	 k/dHSHm6wdmBA==
-From: Namjae Jeon <linkinjeon@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] ntfs updates for 7.5-rc1
-Date: Mon, 21 Dec 2026 21:30:39 +0900
-Message-Id: <20261221123039.50363-1-linkinjeon@kernel.org>
-X-Mailer: git-send-email 2.25.1
+	s=k20260515; t=1797882709;
+	bh=CVF5zOtJ9s31uDddLcutv4i+0Tnx+weO8aZnlIPieDA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IsFMDMZMJveFrjqEkfuJpNcu4/+7y+LEoXjbkq/T0g682XQeQCZi6wpDf8cvOIU9X
+	 wUAREuJyxkFummAb0GdMNqAlIKnm+NFsg051rXrq19cgHHyhYMsyqnQGGOvqw4+ZFN
+	 usPLhBZN/PM9h7q7B3zNAYqAEvql9+mcFOkMapyzwUsSEJKtE8d6vdSZLF4QmgF9ux
+	 NW1fE7h6sl6yIjcw3ALe2V9m8dGjqb/0e2QfBv7fSjTcKk67SMHvIJHM8huXwx0d74
+	 21GJNvIorlM4SpXT2qpwAFEJIags8+/3HHwg4eyGjdSKm+NqSz+HNANGU3GE4ZjfeE
+	 8nPyqlC9Ay/gA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0447256424;
+	Mon, 21 Dec 2026 19:51:49 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Mon, 21 Dec 2026 20:51:47 +0100
+Subject: [PATCH v5 1/5] ntfs: keep metadata folio reads out of filesystem
+ reclaim
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,204 +83,116 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-ntfs-metadata-folio-nofs-v5-1-208eacbbb9fa@proton.me>
+References: <20261221-ntfs-metadata-folio-nofs-v5-0-208eacbbb9fa@proton.me>
+In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v5-0-208eacbbb9fa@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3036;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=HM3uhQhym2M+dJXndhvu2A9iUWl5kQvMNVZItzJnqZc=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzN5uCLt4Iubf3qERdT+MU2/6n9O8uE6r839l2J/fhTP
+ EDnt0pgRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACZivZ7hv/c2a54fJ9m35n92
+ OxLkx5hW90hRVPvrtwVnEk6zuGr5P2D4pzQ10f34VVuzhP0GIlfP6kwP/i4b+CZ5ee3uu5dmHJ1
+ whRMA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Please pull the ntfs updates for 7.5-rc1.
+ntfs_read_metadata_folio() runs with an mrec_lock held, for example
+under map_mft_record(), but allocates the folio and the bio with
+__GFP_FS. Reclaim from such an allocation can evict an inode whose mft
+record is still dirty after a failed write, and ntfs_evict_big_inode()
+then takes the mrec_lock of that inode. lockdep reports this lock order
+as a possible deadlock.
 
-/* Merge resolution for vfs-7.5-rc1.super */
+Run the read in a memalloc_nofs_save() scope.
 
-diff --cc fs/ntfs/iomap.c
-index a5da3525b852d,616a40a7925ab..5a1a51e1c795a
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@@ -728,4 -779,2 +779,3 @@@ static int __ntfs_write_iomap_begin(str
-  	struct ntfs_inode *ni = NTFS_I(inode);
-- 	struct ntfs_inode *mrec_ni;
- +	int err;
-  
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/ntfs/aops.c | 44 +++++++++++++++++++++++++++++++-------------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
 
-Thanks,
-Namjae
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d0d1a8402bc..6050d8ef7e3 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -7,6 +7,7 @@
+  * Copyright (c) 2025 LG Electronics Co., Ltd.
+  */
+ 
++#include <linux/sched/mm.h>
+ #include <linux/swap.h>
+ #include <linux/writeback.h>
+ 
+@@ -305,19 +306,8 @@ static int ntfs_swap_activate(struct swap_info_struct *sis,
+ 			ntfs_read_iomap_next);
+ }
+ 
+-/**
+- * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
+- * @mapping:	address space of the metadata inode or block device
+- * @index:	page cache index to read
+- *
+- * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
+- * so a fatal signal cannot fail a metadata read in the middle of an update.
+- * The caller must not hold the lock of the folio at @index.
+- *
+- * Return: the uptodate folio with a reference held, or an ERR_PTR().
+- */
+-struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+-				       pgoff_t index)
++static struct folio *__ntfs_read_metadata_folio(struct address_space *mapping,
++						pgoff_t index)
+ {
+ 	struct folio *folio;
+ 	int err;
+@@ -364,6 +354,34 @@ struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+ 	return folio;
+ }
+ 
++/**
++ * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
++ * @mapping:	address space of the metadata inode or block device
++ * @index:	page cache index to read
++ *
++ * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
++ * so a fatal signal cannot fail a metadata read in the middle of an update.
++ * The caller must not hold the lock of the folio at @index.
++ *
++ * Return: the uptodate folio with a reference held, or an ERR_PTR().
++ */
++struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
++				       pgoff_t index)
++{
++	unsigned int nofs_flags;
++	struct folio *folio;
++
++	/*
++	 * Callers can hold an mrec_lock. Reclaim takes one when it evicts an
++	 * inode whose mft record is still dirty, so keep the allocations of
++	 * the read out of the filesystem.
++	 */
++	nofs_flags = memalloc_nofs_save();
++	folio = __ntfs_read_metadata_folio(mapping, index);
++	memalloc_nofs_restore(nofs_flags);
++	return folio;
++}
++
+ const struct address_space_operations ntfs_aops = {
+ 	.read_folio		= ntfs_read_folio,
+ 	.readahead		= ntfs_readahead,
 
-The following changes since commit a30be8b2de97d6430a91246d7d72e36a3696c2fd:
+-- 
+2.56.1
 
-  Merge tag 'docs-secbugs-7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux (2026-11-29 12:08:39 -0800)
 
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git tags/ntfs-for-7.5-rc1
-
-for you to fetch changes up to 2b1076d090983d56320f6054f2b6c2141997429a:
-
-  ntfs: remove unused ntfs_pidx_to_cluster() (2026-12-18 22:36:07 +0900)
-
-----------------------------------------------------------------
-New features:
-
- - Add O_TMPFILE support for regular files.
-
-Other changes:
-
- - Restore the documented defaults of fmask=0177 and dmask=0077 for
-   files and directories without a stored Linux mode ($LXMOD).
-   Mounts that need the previous behavior can specify umask=0.
-
- - Make $Extend and its direct children immutable regardless of the
-   sys_immutable mount option.
-
- - Allow only the inode owner or callers with CAP_FOWNER to change
-   system.* xattrs. Update POSIX write bits only when the NTFS
-   read-only flag changes.
-
- - Fix POSIX ACL inheritance on file creation and reload ACLs for
-   permission checks after inode eviction. Allow ACLs larger than
-   PATH_MAX to be read back.
-
- - Fix races between file extension and writes through shared mappings.
-   Write-protect the folio containing the old EOF and zero its newly
-   exposed tail before increasing i_size.
-
- - Roll back the file size after a short write and zero the unwritten
-   tail to prevent stale data from becoming visible. When shrinking a
-   file, write the new sizes to disk before freeing clusters.
-
- - Fix the starting sector and length of synchronous attribute writes
-   that begin partway through a folio. This prevents directory index
-   corruption when index records are smaller than a folio.
-
- - Avoid recursive locking when a buffered write to a resident file
-   reads from a mapping of the same file. Fix deadlocks when accessing
-   named streams on directories.
-
- - Flush dirty attributes before unlink so that xattrs remain readable
-   on open files. Clean up cached attribute inodes on creation failure
-   and propagate attribute lookup and writeback errors to callers.
-
- - Check input and output bounds during LZNT1 decompression and stop
-   on decoding errors. Fix reads of the last page of compressed files
-   when the page size exceeds the compression unit size.
-
- - Validate update sequence arrays and compression units. Check that
-   the root inode is a directory at mount time.
-
- - Fix spurious EIO errors on case-insensitive lookups of POSIX names
-   that differ only in case. Continue searching for an exact match.
-
- - Add Baolin Liu as an NTFS reviewer.
-
-----------------------------------------------------------------
-Baolin Liu (7):
-      MAINTAINERS: add Baolin Liu as an NTFS reviewer
-      ntfs: initialize inherited ACLs after allocating the MFT record
-      ntfs: read ACLs using their stored size
-      ntfs: load uncached ACLs through get_inode_acl
-      ntfs: flush internal attributes before unlinking a file
-      ntfs: support O_TMPFILE
-      ntfs: preserve cluster-free counts in attribute cleanup
-
-Dandan Wu (3):
-      ntfs: return zero after removing nonresident attributes
-      ntfs: discard attribute inodes after failed initialization
-      ntfs: use kvfree when ascending an index tree
-
-Ernest Borowski (6):
-      ntfs: write new sizes before freeing clusters when shrinking
-      ntfs: zero the old end-of-file folio before a write extends the file
-      ntfs: zero the old EOF folio in truncate, fallocate and stream writes
-      ntfs: give new attribute extents the flags of their attribute
-      ntfs: rename the extent inode slab cache
-      ntfs: reject invalid compression units in attribute inodes
-
-Forest Huang (1):
-      ntfs: require ownership for system xattr changes
-
-Hyunchul Lee (12):
-      ntfs: fix false directory corruption on case-insensitive lookup of POSIX names
-      ntfs: use kzalloc_flex() for FILE_NAME attributes
-      ntfs: bound LZNT1 input to the bytes actually filled
-      ntfs: skip remaining input when a compressed sub-block's output is full
-      ntfs: validate phrase output before advancing
-      ntfs: stop processing after a decompression failure
-      ntfs: zero hole-filled pages above initialized_size
-      ntfs: treat compression blocks beyond EOF as sparse
-      ntfs: require the root inode to be a directory
-      ntfs: preserve the runlist on insert range allocation failure
-      ntfs: insert a hole directly into the runlist
-      ntfs: preserve write bits when the read-only attribute is unchanged
-
-Joas Antonio dos Santos (1):
-      ntfs: reload the extent inode array after retaking extent_lock
-
-Kyungjae Lee (3):
-      fs/ntfs: restore secure default fmask/dmask
-      ntfs: fix bio sector and length for unaligned synchronous attribute writes
-      ntfs: remove unused ntfs_pidx_to_cluster()
-
-Kyuwon Cho (1):
-      ntfs: reject update sequence arrays that extend past the record
-
-Namjae Jeon (7):
-      ntfs: prevent modification of $Extend system metadata
-      ntfs: avoid lock inversion when stream base is the containing directory
-      ntfs: fix truncation of the attribute compression mask
-      ntfs: fix truncation of flag masks in ntfs_new_attr_flags()
-      ntfs: fix mrec_lock recursion in resident buffered writes
-      ntfs: unmap the temporary MFT record before retrying extent lookup
-      ntfs: use ERR_CAST() in ntfs_attr_readall()
-
-Shawn Shao (2):
-      ntfs: guard the final LZNT1 sub-block header read
-      ntfs: avoid re-locking the parent for stream timestamps
-
-Showta Ishizaki (1):
-      ntfs: keep i_size of a directory equal to its index root
-
-Xuewen Wang (10):
-      ntfs: discard reparse attributes when creation fails
-      ntfs: remove remaining attribute lists on creation failure
-      ntfs: preserve timestamps when creating hard links
-      ntfs: initialize packed EA size when creating hard links
-      ntfs: write unlinked file attributes before dropping their cache
-      ntfs: propagate mapping-pairs update errors from inode writeback
-      ntfs: handle source record removal failure during attribute moves
-      ntfs: preserve buffered fallback writeback errors
-      ntfs: preserve attribute search context initialization errors
-      ntfs: serialize export parent reconstruction
-
-Zhan Xusheng (2):
-      ntfs: trim the sizes after a short write
-      ntfs: map a read past the end of the runlist as a hole
-
-koraynilay (1):
-      ntfs: fix negative timestamps corrupting stat output
-
- Documentation/filesystems/ntfs.rst |  15 ++
- MAINTAINERS                        |   2 +
- fs/ntfs/attrib.c                   | 478 +++++++++++++++++++++++++------------
- fs/ntfs/attrib.h                   |   5 +-
- fs/ntfs/attrlist.c                 |   5 +-
- fs/ntfs/compress.c                 |  56 +++--
- fs/ntfs/dir.c                      | 121 +++++-----
- fs/ntfs/ea.c                       |  54 +++--
- fs/ntfs/ea.h                       |   3 +-
- fs/ntfs/file.c                     | 392 +++++++++++++++++++++++-------
- fs/ntfs/index.c                    |  18 +-
- fs/ntfs/inode.c                    | 167 ++++++++-----
- fs/ntfs/inode.h                    |   5 +
- fs/ntfs/iomap.c                    | 150 ++++++++----
- fs/ntfs/iomap.h                    |   2 +-
- fs/ntfs/mft.c                      |  27 ++-
- fs/ntfs/mst.c                      |   4 +-
- fs/ntfs/named_stream.c             |  74 ++++--
- fs/ntfs/namei.c                    | 285 ++++++++++++++++++----
- fs/ntfs/ntfs.h                     |   7 -
- fs/ntfs/reparse.c                  |   7 +-
- fs/ntfs/runlist.c                  | 174 +++++---------
- fs/ntfs/runlist.h                  |   3 +-
- fs/ntfs/stream.h                   |   4 +-
- fs/ntfs/super.c                    |  23 +-
- fs/ntfs/time.h                     |   1 +
- fs/ntfs/wof.c                      |  10 +-
- 27 files changed, 1430 insertions(+), 662 deletions(-)
