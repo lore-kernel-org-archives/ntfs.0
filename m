@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837512;
-	b=QkF4YY8e/h5qpU8xMKRMJqb72mZFNySx9shIRnJzgbs4YZCeOnbzsNuvUVS57eOAc97Z
-	 AdqOhV+MxvsN2WUmUbB1RSN0I0GRDXGZP8WYb5obTAqYkUKtjyzS1ALaKcPxUTDnpECYV
-	 Rl3UxnDn3hAnFYPgySf323RW5S2fEbIZmtWS6mYbgz2hU3GFSJ0mXDHYyj+UityclyKXb
-	 tpqGMOJusj2NiJRMH4TsGpFXccUfkoMwSek8gxJaGuaQdS9R8ZPJMXmGiBxQ7zXzFeHpj
-	 rcGcV79PT58dD6qdbOdupvTgOf6auuMHok5vX9kz/xnKZxGGAk4NrKl2oAEsBlhB/TA==
+	t=1797837621;
+	b=qF6/pnFDG3Z3kFc7/DwcqBPlmesict2+TMLz2E3Sss5gnMCTV5Msr1CwnUY6QskraOiX
+	 fkRn5qmedTB54vk3KclErGKLU7urewoWvq+L1n3YkmteRo5coKiQtoEymjXDH5fTRODz1
+	 UegjBUVmzQvCp2CnqpqCnGUuIyiWfrW9vDnyGqJTimuyaBm0Ow1zof6qaUIiKwCULOdtQ
+	 oOkj3avzDT+qgpwJ+uJWQ+721DklZC30WBA3mPD4THgFPcwkig202qjyUtliqnr4xOuFs
+	 dHseSPhygXcAUJ7sKuW8O5Q5l3pczYpW8f5ODPhbrf/QlwboPrl5QDQ0yw4wZNoG6FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837621;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=abkWydVeQGNp5Eku7idsWUnvXazQhR4mjJEOfFX+Zqc=;
-	b=tlnGQD3WOkgy51vo2+VjNOp5xTCvavVV4zpkOCN2V2tiIhg2ZZkLwGzUTT2uN23QJ+QN
-	 MEdCbl4pBYW60JPNTLeGc5j+lfhr6MTZqgEFI/5eIa5FN992tEf6upJNdSJ1qpxfNOfTd
-	 7ut1ZzUctEPOY6XGy+cnF3EJdPZTcZVnR4WRIR6VxhJGBSsTSc9MoZOh1e5SBVAnOyXsH
-	 pPpCJmIQwgvWxSDQxB1mtvmDdFOEk71VPSMSw8V3dgesvbMu4OHbLGCycUOmBrFPuGg69
-	 Ygq5pFXZuSkKdQtR0wYd9JoohfjJmy55eO6NqoQBa2OGztnHZsrwWulHFosxj2ApXmQ==
+	bh=8nD4Hkfs1sKJ1mzvPXwEj1zK7fogQb002YBlf8TY+BY=;
+	b=YWHFiIAJuVotBn+TQfmPi8zqiim8LdjZHnrsJSksFpRWx22Q7whOyFf+fl2Z14l+57ne
+	 bEN5iG/fduSQV642BVaQg8KPmRyIJBoOV3FLR0pkYHtHNi8FJ8wH+vErjqtl05Z6N26Sl
+	 t69M/v3pm0PNhZ0rA3Uniom2VOzGPLv6U/nH56rP4nt77JMIavQjLNuwpiib3AhoT+sEa
+	 Qfw4vCNWCvjEgt8AFBkB5Im915dLDptnR/zSR5zjJyZXUK/lvSbT1iVTvinHOk8w4MJh3
+	 52dy1QSBaPq3L1FqVgxa4zsBnHiF5dx4vpktO0IfDnLck3KWKFQwF1R/WCvNXaSKg9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMjY5gJu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noRKwRKG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3C5606A335
-	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 07:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D66606A31A;
+	Mon, 21 Dec 2026 07:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMjY5gJu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1086E1F000D9;
-	Mon, 21 Dec 2026 07:18:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noRKwRKG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24A3A1F000DA;
+	Mon, 21 Dec 2026 07:20:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797837512;
-	bh=abkWydVeQGNp5Eku7idsWUnvXazQhR4mjJEOfFX+Zqc=;
+	s=k20260515; t=1797837621;
+	bh=8nD4Hkfs1sKJ1mzvPXwEj1zK7fogQb002YBlf8TY+BY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cMjY5gJuB2tqnZl3baFOvtUHisCrRSehcY7A0OkPiMVK5UuV9w9Es2udkfFvjzDZE
-	 SrkkrAMlCG+3s+8E2TAPonK5KV+8wTLiRxsylUkkveuGs9AK5JDDQz7gpJ2Sz82SU6
-	 06QZeSLnIFeJnQm6ztdBLfwuA3AASjoAa6kBx2aT9uQLPr51STyU1Itlkv8zThDKcz
-	 YsZsYAk8eOuxuWK0hRXQQpYfwXZjZ9kZlGVohZ+TpiOprtdIxpRyb9XMAQLdhci86x
-	 97E0oMoWhv9n2jG0er5A0ThOpVDOxQbSXnjI8NILAUNmvSCT948LnIQHN4uMo8QMv9
-	 eDVV+xnLRxLdQ==
-Message-ID: <sashiko-outbox-281076@kernel.org>
+	b=noRKwRKGwrYfevLjI1WBZsZw2geetwZNACQPRAmRvkZksNnQKlioVYdxee0zh2Qnl
+	 0+XIJFADVEGQoSH2Rr6IllbC5Lrf9dckoS3OJuRuAiWDSxcy40eD6FuJI8dZfDgUuV
+	 +Fj3YHftdlDZwtnX3Y4vTxjYOEQ4or1SoDVD+hLsuZelRlpFQ1WgkD4AnClUxAkc2k
+	 PvYksL9NAma9qzU7A4dUOR4GpMefF9RE+MfuoP1CUb/1T7JFW7Gobd+9HHXWGbQx1P
+	 +gKs2y0Q8fqf+GVcaHcRpRp31CdB47/tHjqGMXvIxYqe5l+BJDTyhzEBH5rIp+lFyN
+	 INpglK+ybbo7Q==
+Message-ID: <sashiko-outbox-281081@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/9] ntfs: allocate and write a compression block run
- by run
+Subject: Re: [PATCH v11 09/20] ntfs: zero new delalloc clusters even when
+ writeback allocates them
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261221-b4-ntfs-compress-fix-v5-1-517df975741c@proton.me>
-References: <20261221-b4-ntfs-compress-fix-v5-0-517df975741c@proton.me>
- <20261221-b4-ntfs-compress-fix-v5-1-517df975741c@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v11-9-b474fb252ff4@proton.me>
+References: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
+ <20261221-b4-ntfs-delalloc-fixes-v11-9-b474fb252ff4@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,100 +61,75 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 07:18:31 +0000
+Date: Mon, 21 Dec 2026 07:20:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ntfs: dropped lcnbmp_lock in ntfs_cb_cluster_alloc() causes
-  spurious ENOSPC
+- [Medium] ntfs: unconditional invalidate_lock in
+  ntfs_write_iomap_begin_non_resident()
 --
 
-commit 38d0f72a1edcfb068cc3662b6a24813a95554bf9
+commit d2aace76b17253837952ec509e699f6047731652
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: allocate and write a compression block run by run
+ntfs: zero new delalloc clusters even when writeback allocates them
 
-This commit changes compressed block writes in ntfs_write_cb() to allocate
-clusters across multiple runs when free space is fragmented and to submit o=
-ne
-bio per run.
+This commit drops the delalloc validity check from ntfs_zero_range() so
+zeroing continues if writeback allocates the run concurrently, and instead
+holds mapping->invalidate_lock exclusively across buffered write
+iomap_begin to keep page faults out during zeroing.
 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index 688d13239a8fb..3de81d92b5327 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 8cb1524779ed7..ed4c08faeb60d 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
 
 [ ... ]
 
-> @@ -1339,6 +1340,129 @@ static void ntfs_copy_cb(struct page **pages, int=
- pages_per_cb,
->  	}
->  }
+> @@ -777,16 +740,27 @@ static int ntfs_write_iomap_begin_non_resident(stru=
+ct inode *inode, loff_t offse
+>  	struct ntfs_inode *mrec_ni =3D ntfs_inode_is_named_stream(ni) ?
+>  			ntfs_base_inode(ni) : ni;
 > =20
-> +/*
-> + * ntfs_cb_cluster_alloc - allocate the clusters for a compression block
-> + * @vol:	ntfs volume
-> + * @vcn:	first vcn of the compression block
-> + * @count:	number of clusters needed
-> + *
-> + * A contiguous request returns a single run, which can be shorter than =
-asked
-> + * for when the free space is fragmented.  Ask again for the rest until =
-@count
-> + * clusters are allocated, and return them as one runlist.
-> + */
-> +static struct runlist_element *ntfs_cb_cluster_alloc(struct ntfs_volume =
-*vol,
-> +						     s64 vcn, s64 count)
-> +{
-> +	struct runlist_element *rlc, *rl;
-> +	s64 got =3D 0;
-> +	int n =3D 0;
+> -	mutex_lock(&mrec_ni->mrec_lock);
+> +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN) {
+> +		int err;
 > +
-> +	rlc =3D kvzalloc_objs(*rlc, count + 1, GFP_NOFS);
-> +	if (!rlc)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	while (got < count) {
-> +		rl =3D ntfs_cluster_alloc(vol, vcn + got, count - got, -1,
-> +					DATA_ZONE, false, true, true);
-> +		if (IS_ERR(rl)) {
-> +			if (n && ntfs_cluster_free_from_rl(vol, rlc))
-> +				ntfs_error(vol->sb, "Failed to free hot clusters.");
-> +			kvfree(rlc);
-> +			return rl;
-> +		}
+> +		/*
+> +		 * A hole becomes delalloc here and the rest of its partial
+> +		 * clusters is zeroed after the locks below are dropped: keep
+> +		 * page faults, which could write into those clusters, out
+> +		 * until then.
+> +		 */
+> +		filemap_invalidate_lock(inode->i_mapping);
+> +		mutex_lock(&mrec_ni->mrec_lock);
+> +		err =3D ntfs_write_simple_iomap_begin_non_resident(inode, offset,
+> +								 length, iomap);
+> +		filemap_invalidate_unlock(inode->i_mapping);
+> +		return err;
+> +	}
 
 [Severity: Medium]
-Can dropping vol->lcnbmp_lock between ntfs_cluster_alloc() calls here cause
-concurrent compressed writes to fail with spurious -ENOSPC?
+Does taking mapping->invalidate_lock exclusively here serialize every
+non-resident buffered write against concurrent page faults on the same
+inode?
 
-ntfs_cluster_alloc() reads vol->free_clusters before taking vol->lcnbmp_lock
-and drops the lock after allocating a single run.  On a nearly-full
-fragmented volume with, say, 14 free clusters in 2-cluster holes, two
-concurrent writers that each need 10 clusters can interleave:
+Partial-cluster zeroing only runs when a hole (lcn <=3D LCN_HOLE) has an
+unaligned edge below ni->initialized_size.  Already-mapped overwrites and
+cluster-aligned writes do not zero clusters, yet still acquire the
+exclusive invalidate lock on every buffered write iteration.
 
-CPU0 (needs 10)                   CPU1 (needs 10)
-ntfs_cb_cluster_alloc()           ntfs_cb_cluster_alloc()
-  ... claim 4 (free=3D10)
-                                    ... claim 4 (free=3D6)
-  ntfs_cluster_alloc(count=3D6)       ntfs_cluster_alloc(count=3D6)
-    free_clusters =3D 6                 free_clusters =3D 6
-    down_write(lcnbmp_lock)
-    claim 2 (got=3D6, free=3D4)
-    up_write(lcnbmp_lock)
-                                      down_write(lcnbmp_lock)
-                                      claim 2 (got=3D6, free=3D2)
-                                      up_write(lcnbmp_lock)
-  ntfs_cluster_alloc(count=3D4)       ntfs_cluster_alloc(count=3D4)
-    free_clusters < 4 -> -ENOSPC      free_clusters < 4 -> -ENOSPC
+Because filemap_fault() and ntfs_filemap_page_mkwrite() hold
+invalidate_lock shared without inode_lock across disk I/O and allocation,
+cached overwrites at disjoint offsets stall behind unrelated faults.
+Faults also stall on mrec_lock or dirty-page throttling in ntfs_zero_range(=
+).
 
-Both writers fail with -ENOSPC and roll back even though 14 clusters were
-free and one allocation should have succeeded.  Holding vol->lcnbmp_lock
-across the full compression block allocation (or reserving all count cluste=
-rs
-up front under the lock) would avoid this race.
+Could ntfs_write_simple_iomap_begin_non_resident() inspect the runlist
+under mrec_lock and runlist.lock first, and only drop them to take
+filemap_invalidate_lock() and retry when a hole needs partial-cluster
+zeroing?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-co=
-mpress-fix-v5-0-517df975741c@proton.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
+lalloc-fixes-v11-0-b474fb252ff4@proton.me?part=3D9
