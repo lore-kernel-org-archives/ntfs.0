@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797840841;
-	b=AkMtUCaLJEtPBTV0uwor4JRveF87YN6mMP2DBk+yEwmr+mRE19u2YkKv4SdAX2C9x8bp
-	 Th31/U2A09nPDQbE/xaKz0g5JBz59OjUD3D53BwP+/7JwDq3EfZOKe6jWSQ2Tc9B/6143
-	 oW0MPgEH2FsVmLCUclk8xCUJ6pH222+9++WVVDmP812y04i7+yYg/02Ik6y94vwc1Mn44
-	 LAgJfz/XQm0vYsJ5LvDnYBPE33QyzycEx+xt+vdQ+tGnl5Lc3E9mZQWY8z02LqUaoeKUo
-	 Sg5auZcU9Rs9/5X0o8mybdIrsQDkz/uPHOndJG9ayjN/D8sDknL4GSm81y3SRTSjj4g==
+	t=1797840842;
+	b=ESZPsHrcjbeLvJEXb4EmrjRELnofqtSv8zpNK2zHwZWaiMdvn1lWdUWajKy7WNPewzKn
+	 gcu6sdF9Z8r8Z9hbqYQh/NniI2i8OLkPOAwDU//jcEryjl6UJcASKLK7QZNPq/jpJYSr9
+	 3rJKZ+QT1GzXbqju1p+R0HAsLoOBMx6Z2aLssrdfCx7F1li2pOILIhLhIwM+FM48K1fm0
+	 6jK93ou8v7O1naV3VRaG80898mgqaQyZhZmdDLaYRLM9eBepA75X62wWziDFZ8z8UP0as
+	 gd6mHuCfvQDfwxVqtyhD5YhVyxTRYoKurub7IagKQ6k8uKaBphI4OzkUaSnSLFwrZ4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840842;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IlpIHF6/8qT3aPiMpCHw0/nOI4vLUHIFewFSDABRDqI=;
-	b=oGj1KcwmrOx0+T4vZtDWBNolb4GKgqxbf2p7O6UoOU0dcuVG2UfzFK0ohsYJ2j1ndVsh
-	 k29h6QmKq1JEkjHsASFSzUq2KMLZkJslvVsTxO9zte/7ice4E45U+jpMfgPAHpNyvp2wg
-	 DxnAj46crc1wcan/lJNSwB5dGQwWoRYCmyrwHBTCGBW9PVRuYuwzCQR+Qze5a1YCCA5FJ
-	 bLb5KGsA6l8rg3eDcPDbgNvfSk+lKLNwmu8MC9UMr33ezEChN2Nu1J0IE8cB2yPZaSt8J
-	 KNCbXh01J+AX6PnyLiGWDKg9rB6g7M6wPP3nf9wznN6zT8lIE2NfZXRZZ50f1EXzPqA==
+	bh=CVF5zOtJ9s31uDddLcutv4i+0Tnx+weO8aZnlIPieDA=;
+	b=eywSij000o9RKyK3omtx8886IKWiYmLC+aDMKrcUoa+lsKhtpXVf6p5w4dsqIsXLYv4H
+	 G99q/70a5HT5o4vVnTq2QCEE8RxUggSXCA841C2/3WkcX++EOykNNcON/SuT0nkDwNYPC
+	 uwUaPKHEGC4k1dWPgQvKKAGBR8oVujxVIIsX6lkG+UYsa0UxydbBdOfQPtaEECHNr+cIf
+	 EBNLsNVEiB8taS88LUT+Pn6NGqotR3hCpGkDa1BZlWXV1WGbS8A7tkJ/CGEOpX4Bopzw7
+	 gK5QrPzASDa+jS92D47jv6fVg8755M0jIPRyJN0SADzzBHs/u/qlstrqOMGfXxTQOQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkjN7Vrt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2Tbwual;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEB2606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A559606A339
 	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 08:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkjN7Vrt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2Tbwual
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797840841;
-	b=WVxljz/d3X/K3f/SZPrCxnlZWbcTEUjAJv9M6j7lFBCsh+74twM8f8Gx+FDEDNyIxsn6
-	 82uFN2bHS01M1uY91k3ZQM+QIyw6LLcIwVpLJbZiTyFLc1GqmLhSesJC9u9a5S/LrhiKA
-	 IfpOz6ZWW0zu2uok7l1e4NQXh5LluheJQ5xDpRrlO5jphqk2RrKfpm+oq3MDaR9gkU4C5
-	 XdcaEWNhKyPeJvPkemrJnNdFFUPoDBHXC35xD4N0w8atMJvPpMkhwNaXDK7PMltkYou9N
-	 473aHJCeE2OZMJtxByW5c/qTzk695nAf+UIOZIRLgNr0yFwMopxeHEAHxRxS2d2SUoA==
+	b=rbP/EMDDl2xbiRuuTGhd/tb3+UBYIqsZPTgcwEtzQaFIYtbni9+TZtkHelcuCpzqknPv
+	 CF7rqzXeY2t/QZGVupCTsxmAyrig/GUiO+SE9hQNSpJZ5FUAQ6Qr2tbjDwOF2R8K7hqQ3
+	 YhCzG+oBeCz+Zj/Mpn84M+Xu0u1u759cbIBVm2zd5ayNOfUpHXGILcKDIOBgkZ3rvJ827
+	 hkOJ+0b7bGGNgsP6SCYD2VzCnnbrUO3rrQStUgpXjVRWRsMKSACkEnOizkXvJ5tGbIs5I
+	 cfLEohXjb1Vd+rSDsKj1QQ5FBtzAx9GWz/i6B/6a/Yal0rrYvXhA5y0vknhALRbjZGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797840841;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IlpIHF6/8qT3aPiMpCHw0/nOI4vLUHIFewFSDABRDqI=;
-	b=hc+f2RhgBUW3n+jHG5ycqea8OvHT+/lWHRZoDSGVDb4Gi+EPtUDZHOKoUzzhEoA6cffw
-	 WGKmsIqwSWIjDc+OlDww0fAGDDbcvb6MzJrnG5TDkDHeTnWM+u69vI25rM+Y58tnQrxMV
-	 WpjymEfc4O1jdId9NZz5Dsra7OZBtHpyLV/dCA+RRAmKb8gmafPmmnse5vaFREFZJSJ3u
-	 KFarvyltc3/xuuO+EdgFiHmBVCawUHPVfDjioqWljRa1N1+0cBo5+LnTPEvZ8ay5/Krxy
-	 pIwul3FxBxLL+/0rKsbmxF07YMYWdpvKykdH5bCK7nBVuBYZmEfgZ1SCfpGaNSEKycw==
+	bh=CVF5zOtJ9s31uDddLcutv4i+0Tnx+weO8aZnlIPieDA=;
+	b=uv/fdlWrdFfu68sflgfO/MAy4K7l6vP/6ksRWZcPJJJi8QaH9KqYlNkQxL/bReKThH9H
+	 IzVQZeTsFHHlrAJ09/TqG/ptrWQLT0DKAi8qimV2hmPTw3qBJGOaRH3ZnfxBBbHlaU7lf
+	 3MfUriuKcCfCdUjTQvp1YeMUNXyb0oObssyUicsH99vJCfumTAO114uAC36/Dxl0sLujl
+	 x9HHQaKACub54Jx2YnUP+qr9sec21UzKER5PERZdVwd91vQGe2lMke3cJ8hTN5Yu6bFFT
+	 /30PiFEViGxWw6Gr9CS5Z4nLhFEvYAav1W5yOLf/jfwxP/o8/tbT/SxNXsyzJPugS/A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 470241F000E7;
-	Mon, 21 Dec 2026 08:14:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 98D541F000DC;
+	Mon, 21 Dec 2026 08:13:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797840841;
-	bh=IlpIHF6/8qT3aPiMpCHw0/nOI4vLUHIFewFSDABRDqI=;
+	bh=CVF5zOtJ9s31uDddLcutv4i+0Tnx+weO8aZnlIPieDA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MkjN7Vrt86+E5g95IP0jAEMP6x2cfAyZiIqMjr16Zxfq2xw1WJyDzFDFqLXdVXFKD
-	 mWINNhsbcfzk/D7iunC0dBzuA3YNsgpU6254zySFK7MvrwIzp1QHX6PXiTDQ6AEbrx
-	 FRVn5sXPnZKg6CBPbbMGEulvehUoZ5FvUpaCtJ3EdNco/r8wkF9i7Dsg4rYbKBQH+H
-	 ZqG+Z3lHlvS7qQtR+sXlY5FXllt4MG23CK2s1ztELCbGuaFnY8m46vWYkAZ/XZ8+N0
-	 CukbeftjloIY4tch8bR5rCykqJiH3TjPpe+fpNHbh7RIkuE1S82+0b5ueze+VabKFT
-	 okqh7tAOYwM0Q==
+	b=j2Tbwual7/LjMMrBujWO3FgqlrbRTClBO73va0l/PkA7r4eK8cF4IaNdBBNwKmJov
+	 U7vuBG2v/yHyf9oRKGkfbhjfFWYC8K5pUBczACWSwungzKHeBduqnOwMmi6+le0Et/
+	 xN336N5K1AROqv36HuTaBTx+OueFb2WOiAKxmyzLhYkEtkg9EZWXbNFxScwexLQIts
+	 bhlVCN0gQJNeqxY6pnXBt5UQ4MSOZNZbFQlbQ/Du8o+JYkeSrtVviL9ypVmHjKN6wT
+	 9eCh5S5ZdQeywgbgYD8LiZCid2FUEn2ywWnsc+8suJnwud4Yr92BaH6CHOxfcRxcSa
+	 nhtLTxN7aXLQQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCF3F56092;
+	by lkml.kernel.org (Postfix) with ESMTP id 2C86756086;
 	Mon, 21 Dec 2026 08:13:59 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 09:14:00 +0100
-Subject: [PATCH v4 4/5] ntfs: do not end readdir early when the next entry
- was deleted
+Date: Mon, 21 Dec 2026 09:13:57 +0100
+Subject: [PATCH v4 1/5] ntfs: keep metadata folio reads out of filesystem
+ reclaim
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -84,20 +84,20 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ntfs-metadata-folio-nofs-v4-4-39397c0bd435@proton.me>
+Message-Id: <20261221-ntfs-metadata-folio-nofs-v4-1-39397c0bd435@proton.me>
 References: <20261221-ntfs-metadata-folio-nofs-v4-0-39397c0bd435@proton.me>
 In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v4-0-39397c0bd435@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
  Baolin Liu <liubaolin12138@163.com>
 Cc: ntfs@lists.linux.dev, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2042;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3036;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=2ikcxmE75MVQ094aJUfRo4JnF5ZG47tTetzrlbuxrew=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN+0e7L968YKi3Zy/XxuJX3ywfvt23U2jJ3tK4b48FO
- D30HeT8OkpZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjCRj1WMDBMZZ+3YMOGHCbuV
- q1TGSjt53TnTriyx9StTDHxl2/+uiIfhr6wMs9mdc+/zFyhV/l15TSpGRXrqDQ2lJnUjFpVvB00
- qeAE=
+ bh=HM3uhQhym2M+dJXndhvu2A9iUWl5kQvMNVZItzJnqZc=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN+0crV999ufODXbbWa4f6v16/N6yx4u+uXPHszLVPV
+ U5HVof+7ChlYRDjYpAVU2Tp+H8jxCfk26dlcVp9MHNYmUCGMHBxCsBEQn4x/K+81rXn+P85jDd0
+ UsMLN1kWaZ25/Eq28+TfU9Jx0tNm1AsxMtzJTb/zOqH3pH/V0jTZBm/Dm6bMxX+Vj+/vMdN6mhm
+ ymxcA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -108,63 +108,89 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-When the user buffer is full, ntfs_readdir() saves the key of the next
-entry for the next call. If that entry is deleted in between, the lookup
-returns -ENOENT, which ntfs_readdir() takes for the end
-of the directory. In a test with 3002 names, getdents64() returned only
-17 of them.
+ntfs_read_metadata_folio() runs with an mrec_lock held, for example
+under map_mft_record(), but allocates the folio and the bio with
+__GFP_FS. Reclaim from such an allocation can evict an inode whose mft
+record is still dirty after a failed write, and ntfs_evict_big_inode()
+then takes the mrec_lock of that inode. lockdep reports this lock order
+as a possible deadlock.
 
-On -ENOENT, ntfs_index_lookup() leaves the context at the entry after
-the missing key, or at the end of an index block. Continue from there.
-ntfs_index_next() needs the position of that entry in parent_pos,
-so record it in ntfs_ie_lookup().
+Run the read in a memalloc_nofs_save() scope.
 
-Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/dir.c   | 15 ++++++++++++++-
- fs/ntfs/index.c |  1 +
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ fs/ntfs/aops.c | 44 +++++++++++++++++++++++++++++++-------------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
 
-diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-index 50e0c670039..76a3d40bb8f 100644
---- a/fs/ntfs/dir.c
-+++ b/fs/ntfs/dir.c
-@@ -833,8 +833,21 @@ static int ntfs_readdir(struct file *file, struct dir_context *actor)
- 		err = ntfs_index_lookup(private->key,
- 					le16_to_cpu(private->key_length),
- 					ictx);
--		if (!err) {
-+		if (!err || err == -ENOENT) {
- 			next = ictx->entry;
-+			/*
-+			 * If the entry was deleted after the previous call,
-+			 * this is the one that followed it, or the end of
-+			 * an index block.
-+			 */
-+			if (next->flags & INDEX_ENTRY_END) {
-+				next = ntfs_index_next(next, ictx);
-+				if (IS_ERR_OR_NULL(next)) {
-+					err = next ? PTR_ERR(next) : -ENOENT;
-+					goto out;
-+				}
-+			}
-+			err = 0;
- 			/*
- 			 * Update ie_pos with private->curr_pos
- 			 * to make next d_off of dirent correct.
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index f80cd42ed0d..b951d8db6d6 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -788,6 +788,7 @@ static int ntfs_ie_lookup(const void *key, const u32 key_len,
- 	if (!(ie->flags & INDEX_ENTRY_NODE)) {
- 		ntfs_debug("Index entry wasn't found.\n");
- 		*ie_out = ie;
-+		icx->parent_pos[icx->pindex] = item;
- 		return -ENOENT;
- 	}
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d0d1a8402bc..6050d8ef7e3 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -7,6 +7,7 @@
+  * Copyright (c) 2025 LG Electronics Co., Ltd.
+  */
  
++#include <linux/sched/mm.h>
+ #include <linux/swap.h>
+ #include <linux/writeback.h>
+ 
+@@ -305,19 +306,8 @@ static int ntfs_swap_activate(struct swap_info_struct *sis,
+ 			ntfs_read_iomap_next);
+ }
+ 
+-/**
+- * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
+- * @mapping:	address space of the metadata inode or block device
+- * @index:	page cache index to read
+- *
+- * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
+- * so a fatal signal cannot fail a metadata read in the middle of an update.
+- * The caller must not hold the lock of the folio at @index.
+- *
+- * Return: the uptodate folio with a reference held, or an ERR_PTR().
+- */
+-struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+-				       pgoff_t index)
++static struct folio *__ntfs_read_metadata_folio(struct address_space *mapping,
++						pgoff_t index)
+ {
+ 	struct folio *folio;
+ 	int err;
+@@ -364,6 +354,34 @@ struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+ 	return folio;
+ }
+ 
++/**
++ * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
++ * @mapping:	address space of the metadata inode or block device
++ * @index:	page cache index to read
++ *
++ * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
++ * so a fatal signal cannot fail a metadata read in the middle of an update.
++ * The caller must not hold the lock of the folio at @index.
++ *
++ * Return: the uptodate folio with a reference held, or an ERR_PTR().
++ */
++struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
++				       pgoff_t index)
++{
++	unsigned int nofs_flags;
++	struct folio *folio;
++
++	/*
++	 * Callers can hold an mrec_lock. Reclaim takes one when it evicts an
++	 * inode whose mft record is still dirty, so keep the allocations of
++	 * the read out of the filesystem.
++	 */
++	nofs_flags = memalloc_nofs_save();
++	folio = __ntfs_read_metadata_folio(mapping, index);
++	memalloc_nofs_restore(nofs_flags);
++	return folio;
++}
++
+ const struct address_space_operations ntfs_aops = {
+ 	.read_folio		= ntfs_read_folio,
+ 	.readahead		= ntfs_readahead,
 
 -- 
 2.56.1
