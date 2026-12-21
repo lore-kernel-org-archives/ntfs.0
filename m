@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842110;
-	b=0M1C9MPpHH+ByDKau7Wdy+9T8F1bvxoVu1JYnzaXVapjeBdGPs0aymExnZw9c8wNNxBI
-	 HSEQPZyZB8xE69DnD1vQvmm+jwyHqY5z3fyFu2yuqF3ad7foAFV8rVFI6kGgN4NuqgfXE
-	 //WNmXt5GLfyOZ6451+co3MzOSBARp6MPgP9T+jtUAF/msmacVv8bvuf1YVvl4k2idWII
-	 pfAg/wSNEmgIqFY4OEdp3HEteQs27mDvrGSscadeY754vYOxX/KcMgWlB+E3NS9WsDGMz
-	 LqUCiKeTQcwPAVs6tgaqHJI3kG86oyN+DsUShvflKUUEiTuKLse194miLPDHxzjzrow==
+	t=1797842162;
+	b=j3RLo5FSy8AeGGmsu1BQPr/skHm5jVmrhQMzSgGnk8//+OIWCbaR5oQdRW5O1GiwiG8E
+	 DDKtdb0kg+Sx0VIw4B1VxYLo2y7wLmWs60S9GZchDJP0u7w4X1jFF4aqULtblB4FAbm1M
+	 8DV1L9px0XXPfDwXdDJ1foD9ZaMz4ykwsdXPAPAjj1RFnjhpo/taGzur96Fr8JXhJsuAw
+	 MYaRZ48IvHI8PX1muVW81bO/6YFY/wxD3z+OhYNoo4xlLQOblgNBIL1f9A1AyPhEC3p0o
+	 Gkwed/zAPfLemXrLLVcKL8mmR2eHOlgJXaOnVOIAFQyXBcrqIr3KPdsqE4PXONnlAgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842162;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=f8bp/pu+KRekC11/25x/u8ZtA/jI393Qjyz/NHRjC/c=;
-	b=qDKmFlHFy4+gZCmshIXus1g03Yso3LEilPaqAonx8MSlVAFJKC8IS2nIN9A4leTdZDnH
-	 9d9NpAKnq5YAoL052nA4BZVlIovToaEuQSk9vsKzXpVnOZixIUaQX0IUBETOEJd8tDrxV
-	 73cM4zrVgPfVMiadCsbj0mTThbBQx5xgzICbgRlEijlgVv8lK9LLs3TtDLvNk5vgMISXj
-	 3c/WBtgP3g4Amgw3nMqOnCv3nvLebW+tzMvZe4l+Qo9mlBilGzmNmv7XjbIuVsE6exuKU
-	 vlb2vJtOt1SsCIrpiIf0OBZsCdIND1DRyA0qx9X+2NhYgGytehFOJ88tEoOcnPj2VvQ==
+	bh=GoR/19XOVhkd9DmjITriuCNA5tGyXcbh1gK9+zKue+4=;
+	b=KIltGO9m2IiR1dYjvykZ7JWZRmw8RgN9suAvIbnVTTdvqK73gQ26YJ/h7h6gUSG9F6zo
+	 XC6hobWAG31HyT6uAeZV+e0I4nxEzXfrSXDwgkX8dC5yj4O0Yo4aUg2i0ZbKdzgUTD/f/
+	 KP+V6vor83JLjH8rVDupoHwtw4+c1qioeO9yJO8Ve1gzdigkZLVmrT2q6PIHsyLeBukDT
+	 B8dmWh22Q1R865iPtopiFQbwgg+NrrPthIddl4oxnuuVakepgfDz2CnZwCTnnexFQS+HU
+	 8JFZck2j2o8CUh9HNTrIv9W4r8HodG2D8xkrkoEHYA37Lg8OF/ayirxsus8xi+1UMgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3xvXbw7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPFgq+QZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E453606A31A
-	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 08:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3216C606A337;
+	Mon, 21 Dec 2026 08:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3xvXbw7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86281F000D9;
-	Mon, 21 Dec 2026 08:35:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPFgq+QZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77D41F00AFA;
+	Mon, 21 Dec 2026 08:36:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842109;
-	bh=f8bp/pu+KRekC11/25x/u8ZtA/jI393Qjyz/NHRjC/c=;
+	s=k20260515; t=1797842161;
+	bh=GoR/19XOVhkd9DmjITriuCNA5tGyXcbh1gK9+zKue+4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A3xvXbw7eDPfcGM7aYGAFv3avXkGjMpRNO1eDNSkfsHCJGax+bMXNmnm5asjNptcM
-	 gaRmJbKO0rOBGUnpUZ8ZD3wrt7fu4jS7JP7P6BuunFwJm9vo29TaQV1gib6M5CcyX2
-	 YY7O/cRjpprgi+RIuPT/PCIjQ7oKm+83MomKF03MbkKGfFIb996YO6pPBzy7u5qPqB
-	 O7FXZSPXQWbg4+vrkvABNiMHHx2EyC/Vd2qX2AUM+rS8tM80pB+xGZz+u9jSilxL8h
-	 QoNM+4DxsNsPDErJJ6v/SBda+z7HLaUfeH04vKe/uh9CG1/kSzkaCEldtSogkpq3uc
-	 TSkwzUgbnV9xg==
-Message-ID: <sashiko-outbox-281222@kernel.org>
+	b=CPFgq+QZkBgIx12o9/9aumihInW97ukd1mWLZ9wg6Zg3x7e77bZdhPMyTAjL/IisV
+	 lQx7beEWtZA1VFbr+e/4wXHaRGaW6dCDnZ3F0HDJxQJCqjtgXI/SfcOvBx3xBdiXeb
+	 Def54k1LC2w8d9CMzd4TiP3JdwcbmwIkA35hRyMuqP7L2ht1AKXdIKpUDZBSGsppvE
+	 Vr5j1n9TtHD2c6kOxadb0cx++tUzo6LBBXj5H6/SX6D2mXQsv3ZYpZj8vCvlBMNw00
+	 JhugpkXz0HMO5kS502PiqEZ2zYzoc/55BXs1HNXzFg/uGlZ/oQiiCyjFSxOrTKYO6h
+	 hfXZjzBt+gPyA==
+Message-ID: <sashiko-outbox-281225@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/5] ntfs: do not hold mrec_lock while readdir copies
- names to user space
+Subject: Re: [PATCH v12 01/21] iomap: punch out a run of clean blocks in one
+ call
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v4-5-39397c0bd435@proton.me>
-References: <20261221-ntfs-metadata-folio-nofs-v4-0-39397c0bd435@proton.me>
- <20261221-ntfs-metadata-folio-nofs-v4-5-39397c0bd435@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-1-a08e6c1855ee@proton.me>
+References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
+ <20261221-b4-ntfs-delalloc-fixes-v12-1-a08e6c1855ee@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,165 +61,104 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:35:09 +0000
+Date: Mon, 21 Dec 2026 08:36:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ntfs: FORTIFY_SOURCE field-spanning write warning in
-  ntfs_readdir_copy()
-- [Medium] ntfs: infinite loop in ntfs_readdir() on duplicate or
-  out-of-order keys
-- [Medium] ntfs: unconditional 32 KiB buffering in ntfs_readdir() for
-  count =3D=3D 0
-- [Low] ntfs: ntfs_readdir_fill() treats exhausted actor->count as
-  INT_MAX
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] iomap: signed overflow of folio_next_pos() in
+  iomap_write_delalloc_ifs_punch()
 --
 
-commit 141ae9dacc89d266814df8b98beddc82c5614a51
+commit 5ae3c0541b523c6d495b34855ae4b9a34d17c767
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: do not hold mrec_lock while readdir copies names to user space
+iomap: punch out a run of clean blocks in one call
 
-This commit splits ntfs_readdir() so that directory entries are copied into=
- a
-staging buffer of up to 32 KiB while holding mrec_lock, and then emitted
-after dropping the lock along with reparse point d_type lookups.  It repeats
-in batches until dir_emit() stops or the end of the directory is reached.
+This commit changes iomap_write_delalloc_ifs_punch() to coalesce
+contiguous clean blocks within a dirty folio into a single ->punch()
+call, leaving trailing clean blocks to be punched together with what
+follows.
 
-Link: https://github.com/xerrni/linux-ntfs [1]
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 25915c0f5e1cc..d847b807a4eab 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
 
-> diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-> index 76a3d40bb8f50..7327728eba4c5 100644
-> --- a/fs/ntfs/dir.c
-> +++ b/fs/ntfs/dir.c
 [ ... ]
-> @@ -596,89 +597,96 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *di=
-r_ni, const __le16 *uname,
+
+>  static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+> -		struct folio *folio, loff_t start_byte, loff_t end_byte,
+> -		struct iomap *iomap, iomap_punch_t punch)
+> +		struct folio *folio, loff_t *punch_start_byte, loff_t start_byte,
+> +		loff_t end_byte, struct iomap *iomap, iomap_punch_t punch)
+>  {
+> -	unsigned int first_blk, last_blk;
+> -	loff_t last_byte;
+>  	u8 blkbits =3D inode->i_blkbits;
+> -	struct iomap_folio_state *ifs;
+> -
+> -	/*
+> -	 * When we have per-block dirty tracking, there can be
+> -	 * blocks within a folio which are marked uptodate
+> -	 * but not dirty. In that case it is necessary to punch
+> -	 * out such blocks to avoid leaking any delalloc blocks.
+> -	 */
+> -	ifs =3D folio->private;
+> -	if (!ifs)
+> -		return;
+> -
+> -	last_byte =3D min_t(loff_t, end_byte - 1, folio_next_pos(folio) - 1);
+> -	first_blk =3D offset_in_folio(folio, start_byte) >> blkbits;
+> -	last_blk =3D offset_in_folio(folio, last_byte) >> blkbits;
+> -	while ((first_blk =3D ifs_next_clean_block(folio, first_blk, last_blk))
+> -		       <=3D last_blk) {
+> -		punch(inode, folio_pos(folio) + (first_blk << blkbits),
+> -				1 << blkbits, iomap);
+> -		first_blk++;
+> +	loff_t range_end =3D min_t(loff_t, end_byte, folio_next_pos(folio));
+> +	unsigned int start_blk =3D offset_in_folio(folio, start_byte) >> blkbit=
+s;
+> +	unsigned int last_blk =3D offset_in_folio(folio, range_end - 1) >> blkb=
+its;
+> +	unsigned int blk;
+> +
+> +	while ((blk =3D ifs_next_dirty_block(folio, start_blk, last_blk)) <=3D
+> +			last_blk) {
+> +		loff_t pos =3D folio_pos(folio) + ((loff_t)blk << blkbits);
+> +
+> +		if (pos > *punch_start_byte)
+> +			punch(inode, *punch_start_byte,
+> +			      pos - *punch_start_byte, iomap);
+> +		start_blk =3D ifs_next_clean_block(folio, blk + 1, last_blk);
+> +		*punch_start_byte =3D min(range_end, folio_pos(folio) +
+> +					  ((loff_t)start_blk << blkbits));
+>  	}
 >  }
-> =20
->  /*
-> - * ntfs_filldir - ntfs specific filldir method
-> + * struct ntfs_readdir_name - a name that ntfs_readdir_copy() copied
-[ ... ]
-> +struct ntfs_readdir_name {
-> +	loff_t pos;
-> +	unsigned long ino;
-> +	u16 size;
-> +	u16 key_length;
-> +	u16 name_len;
-> +	u8 dt_type;
-> +	struct file_name_attr key;
-> +};
-[ ... ]
-> +	rn->key_length =3D struct_size(fn, file_name, fn->file_name_length);
-> +	name =3D (u8 *)&rn->key + rn->key_length;
-[ ... ]
-> +	memcpy(&rn->key, fn, rn->key_length);
 
 [Severity: High]
-Will this memcpy() trigger a CONFIG_FORTIFY_SOURCE field-spanning write
-warning on every non-empty directory entry?
+Can folio_next_pos(folio) overflow signed loff_t here on a folio ending
+at 2^63?
 
-struct file_name_attr is 66 bytes plus its flexible array file_name[], so
-__member_size(&rn->key) evaluates to 66 while rn->key_length is at least 68
-for any non-empty name.  Under CONFIG_FORTIFY_SOURCE, fortify_memcpy_chk()
-fires fortify_warn_once(), which panics kernels running with panic_on_warn=
-=3D1.
+On 64-bit kernels, filesystems such as XFS set s_maxbytes to
+MAX_LFS_FILESIZE (LLONG_MAX), so a short or faulting buffered write can
+hit a folio ending at 2^63 (0x8000000000000000) with sub-folio block
+tracking.  For that folio, folio_next_pos(folio) wraps to LLONG_MIN.
 
-Copying the fixed header and file_name[] separately, or using
-unsafe_memcpy() as ntfs_ie_add_filename() in fs/ntfs/index.c does, would
-avoid the warning.
+Previously, folio_next_pos(folio) - 1 wrapped back to LLONG_MAX and
+stayed clamped to end_byte - 1.  Now min_t(loff_t, end_byte,
+folio_next_pos(folio)) picks LLONG_MIN, so range_end - 1 wraps to
+LLONG_MAX and last_blk extends to the end of the folio past end_byte.
 
-[ ... ]
+On the first dirty block, *punch_start_byte becomes LLONG_MIN (and
+folio_pos(folio) + ((loff_t)start_blk << blkbits) also wraps to
+LLONG_MIN at the end of the folio).  A later dirty block in the folio
+then calls ->punch() with offset LLONG_MIN and a negative length.
 
-> @@ -752,64 +793,30 @@ static int ntfs_readdir(struct file *file, struct d=
-ir_context *actor)
-[ ... ]
-> +	/* The room left in the user buffer. */
-> +	int room =3D actor->count > 0 ? actor->count : INT_MAX;
-
-[Severity: Low]
-Can room become INT_MAX on the next loop iteration after a bounded user
-buffer is completely filled?
-
-filldir64() decrements ctx->count to 0 while returning true when an entry
-fills the exact remaining space.  If that coincides with a staging buffer
-boundary, the next ntfs_readdir_fill() sees actor->count =3D=3D 0 and buffe=
-rs a
-full 32 KiB batch plus MFT readahead only to discard it on dir_emit().
-
-Tracking whether actor->count was positive on entry to ntfs_readdir() would
-distinguish an unknown buffer size from an exhausted one.
-
-[ ... ]
-
-> @@ -1053,19 +1047,100 @@ static int ntfs_readdir(struct file *file, struc=
-t dir_context *actor)
-[ ... ]
-> +static int ntfs_readdir(struct file *file, struct dir_context *actor)
-> +{
-> +	struct ntfs_inode *ndir =3D NTFS_I(file_inode(file));
-> +	struct ntfs_file_private *private;
-> +	u32 size =3D NTFS_READDIR_MAX_BUF;
-[ ... ]
-> +	/* A copied name is about four times as large as its struct dirent. */
-> +	if (actor->count > 0)
-> +		size =3D clamp(4ULL * actor->count, NTFS_READDIR_MIN_BUF,
-> +			     NTFS_READDIR_MAX_BUF);
-
-[Severity: Medium]
-Does defaulting to NTFS_READDIR_MAX_BUF when actor->count =3D=3D 0 over-buf=
-fer
-for in-kernel callers that stop early or use a small buffer?
-
-nfsd_readdir_open() leaves ctx.count =3D=3D 0 while nfsd_buffered_filldir()
-takes only PAGE_SIZE per call, and ksmbd_vfs_empty_dir() stops on the first
-non-dot entry.  Filling 32 KiB up front converts ~240-300 names and runs
-synchronous MFT readahead before dir_emit(), amplifying NFS work 2.4x-3x.
-
-Starting with a smaller fill cap on the first iteration when
-actor->count =3D=3D 0 and ramping up to NTFS_READDIR_MAX_BUF on subsequent
-iterations would keep full batching for full-directory scans without
-penalizing early-stopping callers.
-
-[ ... ]
-
-> +	/* Some callers call only once, so go on until @actor stops or the end.=
- */
-> +	do {
-> +		used =3D ntfs_readdir_fill(file, actor, buf, size, first);
-> +		if (used < 0) {
-> +			err =3D used;
-> +			break;
-> +		}
-> +		first =3D false;
-> +		private =3D file->private_data;
-> +
-> +		for (i =3D 0; i < used; ) {
-[ ... ]
-> +		}
-> +		actor->pos =3D private->curr_pos;
-> +	} while (!private->end_in_iterate);
-
-[Severity: Medium]
-Can this loop spin forever on a corrupted directory index with duplicate or
-out-of-order keys?
-
-When buf fills, ntfs_readdir_fill() saves the boundary key and leaves
-private->end_in_iterate false.  The next iteration resumes via
-ntfs_index_lookup(private->key, ...) and sets ie_pos =3D private->curr_pos,
-which equals actor->pos and bypasses the ie_pos < actor->pos check.
-
-Because ntfs_index_entries_inconsistent() does not enforce key ordering or
-uniqueness, a boundary key that collates equal to or earlier than a prior
-entry in the batch makes ntfs_index_lookup() jump back and re-copy the same
-batch indefinitely.
-
-For single-shot iterate_dir() callers whose actor does not cap entries or
-check signal_pending(), such as ksmbd's __caseless_lookup() when the target
-name is absent, this spins forever in the kernel while holding the
-directory's i_rwsem shared.
+In XFS, xfs_bmap_punch_delalloc_range() converts LLONG_MIN into a
+start_fsb past end_fsb and skips releasing the clean delalloc extents,
+leaking delayed-allocation reservations.  Computing range_end and the
+*punch_start_byte update in u64 avoids the signed overflow.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-ntfs-metad=
-ata-folio-nofs-v4-0-39397c0bd435@proton.me?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
+lalloc-fixes-v12-0-a08e6c1855ee@proton.me?part=3D1
