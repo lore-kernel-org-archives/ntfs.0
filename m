@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842615;
-	b=KFrCHFgDCl+gCmxv4uaDZU6FFaQDx+n9OYyhsAi2Ye984iWXz8kKwMMSxTpwT4Crp7eD
-	 x+9BGUcEbdAJza7yA7TfEt6ZskJ9LHR0xJv+ybTUxldEWmE73BQJKuiS+7AZDE+BX7kIC
-	 nN4DbJnVA0yswoJhoTKaLqL0Ac/eVdso1R4hfHukftTDPDD5Sk+BdUZUKV8FouNpbVSEF
-	 Gd+Ba4dU796mZU28Xp89Y6QoZwyo0BvmYdaysWO2arNr/fJyHR82luC2dWzVE0Uozw39G
-	 BJ1R52WL3uECjbhJz9fx1GFWbfAJEc6ZB2XYJ6CiMONb4mXuYOT64Y0W9ME7AJSQaew==
+	t=1797842771;
+	b=PGiz84Hhh0LDDI8XXwNGDL5lFORHQ+BDHJunvSZzGI9zH/OpVLAsgRpYr+xp5NqwLrHK
+	 2neRWStZX/O49/NgfDxzC5XgmvyTX8iliuQQlCPdbBv6+zgD0TbSGs3XBELaQU9v8ujIY
+	 +y+F9f6zpAe4+iiuoXtgXbojTJy3CXldM6cBwdfg5RH247v8+t9ygfmulXtTT0I//MD/p
+	 XGA68zelHQdMVgp9w3HWf3AeNpJfCYARsW5LpcKEW6/lqtjZJMGfYjuXvF3i3BRQPbLBU
+	 bE6oMp2VUZHEKGUesmeXlyn7/nz2tinVnLW45qLPCdDWJ1L3wpXicR6/xE9z+L9cNsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842771;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ay9vUiH8SwshzxSE6D1Kxm2VOHEzh5vJ5UjNnhMRVsE=;
-	b=3QRx0njK7zsdwOycOX63rT+v3MEmPh0mBDWCVwp97v2jizzOEhhFouZZy3LeD3pW9hpl
-	 iZvOkgLjwJ8NmGzrAp8kjSEPecMDUWoxXpw8oiWL0hA4wnWsJWJ7prW+F6teB29g9NHa0
-	 WvC/xwt+uS+0rUPxtozqT2atB3Ct22Dva2lmgGO7nCqt3ks/R8b9/v2TJttI6b0/pBT3N
-	 JI1dUEKEZ8ICCW4LYE6TvWFMMOFlnPuwIzTr8imVsKhz3jFDj42s/W27E9HzEgev1PjHQ
-	 qK55vojzPu1NrBMNRVYApXVKf542XqpJGWwkfQs3JvFKSalYINB0ggpMDKr9cJE8MvQ==
+	bh=/GVaRq+gBWGWH9EOmcINIaWQaauzTBa9p+fgSUzT4Cc=;
+	b=oziXdWE8r9lpX3nJuzeEe7WDv626D4+E06WAkuM+mHPvG5mb2+dBlz5AjySSQ35fIni3
+	 AqbXT9aJjzjlrItWxAUHQYPpYl0FXAchuhNjUs/UxK6VvF4AR3ecMSK5UoAzJi/EBxF2p
+	 1yb6R2G90Jt5LwzMzTRgVX99LQgL2fWDPnGWPgnr82XIrFWXVcZ/wq/WWiKpRXLThq8Ug
+	 aI4csB9kA9xj4sAsQIVJqaKKAFo89sz9vLvJeV27AxyWzTk8ctKkxylN2oSMmyoxeEjGn
+	 6R3m3sTlzyuPISxbR9ofY0AHsg9lxk13A0IsZioPMG1wbZsTzWbs7J/QtsadoEOuWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ4GMH6q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQJ5eMFg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2AB606A31A;
-	Mon, 21 Dec 2026 08:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97945606A31A;
+	Mon, 21 Dec 2026 08:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ4GMH6q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5291F000D9;
-	Mon, 21 Dec 2026 08:43:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQJ5eMFg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5856B1F000D9;
+	Mon, 21 Dec 2026 08:46:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842615;
-	bh=Ay9vUiH8SwshzxSE6D1Kxm2VOHEzh5vJ5UjNnhMRVsE=;
+	s=k20260515; t=1797842771;
+	bh=/GVaRq+gBWGWH9EOmcINIaWQaauzTBa9p+fgSUzT4Cc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TJ4GMH6qPkNYjtw4hLpFJ6W5XsDdAvFf+fa9qNp5XDtFMd2SwfmpeWLpNTObKdz87
-	 hP70D37eWUtwEs/uoFsidD2Fpwls7AXTCoVfe0Zo71hxDSSxZFPd7aZCZlDC02QLFv
-	 SCyCcj1INxkMnV+C3Z4OsfNSHwDJjaWV3NpSgdIpS4oxc+Zsm2vLr8qFll6T0e412B
-	 X2gUwdHFBNPTCM3E1DH22vH0sshCZ46wZwMjLYpHS1qAhuRe88Mr5yDP1PfZnCiwlE
-	 kqn6fVlhMarMSQh4InPb0a8x3CRT63Uesoe+rDlU0ReyG+INR1nMgM3+2oJtsE4ZoX
-	 X2l0JzhQG6bLA==
-Message-ID: <sashiko-outbox-281254@kernel.org>
+	b=OQJ5eMFgciOgGCcH93u39zzqdHpQky03kxLgaYCbpvda4HUVhYvzFAMFR/RUqUeL6
+	 f9dizpcX1Wd4PKa02F4B/VJQ4xoCVEGPJb109FWcxlTe1beDCijisDsUxgRI7I0BLZ
+	 YUoSrEizlI3Q31A7NM3a+I2yf2fqoaaklFEq+lWCUEaikpfSUZoYlKwF0FzE4CFnRL
+	 OIVbiZaIYcaVOdDt3DOWUDg1XmX/EgbaEQzhMl4fLrJfQoYLluw5gU5giRn96f0ZCR
+	 nDbm/Hpgfa8sFRGCZhtnYveNv3MEEnni6eA6+8F4ixexi6S3qoVTa6bEu1EoBk7NZI
+	 GDaLoVGBHwCEg==
+Message-ID: <sashiko-outbox-281261@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 08/21] ntfs: punch out the delalloc reservation of a
- failed buffered write
+Subject: Re: [PATCH v12 13/21] ntfs: zero a write fault's new cluster before
+ the runlist shows it
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-8-a08e6c1855ee@proton.me>
+In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-13-a08e6c1855ee@proton.me>
 References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
- <20261221-b4-ntfs-delalloc-fixes-v12-8-a08e6c1855ee@proton.me>
+ <20261221-b4-ntfs-delalloc-fixes-v12-13-a08e6c1855ee@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,138 +61,109 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:43:34 +0000
+Date: Mon, 21 Dec 2026 08:46:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ntfs: OOM in ntfs_attr_punch_delalloc() leaks delalloc runs
-  and reservations
-- [Medium] ntfs: unconditional ntfs_attr_map_whole_runlist() in
-  ntfs_attr_punch_delalloc()
-- [Medium] ntfs: quadratic runlist realloc and linear scans in
-  ntfs_attr_punch_delalloc()
+- [Medium] ntfs: ntfs_attr_map_cluster() holds mrec_lock and
+  runlist.lock during zeroout
+- [Medium] ntfs: unnecessary sync zeroout on unaligned-EOF
+  page_mkwrite() faults
 --
 
-commit 01946f38d5c68b3ac8e625bb5405f2b4b411458a
+commit d15673761bba646a9cd8e7a8912762d3ede3c9c8
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: punch out the delalloc reservation of a failed buffered write
+ntfs: zero a write fault's new cluster before the runlist shows it
 
-This commit adds ntfs_attr_punch_delalloc() and wires it into the buffered
-write ->iomap_end() callback, the ->iomap_begin() zeroing error path, and
-ntfs_write_rollback() to turn unused LCN_DELALLOC runs back into holes and
-release their cluster reservations.
+This commit moves disk zeroing of newly allocated partial-cluster write
+faults into ntfs_attr_map_cluster(), before the new clusters are merged
+into the runlist.
 
 > diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 32361ab9b5b0f..8ecaecec2a34f 100644
+> index 06e5c79de57ac..7451757e47b0a 100644
 > --- a/fs/ntfs/attrib.c
 > +++ b/fs/ntfs/attrib.c
-> @@ -4502,6 +4502,71 @@ void ntfs_release_delalloc_evicted(struct ntfs_ino=
-de *ni)
 
 [ ... ]
 
-> +void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 =
-len)
-> +{
-> +	struct runlist_element *rl, *new_rl, *punch_rl;
-> +	s64 vcn =3D start_vcn, end_vcn =3D start_vcn + len, run_end;
-> +	size_t new_rl_count;
-> +	int err;
-> +
-> +	lockdep_assert_held_write(&ni->runlist.lock);
-> +
-> +	err =3D ntfs_attr_map_whole_runlist(ni);
-> +	if (err) {
-> +		ntfs_error(ni->vol->sb,
-> +			   "Failed to map the runlist to drop delalloc runs: %d", err);
-> +		return;
-> +	}
+> @@ -5738,6 +5738,26 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s=
+64 vcn_start, s64 *lcn_start,
+>  	WARN_ON(rlc->vcn !=3D vcn);
+>  	lcn =3D rlc->lcn;
+>  	clu_count =3D rlc->length;
+> +	/*
+> +	 * Zero the clusters before the runlist shows them: from then on
+> +	 * readers map them, and they must not see what the clusters held
+> +	 * before.
+> +	 */
+> +	if (zero_new) {
+> +		err =3D ntfs_dio_zero_range(VFS_I(ni),
+> +					  ntfs_cluster_to_bytes(vol, lcn),
+> +					  ntfs_cluster_to_bytes(vol, clu_count));
 
 [Severity: Medium]
-Does ntfs_attr_punch_delalloc() need to call ntfs_attr_map_whole_runlist()?
-LCN_DELALLOC runs only exist in already-mapped in-memory runlist fragments,
-not in on-disk mapping pairs.
+Does calling ntfs_dio_zero_range() here hold base_ni->mrec_lock and
+exclusive ni->runlist.lock across synchronous disk I/O?
 
-On a lazily mapped multi-extent file, an IOCB_NOWAIT write returning -EAGAIN
-or a write rollback (even with ni->i_dealloc_clusters =3D=3D 0) reads every=
- MFT
-extent while holding i_rwsem, invalidate_lock, mrec_lock, and write
-runlist.lock, stalling concurrent readers, page faults, and writeback.
+ntfs_dio_zero_range() runs uninterruptible blkdev_issue_zeroout(), whereas
+ntfs_write_da_iomap_begin_non_resident() previously dropped both locks
+before zeroing.  Concurrent reads on the same inode now stall on
+ni->runlist.lock, and metadata updates contend on mrec_lock.
 
-Checking ni->i_dealloc_clusters early and operating only on already-mapped
-runlist fragments would avoid the full-file disk I/O and prevent an error on
-an unrelated extent from aborting cleanup.
+Since rlc is already allocated in the LCN bitmap and has not been merged
+into ni->runlist yet, can the zeroing run without holding these locks
+across the block I/O?
 
-> +
-> +	rl =3D ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
-> +	while (vcn < end_vcn && rl && rl->length) {
-> +		run_end =3D min(rl->vcn + rl->length, end_vcn);
-> +		if (rl->lcn !=3D LCN_DELALLOC) {
-> +			/* runs are contiguous: the next one starts at run_end */
-> +			vcn =3D run_end;
-> +			rl++;
-> +			continue;
-> +		}
-> +
-> +		new_rl =3D ntfs_rl_punch_hole(ni->runlist.rl,
-> +					    (int)ni->runlist.count, vcn,
-> +					    run_end - vcn, &punch_rl,
-> +					    &new_rl_count);
-> +		if (IS_ERR(new_rl)) {
-> +			ntfs_error(ni->vol->sb,
-> +				   "Failed to drop delalloc run at vcn 0x%llx: %ld",
-> +				   vcn, PTR_ERR(new_rl));
-> +			break;
-> +		}
-> +		kvfree(punch_rl);
+[ ... ]
 
-[Severity: Medium]
-Can an allocation failure in ntfs_rl_punch_hole() leak the remaining
-LCN_DELALLOC runs and their vol->dirty_clusters reservations?
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 693c275f6d3d4..95806b76316e0 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
 
-ntfs_rl_punch_hole() does two GFP_NOFS allocations per run even when turnin=
-g a
-whole delalloc run into LCN_HOLE needs none.  When unwinding an -ENOMEM from
-ntfs_zero_range(), breaking out here leaves unpunched delalloc runs with no
-dirty folios to trigger writeback.
+[ ... ]
 
-If fallocate(FALLOC_FL_PUNCH_HOLE) later punches that range,
-ntfs_cluster_free_from_rl_nolock() skips negative LCNs (rl->lcn < 0) and
-discards punch_rl without calling ntfs_release_dirty_clusters(), leaking
-vol->dirty_clusters until unmount and causing premature -ENOSPC.
-
-In addition, calling ntfs_attr_map_whole_runlist() from
-ntfs_write_delalloc_punch() acquires mrec_lock and locks MFT metadata folios
-while iomap_write_delalloc_scan() holds folio_lock() on a data folio, which
-violates the iomap_write_delalloc_release() punch callback contract.
-
-> +		ni->runlist.rl =3D new_rl;
-> +		ni->runlist.count =3D new_rl_count;
-> +
-> +		ntfs_release_dirty_clusters(ni->vol, run_end - vcn);
-> +		ni->i_dealloc_clusters -=3D min_t(s64, run_end - vcn,
-> +						ni->i_dealloc_clusters);
-> +		vcn =3D run_end;
-> +		/* the punch gave the runlist a new array */
-> +		rl =3D ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
-> +	}
+> @@ -649,10 +649,17 @@ static int ntfs_write_da_iomap_begin_non_resident(s=
+truct inode *inode,
+> =20
+>  	update_mp =3D ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_DIO | NTFS_IOMAP_FLA=
+GS_MKWRITE) ||
+>  			NInoAttr(ni) || ni->mft_no < FILE_first_user;
+> +	/*
+> +	 * A write fault into a hole dirties only the faulting folio: the rest
+> +	 * of a cluster that the folio does not cover has to be zeroed on disk
+> +	 * before other readers can map the cluster.
+> +	 */
+> +	zero_new =3D ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
+> +		   (offset | length) & vol->cluster_size_mask;
+>  	down_write(&ni->runlist.lock);
+>  	err =3D ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
+>  			max_clu_count, &balloc, update_mp,
+> -			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK);
+> +			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
+>  	up_write(&ni->runlist.lock);
+>  	mutex_unlock(&mrec_ni->mrec_lock);
+>  	if (err)
 
 [Severity: Medium]
-Will this loop scale quadratically on fragmented or sparsely dirtied files?
+Does checking (offset | length) & vol->cluster_size_mask trigger
+unnecessary synchronous zeroing on every unaligned-EOF write fault?
 
-Each iteration uses linear ntfs_rl_find_vcn_nolock() lookups (including an
-unconditional trailing scan even when vcn =3D=3D end_vcn) and calls
-ntfs_rl_punch_hole(), which runs two more linear scans, allocates a throwaw=
-ay
-punch_rl, and reallocates and copies the entire runlist array.
+iomap_page_mkwrite() passes the EOF-clamped length from
+folio_mkwrite_check_truncate(), so any non-cluster-aligned i_size sets
+zero_new even when vol->cluster_size <=3D PAGE_SIZE and the faulting folio
+already covers every allocated cluster.
 
-Because iomap_write_delalloc_scan() calls ntfs_write_delalloc_punch() once =
-per
-clean gap between dirty folios, K gaps over an R-element runlist cause
-O(K * (R + K)) scanning and full-runlist reallocation (spilling into vmalloc
-above PAGE_SIZE) while holding i_rwsem, invalidate_lock, and folio_lock().
+On default 4 KiB cluster volumes, this adds synchronous
+blkdev_issue_zeroout() writes under mrec_lock and runlist.lock on every
+unaligned-EOF fault where none were issued before.
+
+When vol->cluster_size < PAGE_SIZE, ntfs_attr_map_cluster() also zeroes
+interior clusters wholly covered by the folio.  When
+vol->cluster_size > PAGE_SIZE, an EOF fault at cluster offset 0 zeroes
+past ni->initialized_size where readers already see IOMAP_UNWRITTEN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
-lalloc-fixes-v12-0-a08e6c1855ee@proton.me?part=3D8
+lalloc-fixes-v12-0-a08e6c1855ee@proton.me?part=3D13
