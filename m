@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824538;
-	b=pURdZDcxzX0L1gmaehJ93PSMIKw8B7lCVlTbp6av6Y6f0XvVrROjDXDVhdFKzboBxvTM
-	 bkwKhOa+RPmW+n5ShammAB0KHMbyqFMkJ1mSGJ6eIbPcsEPCBO1bb6GSeh13PfcX1LCkJ
-	 2MWsKyQUnqNeAt3AiVZAkILTv4iQMuX94K/gTGmdkuCdIckZ0oa4S1A0ZN7LANysQ6F5s
-	 qNL1URDeGvRid0prv6jim80G9U9rbcUDynHjcvIW1rvL51OyAHrog9HkcUmTCSP6Y1b35
-	 lPAV6FREIAB0Av5XygiKKEF8sE3Bwi+zvvcowjmacz0iaA0K7dMLa6CQO0NKFY6V7cg==
+	t=1797826203;
+	b=eb636/bC+cbtwNkUa7BSpVxREketmtCRRFUc/AKdZwRzXQi2OnBkBF77npvEe7+4X1Gm
+	 DEgjPmkn4G7vid0Nl64afnz69/XubuEri8uU1c2+oxN5X0BqrO718JornQM/nkcArz660
+	 ymKGE41xrLwISrLA+4/gXjwdXvh1RNptKrKN7nLJgcWdI1DOicyXOPowG5AosFljTZcLE
+	 za6ddRQ50/8HhgP3fE0onCy43Qc5acvsWjMA8993lDEArCklFrgKEzwugXhqNDMDvOhMo
+	 LR7qB+UTNpTdWf1EEFJ53lsshBcN9O3MfZeVMA1M1hdTNmPiZbecwwIeb0shWp/JzHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824538;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KDKk8jgfDfrbFcImPm5R9cIamWL7wCAcYzGEwq8Ii7g=;
-	b=bTwLbieVygQWvyErXVYdoCDBLunldsglMlsi7MWOFD8QmFMNYDm4TI2vRfE5/tUFXMCy
-	 gtytmfrWOPpqwlIOU04eM2xl6GfNkysnnldDvswuumODVwdcrq3dj2ktxU5zuRV+h+lim
-	 SiEkbSLnKV/93y7HaEysYW4iD7cehBhtLu/A3cVs8HiUiEbs8KzEfMHDtaaEyP/zhMUEh
-	 dYQ4uiA9K19pco8IloEfZC1zs4TgrjiTTyf7rjL9Z9c32EthRl7hPeq74AdFabofAUSUi
-	 r4NR6syeyc/LQMerXVPW+XRkmz1MVekPat9kWQdhkgYUQ7I0Fy86+Jl2HEyjtyz9e4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797826203;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WbCLiZ5enAh/xqL8lkWh948Vug6tm2BJzL4JEJx0yY8=;
+	b=Fhka8MyLHVJZPPYugveZ54oU4ZBAOznzPG/Mo9UkXdjH8v52rGpL/p5+REmUkEJn3IzF
+	 c322La+wKxg7MH8cz1g0b36Dwv0NVgAbCrY3ZV6rj6tE9KXcfla0vfAnSl8Qeyii+wYP2
+	 Ffg4xGRm0prgi0KafmILsivkkUBM6So+m9jFzLBSPmHqCZayTPU+iLCy2q/NEAeZee1f5
+	 znvyaQvtdi0YCyv1eMfEtNr7dBQ+OsE2ZdQ0+sLeCPEOgkOt4t/SK0MddQ0Qv7nyD65Ew
+	 XsYTGntad/GpmZ5b7iPthCSngbyF269MliUIoqo1TkbKH/wJdFX9n8HVb4YtXeDSAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwEtUNGe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347AD606A333
-	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 03:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347AD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 7f41ee74fcf011f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:8aba526b-09dc-4795-9474-9fd036e81498,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:0721c45002f790bb1c40cb0be7240c8c,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7f41ee74fcf011f19a56ed5b684f684d-20261221
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1522354511; Mon, 21 Dec 2026 11:42:08 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v11 4/6] ntfs: serialize the mmap write fault initialized size update
-Date: Mon, 21 Dec 2026 11:41:56 +0800
-Message-Id: <20261221034158.102557-5-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261221034158.102557-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A999F606A31A
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 04:10:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwEtUNGe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F22D1F000D9;
+	Mon, 21 Dec 2026 04:10:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797826203;
+	bh=WbCLiZ5enAh/xqL8lkWh948Vug6tm2BJzL4JEJx0yY8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SwEtUNGeR2nZOEll0FXzIW0zOPL0mXcUk+u6M3Z19cxvOnksinoKR6SGcU4C+5E3h
+	 oU408pnRoeaw2n7omkiW3yqASwnYDpHEBrm4LdAU6YVkTXwJZcYWwdgB90UypewOtk
+	 PuzdHnUij1fi/ULy8HAiHj8LEtefQjm9FOipW0GCRdGFmfZXZg2CgmuyLHhGqpPG+6
+	 hlRWTchqHJ8n94FLyOvah38+kGo8Wm+G+2WTkkKhZwFlBvR07zlizfgrBIAwRWipYS
+	 B7F9lSzDemFM2OQlx62QQthaRFUXQAEC/XnW2xtkbhjBE0YD1axwcT+XaQRiFL4ElW
+	 2mFwciLuGyK5g==
+Message-ID: <sashiko-outbox-280930@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/6] ntfs: read initialized_size under size_lock in
+ the iomap paths
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongling Zeng" <zenghongling@kylinos.cn>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261221034158.102557-3-zenghongling@kylinos.cn>
 References: <20261221034158.102557-1-zenghongling@kylinos.cn>
+ <20261221034158.102557-3-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -74,88 +61,105 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 04:10:02 +0000
 
-The mmap write fault path checks whether the faulting range extends
-past ni->initialized_size with an unlocked read and then calls
-ntfs_attr_set_initialized_size(), which rewrites the field and the
-MFT record with its argument unconditionally. The call is made
-without the MFT record lock that every other caller of the function
-holds, and a buffered write or a second fault extending the
-initialized size between the read and the rewrite can make the
-rewrite shrink the field again, which exposes initialized data as
-uninitialized.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ntfs: hot-path read_lock_irqsave() on size_lock adds IRQ and
+  cacheline overhead
+- [Low] ntfs: uninitialized init_size before loop in
+  ntfs_iomap_read_end_io()
+--
 
-Take the snapshot under size_lock, and hold the MFT record lock across
-the check and the update, so the decision is made on the value that is
-current for the record and the field can no longer regress through the
-fault path.  A fault holds the mapping invalidate lock shared, which
-shrinking takes exclusively, so the field can only move forward here: a
-snapshot that already covers the fault can skip the record lock, which is
-the steady state once ntfs_file_mmap_prepare() has extended the
-initialized size.  Skipping is the only use of that outer snapshot, since
-the update itself is decided again under the record lock.
+commit ec623a182ffbce491d13baea95dbd81e642a2895
+Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/attrib.c |  1 +
- fs/ntfs/iomap.c  | 27 +++++++++++++++++++++++----
- 2 files changed, 24 insertions(+), 4 deletions(-)
+ntfs: read initialized_size under size_lock in the iomap paths
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index d0318d67b2a0..b5a0f4114ab7 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2431,6 +2431,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
- 	return ret;
- }
- 
-+/* The caller must hold the base inode's mft record lock. */
- int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- {
- 	struct ntfs_attr_search_ctx *ctx;
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 9f3643b97cce..cd36f6ac90c5 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -694,10 +694,29 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			return err;
- 	}
- 
--	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
--	    iomap->offset + iomap->length > ni->initialized_size) {
--		err = ntfs_attr_set_initialized_size(ni,
--				iomap->offset + iomap->length);
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
-+		loff_t end = iomap->offset + iomap->length;
-+		loff_t initialized_size;
-+
-+		/*
-+		 * A fault holds the invalidate lock shared, which shrinking
-+		 * takes exclusively, so the field can only move forward: a
-+		 * snapshot covering the fault needs no update.  Decide under
-+		 * mrec_lock, as the store is unconditional.
-+		 */
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+
-+		if (end > initialized_size) {
-+			mutex_lock(&mrec_ni->mrec_lock);
-+			read_lock_irqsave(&ni->size_lock, irqflags);
-+			initialized_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, irqflags);
-+			if (end > initialized_size)
-+				err = ntfs_attr_set_initialized_size(ni, end);
-+			mutex_unlock(&mrec_ni->mrec_lock);
-+		}
- 	}
- 
- 	return err;
--- 
-2.25.1
+This commit wraps reads of ni->initialized_size in the NTFS iomap read,
+write, and bio completion paths with read_lock_irqsave(&ni->size_lock) so
+each decision uses a single consistent snapshot.
 
+Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
+
+> diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+> index d0d1a8402bc4d..44a7e9e570213 100644
+> --- a/fs/ntfs/aops.c
+> +++ b/fs/ntfs/aops.c
+> @@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
+>  {
+>  	int error =3D blk_status_to_errno(bio->bi_status);
+>  	struct folio_iter iter;
+> +	struct ntfs_inode *ni =3D NULL;
+> +	unsigned long flags;
+> +	s64 init_size;
+> =20
+>  	bio_for_each_folio_all(iter, bio) {
+>  		struct folio *folio =3D iter.folio;
+> -		struct ntfs_inode *ni =3D NTFS_I(folio->mapping->host);
+> -		s64 init_size;
+>  		loff_t pos =3D folio_pos(folio);
+> =20
+> -		init_size =3D ni->initialized_size;
+> +		/* One bio carries one inode's folios, and they stay locked. */
+> +		if (ni !=3D NTFS_I(folio->mapping->host)) {
+> +			ni =3D NTFS_I(folio->mapping->host);
+> +			read_lock_irqsave(&ni->size_lock, flags);
+> +			init_size =3D ni->initialized_size;
+> +			read_unlock_irqrestore(&ni->size_lock, flags);
+> +		}
+>  		if (pos + iter.offset < init_size &&
+>  		    pos + iter.offset + iter.length > init_size)
+>  			folio_zero_segment(folio, offset_in_folio(folio, init_size),
+
+[Severity: Low]
+Can leaving init_size uninitialized before the loop trigger a
+-Wmaybe-uninitialized warning under GCC W=3D2?
+
+Because struct ntfs_inode precedes vfs_inode inside struct big_ntfs_inode,
+NTFS_I() subtracts a non-zero offset and GCC cannot statically prove
+NTFS_I(folio->mapping->host) !=3D NULL on the first iteration.  With W=3D2 =
+and
+-Werror (or W=3D2e) this fails the build.
+
+Initializing init_size =3D 0 before the loop avoids the warning.
+
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 616a40a7925ab..9f3643b97cce3 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct =
+inode *inode, loff_t pos,
+>  {
+>  	struct ntfs_inode *ni =3D NTFS_I(inode);
+>  	unsigned long sector_size =3D 1UL << inode->i_blkbits;
+> +	unsigned long flags;
+>  	loff_t start_down, end_up, init;
+> =20
+>  	start_down =3D round_down(pos, sector_size);
+>  	end_up =3D (pos + len - 1) | (sector_size - 1);
+> +	read_lock_irqsave(&ni->size_lock, flags);
+>  	init =3D ni->initialized_size;
+> +	read_unlock_irqrestore(&ni->size_lock, flags);
+
+[Severity: Medium]
+Does taking read_lock_irqsave(&ni->size_lock) here, in
+ntfs_iomap_read_end_io(), and in ntfs_read_iomap_begin_non_resident() add
+avoidable IRQ-disable and cacheline overhead on the hot I/O paths?
+
+ntfs_iomap_put_folio_non_resident() runs per folio in iomap_write_iter(),
+and ntfs_iomap_read_end_io() runs on every read bio completion across CPUs.
+
+Because size_lock sits at the start of struct ntfs_inode alongside hot
+read-mostly fields (state, mft_no, vol, type), the rwlock atomic updates
+dirty that cacheline and cause cross-CPU cacheline bouncing on concurrent
+reads.
+
+Since these paths only snapshot the single 64-bit initialized_size field, a
+lockless helper like i_size_read() (smp_load_acquire()/READ_ONCE() on
+64-bit, seqcount on 32-bit SMP) could avoid disabling interrupts and
+dirtying the inode cacheline.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221034158.1025=
+57-1-zenghongling@kylinos.cn?part=3D2
