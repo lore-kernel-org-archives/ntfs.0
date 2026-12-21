@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797812490;
-	b=USbqqSRZBCIRNe0GqFk4Rd/6UGoQf2+oalZyV3gC5hFUvS1Vq/c2A7/uoSob8jg/OzZy
-	 zE61A1oAU5TpMpdH11IJbjKV7W6XWeRnWLfm0XPcF3qk5+NBpCmo2BEn7Jpx4GIVK039k
-	 qr7/9Dnz3j1MMaambCXwW2DeieFPdMm+VPKZetLdr604YDTIOXITKaP6ywXhWSoe++drL
-	 hxlUOw68Su8UoCktdEVVgvdbaUmQ+VPLclOuj2OAjA6/ZFjk3jhFYnm2LQwA/PkSOq8a8
-	 XgSAq7EEqGhXXit0vcIyDMU+N+fiIsD728ciMUJ0CKXGxAejxI8mpR8rO4GOjz3UUfA==
+	t=1797812496;
+	b=rdtT7f3ZUb3kji2ofM98j5CXnOXKN2VAkahDO8oWK4IL0zP3iUKFXOSCtcSEmOOhQAlc
+	 NydyAs52WXtNcGbtweD6ivjbzXL3MKyb/Hwm+K5Bb+6O9fhdCQH0JQwSKGWp3Mq4mjJQw
+	 yOru3CLCFqsqeOuI6C0l/8E7Ljbh74mMZKq4m6ZZoXf0MZisM1UXdXeAvLFgu4TzaxrgK
+	 +KJ5q83QtvhR3fI3ouSX4TYIxF1G6klptrAmjkdxP9mk9jar9rLVUDDYkew32H5HW66Rs
+	 n6+TFJgRiQZdOgJwd0yjc59mSuvN+wbKjP9kjtvcImV9l4HQcwnv5gtMARRcFNqaCHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797812490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812496;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4FV56dWF4xsGB0Gb6h/ZuaRenEAdqkETmTNAlokgd0g=;
-	b=zc/LMs7bo1PD6oEaEcjK5Y8FKdW4ljrrAjlZAOFzrKGYXZPLtHmAfNW6cbwN8espG1E8
-	 URNsi1GqQh6WKjvl3b/vitNxHYucpy+i4eZ7mfVw2kPdGE1ZZzfM6E1ZYkr/39HtpBTKH
-	 VJVkuNDhV8LZaxU22JDrrMolY9jF9L/PEXrmpOZGPm8Bx7iIGgBA+HrohQQcw5fF/m7QB
-	 h93UKwjEG3vZTLOkY7M7/NzARDgUfmgwot3W7juJsaPjYSlk4PhkkV+tU6AZFh+O6Ytkq
-	 eTecYr+24FndyY5GVBF5+YTzC6gZAR2cHnZez0HBDMEcVbdALgs2zklMzKw18OrIOZA==
+	bh=NXrTMWQOWV5FcxLnFoQaF1BKgOH6dup+rMPtvmFTa9Y=;
+	b=XJ0U6GkLF9YOncYiafkUM0a2UDnadEbXueFv53xIM1CINtRtcHvpLvAqR+W7MeoKHO7s
+	 tCh04AdRa+vZ0E95cBPe7dUVkq2HGPwm5x9FUOEc2tf3W6NwkkGDozLSfIJZ/z0+Vb9Yt
+	 NcxsLrTVzNkHAR/9v+I6+l0bh65MNiErXrGnmNPZ1Yyx/bf4JWWsKtIbdVAt67FDyBrMW
+	 MQouGeEikOaSwAzUTdc9fSVJwcEhy51CVinq5e0VZVGPWmk5ypvMmR81cS8J06Pzh1RKg
+	 bAJ/3mDbjq/oy4Cra/elRmgn/XL559P37CkHbamRTSAwMaLvTdvpeGy404tjB4cLUXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqKQkb3g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrzFxNPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF859606A31A
-	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 00:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E55606A335
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 00:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqKQkb3g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AAF1F000D9;
-	Mon, 21 Dec 2026 00:21:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrzFxNPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EA4B1F000D9;
+	Mon, 21 Dec 2026 00:21:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797812490;
-	bh=4FV56dWF4xsGB0Gb6h/ZuaRenEAdqkETmTNAlokgd0g=;
+	s=k20260515; t=1797812496;
+	bh=NXrTMWQOWV5FcxLnFoQaF1BKgOH6dup+rMPtvmFTa9Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FqKQkb3gthUILOKSYC6s4giKF4FJKlNKC48/s3x1Ry0zMiij4Fef5R2tewEh2/Rrd
-	 4gBlJQxxrsOz9e1qSEHVPQ/2ZUClRc3cu9a2m0wZCLYM8LuH4GKKmEX35QBXd7FKur
-	 QK0vQTb9WcFrxhuYttppCQutyUW1keCPMbdNHPA2jfbgMPd0RgeQBkWo38bvGoq268
-	 CyLAfGvWPOxgOyp/FUeWk87lMHiks5pdBPHwSf6oC1C0c52fgABvQEWRWeuSK+IHJS
-	 fhzQQk7MBwH2m7VSVC5c9lb+T5IGzKTv2DPtgy1m/p438bI78qAuCOJmjzyFUIyEO6
-	 VVUithPv/q5ig==
-Message-ID: <sashiko-outbox-280742@kernel.org>
+	b=JrzFxNPhEwN40M4bNkrjhDV9Y7mFIwlKXS4uDV07iwOrdmYC29bAtAht0NCxuFncP
+	 BGcOqKz9DupG2IIeEGuNzO9bgQcUW2zfemMM7nSJAhYy5Dj4AEsRCyWM6BJZu0sxzs
+	 tQ/JRjJb4Z6piQHzPZG9xk2sK0dY7cVROc6Sr4rnrZ9ETKIoFRGurKBBXDi3C6QKhW
+	 3+NuSNhiRdjN/CUxDPtWYwnuWCxvdDKPLN2XOJXzTzZtutgF+MvJ5f2XbLi/hhBUUg
+	 CeeYr3IlHmtWcaVVj9VvfPa6vGhXK8txZDQdVqlG+spozTOZYhcVC4KF4b1P6EVVZJ
+	 Gi7igP0e+hvHw==
+Message-ID: <sashiko-outbox-280744@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] ntfs: keep attribute writes out of filesystem
- reclaim
+Subject: Re: [PATCH v2 3/3] ntfs: keep readdir out of filesystem reclaim
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v2-2-ca82a275acf3@proton.me>
+In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v2-3-ca82a275acf3@proton.me>
 References: <20261221-ntfs-metadata-folio-nofs-v2-0-ca82a275acf3@proton.me>
- <20261221-ntfs-metadata-folio-nofs-v2-2-ca82a275acf3@proton.me>
+ <20261221-ntfs-metadata-folio-nofs-v2-3-ca82a275acf3@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,43 +60,94 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 00:21:29 +0000
+Date: Mon, 21 Dec 2026 00:21:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ntfs: missing Fixes trailer for ntfs_inode_attr_pwrite()
-  deadlock fix
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ntfs: mrec_lock deadlocks persist across dir_emit() faults in
+  ntfs_readdir()
+- [Low] ntfs: missing Fixes trailer for ntfs_readdir() reclaim fix
 --
 
-commit 08917290e2f35031d88fddf80efdcffdc847e3e6
+commit 1617349477779a9a9575a6be51e56cfa922fdfc3
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-> ntfs: keep attribute writes out of filesystem reclaim
+> ntfs: keep readdir out of filesystem reclaim
 >
-> ntfs_inode_attr_pwrite() writes an attribute through its page cache and
-> allocates the folios with the gfp mask of the mapping, which allows
-> __GFP_FS. Most callers hold the mrec_lock of the inode that owns
-> the attribute; __ntfs_create() and __ntfs_link(), for example, hold
-> the directory's mrec_lock while ntfs_ie_add() writes an index block.
-> Reclaim from such an allocation can evict an unused inode whose mft
-> record is still dirty after a failed write and take that inode's
-> mrec_lock inside reclaim. This is the same mrec_lock -> fs_reclaim ->
-> mrec_lock cycle that "ntfs: keep metadata folio reads out of filesystem
-> reclaim" removes for metadata reads.
+> ntfs_readdir() holds the directory's mrec_lock while it allocates
+> the file's private data, the readahead records and the saved key with
+> GFP_KERNEL, while page_cache_sync_readahead() reads ahead mft records
+> with the gfp mask of the mapping, and while ntfs_filldir() copies names
+> to the user buffer, where a page fault can allocate with __GFP_FS.
+> Reclaim from any of these can evict an inode whose mft record is still
+> dirty and take its mrec_lock inside reclaim.
 >
-> Run the whole write in a memalloc_nofs_save() scope.
+> Run the locked part of ntfs_readdir() in a memalloc_nofs_save() scope
+> instead of changing each gfp mask, so that the allocations of user page
+> faults stay out of filesystem reclaim as well.
 >
 > Reported-by: Baolin Liu <liubaolin12138@163.com>
-> Link: https://lore.kernel.org/all/377e2874-b139-4bb4-8b2b-fbaf2b4b3843@16=
-3.com/
+> Closes: https://lore.kernel.org/all/377e2874-b139-4bb4-8b2b-fbaf2b4b3843@=
+163.com/
 > Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 
 [Severity: Low]
-This fixes a reclaim deadlock in ntfs_inode_attr_pwrite().  Should this
-include:
+This fixes a deadlock introduced when ntfs_readdir() started holding
+ndir->mrec_lock.  Should this include:
 
-  Fixes: af0db57d4293 ("ntfs: update inode operations")
+  Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
+
+> diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
+> index 2ff90852bccc8..50e0c6700397a 100644
+> --- a/fs/ntfs/dir.c
+> +++ b/fs/ntfs/dir.c
+
+[ ... ]
+
+> @@ -798,9 +800,17 @@ static int ntfs_readdir(struct file *file, struct di=
+r_context *actor)
+>  		return -ENOMEM;
+> =20
+>  	mutex_lock_nested(&ndir->mrec_lock, NTFS_INODE_MUTEX_PARENT);
+> +	/*
+> +	 * Reclaim takes an mrec_lock when it evicts an inode whose mft record
+> +	 * is still dirty. Keep every allocation made under the lock out of the
+> +	 * filesystem, including those of the readahead below and of the page
+> +	 * faults when ntfs_filldir() copies names to the user buffer.
+> +	 */
+> +	nofs_flags =3D memalloc_nofs_save();
+
+[Severity: High]
+Does holding ndir->mrec_lock across dir_emit() still deadlock through
+mm->mmap_lock even with memalloc_nofs_save()?
+
+memalloc_nofs_save() only sets PF_MEMALLOC_NOFS on the current task, so a
+user-buffer fault in dir_emit() still takes mmap_read_lock(mm) under
+ndir->mrec_lock.  Another thread holding mmap_write_lock(mm) in mmap() can
+enter reclaim and evict a dirty child inode, taking ndir->mrec_lock:
+
+CPU0                              CPU1
+----                              ----
+lock(&ndir->mrec_lock)
+                                  lock(&mm->mmap_lock)
+lock(&mm->mmap_lock)
+                                  fs_reclaim
+                                  lock(&ndir->mrec_lock)
+
+ *** DEADLOCK ***
+
+CPU0: ntfs_readdir() -> ntfs_filldir() -> dir_emit() -> page fault
+CPU1: mmap() -> ... -> ntfs_evict_big_inode() -> ntfs_commit_inode() ->
+      __ntfs_write_inode() -> ntfs_inode_sync_filename()
+
+A direct ABBA deadlock also remains without reclaim when the user buffer is
+an mmap of a file in ndir: the fault in dir_emit() takes the file's
+mrec_lock (e.g. in ntfs_read_iomap_begin_resident()), while a concurrent
+ntfs_file_fsync() holds the file's mrec_lock and waits for ndir->mrec_lock.
+
+Rather than relying on memalloc_nofs_save() across the user copy,
+ntfs_readdir() should drop ndir->mrec_lock before calling dir_emit().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-ntfs-metad=
-ata-folio-nofs-v2-0-ca82a275acf3@proton.me?part=3D2
+ata-folio-nofs-v2-0-ca82a275acf3@proton.me?part=3D3
