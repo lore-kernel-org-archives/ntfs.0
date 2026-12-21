@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843422;
-	b=NmDePQ03NnjgPgX98AEGZHHXQxoXF++jzmfK6w3HVZfDqnwEuxsoRmrBd9qi7YuhGxFM
-	 G5TY5Z+ULF57dWvTHYDtnxX9jd5pcCNhGidHgiu44c8S0onuSuQv6NnvGKlpu73adp8TJ
-	 iKYadJ3v5gjDD0yFC2udZG9lQ+vIdvF9j4LsXp0KJSBsKXaDs9wZ0nYIgVFYdoQPsH/bU
-	 q7rgXgaKrcRu6d0SOI7Y6hOqvC+36cMO4Uj/g73L6pymuocUeFgmK2FBHhsojE/o4GR50
-	 xC4IoS01O+lYrpYLM2/xJ/CnfmvDwOb+0njFbBDqFk9UtcLriP+CyWGLHmwcP8GoGuA==
+	t=1797846758;
+	b=Mwigd0Rj/ujEJOA34igOv+mObakChxKUy56CGZi2oZfUWVdMlef/eRis6OGGNeujc4fC
+	 qZPGeCKbpgZN9KD7lK4BtRKvY/QponmToTib8v4ePgGdG3d3PKMPub+PuQE4bGc1/fYNS
+	 zXe9AnoBUxXhVfx0ti4DmsENZDG8tIZaeGhx6gBk47/+nAdbOv5UmtEY3LED/q+x7kwyc
+	 QobcpEpggFjBQNkDgE1bLBQ9eoUeTGNk4rdB7Fo73c2h6HJ16pYu/VSH+t/TV/JXV0+fl
+	 aLETmwi4nScGS1Cb23tYIE7LDstXNSA1fceyx6UCorDXp4ntce08Zn5sTKsbwlQHPpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843422;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Znr5upyzFZlcsnnFY4NLWrOKz3GnirHQkp0/qj7Xr5c=;
-	b=BVratFZGnQIQCpHHqx4eeBg9SdpgD4hauc/VoMcpQodBB9aYwCujOVRkwjlJygdDvEw0
-	 qOg9KAGmXxfclPzTACduRT2EdS2rzRkK7YqLMsQUaIgGERy8D70nWUIt9aL9DMeDYo0Z5
-	 ey7COBcqzqlIpZLLDPCevMNtk+i9lG0fFKZhYnWghT6lenzacyHIUUcbLyeNbuE2pwBJ+
-	 Op7NwzE3svGUS5/sAPQICvuoCM+gBS4hbUsBnGX0IAIqLhHZZPysO2PUpi/9X0utr/7Zz
-	 Dmfo5aJZenPyBnlESGkBdhE/P7gQDN5XerW6ft5s6PBWNjBzGLNPfscS5LDieLn62JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846758;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3WT+D9L1nmR/nHlWVL6jUmo4X2ETgMCOt3gL5CHbIig=;
+	b=BBp9Ybl3fQQh/zXyVUwYaugn8u1ugRkNFa8Zo3+x8mQG0C6hs4d1DfVM+U1EOjYPX4td
+	 +4MA58jIFovi11ralwQfKUI5wH2FFArz+XKrNxK6esXjqSXmRvGFg7BQUagzVFRJ+15Mz
+	 MbQTp+NUetsYURAuwVhZyk1xDa51WywN0A29Lm7mn5pCOnRAXlv4LIr02qJ+gL7CnqomB
+	 LLZCl88cJqhSuCaMieeAFftHUdbYHpRtix6nHXqXGZirxiIjB+LJunWC6JUxpZq2Mbcjd
+	 3OYZKfT03k5jHNVCdZiQHO5HlICv0Eol4i7vQG6qE3iUrvSY6U2DGcjuopQUaJWSz6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSByNfuW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=g9wMLdzx;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8071A606A338;
-	Mon, 21 Dec 2026 08:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D26B606A31A
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 09:52:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D26B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSByNfuW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258E61F000DA;
-	Mon, 21 Dec 2026 08:57:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797843422;
-	bh=Znr5upyzFZlcsnnFY4NLWrOKz3GnirHQkp0/qj7Xr5c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TSByNfuWAkESB97n8vuWf7WGsraaU+ot4RVw0CBGQjKns6sMqPGfGp+2lg1CZSkT5
-	 jbdENba65o7t0r2TBx08Etrm5DjsEUmYYA/e3LKt3NQWK9yCJlqFjrMxJBu8f1YB96
-	 PPPf+oq0Og0QIqaXblLEVKJrI2ysxbqOEg9+dg46UX3Bh7AFgwOgrpdh95kNtxwYI2
-	 4im97xIIKwY6I7c15Yj+bw1QR+cuHJNBCQk0CZxrGax2Zegib2B7bZ8Cpp91veLDQJ
-	 KTosW8mFaezms51/xn2JT7Xyw2U3O3aBy80y0N+D2aqGtydfFgh1IJYPAreLygOnhu
-	 nY+9sGxkru3jA==
-Message-ID: <sashiko-outbox-281290@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 00/21] ntfs: delayed allocation accounting and stale
- data fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=g9wMLdzx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=3W
+	T+D9L1nmR/nHlWVL6jUmo4X2ETgMCOt3gL5CHbIig=; b=g9wMLdzx5NaW6F9wMR
+	rY3Kg7oQMZ1G0pypDSIHDqO1XFM3e2baLIMJRqubdSv5iE3MoZLZ3WOm1EnhwYCd
+	MiZ0hRHCTMcO1Jb3IO8AVcq29iGJxnHMRD3MOFbcSR/KziOPsJBCuQD/Ob8lSkJ0
+	ZOIw725f4J7UIIAK93h/wnKWc=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDXmgrO9ihrF4NPMQ--.53469S6;
+	Mon, 21 Dec 2026 17:52:18 +0800 (CST)
+From: Dandan Wu <dand_wu@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	dand_wu@163.com,
+	Dandan Wu <wudandan@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v4 04/16] ntfs: trace inode lookup, eviction and metadata writeback
+Date: Mon, 21 Dec 2026 17:51:55 +0800
+Message-Id: <20261221095207.2997647-5-dand_wu@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261221095207.2997647-1-dand_wu@163.com>
+References: <20261221095207.2997647-1-dand_wu@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,39 +66,399 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:57:01 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgDXmgrO9ihrF4NPMQ--.53469S6
+X-Coremail-Antispam: 1Uf129KBjvJXoWfJFyxGF13Zw4kWr48Aw1xAFb_yoWkCFWUpF
+	nrCa4fGwsxJr9F9wn2qr4UZ34S93WxCrWUJry7W34fA3W0qr1xKFyxtr1YvFySkrWkt34S
+	qF4jk34Dua1UX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zK9a9nUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RLWbmso9tLNCQAA3g
 
-Sashiko has finished reviewing this 21-patch series:
+From: Dandan Wu <wudandan@kylinos.cn>
 
-- Patches 2-5, 7, 10, 12, 15, and 19: no issues found.
-- Patch 1 ("iomap: punch out a run of clean blocks in one call"): 1
-  potential issue (1 High)
-- Patch 6 ("ntfs: release the delalloc reservations of an evicte..."): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 8 ("ntfs: punch out the delalloc reservation of a failed..."): 3
-  potential issues (3 Medium)
-- Patch 9 ("ntfs: zero new delalloc clusters even when writeback..."): 1
-  potential issue (1 Medium)
-- Patch 11 ("ntfs: revalidate a buffered write's mapping after it..."):
-  1 potential issue (1 Medium)
-- Patch 13 ("ntfs: zero a write fault's new cluster before the ru..."):
-  2 potential issues (2 Medium)
-- Patch 14 ("ntfs: allocate delalloc clusters at writeback only f..."):
-  6 potential issues (5 Medium, 1 Low)
-- Patch 16 ("ntfs: write through the page cache when direct I/O h..."):
-  7 potential issues (7 Medium)
-- Patch 17 ("ntfs: zero a partly initialized cluster before raisi..."):
-  2 potential issues (1 High, 1 Medium)
-- Patch 18 ("ntfs: check and reserve free clusters in one step"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 20 ("ntfs: zero delalloc clusters that a failure left par..."):
-  2 potential issues (2 Medium)
-- Patch 21 ("ntfs: zero the clusters fallocate() adds before the..."): 2
-  potential issues (2 Medium)
+Trace base, attribute and index inode lookups, distinguishing cached
+inodes from those that need to be read. Record the lookup identity even
+on failure. Add eviction and writeback events to follow inode lifetime
+and metadata updates.
 
-Detailed reviews have been sent as separate replies to patches 1, 6, 8,
-9, 11, 13, 14, 16-18, 20, and 21.
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
+---
+ fs/ntfs/inode.c      |  41 ++++++++++++----
+ fs/ntfs/ntfs_trace.h | 109 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 142 insertions(+), 8 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
-lalloc-fixes-v12-0-a08e6c1855ee@proton.me
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 9ce6d028ebe0..b575041d97bc 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -18,12 +18,13 @@
+ #include "reparse.h"
+ #include "ea.h"
+ #include "attrib.h"
+ #include "iomap.h"
+ #include "object_id.h"
+ #include "stream.h"
++#include "ntfs_trace.h"
+ 
+ /*
+  * ntfs_test_inode - compare two (possibly fake) inodes for equality
+  * @vi:		vfs inode which to test
+  * @data:	data which is being tested with
+  *
+@@ -189,27 +190,31 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi,
+  */
+ struct inode *ntfs_iget(struct super_block *sb, u64 mft_no)
+ {
+ 	struct inode *vi;
+ 	int err;
+ 	struct ntfs_attr na;
++	bool new_inode;
+ 
+ 	na.mft_no = mft_no;
+ 	na.type = AT_UNUSED;
+ 	na.name = NULL;
+ 	na.name_len = 0;
+ 
+ 	vi = iget5_locked(sb, mft_no, ntfs_test_inode,
+ 			ntfs_init_locked_inode, &na);
+-	if (unlikely(!vi))
++	if (unlikely(!vi)) {
++		trace_ntfs_iget(sb, &na, false, -ENOMEM);
+ 		return ERR_PTR(-ENOMEM);
++	}
+ 
+ 	err = 0;
+ 
+ 	/* If this is a freshly allocated inode, need to read it now. */
+-	if (inode_state_read_once(vi) & I_NEW) {
++	new_inode = inode_state_read_once(vi) & I_NEW;
++	if (new_inode) {
+ 		err = ntfs_read_locked_inode(vi);
+ 		if (err) {
+ 			remove_inode_hash(vi);
+ 			discard_new_inode(vi);
+ 		} else
+ 			unlock_new_inode(vi);
+@@ -218,12 +223,13 @@ struct inode *ntfs_iget(struct super_block *sb, u64 mft_no)
+ 	 * There is no point in keeping bad inodes around. This also
+ 	 * simplifies things in that we never need to check for bad inodes
+ 	 * elsewhere.
+ 	 */
+ 	if (unlikely(err))
+ 		vi = ERR_PTR(err);
++	trace_ntfs_iget(sb, &na, new_inode, err);
+ 	return vi;
+ }
+ 
+ /*
+  * ntfs_attr_iget - obtain a struct inode corresponding to an attribute
+  * @base_vi:	vfs base inode containing the attribute
+@@ -250,29 +256,33 @@ struct inode *ntfs_iget(struct super_block *sb, u64 mft_no)
+ struct inode *ntfs_attr_iget(struct inode *base_vi, __le32 type,
+ 		__le16 *name, u32 name_len)
+ {
+ 	struct inode *vi;
+ 	int err;
+ 	struct ntfs_attr na;
++	bool new_inode;
+ 
+ 	/* Make sure no one calls ntfs_attr_iget() for indices. */
+ 	WARN_ON(type == AT_INDEX_ALLOCATION);
+ 
+ 	na.mft_no = base_vi->i_ino;
+ 	na.type = type;
+ 	na.name = name;
+ 	na.name_len = name_len;
+ 
+ 	vi = iget5_locked(base_vi->i_sb, na.mft_no, ntfs_test_inode,
+ 			ntfs_init_locked_inode, &na);
+-	if (unlikely(!vi))
++	if (unlikely(!vi)) {
++		trace_ntfs_attr_iget(base_vi->i_sb, &na, false, -ENOMEM);
+ 		return ERR_PTR(-ENOMEM);
++	}
+ 	err = 0;
+ 
+ 	/* If this is a freshly allocated inode, need to read it now. */
+-	if (inode_state_read_once(vi) & I_NEW) {
++	new_inode = inode_state_read_once(vi) & I_NEW;
++	if (new_inode) {
+ 		err = ntfs_read_locked_attr_inode(base_vi, vi);
+ 		if (err) {
+ 			remove_inode_hash(vi);
+ 			discard_new_inode(vi);
+ 		} else
+ 			unlock_new_inode(vi);
+@@ -281,12 +291,13 @@ struct inode *ntfs_attr_iget(struct inode *base_vi, __le32 type,
+ 	 * There is no point in keeping bad attribute inodes around. This also
+ 	 * simplifies things in that we never need to check for bad attribute
+ 	 * inodes elsewhere.
+ 	 */
+ 	if (unlikely(err))
+ 		vi = ERR_PTR(err);
++	trace_ntfs_attr_iget(base_vi->i_sb, &na, new_inode, err);
+ 	return vi;
+ }
+ 
+ /*
+  * ntfs_attr_ilookup - find an attribute inode that is already in the cache
+  *
+@@ -328,27 +339,31 @@ struct inode *ntfs_attr_ilookup(struct inode *base_vi, __le32 type,
+ struct inode *ntfs_index_iget(struct inode *base_vi, __le16 *name,
+ 		u32 name_len)
+ {
+ 	struct inode *vi;
+ 	int err;
+ 	struct ntfs_attr na;
++	bool new_inode;
+ 
+ 	na.mft_no = base_vi->i_ino;
+ 	na.type = AT_INDEX_ALLOCATION;
+ 	na.name = name;
+ 	na.name_len = name_len;
+ 
+ 	vi = iget5_locked(base_vi->i_sb, na.mft_no, ntfs_test_inode,
+ 			ntfs_init_locked_inode, &na);
+-	if (unlikely(!vi))
++	if (unlikely(!vi)) {
++		trace_ntfs_index_iget(base_vi->i_sb, &na, false, -ENOMEM);
+ 		return ERR_PTR(-ENOMEM);
++	}
+ 
+ 	err = 0;
+ 
+ 	/* If this is a freshly allocated inode, need to read it now. */
+-	if (inode_state_read_once(vi) & I_NEW) {
++	new_inode = inode_state_read_once(vi) & I_NEW;
++	if (new_inode) {
+ 		err = ntfs_read_locked_index_inode(base_vi, vi);
+ 		if (err) {
+ 			remove_inode_hash(vi);
+ 			discard_new_inode(vi);
+ 		} else
+ 			unlock_new_inode(vi);
+@@ -357,12 +372,13 @@ struct inode *ntfs_index_iget(struct inode *base_vi, __le16 *name,
+ 	 * There is no point in keeping bad index inodes around.  This also
+ 	 * simplifies things in that we never need to check for bad index
+ 	 * inodes elsewhere.
+ 	 */
+ 	if (unlikely(err))
+ 		vi = ERR_PTR(err);
++	trace_ntfs_index_iget(base_vi->i_sb, &na, new_inode, err);
+ 	return vi;
+ }
+ 
+ struct inode *ntfs_alloc_big_inode(struct super_block *sb)
+ {
+ 	struct ntfs_inode *ni;
+@@ -2479,12 +2495,13 @@ static int ntfs_delete_base_inode(struct ntfs_inode *ni)
+  * If the MFT record is dirty, we commit it before doing anything else.
+  */
+ void ntfs_evict_big_inode(struct inode *vi)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 
++	trace_ntfs_evict_inode(ni);
+ 	truncate_inode_pages_final(&vi->i_data);
+ 
+ 	if (!vi->i_nlink) {
+ 		if (!NInoAttr(ni)) {
+ 			/* Never called with extent inodes */
+ 			WARN_ON(ni->nr_extents == -1);
+@@ -2963,32 +2980,38 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct ntfs_inode *mft_ni = NTFS_I(ni->vol->mft_ino);
+ 	struct mft_record *m;
+ 	int err = 0;
+ 	bool need_iput = false;
+ 
++	trace_ntfs_write_inode_enter(ni, sync);
+ 	ntfs_debug("Entering for %sinode 0x%llx.", NInoAttr(ni) ? "attr " : "",
+ 			ni->mft_no);
+ 
+-	if (NVolShutdown(ni->vol))
++	if (NVolShutdown(ni->vol)) {
++		trace_ntfs_write_inode_exit(ni, -EIO);
+ 		return -EIO;
++	}
+ 
+ 	/*
+ 	 * Dirty attribute inodes are written via their real inodes so just
+ 	 * clean them here.  Access time updates are taken care off when the
+ 	 * real inode is written.
+ 	 */
+ 	if (NInoAttr(ni) || ni->nr_extents == -1) {
+ 		NInoClearDirty(ni);
+ 		ntfs_debug("Done.");
++		trace_ntfs_write_inode_exit(ni, 0);
+ 		return 0;
+ 	}
+ 
+ 	/* Failed creations retain I_CREATING after discard_new_inode(). */
+-	if (inode_state_read_once(vi) & I_CREATING)
++	if (inode_state_read_once(vi) & I_CREATING) {
++		trace_ntfs_write_inode_exit(ni, 0);
+ 		return 0;
++	}
+ 
+ 	/* igrab prevents vi from being evicted while mrec_lock is hold. */
+ 	if (igrab(vi) != NULL)
+ 		need_iput = true;
+ 
+ 	mutex_lock_nested(&ni->mrec_lock, NTFS_INODE_MUTEX_NORMAL);
+@@ -3095,12 +3118,13 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 	}
+ 	mutex_unlock(&ni->extent_lock);
+ 	mutex_unlock(&ni->mrec_lock);
+ 
+ 	if (unlikely(err))
+ 		goto err_out;
++	trace_ntfs_write_inode_exit(ni, 0);
+ 	if (need_iput)
+ 		iput(vi);
+ 	ntfs_debug("Done.");
+ 	return 0;
+ unm_err_out:
+ 	unmap_mft_record(ni);
+@@ -3109,12 +3133,13 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 	if (err == -ENOMEM)
+ 		mark_inode_dirty(vi);
+ 	else {
+ 		ntfs_error(vi->i_sb, "Failed (error %i):  Run chkdsk.", -err);
+ 		NVolSetErrors(ni->vol);
+ 	}
++	trace_ntfs_write_inode_exit(ni, err);
+ 	if (need_iput)
+ 		iput(vi);
+ 	return err;
+ }
+ 
+ /*
+diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
+index f80788fda0b3..795233122cb5 100644
+--- a/fs/ntfs/ntfs_trace.h
++++ b/fs/ntfs/ntfs_trace.h
+@@ -289,12 +289,121 @@ DEFINE_EVENT(ntfs_inode_error_class, ntfs_fallocate_exit,
+ 
+ DEFINE_EVENT(ntfs_inode_error_class, ntfs_setattr_size_exit,
+ 	TP_PROTO(struct ntfs_inode *ni, int error),
+ 	TP_ARGS(ni, error)
+ );
+ 
++DEFINE_EVENT(ntfs_inode_error_class, ntfs_write_inode_exit,
++	TP_PROTO(struct ntfs_inode *ni, int error),
++	TP_ARGS(ni, error)
++);
++
++DECLARE_EVENT_CLASS(ntfs_iget_class,
++	TP_PROTO(struct super_block *sb, const struct ntfs_attr *attr,
++		 bool new_inode, int error),
++	TP_ARGS(sb, attr, new_inode, error),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(dev_t, dev)
++		__field(u32, attr_type)
++		__dynamic_array(u8, name, attr->name_len * sizeof(__le16))
++		__field(int, error)
++		__field(bool, new_inode)
++	),
++	TP_fast_assign(
++		__entry->dev = sb->s_dev;
++		__entry->ino = attr->mft_no;
++		__entry->attr_type = le32_to_cpu(attr->type);
++		if (attr->name_len)
++			memcpy(__get_dynamic_array(name), attr->name,
++			       attr->name_len * sizeof(__le16));
++		__entry->new_inode = new_inode;
++		__entry->error = error;
++	),
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s new_inode %d error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __entry->attr_type,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->new_inode, __entry->error)
++);
++
++DEFINE_EVENT(ntfs_iget_class, ntfs_iget,
++	TP_PROTO(struct super_block *sb, const struct ntfs_attr *attr,
++		 bool new_inode, int error),
++	TP_ARGS(sb, attr, new_inode, error)
++);
++
++DEFINE_EVENT(ntfs_iget_class, ntfs_attr_iget,
++	TP_PROTO(struct super_block *sb, const struct ntfs_attr *attr,
++		 bool new_inode, int error),
++	TP_ARGS(sb, attr, new_inode, error)
++);
++
++DEFINE_EVENT(ntfs_iget_class, ntfs_index_iget,
++	TP_PROTO(struct super_block *sb, const struct ntfs_attr *attr,
++		 bool new_inode, int error),
++	TP_ARGS(sb, attr, new_inode, error)
++);
++
++TRACE_EVENT(ntfs_evict_inode,
++	TP_PROTO(struct ntfs_inode *ni),
++	TP_ARGS(ni),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(unsigned long, state)
++		__field(dev_t, dev)
++		__field(u32, attr_type)
++		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
++		__field(unsigned int, nlink)
++	),
++	TP_fast_assign(
++		__entry->dev = ni->vol->sb->s_dev;
++		__entry->ino = ni->mft_no;
++		__entry->attr_type = le32_to_cpu(ni->type);
++		if (ni->name_len)
++			memcpy(__get_dynamic_array(name), ni->name,
++			       ni->name_len * sizeof(__le16));
++		__entry->state = READ_ONCE(ni->state);
++		__entry->nlink = VFS_I(ni)->i_nlink;
++	),
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s state 0x%lx nlink %u",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __entry->attr_type,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->state, __entry->nlink)
++);
++
++TRACE_EVENT(ntfs_write_inode_enter,
++	TP_PROTO(struct ntfs_inode *ni, int sync),
++	TP_ARGS(ni, sync),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(dev_t, dev)
++		__field(u32, attr_type)
++		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
++		__field(int, sync)
++	),
++	TP_fast_assign(
++		__entry->dev = ni->vol->sb->s_dev;
++		__entry->ino = ni->mft_no;
++		__entry->attr_type = le32_to_cpu(ni->type);
++		if (ni->name_len)
++			memcpy(__get_dynamic_array(name), ni->name,
++			       ni->name_len * sizeof(__le16));
++		__entry->sync = sync;
++	),
++	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s sync %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __entry->attr_type,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->sync)
++);
++
+ #endif /* _NTFS_TRACE_H */
+ 
+ #undef TRACE_INCLUDE_PATH
+ #define TRACE_INCLUDE_PATH .
+ #undef TRACE_INCLUDE_FILE
+ #define TRACE_INCLUDE_FILE ntfs_trace
+
