@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839032;
-	b=Pm8a1oWfhS4tDBzGjuwRget2ifXuUYoChdLj0Q9UB7n0iVHM04nyNKS92XGiVlfVHEBy
-	 CJfN2pZlp2imc+rLeTX5tvwfIA33Yo0egfmkAsCTN+3v3MaPbtSNCWYro1JQwLlVEYKqX
-	 x5hgeqlRo+jdX8q8YNRsyIEJde6gQbQ3BKdBe1YPnSQhC4ViG1fgQPtGh2ZRYEZB+d2Jd
-	 B/7N2An+DHlSvM+w64IYp/KKvdxSQKzy4NKwDZj2nJv3vf4AxSO360Ddv5OTCwWxchTs5
-	 2p61efBR74cvqH92+cbqOZS+3clEabMLCxEuBBSXV/YT16r9VnysJY07iS+eqsCEFUg==
+	t=1797839867;
+	b=h4ybx56Q7kBsseAG3orA2sGORaxdGtny37FytRFnN3EFmO8WR7JFatpm/wKiP9H6ax9Q
+	 +eVODGDIwJvEI45qdPAibRncewJLplDvVO7ZGiZ7CosSdk/bRhbFm5kthovv+CBHqOm4b
+	 8HoLXSDRJoMHzzs/YVS+KJI62TyZ1Chw6dzWRj6rUe30cYBP7Chh89KiiamiI67Q9sPZg
+	 AmU2Qt91gJ1rhshBAregUhHbFdG6i4qS1fcNd3TIAxJ+YJTRceq7f8ncwOeEjY+Nv0Xaq
+	 01Qmh9OqyCKSVxtT/xBqFsCBJ6QE0w/J/zAqlB8dH+KxNPCavzClh3jJTNuuMIZhCeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839032;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jSpyyRTvmpW902z05JLwzfsUbkoIqEFWxokbIEzB+F4=;
-	b=wZLAfXP4fmAn5EE0YgF6mlTmb0d/MtjO8inb7Nm+b4poD8UgySIiggToGtyrAqfPTxBS
-	 3/vv2PKXF4nia7P5qgh9YGC4A0F8NMcH3ZAmf/b2J42i66Vkcor5rSH8Hbh0Nme9ZlmIj
-	 XRWcLJvORmDBlO9jcO75wRdE6EErZG15aquT71c28rO9pn4xIDyEYz3et4J7WytVLNLEV
-	 lZ8HwuzHyDCG2bcppiVZrKyzK45DWmufgrynU1fxqC8IsQX7GFxNiOjuDtoZtcXytlfnl
-	 zNSkkF4R0QZrpDPauNLP+EAvJeNCeB+UpM5zkRICaZaBPY4QJtnEdYO5ujqknnL5NGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839867;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=/UN8OAsfGHg/LnnILzW0oqs4o/Ai+AKg2Hl9j7mYqeI=;
+	b=RwMQwqjat9rm3Gd9ecTVild7uyJfSC6WV/l8HPr/TXYqNC0oCfVCmFeeUawvwgRDo6Nl
+	 SJA72kx/B03QckVRDecqjqKEvPbcImp5xUvPXjhCDzhn8GsM7O1UnHWxtwexXiq2urdlg
+	 tBUeVw4MQ2WPQxm9fispzUMT9hv0dueI/Pyjn9dNSD6OceFQPuvx4iUAFI0nnCn6kRNGc
+	 xE50OXc77hTzG/TD8LHWasCs8lFt2+7RLWNKKy42VHVHwA3xvWcogn+ggQqUtNzzOu+l4
+	 BxYrLZ+fzr+UOqT89dUSTo34JHcwzMVOyBbOJvgICHbBf9oVUBj1RvGD7R3zU+7trbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEOEw3T+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C9Qiodqq;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88D6606A31A;
-	Mon, 21 Dec 2026 07:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5831606A335
+	for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 07:57:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5831606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEOEw3T+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6361F000D9;
-	Mon, 21 Dec 2026 07:43:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839032;
-	bh=jSpyyRTvmpW902z05JLwzfsUbkoIqEFWxokbIEzB+F4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MEOEw3T+qwwVmddvpoKYgeivUBf6xTEfq5IYzgH98c5nHcIYA0i20cdjXFc8wRuTu
-	 rFmHt3yKNhVknrxmYewUNQJSuLRIE5WhfJKdoUVkKQ7oDTSyZTOgeik0n1WQdpHWtN
-	 EOw4t2mGoT8/S3Acu+DvLzD/hJPhUTVOAENIlPFeLtaTSEakA5VP3788lNpk/w747S
-	 CGquuX9EAf3gYF/7RCxQUxWBlur864knzmf8jhJ237Eb6HMmBBiVDVghivgvqfn1P6
-	 /B9ovWNvT+nHwSjKfgQGosRD+gHveqiZLLDg1oLEFaV1vcANo9ptuUNQYdkGbY/4rr
-	 uzyvoeOyE61+Q==
-Message-ID: <sashiko-outbox-281118@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 00/20] ntfs: delayed allocation accounting and stale
- data fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C9Qiodqq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=/UN8OAsfGHg/LnnILzW0oqs4o/Ai+AKg2Hl9j7mYqeI=;
+	b=C9QiodqqCEzmp8s9lNdFh71qRghqeTviP9vq1Yg3T7rr9meUDEnTu+wBap88nX
+	jUgQATxj1Uc1ny5KYJvcJoYNPSQ9CF97A0QacHVHDnRxbLVasFe8fRO3SPwyqrmS
+	tKre8bNFoQFMQNLghmNlfZ98o/p7qvUagK01giY6tat6g=
+Received: from [IPV6:2409:8950:745:64f:c722:fed7:18c4:a3] (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3fwrh2yhrhmvzQA--.59289S2;
+	Mon, 21 Dec 2026 15:57:22 +0800 (CST)
+Message-ID: <788aeedf-7e4e-4d88-84f2-b37a1581f973@163.com>
+Date: Mon, 21 Dec 2026 15:57:21 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,39 +54,93 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 07:43:51 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: check the new name of a hard link against
+ windows_names
+To: Yifan Feng <evanfengff@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261221012820.74133-1-evanfengff@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261221012820.74133-1-evanfengff@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fwrh2yhrhmvzQA--.59289S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr15XF4fAry8Cw1rKF48WFg_yoW5JrWrpF
+	W7GFnrCFyIyry2qws2qF4rAF13Zw1xJay5JrykWwnFy3ZYq3Z0qFsYq3Wjvw1fA34rXr4j
+	qF4IvFW7Xa1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UxgAcUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QIU3mso2+L02AAA33
 
-Sashiko has finished reviewing this 20-patch series:
 
-- Patches 2-5, 7, 10, 12, and 15: no issues found.
-- Patch 1 ("iomap: punch out a run of clean blocks in one call"): 1
-  potential issue (1 High)
-- Patch 6 ("ntfs: release the delalloc reservations of an evicte..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 8 ("ntfs: punch out the delalloc reservation of a failed..."): 3
-  potential issues (3 Medium)
-- Patch 9 ("ntfs: zero new delalloc clusters even when writeback..."): 1
-  potential issue (1 Medium)
-- Patch 11 ("ntfs: revalidate a buffered write's mapping after it..."):
-  1 potential issue (1 Medium)
-- Patch 13 ("ntfs: zero a write fault's new cluster before the ru..."):
-  2 potential issues (2 Medium)
-- Patch 14 ("ntfs: allocate delalloc clusters at writeback only f..."):
-  5 potential issues (1 High, 4 Medium)
-- Patch 16 ("ntfs: write through the page cache when direct I/O h..."):
-  5 potential issues (5 Medium)
-- Patch 17 ("ntfs: zero a partly initialized cluster before raisi..."):
-  2 potential issues (1 High, 1 Medium)
-- Patch 18 ("ntfs: check and reserve free clusters in one step"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 19 ("ntfs: zero delalloc clusters that a failure left par..."):
-  4 potential issues (1 High, 3 Medium)
-- Patch 20 ("ntfs: zero the clusters fallocate() adds before the..."): 2
-  potential issues (2 Medium)
 
-Detailed reviews have been sent as separate replies to patches 1, 6, 8,
-9, 11, 13, 14, and 16-20.
+在 2026/12/21 09:28, Yifan Feng 写道:
+> With the mount option windows_names, creating or renaming a file with a
+> name that Windows cannot use fails with -EINVAL.  ntfs_link() does not
+> call ntfs_check_bad_windows_name(), so a hard link can still get such a
+> name.  ntfs_unlink() does call it, so the name cannot be removed again
+> on that mount:
+> 
+>    # mount -t ntfs -o windows_names /dev/vda /mnt
+>    # touch /mnt/PRN
+>    touch: cannot touch '/mnt/PRN': Invalid argument
+>    # touch /mnt/good
+>    # ln /mnt/good /mnt/PRN
+>    # ls /mnt
+>    PRN
+>    good
+>    # rm /mnt/PRN
+>    rm: cannot remove '/mnt/PRN': Invalid argument
+> 
+> Check the new name in ntfs_link() as well.
+> 
+> Fixes: af0db57d4293 ("ntfs: update inode operations")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+> On ntfs-next (edf49e2d1190). Tested in QEMU (arm64) on a volume made by
+> mkntfs, mounted with windows_names: ln (link(2)) of a file, and
+> linkat(2) of an O_TMPFILE file through /proc/self/fd, to eight names
+> that the option refuses (PRN, con.txt, COM1, a:b, x|y, q?, "end." and a
+> name with a trailing space), in the root directory and in a
+> subdirectory, and to six names it allows.
+> Without the option the same links work as before. Also on a kernel
+> with KASAN and lockdep: no report.
+> Not changed here: with windows_names, ntfs_unlink() and ntfs_rmdir()
+> refuse to remove an existing file or directory that has such a name
+> (made on a mount without the option, or by another driver).
+> Found and written with the help of an AI coding assistant.
+> 
+>   fs/ntfs/namei.c | 6 ++++++
+>   1 file changed, 6 insertions(+)
+> 
+> diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
+> index ca2d3baefcfd..db283f6917cf 100644
+> --- a/fs/ntfs/namei.c
+> +++ b/fs/ntfs/namei.c
+> @@ -1797,6 +1797,12 @@ static int ntfs_link(struct dentry *old_dentry, struct inode *dir,
+>   		return -ENOMEM;
+>   	}
+>   
+> +	err = ntfs_check_bad_windows_name(vol, uname, uname_len);
+> +	if (err) {
+> +		kmem_cache_free(ntfs_name_cache, uname);
+> +		return err;
+> +	}
+> +
+>   	ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY);
+>   
+>   	ihold(vi);
+> 
+> base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
-lalloc-fixes-v11-0-b474fb252ff4@proton.me
+Looks good to me, thanks.
+
+Tested on ntfs-next with windows_names: link(2) and linkat(2) now fail
+with EINVAL for names such as PRN and Con.txt, while names the option
+allows still work; without the option nothing changes.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+
