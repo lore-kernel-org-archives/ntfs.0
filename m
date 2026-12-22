@@ -1,51 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923157;
-	b=rvv+zdy5JH0hyM5BLXKLnZzlZUlhIltieSM1bxHFkXrPbf3CTrJQyxj4tbaVFc1xqbJT
-	 ETHb4AUhAo639qs03WarGmW1J+9lGGaXgQEwd7HQaCQdnX0F9qU75OLdCzYIGLttsf0Ex
-	 cC6NeIfIoHUFvMbhotMHgaQuhTL+XXsoz4EHWN+6+vPHbWye/CbXSoMl8Yv3ZXB5P2SNN
-	 CzqLuGPX2GMsfrRDuFA913KssMqYMtIRExSpTPIa24vBb3EEqma0uEdkWs6IhH0SrixFl
-	 oFdtM73pO6hQDv5OfePWA/LA/M9RJwJoGQpLgv15MR/LtZtHEfWqlR6NIT6+Ret6o6Q==
+	t=1797932629;
+	b=Djg0uucOnmfVhc37+9pwmrYCuI5TYsox9iEfATiVUn0aWVcuh7By4JeJ67PhOvbL81Mp
+	 X7Z4X/kdt2x8KqrKadJAIIdyM5mKg5oKpN9nwDTQt4ZCvM6GlK8UE+PPSmIRlenwIPX/Q
+	 DhIT7pEI0H4wj11RRvqkgH1RUaqC2JS+PglXaWQcUpbsGVwqLJ3fAn5/+MxkQRlpOCfHe
+	 roa1ZH6CuyC7BuPdktmtnArdLwfiXFKkAX3KVzJASyhddNNas/ZVz+OAYxeW1kyTfbo7+
+	 hhyvroPe6/LjksvPSyl7km2JqbQQi9K0K6I7Cl5eP3NtwIWf8Je6eDsIq59Gx7/MlYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923157;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=ZXHGgOEUOEyBoNfXCUhLQPml0CVD+lyoX8Jiypmj/yA=;
-	b=BYVmDKtrOrXJtrTHtVsDcTMXQEQfBNlOoT12xmMgJDSKxDrxfRKlL9LfBh8+De65lz/t
-	 f+78Fur1AQyQ0RRSDQBBwnd4MJtFvehm6IYe8IZsTwq9gr/iZ4/7ImmMnCfx2KUuo0NDX
-	 V2BSP9le/1E21WI4LBJNMoouxU+SAzWXi/zdzBfFGG+KJ+Lheq9jiEHOUAfXF+0Q5kBAl
-	 ka1b2ehkjxXtJhvk6RWnbwFCmdb+hspUqWi6zHEWLGyIcakF5hPrFUGe/fiuV8SycOD3j
-	 mzQ4mWn+lIAhwi2LDCE7378jSoGbz110rsnlGvD+6eqEMg8ajPcebVmA6MjXjJJ0Pfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932629;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Zn6NLa4cuOzAJHJcGtNQRKHooNsJvS8m6vykqGoQNtc=;
+	b=WX/ceUdMPrGBsnOtiuPqfdB/5MjBf4EMIRyqDDMKpHfZkS+HGKNmId6nTbBxVP6tjDFB
+	 m6tdq4IW6MWFND2WQDuJt6W9jun9vf8kNOxpndqjhld5MELMF/WCDokdQBaaw50ghVXUp
+	 zzs2wuHs9AzdCSJBaDE+hThECzpKxnq2moNhvPl7tbOQW8oFGl0XXreCFOPpVdxl7bzIc
+	 P0Uv1hpq3SMyhNPkDUpelrwjhDSh7NXWKjRPalBAmgvqMrjMSdlP0wERcQoJ49+QRoYNj
+	 fMwgJ35v1heiLddOymK7ejx84TjbFhOHSX4CLmpuuW7UEqDlGTbPFyRsPqDwIYRsMZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J3BfJ7Co;
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760B6606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 07:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 760B6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 0B54868D1C; Tue, 22 Dec 2026 08:05:54 +0100 (CET)
-Date: Tue, 22 Dec 2026 08:05:53 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v13 02/22] iomap: add a helper to mark a range of a
- folio dirty
-Message-ID: <20261222070553.GC7845@lst.de>
-References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me> <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CE7606A333
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 09:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CE7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J3BfJ7Co
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797932626; x=1798191826;
+	bh=Zn6NLa4cuOzAJHJcGtNQRKHooNsJvS8m6vykqGoQNtc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=J3BfJ7CoNH33f53hlhgbcTqrSR27CGjRiyi6AfS23ul4L/Nq55NGcntcHHalnHd2U
+	 QMpCVR4yOyoN/NSTDwlpv7Vdi3k9YhL/hXD9HTaTJ82eUqTLbinsqRMBpLj2DaxEuO
+	 a7/mr4p+2vRC+f2JjS1w9va9BRl79YbSbuNMFgHvSot/GxQ6nMj3jARPtlbTKJWpkh
+	 iGx58kA/Nnki2KK0pIiUDc4O2lzY/6/FRlbYLtqF/0MfIMB2zwxhWGwKl0RY42ydjK
+	 AS0tIyBV8houd47JF1X74Qy19dnf/ok6Q21RcENZl+5UcwWjTX+tV4iP6qMjcHpt6E
+	 7SNfmvyrKzZ5w==
+Date: Tue, 22 Dec 2026 09:43:42 +0000
+To: Rich V <rich.varone271@gmail.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: linkinjeon@kernel.org, hyc.lee@gmail.com, liubaolin12138@163.com, ntfs@lists.linux.dev
+Subject: Re: [PATCH] ntfs: map all extents if the first one has a single cluster
+Message-ID: <179793261500.3937481.3699534687752782887.b4-reply@b4>
+In-Reply-To: <CAHmmf9ggGkk0ScZPxWq2NdxgLYCqASFODpubx9DadSHcR=uMug@mail.gmail.com>
+References: <20261220051805.3370732-1-rich.varone271@gmail.com> <CAHmmf9ggGkk0ScZPxWq2NdxgLYCqASFODpubx9DadSHcR=uMug@mail.gmail.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 52426a3e2dac95fb4f8e747966b00214c2d77fbb
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -55,12 +64,38 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko had a comment about PG_reclaim.  This is not my area, but if
-you disagree with it, please get that disagreement confirmed by the
-MM reclaim folks.
+On Mon, Dec 21, 2026 at 09:26:08PM -0500, Rich V wrote:
+> I have a v2 ready that also covers the check in ntfs_read_inode_mount()
+> that sashiko-bot mentioned. Would you prefer that I send it as a
+> separate patch, or do you want to take the fix into your series?
+
+Please send it as a separate patch. Yours was first, I missed it, and
+a small fix for lost data is easier to backport on its own. I will drop
+patch 10 from v7 of my series.
+
+I ran your script: 14 of 140 files lose data on ntfs-next, and none
+do with your v1 on top of my series.
+
+My patch also has two checks that v1 does not have. You may want them
+in v2:
+
+- ntfs_attr_map_whole_runlist() skips its last check when highest_vcn
+  is zero. If the second extent is missing, the runlist is still marked
+  as fully mapped. Dropping "highest_vcn &&" there is enough.
+
+- ntfs_mapping_pairs_decompress() accepts any length when highest_vcn
+  is zero. I reject it in an extent with a lowest_vcn, and in a first
+  extent of more than one cluster that does not cover the allocated
+  size.
+
+tests/ntfs_damaged_mft_runlist.sh in linux-ntfs [1] tests the $MFT case.
+It fails with v1 and should pass with your v2.
+
+[1] https://github.com/xerrni/linux-ntfs
+
+Thanks,
+Ernest
 
