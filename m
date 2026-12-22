@@ -1,93 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943181;
-	b=RWe0LM2V+rUBUIz+14CBwrCzKdynYrSTA9RFTzdO9Re4gWWBiQ1pJtCoXAMj8n0RZ/Lf
-	 c8AZlzd8ZFnHSuqZhKWVkZJgMTG4zK7aqAntjE8ojvxGk6Qu2MI1s8hI26gHUYcvxJ4jV
-	 BUCfdb45PVMdtRVqMSV/5lbAOlnsGttnA/YFTCA8i8nTCt47ims+lBFZa0iQ+WRpuCYaN
-	 YhBjRs4na5yPruhNExr5wjj9hFuMGht8UWC+FqpKyRmQN5CPnSxKaBOQZklbdM/a6PToQ
-	 DAk5AlsfeFsaKrDDmbsArKhyAriedLmMny2PPrzBiJTjgMQpy6PN1/f+nNQxyX/L+FQ==
+	t=1797944034;
+	b=I3l7GSdur6drfeXIhFRWzFfBdBhsapG2KQ0V9q51XSTeIRSNfdDG8jvjlVYzbhRio+jz
+	 v7KKhBiZ6eu6amaQVlHFGOMgK2qQ+qhRjGxZJVpycHmtHIZE+/ZZkYC/EW+JtcCa5rQll
+	 8xuXj/HSqrvfnMmJ6FC5yIN9wFV+O729B7Asw7pI5UPmj3a/2wjWHUssV266EACMPC17i
+	 Jio3xdkaHmkz0CVSst9HQFTVWNHJo7QEgI8WeUfyt9StcPlqUFT8s53qavsPiPipguScU
+	 eX8KAjTwuvMsASJ11hLUeGTTXwE8j4ocwAtP1EivNr+XygeZV2O8G4yUKl07elae6AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MFwHcGWlD5BD9i1jLf3LMS6tRb+C6ksistjXuJtxD9E=;
-	b=wzPSzZOkCHuI55E3JfqhQX+VQJTclBYgOdhJnZg1ms1Rg1FmV8S62BqsCVPYSt5hUTUv
-	 XZIsg2W8cuiIPMsHQ3CJUbKRc3xHi4BQxlpxjQLyrBVYUrMr587W3kvN1Idb+e3+Ef4ty
-	 1TtumGLVSTurmfFBFNYOyN4uTG0zOUTV8weXLKF2CmzacbiRBUGSRFalfqwcXQXlBwmzp
-	 X8/EFeYSJpR46rcvu5H77LUEWlrH4TAJXyitTYoqt4Qp1lbN11jEGJR7YEjdr4aVrxrVc
-	 gv4UzP8BIVqIh/fsbcB1TmMpuNGGw12qXY+gaNdHz1Rricn3puAwUJtmiksMuyI7UEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944034;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=famXHclg9g69bgwdF5RNdk3P2bztsCo28J9AE7JtLmg=;
+	b=WDxOm4rRSABUJTiDzM9nwGS/g5cwX25KnOLNubL8Uc4qipsdeo2fzbH25vSB7l/3fCIS
+	 6zTU8YQRyBiQ9W2T84/fz3sZ9uRMMZrLy+E7XS7XHFrO5wDPXRhlxmZdTpRTPi35RTE1R
+	 oMeeyH+Mdwa1NfZxf4c6zGdSzMLOmjU//xLqE7wAoPblb6Xj9HxWfv6YNUCYEATRoXGdK
+	 Gv42njOe4hnDIKB5GWQlWQ4kpGSue41qu3GxwmdPNNiVA3UMBHo4BvX5FatdIZQByHS01
+	 n0OSulDc31/+L/IiUc6k/zD8bZCI7fngobNNwbNKW/VS3QKgbRV9j0SAunm4UV6ZBdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zINFl3Ue;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQimiYk7;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1897606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 12:39:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1897606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66780606A31A
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 12:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66780606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zINFl3Ue
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso1420739eec.0
-        for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 04:39:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797943180; x=1798547980; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MFwHcGWlD5BD9i1jLf3LMS6tRb+C6ksistjXuJtxD9E=;
-        b=zINFl3UeRAGw0JWAN89RVVI8EiR/0XfIDQFVLbpb4CswQ+y5aCykzcwvDrRILiVtpQ
-         fFSRMwl1UEd9CNfujsx8ahf8FOGMyGVQZJM9MwDsd8aYXtElpeashphEqkVYWxqBjmBv
-         +hwCpqwSCxDNHOD4B39UEJXVO0BVXsFAToVWogQHEXWt4E9mhgCohFKuq/jcvqil5bs4
-         qfGb0lIGwo/D/ohn07WKKeS74Tmm38QVpoZvhR0m4hpS+0AsYfWbbPk6NKANuUk8DVSE
-         ltSEUG0E0zk7n5f5qWjM559m4evUFIO6HMrFWnD0Tc5TY68cIqLYylo/IkEBMPRbW3g+
-         jRqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797943180; x=1798547980;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MFwHcGWlD5BD9i1jLf3LMS6tRb+C6ksistjXuJtxD9E=;
-        b=DU/qbm8paw3d2QAoTD6jbvNf9wev2L7FbXiWq12+yrXDETmV1Fk4A5tb1HwhTOc5OR
-         lLh/QUlr0dTMMKaJKNvUoCpnscpchqDGAOqDAA4wH8V2abNRTaeVWaelE7S7BNctLIUw
-         abHI6JGNHXzJJTRi3MbetlwrysUYl0cdZ5fKuV2q2/2M18ZjvKAAmpMKOTy7aG30dw4B
-         V0U/C5Y9HdkJKjdzjT7MgWOE8u0BnITelMCUs46eHyOOM+c2g0smRQ9wu5DbpzQG1ifP
-         YCcci2Lg8clFA+AjDxkM8awwRkPR9hBiikaJnRtuqDsp9jIO+xx05BchEKv2Q03oY9e9
-         ZJvg==
-X-Forwarded-Encrypted: i=1; AL+hErHflbOHTmwcbZgchSbuOjdsqkAk1Befe2DPKnwW8PZ7jQ/w02fp67bxpAA7pkdfrybxELx/@lists.linux.dev
-X-Gm-Message-State: AB4q+uFyrqFrTU+yddw+d4uij4RKCtmt97KR3bSo+52+8nEmwrh2orM4
-	NmlvjWKjhcoW4cYue0LYumL5YcUFo0KLdzkclEQlpRdeLTM6/tQ7a60m
-X-Gm-Gg: AZFdTZd/gwcJZucaqBVaHzthtDpCr0biODz0pwMZ0ZOHi8rAChsiHir+7iHVe7w9F9d
-	MvQ2xBhk8NccdgZUlEa+wgmhxTpwcTupmYWpFQkOSgr2I5OADI8R8VyxGRrFlZzmXp+4h3PSjti
-	wttFZpuC3kYXZMGM3eyDdgO2q5U9e/xCluBHc202l13waztBg9VYimUbR6+e84SgJaCToXB/gM9
-	6DmVmcmyfsRNWzOcJYsYmLDg/g5pg6VvB1kMnDHDcpd9SbgnKJqqQsg7bMPYj+DLQ8qP7aefrec
-	fXk8FLK3PQvHaTVr0Ojg1rpMrW5FZLnotK7cGXTOcxM+baaJKWZ4m1vBQ3oy4/WIVZNhk21/g0P
-	e7RnMEJsRyMjZAZyBG+wCD1XxIoex4t7CPr9qnXFChfaoYO4xQRhYHCx3w1HoTKSyDA6hxiyh1L
-	+FOijAWmd7eGzFDhLEhYtWs8vzh3RSTFsNjdOXfxXGkx2IEIZpRaNdU/ZhgA5sPRc7vsaC85gPn
-	B8YXQCJ61b/yG4eRH9W4gotRzIrRVwznFXrv4oCwqrYP0BqYcVzwxSS16REYKOeSQzN2TOwsC5G
-	dHR0gXIMTFqPugow+Z3aiF86CPfRCs8m/KhH2bFZ3Pmmn0m5Luwl1NUCFXy+rNAQwumj7q7OwGg
-	FTdCfl3ZfG0eHw0I+Wsxot9lxTbezKzk2uvrzDXLWh3LgLMuYGVy2Mtn1LYCwjw==
-X-Received: by 2002:a05:7300:4308:b0:38a:7bcb:a89f with SMTP id 5a478bee46e88-38b277e8ca0mr2465389eec.16.1797943179634;
-        Tue, 22 Dec 2026 04:39:39 -0800 (PST)
-Received: from Soun.skbroadband ([211.176.214.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm32899032eec.16.2026.12.22.04.39.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:39:39 -0800 (PST)
-From: Kyungjae Lee <holyting07@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	liubaolin@kylinos.cn,
-	ntfs@lists.linux.dev
-Subject: [PATCH] ntfs: write back the old mapping pairs when attribute expansion fails
-Date: Tue, 22 Dec 2026 21:39:27 +0900
-Message-ID: <20261222123928.3102831-1-holyting07@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQimiYk7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=famXHclg9g69bgwdF5RNdk3P2bztsCo28J9AE7JtLmg=;
+	b=TQimiYk7fBWjWp0iriAV37kOeRumOjT7h85/IXQ3uL7T2ubYx20wpm3TA9wn7R
+	5vQOK2VI8uRoy7V884J5Dv+jT6f29K99GHHIFfd5CtSiMd637JkBvLCwZBK8Y32l
+	RzwlmfqJcA9VT3vJ8Yk2EBKd+HH/VcWXoBXinYOmllE/U=
+Received: from [IPV6:2409:8951:626:808:12c7:f917:a010:ca65] (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBnan_Ncipram1fNQ--.50356S2;
+	Tue, 22 Dec 2026 20:53:35 +0800 (CST)
+Message-ID: <535fa9aa-d4f8-4ce8-ae16-0bb2af990821@163.com>
+Date: Tue, 22 Dec 2026 20:53:33 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -97,106 +54,147 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: remove the extents when collapse range frees all
+ clusters
+To: Kyungjae Lee <holyting07@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: liubaolin@kylinos.cn, ntfs@lists.linux.dev
+References: <20261222111540.3098627-1-holyting07@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261222111540.3098627-1-holyting07@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBnan_Ncipram1fNQ--.50356S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XrykGrW5ZrW7KFW7Kr4fGrg_yoW7AF4rpF
+	yayrnayw4DKr1xWrnrKw48Xa4fWw4rJry7XrWFqr1v9a98Aa1Iqr47KF90vFySvrykJa1D
+	AF4qg347W398Za7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2zuZUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g81AGsqcs8I8wAA3X
 
-When updating the mapping pairs for the new size fails,
-ntfs_non_resident_attr_expand() frees the new clusters, truncates the
-runlist and restores the old mapping pairs with
-__ntfs_attr_update_mapping_pairs(ni, 0, ni, true). The update fails with
--ENOSPC on a full volume, for example when no MFT record is left for a
-new attribute extent.
 
-With defer_attrlist set, __ntfs_attr_update_mapping_pairs() returns
--ENOSPC for an attribute of an inode that has an attribute list, but only
-after ntfs_attr_update_meta() has changed the attribute record. If the
-failed update had made the attribute sparse, the restore clears the
-sparse flag and moves name_offset and mapping_pairs_offset back by 8
-bytes, then returns without writing the mapping pairs.
-mapping_pairs_offset is left pointing at stale bytes, which are decoded
-as runs the next time the attribute is read from disk, so the attribute
-can claim clusters that belong to other files. If the attribute did not
-become sparse, the record keeps the mapping pairs that the failed update
-wrote.
 
-defer_attrlist was added while this restore ran under the read side of
-the runlist lock. Since commit 768c6f5fab58 ("ntfs: hold the runlist
-lock while expanding a non-resident attribute") the rollback holds the
-runlist lock for writing, and ntfs_attr_map_cluster() restores its
-mapping pairs with ntfs_attr_update_mapping_pairs_locked() under that
-lock. Do the same here, so the old mapping pairs are written back in
-full, and mark the volume as having errors if the restore still fails.
-The deferred check skips an $ATTRIBUTE_LIST attribute, and with
-locked_ni == ni an update that would have to grow it returns -ENOSPC
-either way, so its restore works as before.
+在 2026/12/22 19:15, Kyungjae Lee 写道:
+> When FALLOC_FL_COLLAPSE_RANGE removes every cluster of a non-resident
+> attribute, ntfs_non_resident_attr_collapse_range() skips the mapping
+> pairs update because allocated_size is 0, makes the first extent
+> resident with ntfs_attr_make_resident() and frees the collapsed
+> clusters. ntfs_attr_make_resident() converts only that record. If the
+> attribute has more than one extent, the other extent records and their
+> attribute list entries stay, with mapping pairs that still describe
+> the freed clusters. Once those clusters are allocated again, two
+> records claim them, and deleting the file frees them while they are
+> in use.
+> 
+> Write the mapping pairs also when no clusters are left, as
+> ntfs_non_resident_attr_shrink() does before it makes an attribute
+> truncated to zero resident. This removes the extent records that are
+> no longer needed.
+> 
+> The problem was found with an AI assistant using a stress test, and
+> the fix and this changelog were written with the same assistant.
+> Tested under QEMU on x86_64 with KASAN and lockdep: with the change,
+> collapsing a whole file with five extents leaves only the first
+> extent, now resident, and no clusters mapped by a record but free in
+> $Bitmap; collapses of part of a file, of a sparse file and of a file
+> with one extent give the same results as before.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+> ---
+> Based on ntfs-next 2b1076d09098 (tags/ntfs-for-7.5-rc1); attrib.c is
+> the same at d2faffaa16da. It also applies with offsets to v7.4, v7.3,
+> 7.3.10 and 7.2.15. v7.1 and v7.2 call
+> ntfs_attr_update_mapping_pairs(ni, 0) under the same check; the same
+> change applies there by hand.
+> 
+> ext4 and xfs refuse a collapse range that reaches the end of the file.
+> ntfs accepts it, and this patch does not change that.
+> 
+> If writing the mapping pairs fails, the function returns before it
+> writes the new data_size, as it already does when only part of the file
+> is collapsed. The clusters then stay allocated.
+> 
+> Writing the empty mapping pairs also sets i_dealloc_clusters to 0. If a
+> failed writeback left delalloc clusters in the file, their reservation is
+> then lost until unmount, as already happens when part of a file is
+> collapsed. "ntfs: release delalloc reservations of a punched or collapsed
+> range" (v13 22/22) fixes that for both cases.
+> 
+> "ntfs: update the in-memory sizes under the size lock" (v13 3/6)
+> changes the same check to use a local copy of allocated_size, which
+> nothing else uses; if it goes in first, the copy goes away with the
+> check. I can rebase on it.
+> 
+> Tested on x86_64 with KASAN, lockdep and DEBUG_LIST, 4K clusters:
+>   - collapsing a whole file with five extents: before the change, the
+>     four other extent records stay in the attribute list and map 663
+>     clusters that are free in $Bitmap; with it, the attribute list keeps
+>     only the first extent and the offline check finds nothing;
+>   - collapsing a whole single-extent file, clusters 100-299 of a
+>     five-extent file, clusters 400 to the end of another one, and a
+>     whole sparse file: the same sizes and contents as before the
+>     change; writing 300 clusters to the emptied file afterwards reads
+>     back correctly.
+> checkpatch.pl --strict reports only the Assisted-by line.
+> A reproducer will be sent privately to the maintainers.
+> 
+>   fs/ntfs/attrib.c | 14 ++++++++------
+>   1 file changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 6ab27cc1dc78..12a08bb9dc59 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -5991,12 +5991,14 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+>   			ni->initialized_size = ntfs_cluster_to_bytes(vol, start_vcn);
+>   	}
+>   
+> -	if (ni->allocated_size > 0) {
+> -		ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+> -		if (ret) {
+> -			up_write(&ni->runlist.lock);
+> -			goto out_rl;
+> -		}
+> +	/*
+> +	 * Do this even if no clusters are left: it removes the other extents
+> +	 * of the attribute, which ntfs_attr_make_resident() below does not.
+> +	 */
+> +	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
 
-The problem was found with an AI assistant using a fuzzing harness, and
-the fix and this changelog were written with the same assistant. Tested
-under QEMU on x86_64 with KASAN and lockdep: with the change, the
-reproducer and an ENOSPC stress run of writes, truncation, allocating
-fallocate and named-stream writes leave no cross-linked clusters and no
-invalid mapping pairs.
+Hi Kyungjae,
+    Thanks for the patch.
+    The fix works: I could reproduce the overwritten data on ntfs-next
+and it is gone with the patch.
 
-Fixes: 91709ba5d6d7 ("ntfs: protect runlist updates with the runlist lock")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
----
-Based on ntfs-next 2b1076d09098 (tags/ntfs-for-7.5-rc1); attrib.c is
-the same at d2faffaa16da. It also applies to v7.4 and to 7.3.4 and
-later 7.3.y releases with offsets. 7.3.0-7.3.3 and 7.2.8-7.2.15 run
-this restore under the read side of the runlist lock and need
-768c6f5fab58 first (in 7.3.4 as bebc7db05867), which does not apply
-cleanly to 7.2.15. I can send a backport.
+    One problem in the error path. The rewrite of the mapping pairs
+stores allocated_size first. If it fails half way, the data and
+initialized sizes are still the old ones, and after the next mount the
+inode does not load:
 
-It changes the same lines as "ntfs: report attribute resize and
-relocation recovery failures" (v7 15/31) on the list. "ntfs: keep the
-allocation of a named stream on the stream inode" (v13 15/22) and "ntfs:
-update the in-memory sizes under the size lock" (v13 3/6) change the
-lines right after it. I can rebase on any of them.
+   Attribute 0x80 of inode 0xfd is corrupt (initialized size 28672,
+   data size 28672, allocated size 0)
 
-After this change no caller passes defer_attrlist = true; the parameter
-and its branches can be removed in a follow-up.
+    With fail-nth at every allocation of a whole-file collapse, 5 of 42
+cases end like that on ntfs-next with the patch and none without it.
+ntfs_non_resident_attr_shrink() stores the two sizes before it
+rewrites the mapping pairs. Doing the same here, with a search ctx
+before the call above, removes the four EIO cases; one -ENOENT case
+from a failed attribute list write remains.
 
-Tested on x86_64 with KASAN, lockdep and DEBUG_LIST:
- - with the reproducer, the attribute is written back with its old
-   mapping pairs, the file reads back its own data after a remount, and
-   an offline check of the volume finds no cross-linked clusters and no
-   invalid mapping pairs;
- - an ENOSPC stress run (buffered, direct and mmap writes, truncation,
-   allocating fallocate, named-stream writes, xattrs, links and renames)
-   on volumes with 4K and 512-byte clusters: no cross-linked clusters,
-   no invalid mapping pairs, no lockdep or KASAN reports.
-checkpatch.pl --strict reports only the Assisted-by line and the
-existing NVolSetErrors() name; a W=1 build of fs/ntfs/attrib.o gives no
-warnings.
-A reproducer will be sent privately to the maintainers.
+    What do you think? Looking forward to your opinion.
 
- fs/ntfs/attrib.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Thanks,
+Baolin.
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 6ab27cc1dc78..3b1cf1e98808 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -4991,9 +4991,16 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 		ni->runlist.rl = NULL;
- 		ntfs_error(sb, "Couldn't truncate runlist. Rollback failed");
- 	} else {
--		/* Restore mapping pairs. */
--		if (__ntfs_attr_update_mapping_pairs(ni, 0, ni, true))
-+		/*
-+		 * Restore mapping pairs.  Do not defer the attribute list
-+		 * update: a deferred update can give up after the attribute
-+		 * header was rewritten, which leaves mapping_pairs_offset
-+		 * pointing at bytes that are not mapping pairs.
-+		 */
-+		if (ntfs_attr_update_mapping_pairs_locked(ni, 0, ni)) {
- 			ntfs_error(sb, "Failed to restore old mapping pairs");
-+			NVolSetErrors(vol);
-+		}
- 
- 		if (NInoSparse(ni) || NInoCompressed(ni)) {
- 			ni->itype.compressed.size =  org_compressed_size;
-base-commit: 2b1076d090983d56320f6054f2b6c2141997429a
--- 
-2.47.1
+> +	if (ret) {
+> +		up_write(&ni->runlist.lock);
+> +		goto out_rl;
+>   	}
+>   	up_write(&ni->runlist.lock);
+>   
+> base-commit: 2b1076d090983d56320f6054f2b6c2141997429a
+
