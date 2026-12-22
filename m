@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959026;
-	b=IKRq4r9NtUh7uBPEScmE9M+Td0EC92Ykbn9WC6jEyAFYvA3n9TADgQEsRjA/FHDNqcoF
-	 Op0gUZbkhVOL2DsY+/cDoOSWYSv6PmtE2qXuW6JOkBzaEJhS7i90K25r1TNfeZSNS85uz
-	 Z+fhSTeLH1AzCFto6Fk7Cd8f0LEC8bgmVPxnvqj47F8CBNbM9ZhMKslSi6F3EQnifpaeF
-	 FhQ5SvJdA2DJSFMc+PruQvXXfT5LQjJFm5vTEP6tfcB0j4rcspbTe+hVxqF8f45PxlRdZ
-	 XuVjmdqnfu98zXwmeVD2D4xlsxh9pOZxM8nhM4q2VeMJ0aBbndcEWTrPpYrbBQ7hpSg==
+	t=1797959162;
+	b=1ntmA8A/OTLBTzu8VDTbpaozsKUnUpur1qmyHFL67kQgcs60vuRTS6vLk2s6488FVf4G
+	 Sukm4A1tYdS25vNOeY77dnM/1QjJdKKLs2daugu6old3QTk7CUYjH7gCEKtiJt/nOqvso
+	 jaVk0jjSMA8J9UdCaKHaz/TKBXfdaTfWsJ+WGD5Z9pA2SX0whxHBokb42MAXRME1+Qoi6
+	 o9cDhfN4oS0Jwz6X3i7rEA59ytkEYde263IF7c94JY2Rsnom+F01u4qo8t57JkWRnFRyw
+	 2S2xxY7Znbtnpqtwl8T03OdDwno9T3jTrtN51pjmo8yE+/mfsjm1ZdWSdUG0skr7FWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959162;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=U+yPh4uLD2n4QB75VvTY6k4wofVPo4O52V2JJ2uMddI=;
-	b=eE7e87e/AY8Y6S0Er4924Ddi3AKh7OU5KFBFVcxwMapiXOPeCKm2+pAjn0LUTHFiaR+p
-	 QawlqkClInUOyEM8u8lh7HwNydxo/3OYdwJ6l341UHnQpay9CY7VrhlTax4n9YoIx8Mmw
-	 HhsIyaWtxyDgfv9EgSV7M//lq+6FH26qPPwvOKvAnXD4JoMYkOVz14wKa15KLygooZaR9
-	 5JH+QMztOHArSY4huLRUHroamgGitIEOuVJV4TiDCJQIEQL3dVx7ygKVXtLge7FgWa1L2
-	 E5Qkypky1jMT51QadtALL5kPPYS+2K/WqQzZwRrFX1pRGeFjZTdcfQGD/VMY6wGv0Qg==
+	bh=dMFjQKhi6dxal52RHmKX3udFgPCc62hgPVuivoBe1CI=;
+	b=wHC9jkWNsc1KpmbqdgX7Z4rI+ucI2jqyxF3TxjXMyj4n3JhXue0U5nInKKRGcGUEJm5d
+	 8t7J3yRH9PDOk8Ng5XArmIM+AH3zDNI/ncfN6IFL+eV/KE4g1DP+3VCEvEVgkbPCW9uKb
+	 pG2j7QUrCxDp/UWllXf5eQSWzYOxVLxXLo6XbNAUA1zdaHaBKXZld8kAbmT7FuN5b1tWi
+	 4LusM1WVX8n8gtbgo+/XYJvfkxZ8wee2zHkF07MACN9M6FAIh7k/oJBD8UV8e4PNVQt9x
+	 yPdIMXdQ6TP2S22qW6pID95B/VGHNSFtmmmWn1RpMLhwtN/dJXXgUlDElg8rqd57B0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHycZ+jx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj4R9JH7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB008606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 17:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE938606A31A
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 17:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHycZ+jx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54AA41F000DA;
-	Tue, 22 Dec 2026 17:03:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj4R9JH7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85981F000D9;
+	Tue, 22 Dec 2026 17:06:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797959025;
-	bh=U+yPh4uLD2n4QB75VvTY6k4wofVPo4O52V2JJ2uMddI=;
+	s=k20260515; t=1797959162;
+	bh=dMFjQKhi6dxal52RHmKX3udFgPCc62hgPVuivoBe1CI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IHycZ+jxqkXIWqc9Vfc3fZVH3LrP0MlL9bNWeUodlYLgttsIpoBONxUyI5z2uoSkr
-	 EKbZkrbgS/6zBsZdI9Rob6YzBDWlAIu2wQMR+L1myjeauMCNHv9+yjAWnMZoHhwe5d
-	 uCsg/TUL9RY5pZ4ZYSv6+xWQgk12MjHxcnTWMywrC9LdTdO6JnbIJVgJc7YkvmvyJk
-	 yqt2jKMqk4juH1ytAMiqoOgpRdnQz84LK4txDtlmvyB4HqxXbi10NZLxA+PohSURtz
-	 +6/mljRosTRT9ZMSCeAkAieqAMC012PRfm6Gze0Ewdg1Q+IYSzgpF3JA1oHy4i9el3
-	 fo4Ej6Rk8XTSA==
-Message-ID: <sashiko-outbox-284671@kernel.org>
+	b=Sj4R9JH7MY3rSQAeXMmXsIl7gUYAuXmbG57kPQiFVqLwaB92rWLYTd9lgoaBI++7d
+	 tSatPR18QrqFkNr+MUjzBWTxD9KgHY6LpjzwqePop7vLDbvgny5/cISp27j2wHbDCw
+	 3YIALx1i6lox1r7HIGPaSBVqsudbD1TgG9Qpt4lVACv3EtY856O3UqqUArwtLC3dQb
+	 Uncw5WyDt5yoivk2IC3uTwahBKjbuA659B2S7B1vhpMUdkDJ9Sqmqo5Sog5Vd1MCDA
+	 Jfhdr0J7hUjDVovxWOqF2GNUDUrInTwJKSN3ao2HTMl0CLeUEUZyT2xGnCFXC8k7W6
+	 xDbPtquTt+bQA==
+Message-ID: <sashiko-outbox-284674@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 16/16] ntfs: keep $INDEX_ROOT resident whatever
- $AttrDef says
+Subject: Re: [PATCH v8 12/16] ntfs: do not write uninitialized pages after a
+ short copy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222-b4-ntfs-compress-fix-v8-16-5d8186590318@proton.me>
+In-Reply-To: <20261222-b4-ntfs-compress-fix-v8-12-5d8186590318@proton.me>
 References: <20261222-b4-ntfs-compress-fix-v8-0-5d8186590318@proton.me>
- <20261222-b4-ntfs-compress-fix-v8-16-5d8186590318@proton.me>
+ <20261222-b4-ntfs-compress-fix-v8-12-5d8186590318@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,56 +61,86 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:03:44 +0000
+Date: Tue, 22 Dec 2026 17:06:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: ntfs_attr_can_be_non_resident() only checks
-  AT_INDEX_ROOT
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] ntfs: bdev page cache incoherency in
+  ntfs_attr_write_conversion()
+- [Medium] ntfs: extra sync bio under locks in
+  __ntfs_attr_make_non_resident()
 --
 
-commit 650b545abd47b384c87dface5e8af26fca7188c7
+commit c2fbf569dae14f3e47167137fb2647c10c40c5fd
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: keep $INDEX_ROOT resident whatever $AttrDef says
+ntfs: do not write uninitialized pages after a short copy
 
-This commit makes ntfs_attr_can_be_non_resident() unconditionally return
--EPERM for AT_INDEX_ROOT instead of relying on the volume's $AttrDef
-flags.
+This commit retries compressed writes in ntfs_compress_write() after a
+short copy by reading the compression block pages instead of writing
+uninitialized pages.  It also makes __ntfs_attr_make_non_resident() write
+converted resident data synchronously for compressed files so folio 0 is
+not left dirty.
+
+Link: https://github.com/xerrni/linux-ntfs
 
 > diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index d29bef4786292..9eb1bbe9d3736 100644
+> index d8c42a26f5393..d29bef4786292 100644
 > --- a/fs/ntfs/attrib.c
 > +++ b/fs/ntfs/attrib.c
-> @@ -1844,6 +1844,9 @@ static int ntfs_attr_can_be_non_resident(const stru=
-ct ntfs_volume *vol,
->  {
->  	struct attr_def *ad;
-> =20
-> +	/* Whatever $AttrDef says: directory code reads it in the MFT record. */
-> +	if (type =3D=3D AT_INDEX_ROOT)
-> +		return -EPERM;
->  	/* Find the attribute definition record in $AttrDef. */
->  	ad =3D ntfs_attr_find_in_attrdef(vol, type);
->  	if (unlikely(!ad))
+> @@ -2064,8 +2064,10 @@ static int __ntfs_attr_make_non_resident(struct nt=
+fs_inode *ni, const u32 data_s
+>  		base_ni =3D ni;
+>  	else
+>  		base_ni =3D ni->ext.base_ntfs_ino;
+> -	sync =3D NInoAttr(ni) && (!vi->i_nlink || !VFS_I(base_ni)->i_nlink) &&
+> -		!ntfs_inode_is_named_stream(ni);
+> +	/* ntfs_compress_write() writes its pages itself: leave none dirty. */
+> +	sync =3D NInoCompressed(ni) ||
+> +		(NInoAttr(ni) && (!vi->i_nlink || !VFS_I(base_ni)->i_nlink) &&
+> +		 !ntfs_inode_is_named_stream(ni));
+>  	m =3D map_mft_record(base_ni);
+>  	if (IS_ERR(m)) {
+>  		err =3D PTR_ERR(m);
+
+[Severity: Critical]
+Can routing compressed files through ntfs_attr_write_conversion() return
+stale block-device page cache data when folio 0 is re-read?
+
+ntfs_attr_write_conversion() writes the resident data directly to the
+block device via submit_bio_wait() without invalidating or updating
+sb->s_bdev->bd_mapping.  However, ntfs_read_folio() reads non-resident
+compressed files via ntfs_read_compressed_block(), which calls
+read_mapping_page(sb->s_bdev->bd_mapping, ...).
+
+If ntfs_compress_write() hits a short copy, calls
+folio_clear_uptodate(folio), and retries with read_mapping_folio(),
+read_mapping_page() returns a stale cached bdev page whenever the newly
+allocated cluster is still cached from an earlier compressed file.
+
+This silently corrupts the converted file's data and can expose stale
+contents of another user's deleted file.  Invalidating the written range
+in sb->s_bdev->bd_mapping would keep the page cache coherent with the
+direct bio write.
 
 [Severity: Medium]
-Should this check ntfs_attr_type_is_resident_only(type) instead of only
-AT_INDEX_ROOT?
+Does setting sync for NInoCompressed(ni) add an unnecessary synchronous
+disk write under locks whenever a compressed file grows past resident
+size?
 
-fs/ntfs/attrib.c already defines ntfs_attr_type_is_resident_only() for
-all seven always-resident types, and ntfs_attr_value_is_valid() rejects
-any of them as corrupt if they are non-resident.
+ntfs_file_write_iter() -> ntfs_expand_for_write() calls
+__ntfs_attr_make_non_resident(), which now blocks in submit_bio_wait()
+while holding inode_lock, filemap_invalidate_lock, base_ni->mrec_lock,
+folio_lock, and ni->runlist.lock.
 
-On a crafted volume whose $AttrDef clears ATTR_DEF_RESIDENT for the
-other six types, ntfs_resident_attr_resize() can convert sibling
-attributes such as AT_STANDARD_INFORMATION or AT_FILE_NAME to
-non-resident via __ntfs_attr_make_non_resident().
+Immediately afterward, ntfs_compress_write() -> ntfs_write_cb() allocates
+new clusters for compression block 0, writes the compressed block
+synchronously, and frees the clusters just written during conversion.
 
-Once written as non-resident, later lookups hit
-ntfs_attr_value_is_valid() and fail with -EIO, permanently corrupting
-the inode on disk.
+Workloads creating or appending to many small compressed files therefore
+pay two synchronous write round-trips per file and stall concurrent
+readers or metadata operations on those locks during the first bio.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-co=
-mpress-fix-v8-0-5d8186590318@proton.me?part=3D16
+mpress-fix-v8-0-5d8186590318@proton.me?part=3D12
