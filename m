@@ -1,100 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797906381;
-	b=SR0AaNVey3UtRVj8xumwbtU6iJ/KlknwpZdGJIH9orym83FKtuG5RGuTU+K8kiVQQJIA
-	 hyRGc38hF4CWV4fLLcNLbwEiD10vHw6Ryv9TXaGCUt8LxQo2WqyVoY7G5Wk/ICiluyEY2
-	 0W/8tAOrHRlSeBof3EDYOdMUda/imLFHz9TG7EChbaE+ZpOV/O15zh6RactGrZOW/U1dq
-	 Di9C7Q9EW21yxOUd0PrSc5pWbo+o7enr9JijiFgPFafxhvcvBCyhCoRcJTmyecRzM2gBz
-	 jaE8PTKe+as/WFVuQcIPm2epXpospiHCJ7G8/2MT1GQKIWJ/zqJrQe3rNsggUheAKgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=c+AQ3R9owxSeEiMnpAKexvVmDJ33Zv70paJP9jKj89I=;
-	b=Gch0Y4CrRm0xxDWpSeMCtJc9+YUSNTd+stheTEN1RD48WdWWdDbyBcQQ61+dku4iDh8K
-	 5qCAPp95lgqLxzb6H9MEB6QcSGhUsnSITBz0oNhQOuHG7aJ6Rhl6pZNT9PUSfnM423k/G
-	 oY8k+MUqvNzECiNKFXT/XM4zXeRXPOQHl6/VX3QrPCPTSMVzEJX/ZvX0nYs5hn9GUjf/9
-	 ypJ6had0PbFMkmMnlHBRrL34RPhjJLou0U2Eh4Ljt5sYzxvkoR8XyxmBS/uXGdpCRkO7S
-	 Ye2p+LHtaEjPL82MI/QIqXCUCrjswif7QePCU3T6o/bvnlC50FoTkNwCtVfFgho8m0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1ySl5kz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797910592;
+	b=YLsFTBrvCNofiI/vdV34lLFZfgaXIFjSJcSnRdrx+bix4IsxhisMrus7Flu5eNQHfhca
+	 D4gDWUN+RLU7Iqrb79ITXQVcxRvq6RKC0hOT9N2/f9tGx+fIbR4B+r6Mz/cOfSnV4CHDh
+	 /cIICY6+Ow6q7rBisem+3YeUs1ceKRDGQ+gmzTByHwLVX2EhDHCqp2UorC+5i0Qi8779K
+	 3qcPEmUmkZwa3rPcpDMcH1NpKliAi1teoffDlkt8SumEwT3lVqcPuo9ciDobIutjwL09L
+	 mNJvJV2V7Vp3VDOGqah5oMCT62v5mUj7/d94x0DC2h/1jkZtcrL8CFZMYyzyPdg8qBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910592;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=JlOAIvopiQcxF0ByH83AqjolmZrN5D2p6+v1lUzEXb8=;
+	b=zadK2NWmY+ap4G7sKNwmZRcizs+kr3rQ7PBNo+M2T3ytuWw9Pd49L2XPMs/23FuNHjDY
+	 lAKjmt0wxNhDMqlV0MFZxlBfuGHrmpFliLRqAjV3rk0EENXsp858xUGcvvQT6PrY3aVJh
+	 Rc3YWgOfxXd8JJEjBl8RaGnZ7abhIWbERaAmdsZ/K4aqKSsC+v+51I8373ECr9etF661p
+	 TIlBN59gPNaRqoBra058crpWER3zfQnfA/QVQl+u0gAuP7G6beaWsPuPyGG6VzPK95x03
+	 voHg+QMQDqn4diGUQmh1J1W2Zs/nSAJN6MWQeeGcg2HMHm15eGgjlhM/iSJH0QQ9lEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a8lvdvet;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639C7606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 02:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD82606A31A
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 03:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FD82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1ySl5kz
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1b324c772so136576a12.2
-        for <ntfs@lists.linux.dev>; Mon, 21 Dec 2026 18:26:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797906381; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OX0ZV24X1Sk/3CeqzOZOgpQ0MrJs+n3fyK7F9WL4b2lu5WI7nUflic3cXfiY1iEivt
-         qMPwbgz/QankbIhMAHacFfOAzqUKuZph5PBU2zU38+/9d/ejF8py0BgwYmNwb7r3xi6I
-         2VhMV4N+0uZaJwzWHW/VD8k2MgzOJ9VZ9Sauqcj6rsejwCsJR2crRHtlJRKgAaa5dlTa
-         9tQY5W3sUONqp0rHRoaoj3ThA98RxoECWJGKzacJxtZZkp3BYQ4DVRE/V2fAG+G3hRwK
-         5H5UG38s5IqHNFTSePHWwLDoCtR517OzDB13ZCCTCbdS5r93oJ7CbAOwz/VVEOLPX79M
-         VfhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=c+AQ3R9owxSeEiMnpAKexvVmDJ33Zv70paJP9jKj89I=;
-        fh=5lcmNdvAip3XCeXnb6F1mTgbR/lDhX7kM6EWe1WDcQc=;
-        b=PRf++yKniVunmQo6HZw8INBz5Kvd6VfDk6hEJdblL9aPnQvRvo1rLIOAwK8iwaU/f7
-         laZssNDDQwO9jr2NVC1pLTiawc67FjcrTU/iTHUn/FIWYCqaw1MWFD4vjYueoR8Qmx9y
-         8cLmcxugZ4+pAzKYuP1065Byqw968kqXAL+8yl2ZddJ5nVW7sDiMG91z6Durn+X46owz
-         L+BlYBR5zTEneyucxMdIpxCKOW6F5U56E+BdG61A0uvXBEy8zV38+zbndBwdKL09pTWM
-         YESueo1j/Oxh4nwXhyxWIJD+T27Ynwm5oLriwvE6B0LgBUFt2lgu8VKdHRzKfZa3FLT4
-         w45Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797906381; x=1798511181; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c+AQ3R9owxSeEiMnpAKexvVmDJ33Zv70paJP9jKj89I=;
-        b=R1ySl5kzJlo8zKa6ALe9gc1bBcAUcHic/nW4hSpvb//eZ/M59ts/9axsoM/JGCkObp
-         2YvuZjMbdY5/np2ndCoNxEWFQ8ULitQ5P/6PmlyqXRZPlTBrdLm/rrVYg/N4PwMs4JjE
-         8h8lLI4ZMJ+G8NVSyOLE42okNOFmJ0pryD+fCOjNW+K9xahQi8dE/Cem1uaYjeG/J1NE
-         Ma6A7m4W2U0JNszmaxY4DhhNtg9eJWSfe7r4hNk9RgRS7VwnhP8Aj8hXyaA2ow8ftinN
-         9+la7W1KTAbjHH+l+8y16b7udSoWrbMeOgA2InCroFXleRtSZbeUKbYn/5jfXHup3FXy
-         z51g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797906381; x=1798511181;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=c+AQ3R9owxSeEiMnpAKexvVmDJ33Zv70paJP9jKj89I=;
-        b=VFRLTtodWLdRRhv/tgny9i1PwYwZz4rDnECi7htzRApwqD46LrUgA6URHFjFKF1pkg
-         CmlXKyM3mt2EU9kLsPUH/v8wg0M/VP0x71htxwRY9Tag+k4BM4nFLT3Q9Tp9ZupxdD1W
-         aeRhyhCYcoKIrci24dr+JUDDM4vxiCiDVYZGeZ4KOpy97sxsv0q8MA8B5tRueFz2asTX
-         XwXWwhg4enrtaseKIdQw0a4rSnXgLmih4PTGEFuH3QPAn0S1NQ0Mx+xKZbI/6NtwCNhk
-         rsJlt4uZusO6T4ypBus+0Qm/cJf1TsHC0jgNEhhzqWURfOnCx2KnsP2UyoVi55vZon1f
-         FDRg==
-X-Forwarded-Encrypted: i=1; AL+hErE7gHX6dnpNmPXaZ7hawy44oUc4iXnShFBC3uXmrrRd6LsTtq2z+Fu+gxaXH5Q+BwOAHSmx@lists.linux.dev
-X-Gm-Message-State: AB4q+uGoUXbVVXB4DNjyTBt8BDUgv+GnrDyF9Ncl+p8jx14PF6ZGigmO
-	PrQHNnUqJk0BjuPQkLjSBAqY32oBsB/YTcKokI2uMFEfytHUZn5w7EEeaVUO4bHu/Cc1VQAh0aY
-	mnwdbJnD7wzxJeRHqb4g7V1mehgI97wQ=
-X-Gm-Gg: AZFdTZeeQWmB+fPTPUQo+jDMoerJG9QChMo6bUom+hoBqyrjdV2IIzdwgtXErUP3Z9f
-	tsRKAwmAuYgKZL2RQ7x98XOT2I6JITpa3+3MMQuDguXbfVsoOj6XmVJpDq2Ue88yTZEKaohpBd6
-	1b+tMZINS3CveB2rrcqeGZLXyUC4893QubfFXaVb3/Vw5hqWJSaxOFGRoweBujYMJX823f8bn/x
-	uhl9BcaiduYEsBqJEvIPcQ7jF/com7maSVXhsESMU09f8jAl+vs7SPpNaycN/gRrAHKSOR9YKmp
-	/7b0vSOAiZrlcblYPNDA7qd+CaUV2Qvcv1RFPGiF+RedVPO0mSa/7m1tzcUyy3nlFVZUQA4ZSxB
-	yLTci7PwBsNA4y+FpoJxGSHmVb4GcYgwhtOZwMqgSX8oUj2qj6G2/zT5yjhrsHDl1bhXRLcb7P0
-	EwtkezTlqa3N3I9H6ayOxa7jU/zJx4ow4x+VS7Y2g=
-X-Received: by 2002:a17:90a:e7d1:b0:3b4:fcba:8c57 with SMTP id
- 98e67ed59e1d1-3bbbb4a15a1mr549830a91.20.1797906380570; Mon, 21 Dec 2026
- 18:26:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a8lvdvet
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=JlOAIvopiQcxF0ByH83AqjolmZrN5D2p6+v1lUzEXb8=;
+	b=a8lvdvetGg9vrZ6GjhrvdqsSUmwaGHJzjqtOmBum7pg5I+jQjQ9Y4zO+hKkkDR
+	5hOYU8TPTMcheJwcCGg4n8xqpurpMh1TFir/QXurfV8MhS/0K9gn0PQwkESwmKqv
+	At3sqe74fdbLydqqWI8YS9SxJpsDaisNLW5no2K4jnKFw=
+Received: from [IPV6:2409:8951:626:808:ead6:bd66:a055:697d] (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wB3fxMz8Clrq1K2QQ--.60401S2;
+	Tue, 22 Dec 2026 11:36:20 +0800 (CST)
+Message-ID: <e6a094ee-d9dc-47db-90be-929b42d87325@163.com>
+Date: Tue, 22 Dec 2026 11:36:19 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -104,29 +54,117 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220051805.3370732-1-rich.varone271@gmail.com>
-In-Reply-To: <20261220051805.3370732-1-rich.varone271@gmail.com>
-From: Rich V <rich.varone271@gmail.com>
-Date: Mon, 21 Dec 2026 21:26:08 -0500
-X-Gm-Features: Aa3M54onZBFUaWpozS2T1L0UIdwPMufHLZjp-6j5nfG155hII_AWiT9aYWiJ2YY
-Message-ID: <CAHmmf9ggGkk0ScZPxWq2NdxgLYCqASFODpubx9DadSHcR=uMug@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: map all extents if the first one has a single cluster
-To: linkinjeon@kernel.org, hyc.lee@gmail.com, ernest.borowski.git@proton.me
-Cc: liubaolin12138@163.com, ntfs@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/5] ntfs: keep metadata folio reads out of filesystem
+ reclaim
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev
+References: <20261221-ntfs-metadata-folio-nofs-v5-0-208eacbbb9fa@proton.me>
+ <20261221-ntfs-metadata-folio-nofs-v5-1-208eacbbb9fa@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261221-ntfs-metadata-folio-nofs-v5-1-208eacbbb9fa@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wB3fxMz8Clrq1K2QQ--.60401S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWDCw4xGw13tr4UWF4fuFg_yoW5Zw13pF
+	ZxCas3trZrGw17uwsayr4UJrWFg348Wa1UCr4xG3WSya4DK3Z3KFWvk3WrZry0yFykJw1v
+	q3W0yFW5W3WYqFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UjFAXUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hRuOWsp8DSxZQAA37
 
-Hi Ernest,
 
-Your patch 10/11 fixes the same bug as this patch from December 20:
-https://lore.kernel.org/ntfs/20261222-b4-ntfs-compress-fix-v6-10-3390e58438d8@proton.me/
 
-It also affects files that are not damaged. If the first extent has one
-cluster and more extents follow, truncate() to a smaller size after a
-mount can replace data that should be kept with zeros.
+在 2026/12/22 03:51, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_read_metadata_folio() runs with an mrec_lock held, for example
+> under map_mft_record(), but allocates the folio and the bio with
+> __GFP_FS. Reclaim from such an allocation can evict an inode whose mft
+> record is still dirty after a failed write, and ntfs_evict_big_inode()
+> then takes the mrec_lock of that inode. lockdep reports this lock order
+> as a possible deadlock.
+> 
+> Run the read in a memalloc_nofs_save() scope.
+> 
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+>   fs/ntfs/aops.c | 44 +++++++++++++++++++++++++++++++-------------
+>   1 file changed, 31 insertions(+), 13 deletions(-)
+> 
+> diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+> index d0d1a8402bc..6050d8ef7e3 100644
+> --- a/fs/ntfs/aops.c
+> +++ b/fs/ntfs/aops.c
+> @@ -7,6 +7,7 @@
+>    * Copyright (c) 2025 LG Electronics Co., Ltd.
+>    */
+>   
+> +#include <linux/sched/mm.h>
+>   #include <linux/swap.h>
+>   #include <linux/writeback.h>
+>   
+> @@ -305,19 +306,8 @@ static int ntfs_swap_activate(struct swap_info_struct *sis,
+>   			ntfs_read_iomap_next);
+>   }
+>   
+> -/**
+> - * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
+> - * @mapping:	address space of the metadata inode or block device
+> - * @index:	page cache index to read
+> - *
+> - * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
+> - * so a fatal signal cannot fail a metadata read in the middle of an update.
+> - * The caller must not hold the lock of the folio at @index.
+> - *
+> - * Return: the uptodate folio with a reference held, or an ERR_PTR().
+> - */
+> -struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+> -				       pgoff_t index)
+> +static struct folio *__ntfs_read_metadata_folio(struct address_space *mapping,
+> +						pgoff_t index)
+>   {
+>   	struct folio *folio;
+>   	int err;
+> @@ -364,6 +354,34 @@ struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+>   	return folio;
+>   }
+>   
+> +/**
+> + * ntfs_read_metadata_folio - read a metadata folio, ignoring fatal signals
+> + * @mapping:	address space of the metadata inode or block device
+> + * @index:	page cache index to read
+> + *
+> + * Like read_mapping_folio(), but the wait for the read cannot be interrupted,
+> + * so a fatal signal cannot fail a metadata read in the middle of an update.
+> + * The caller must not hold the lock of the folio at @index.
+> + *
+> + * Return: the uptodate folio with a reference held, or an ERR_PTR().
+> + */
+> +struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+> +				       pgoff_t index)
+> +{
+> +	unsigned int nofs_flags;
+> +	struct folio *folio;
+> +
+> +	/*
+> +	 * Callers can hold an mrec_lock. Reclaim takes one when it evicts an
+> +	 * inode whose mft record is still dirty, so keep the allocations of
+> +	 * the read out of the filesystem.
+> +	 */
+> +	nofs_flags = memalloc_nofs_save();
+> +	folio = __ntfs_read_metadata_folio(mapping, index);
+> +	memalloc_nofs_restore(nofs_flags);
+> +	return folio;
+> +}
+> +
+>   const struct address_space_operations ntfs_aops = {
+>   	.read_folio		= ntfs_read_folio,
+>   	.readahead		= ntfs_readahead,
+> 
 
-I have a v2 ready that also covers the check in ntfs_read_inode_mount()
-that sashiko-bot mentioned. Would you prefer that I send it as a
-separate patch, or do you want to take the fix into your series?
+Looks good to me, thanks.
 
-Thanks,
-Richard
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+
