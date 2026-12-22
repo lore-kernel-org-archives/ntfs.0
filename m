@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920511;
-	b=HB9q2MxAqM+yk0Pp2tF67mq3tOk+hLdi9GcJU4UVaiDvvkbI1Gtug9AVO0bP8w3vuKv2
-	 K/DPtOI+E31JUTekagt9eieS/5W/sGLC4jsSlZWBET+yx4bnoFFdUJolsse2C3CsMkP1/
-	 nr8xWVNaSBDfokcPzYE+hgibdHVMzWU0ANJc0MiRq7yUw1b5dv5wEvZBYm5gV6CmvU6oX
-	 SwzsAwFSKPMfXJnsGlsK7non+q31ux0bHrVuDrUvvQzOyA/ge4EpMzL64jCBAhQaYZ3UX
-	 B50FggV36nwvKKBownr/qRhv0lwNAKOIEvoxlirpIibferaggkHarzA2ccKHVA3EdjQ==
+	t=1797920673;
+	b=PbmusT3fyQVKURflKTEl2SS53z9vXqK2RIL8pLkWJ2vGyNsBYPhLOjudwb0B42mErHIM
+	 Bp4R+rVtr5qHmiDeByx14tgxpoGdFV71edJ3bUelbvNd0Z3ScjYSD4tkgDUWEg/ryAK3E
+	 8p1Dbtiy3tgPcFBMkw9KisjhLDeA+28Y+l/8/9qtM/suRROx+91uhEhuVHxvjTAHNJ4KY
+	 wK33yTRIvKpnFlFeWW3nI/Gp5uet+1nqP1O3p8kbdvfGWz9SMhRh+mSt0L/xQoVDmzHzX
+	 L3ZCP4O1Xmb7t4NUbhA8dKYlWYQkAHXeV2UFtoYtEiVqSP4Z07vgCMsMWKW5bdmu98g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920673;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pXRyh85kMLDutlZBqth8cMX0gZ/aezAmy23DSKzXqvw=;
-	b=WF+fmWYjvoi3v3XHGa0UUiAsw6dzX7sX3Jvm+5FmX72i8xZzpQiiQE/bJb49yDD/n1bd
-	 agUGaIIMzjt2ZZb8oeaY1cmR8ECShch0GcCqWW/3HulGDMCbwxIimsgNg9LEFHJE3wybU
-	 Y0p3SQOdU95aaaM5Yq/p2PHvWfgIQF5S2Ramf87pn6FlmLeWG1ePthnnoL9DptwQnIGm9
-	 nVp0vYVVHST9+9+zAdaYUK+Ir31ljiir37M9DtbpnFq1rAkV+bU9Nw+hNSJAEHvOU3N7F
-	 MlJHlh9PEpkI4BRkuAZkS8YezLub8JznUCZmCD5yxXC+PCcnUZ9lYBdSOfsMfET9EEA==
+	bh=3QYvQtO4VqQKlPrL2W8wpvLMtufB9ez4FQ6p1Wg/Nc0=;
+	b=ry7r3vQHabNJMaq4NY6wrxaY3uSORCyOzbXwn+vvYLvdCBvnm5eVQRZOcpsiHeS4D3EI
+	 n4Qc9gpnBawWAX+lvHOVWSbfrE+n1j35fLC58EOUyL+9vSZ5R5qUzR+EdFOr3hEjL2w9c
+	 emuL2YPozv29K0OOikftqMiRF8Aw5pvEw199eIhl0y92ef8bJsz9vPWFW4w29IApjOQFI
+	 HV6lwqk7nwrZwSDEeD0MFsKOXyN0PJCgtiwuV+BOe/AO1V8t8rnXvr7tcO4sPocA13r1B
+	 By4mA6XfFPFkxn04Rgbg/2hpNtZCBseMkAibarq47nvHUp2x3llROi2L8ZK4k8gJeNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkHG8q71;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0fcQnLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C92606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 06:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52406606A31A
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 06:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkHG8q71
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7641A1F000D9;
-	Tue, 22 Dec 2026 06:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0fcQnLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06031F000D9;
+	Tue, 22 Dec 2026 06:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797920510;
-	bh=pXRyh85kMLDutlZBqth8cMX0gZ/aezAmy23DSKzXqvw=;
+	s=k20260515; t=1797920672;
+	bh=3QYvQtO4VqQKlPrL2W8wpvLMtufB9ez4FQ6p1Wg/Nc0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bkHG8q71KXdpthhhUxwlWvvNeKAFVzSDktOEmBcZ+IO0KfknW43fbW+/Z2ZFBrb37
-	 jjv+aecejjZ+c15LoC7KxnBKysW6b0qYpVs2wa3QfLD6AaQ/d1rEhtjSuQiFZYYp3S
-	 kSXU77wapys01Sx+mwnWYeAU7GLrNoCsOdweCkHT0R62GyFrrng8uFBu/ycq5/p8E8
-	 9EiN9IY4F6WmTAt1gGWOxZy5uDXlIu2JtTrza3qIXuwHkCP9DvSVM38jl7zf1I+Kup
-	 05YvA64fHgqu4YGxH7bpFeAIjX/J0w+KHqcKMRGxO0FbmkCStPD1AAJ6+Ge63hVHJl
-	 IiXT5HT8HMg0g==
-Message-ID: <sashiko-outbox-283854@kernel.org>
+	b=M0fcQnLz9C7q0OhgtfMRr8Z7Nz1wjn5meysZ9q0xziOJjV0rQIKNtqAFQ+yP5uKBZ
+	 R5gz9cjzu7UdGGiipuvWx8iR9lHMPFDlcVLxmqUhLeZUXHCO+w4Ij0TzM/oKKi4NND
+	 D7QjW0sf9Gw4VbPH6oisg0Dr5nnFZBW4hwCjR7ciQh7ER3VLp/AMpMQHYx7xniGL6R
+	 rW98+0YLGpLfFEcp+Zd/PeTE7tuCGirTN3svDe/6o7DRP3n5mMkW0UwvUOI86zX/Ot
+	 VgedU59AtPwlRNmPCOJJAsWCcLkqX1YawQTJh5xSFTs3Yojf7DXcwFiYsEXuSMZNTv
+	 gLhyjN+lHwt+g==
+Message-ID: <sashiko-outbox-283855@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 2/6] ntfs: read initialized_size under size_lock in
- the iomap paths
+Subject: Re: [PATCH v13 6/6] ntfs: share the size trim between the write
+ path rollbacks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongling Zeng" <zenghongling@kylinos.cn>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222060504.1385651-3-zenghongling@kylinos.cn>
+In-Reply-To: <20261222060504.1385651-7-zenghongling@kylinos.cn>
 References: <20261222060504.1385651-1-zenghongling@kylinos.cn>
- <20261222060504.1385651-3-zenghongling@kylinos.cn>
+ <20261222060504.1385651-7-zenghongling@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,71 +61,87 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:21:50 +0000
+Date: Tue, 22 Dec 2026 06:24:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ntfs: hot-path irqsave rwlock on size_lock bounces cacheline
-  0 in iomap/bio
+- [Low] ntfs: ntfs_attr_trim_size() docs contradict pagecache and
+  locking contracts
 --
 
-commit def653ca0eb3b8e185ced19c58426e7e8cb4e6e2
+commit ab077646607532d46b92c98f2e984c16fef18f58
 Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-ntfs: read initialized_size under size_lock in the iomap paths
+ntfs: share the size trim between the write path rollbacks
 
-This commit wraps reads of ni->initialized_size in read_lock_irqsave() on
-ni->size_lock across the ntfs iomap read, write, and bio completion paths,
-snapshotting the value so each decision uses a single boundary.
+This commit extracts the shared non-resident attribute shrink and data
+size rollback logic from ntfs_write_rollback() and
+ntfs_inode_rollback_enlarge() into ntfs_attr_trim_size(), and makes
+ntfs_attr_set_data_size() static.
 
-Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index b5a0f4114ab7c..711b027ef2a60 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
 
-> diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-> index d0d1a8402bc4d..1180b5d2a3e46 100644
-> --- a/fs/ntfs/aops.c
-> +++ b/fs/ntfs/aops.c
-> @@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
->  {
->  	int error =3D blk_status_to_errno(bio->bi_status);
->  	struct folio_iter iter;
-> +	struct ntfs_inode *ni =3D NULL;
-> +	unsigned long flags;
-> +	s64 init_size =3D 0;
+[ ... ]
+
+> @@ -5397,6 +5397,32 @@ int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni=
+, const s64 newsize,
+>  	return err;
+>  }
 > =20
->  	bio_for_each_folio_all(iter, bio) {
->  		struct folio *folio =3D iter.folio;
-> -		struct ntfs_inode *ni =3D NTFS_I(folio->mapping->host);
-> -		s64 init_size;
->  		loff_t pos =3D folio_pos(folio);
-> =20
-> -		init_size =3D ni->initialized_size;
-> +		/* One bio carries one inode's folios, and they stay locked. */
-> +		if (ni !=3D NTFS_I(folio->mapping->host)) {
-> +			ni =3D NTFS_I(folio->mapping->host);
-> +			read_lock_irqsave(&ni->size_lock, flags);
-> +			init_size =3D ni->initialized_size;
-> +			read_unlock_irqrestore(&ni->size_lock, flags);
-> +		}
+> +/*
+> + * ntfs_attr_trim_size - trim a non-resident attribute without freeing t=
+he
+> + * allocation that predates the update
+> + *
+> + * Free only the clusters allocated beyond @old_alloc_size, then set the
+> + * data size to @new_data_size.
+> + *
+> + * The caller holds the mft record lock of the record owning the attribu=
+te,
+> + * and has dealt with the folios beyond @new_data_size: a named stream d=
+rops
+> + * them, an internal attribute drains the writeback instead.  Not for a
+> + * compressed attribute, and @new_data_size must not be below
+> + * ni->initialized_size.
+> + */
+> +int ntfs_attr_trim_size(struct ntfs_inode *ni, loff_t new_data_size,
+> +			loff_t old_alloc_size)
+> +{
+> +	loff_t keep =3D max(new_data_size, old_alloc_size);
+> +	int err =3D 0;
+> +
+> +	if (ni->allocated_size > keep)
+> +		err =3D __ntfs_attr_truncate_vfs(ni, keep, keep);
+> +	if (!err && ni->data_size !=3D new_data_size)
+> +		err =3D ntfs_attr_set_data_size(ni, new_data_size);
+> +	return err;
+> +}
 
-[Severity: Medium]
-Can taking read_lock_irqsave(&ni->size_lock, ...) here and in the other
-hot iomap paths regress multi-CPU throughput?
+[Severity: Low]
+Does this comment (and the commit message) accurately state the page
+cache and locking preconditions for ntfs_attr_trim_size()?
 
-Queued rwlock readers mask interrupts and do two atomic updates on
-lock->cnts, taking exclusive cacheline ownership even with no writers.
-Since size_lock shares the first cacheline of struct ntfs_inode with hot
-read-mostly fields (state, flags, vol), concurrent readers bounce it.
+__ntfs_attr_truncate_vfs() calls ntfs_non_resident_attr_shrink() with
+pagecache_truncated set to true, so ntfs_attr_trim_size() skips
+truncating the page cache before freeing clusters beyond keep.  Draining
+writeback alone is not enough for an internal attribute.
 
-The same irqsave rwlock is added to ntfs_read_iomap_begin_non_resident()
-on every extent lookup and to ntfs_iomap_put_folio_non_resident() on every
-4 KiB folio during buffered writes, since ntfs does not enable large
-folios.
+ntfs_inode_rollback_enlarge() also drops folios from keep onward with
+truncate_inode_pages_range() and re-checks for writeback under
+mrec_lock.  ntfs_write_rollback() drops folios for regular unnamed data
+files as well as named streams.
 
-Since these paths only read ni->initialized_size, could a lockless reader
-modeled on i_size_read()/i_size_write() (smp_load_acquire() on 64-bit and
-a seqcount on 32-bit, with writers still holding size_lock) give tear-free
-snapshots without interrupt masking or cacheline bouncing?
+The locking contract is also incomplete for internal attributes.
+ntfs_inode_attr_pwrite() and ntfs_write_iomap_begin_non_resident()
+serialize on ni->mrec_lock rather than base_ni->mrec_lock, and
+ntfs_inode_rollback_enlarge() acquires ni->mrec_lock itself.
+
+A future caller following the comment could leave stale folios over
+freed clusters or race with writeback.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222060504.1385=
-651-1-zenghongling@kylinos.cn?part=3D2
+651-1-zenghongling@kylinos.cn?part=3D6
