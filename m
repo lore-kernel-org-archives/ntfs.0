@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946093;
-	b=zQtfwsyVnsbUo4pTXzV5jN2mdA+ymg/WlcINI5PVoxfu6+So3n4QSaa8pAc9qPfmIsSz
-	 Kw8nnT3w9G8oFqXwD9vZY/y/lVmGtIixLo43ySBZ0UeXUzCmXQLOwFu3iazM/a00XUT/n
-	 aBGhYEtrekr7IXgbAnY/pTLCdmPQTeBzDkIIsUIDna2EMJWSJqgneR4RhVxv2prgBxOvv
-	 SaUmxKnvwa8xeX7nIR5xnuwb9Jy1M15HheORPzbIXJnlmY7UdtETg04q1+kN2r3BoPINl
-	 LH2pZgswcDGDnHLbDq2Kl/Iz23bjx1Sbk56kxL7AFQ+bWf6qQkEW0l4IGfv0Uua9fhw==
+	t=1797946560;
+	b=1X1ca7m/Aiyl5fZPCSFcvY6BR+YzQTYtlU3n0D+ZQ7vf9uOQ8uOCoYEXvQvjW4J7nqto
+	 w75oQ80aYVqJOI6w7nLVVtcdY2ft0+TViHCjPRCSPK8OCFXvC7uX9rWP4fmVQxXwFVxqn
+	 hy5lBDj3or40aaEOII+a2biAyMXPRK8X5uSMsuJ+sIM0CxdLMyuTa67gq+KLWzje/XbZ2
+	 /LzRc8GzHDfuKvfLfORpfKJ4nZOaJAcDTrE0XJ4bCpYGhXa3hhGSlTpa3qVm/085AukbH
+	 MH5RctVUlwG2DTkUXcupVC2ozfCHIYSfgISgigNbc6fXmQStWFVTjthEhZIjgzOS0ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946560;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ITU2YaiWfjbh+har/zHeUChmmz4Di7xnlb9sW3pJm/A=;
-	b=pxOv12JkwHeTBYsui+lcbKAeFTPuBMS2+TeJExO4cT9ROi3jgL7nRy8tHiQ4JUlLuPae
-	 LinIr4U8aGo9DOPAOEIp4IlP4kP6BBV/PUTVxPsmsQvoYhr0GsMALgGjGYUDHOilkZyro
-	 qisRFPJdUhAu6we1aPcCYfL1aAe5mltv310sezRJq96/YuqUkXE4TZEVYWeit6ro6rVG2
-	 LCCt7HJ/TBxmsQ2HKvooETNczXqhBXWpisGZBfYj1V/si5g/kowIR+dbc51vej9sz5r6v
-	 gxLhO3ViOWiMIdnvuyszmI4WLhNGdNqKXbfNRFfPgFwGtzslqchAsuG7Ldq9yi7DD7w==
+	bh=qJnRGTvJMMLWIBTEUpgDErf36zbysiX4/xOslMaD4fc=;
+	b=pcaQ2cjnMaFteMnVoH+n1yjIwPHSjniKy+TZ8gPRCPlnmJ8oXpzmSVuiHfm6DlXAQqnn
+	 W4KazBmasNktdiTM2g1FzYyoxy8g7QE9yAw0NG62zQbuQ6MqlORIuSfR+YghM+QYNcVbl
+	 bKBXsTFlod3H4c3/KzHZrsTT1jFhBmmxhslQYmiCHQSLZmb73jaoTufwba3matZdlwa8M
+	 zJM2t4IT5ruyx3oDbzPP1h8gxRWHMh7/4e4gORSEqhgV5F4W1e6csVMFKUkVaREGbxuEl
+	 V9kUTC6h2qNoC1o9lekUOTRcToKsl+Pf/PVCyJVsJRT4pXT+cY3p24+dKzKWmB5fehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXk7Sryy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9OyrbSq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F28606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 13:28:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA55606A31A
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 13:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXk7Sryy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52A01F000D9;
-	Tue, 22 Dec 2026 13:28:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9OyrbSq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7D21F000D9;
+	Tue, 22 Dec 2026 13:35:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946093;
-	bh=ITU2YaiWfjbh+har/zHeUChmmz4Di7xnlb9sW3pJm/A=;
+	s=k20260515; t=1797946559;
+	bh=qJnRGTvJMMLWIBTEUpgDErf36zbysiX4/xOslMaD4fc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LXk7Sryydy37MrWP75+TPrPssN5vscVhO5mUiwZPhRRc634SZYFkKjVPFB3CjuvvB
-	 dvyCtslBXXR2FnrikzLct7BJq5Qk+x1EaRr0+FLyQd2nprVEYBJcRHzTD2/g3FMGiI
-	 sQab3ggWR8bTF59wsSAYV5ZdoVwQO65KScX7rDJNaaVPicNp22lekB0jqrRL2zo7P7
-	 vf7jC68Prh0UDlYsrfidoSF7ggDJDXR3Ev+MxA6Tb9FDi5CUmCG53+656zkUDWBZtX
-	 apkElr7C9t6SGTBu0sInMZTv/w+Hu9GBTMWGpXrm3YXpqcFpV+LqENJgfaRdZceaJA
-	 GUKWEZoBHsDog==
-Message-ID: <sashiko-outbox-284391@kernel.org>
+	b=A9OyrbSq2TmZC2ocMPgqhSiMN0lJakJukxYkxewqgQy0JNo31DL+/rFU9U5xoqehd
+	 y753qaY7ZS7iS2DpDQFdgvr9L4kN0ZTDAk6LBYz3CAteULjCLiqbeU2Xuq0aJzafEd
+	 2IhByRnNOsw77CF1vlXfepdllTl/l7CSvSGGKDsBI35emCi5TEChUGYx9AVFB0/5ll
+	 c9xIWQPXmElM1SjcW0qwSoF71jWWlKXz33m9rdW08UmtJxDk7Bb9Ldw8Tnhxljg4a8
+	 9385TYKcSSd2LIh+lF7wHSXIyTeZKHoEpLNTn99WaZDlqoU1Ai+aUuLa1+Upqww4w9
+	 U0HJdG01KY5Yg==
+Message-ID: <sashiko-outbox-284402@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/14] ntfs: keep the old compression block until the
- new one is in place
+Subject: Re: [PATCH v7 14/14] ntfs: do not give a small compressed file 4
+ GiB of allocated size
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222-b4-ntfs-compress-fix-v7-9-f530d07951cd@proton.me>
+In-Reply-To: <20261222-b4-ntfs-compress-fix-v7-14-f530d07951cd@proton.me>
 References: <20261222-b4-ntfs-compress-fix-v7-0-f530d07951cd@proton.me>
- <20261222-b4-ntfs-compress-fix-v7-9-f530d07951cd@proton.me>
+ <20261222-b4-ntfs-compress-fix-v7-14-f530d07951cd@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,96 +61,50 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 13:28:12 +0000
+Date: Tue, 22 Dec 2026 13:35:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ntfs: missing range check in ntfs_attr_replace_clusters()
-  causes OOB read
-- [Medium] ntfs: redundant full-runlist kvmemdup() in
-  ntfs_attr_replace_clusters()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: Fixes trailer cites wrong introducing commit for
+  ntfs_expand_for_write()
 --
 
-commit fedac156c04a7e419100ed979879e35a20b74100
+commit 823e5b2c4444f44da1c8b261f94cb4a293a5232c
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: keep the old compression block until the new one is in place
+> ntfs: do not give a small compressed file 4 GiB of allocated size
+>
+> ntfs_expand_for_write() rounds the new size of a compressed file up
+> to its compression block. A resident file has no compression unit yet,
+> so the block size is zero and round_up() returns 4 GiB. When a write
+> makes such a file non-resident, it gets an allocated size of 4 GiB. No
+> clusters are lost, since all but the first block is a hole.
+>
+> Use the unit that the conversion sets.
+>
+> Reproducer: create a 100 byte file in a compressed directory with
+> ntfs-3g and append 700 bytes to it with this driver.
+>
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 
-This commit adds ntfs_attr_replace_clusters() to replace a compression
-block's clusters under a single hold of the runlist lock, updating the
-mapping pairs before freeing the old clusters and restoring them on
-error.
+[Severity: Low]
+Should the Fixes tag cite commit fbd74e665e18 ("ntfs: file extension
+before write submission") instead of 495e90fa3348 ("ntfs: update attrib
+operations")?
 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 3ba1b9f87e870..d6523785399ac 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -6036,6 +6036,103 @@ int ntfs_non_resident_attr_collapse_range(struct =
-ntfs_inode *ni, s64 start_vcn,
-[ ... ]
-> +int ntfs_attr_replace_clusters(struct ntfs_inode *ni, s64 vcn, s64 len,
-> +			       struct runlist_element *new_rl)
-> +{
-[ ... ]
-> +	old_rl =3D ni->runlist.rl;
-> +	old_count =3D ni->runlist.count;
-> +
-> +	/* Punch the hole into a copy, which this frees, to keep the old one. */
-> +	copy =3D kvmemdup(old_rl, old_count * sizeof(*copy), GFP_NOFS);
-> +	if (!copy) {
-> +		err =3D -ENOMEM;
-> +		goto unlock;
-> +	}
+Commit 495e90fa3348 ("ntfs: update attrib operations") added the
+round_up() in ntfs_compress_write(), which was guarded by
+NInoNonResident(ni) and never ran on resident files.
 
-[Severity: Medium]
-As reported by Hyunchul Lee on v1 [1], can ntfs_rl_punch_hole() leave
-dst_rl to the caller instead of duplicating old_rl with kvmemdup() here?
+Commit fbd74e665e18 ("ntfs: file extension before write submission")
+introduced ntfs_expand_for_write() ahead of that check.  With Cc:
+stable@vger.kernel.org, citing 495e90fa3348 ("ntfs: update attrib
+operations") directs stable tracking to kernels without this function.
 
-ntfs_rl_punch_hole() never modifies dst_rl in place and only calls
-kvfree(dst_rl) before returning.
-
-Because ntfs_write_cb() calls ntfs_attr_replace_clusters() for every
-non-zero compression block, this adds a full-runlist allocation, copy, and
-free under ni->runlist.lock and base_ni->mrec_lock on every block, raising
-peak runlist memory from 2x to 3x and adding an extra -ENOMEM path.
-
-> +	rl =3D ntfs_rl_punch_hole(copy, old_count, vcn, len, &punch_rl, &new_co=
-unt);
-
-[Severity: Medium]
-Should ntfs_attr_replace_clusters() verify that [vcn, vcn + len) lies
-within old_rl before calling ntfs_rl_punch_hole()?
-
-ntfs_rl_punch_hole() clamps end_vcn to the end of dst_rl, but still writes
-the unclamped len into the new hole element:
-
-fs/ntfs/runlist.c:ntfs_rl_punch_hole() {
-    ...
-	end_vcn =3D min(start_vcn + len - 1,
-		      dst_rl[dst_cnt - 2].vcn + dst_rl[dst_cnt - 2].length - 1);
-    ...
-	hole_rl[0].vcn =3D start_vcn;
-	hole_rl[0].length =3D (s64)len;
-	hole_rl[0].lcn =3D LCN_HOLE;
-    ...
-}
-
-On a crafted compressed attribute with block-aligned allocated_size,
-highest_vcn =3D=3D 0, and a 1-cluster runlist, ntfs_attr_map_whole_runlist()
-accepts the runlist.  Overwriting the block with a 1-cluster compressed
-run then lets ntfs_rl_insert() leave a zero-length hole before LCN_ENOENT.
-
-A following extending write hits ntfs_attr_expand_locked(), which stops at
-that zero-length hole, reallocates ni->runlist.rl smaller than
-ni->runlist.count, and increments ni->runlist.count.  The next
-ntfs_attr_replace_clusters() call then reads out-of-bounds in kvmemdup().
-
-Checking old_count >=3D 2, len > 0, and vcn + len <=3D old_rl[old_count -
-1].vcn here, and using end_vcn - start_vcn + 1 in ntfs_rl_punch_hole(),
-would prevent the runlist corruption and out-of-bounds read.
-
-[1] https://lore.kernel.org/r/axuPjhwroYAeYTBy@hyunchul-PC02
+  Fixes: fbd74e665e18 ("ntfs: file extension before write submission")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-co=
-mpress-fix-v7-0-f530d07951cd@proton.me?part=3D9
+mpress-fix-v7-0-f530d07951cd@proton.me?part=3D14
