@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797944367;
-	b=272/cIC9cFr6iuTZw3mdGKPT/R6BXZ+fFy+EGHxRSyoNxPJs4rxXOd8vAdcOxIYd4ORT
-	 qiYt+gpJYcbjqlZpVqXSyqE8e6Wod1QrVT3qX4DeW+pXPY7oadrBMosOwAn56D7EWm0ke
-	 xPQhuVf9XTIByUD39o/tE/H1NJkxh58W1CA4tdlmgmmAKiZ5anIlJC4QNDzJI01t+x59C
-	 F8Z8qE05ZCGHJNMa2COma1GfDCTF+sJZihI6IdBCPtmE++kLWLI6sEzQ/3H6yx+ajFAhE
-	 lmBvyyXB7VceN5M8CaHInHIpBKlAlL35Lqb8jEM50p/5ETBuKeqJghzcNlPckWchnsw==
+	b=D8w0i0fYLJcXqb0iLETR5LAyDMtZPvPRQSSbNqUc5MA0kaDgMdcH3b65Guj/wompYg8J
+	 9uhk/PzHsTtH5fxa4elFpmkrsyFvWXN+qsrS4FBNLQRVAKdvay5gmMUXR+U+R5bNpVslc
+	 RWR+/p9XLhg1LXMdZkdR/1iXVt5V/eePtt3RAhEWN7DngaK/qSk/okrwBuSFmC/+kCaVx
+	 u6SDbEDk4AqmNxi+lbB1FfK1/aL7szB6KVDT807rdk807ROniGwd6gIXNVAkq8tu++U0C
+	 3dZJgV+1k6pxV5XLBBsJQx9mxRap3gYEj+9gcQoOV303bc+mHgBB9VWUOgNidzn0yAQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797944367;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R3dUG4kvSoxWvHkPAGonmvfsfYg0BCxTf7aoa26lyb0=;
-	b=K8fN/oKBOy+3cLcNrZiQrI/9OhhtUvWsmmEKVecsqqeRWGwSEuupO0UeCKgF0saDiI6u
-	 DGfc1JZ+QJ1b53JWyLvDNGozyOOUn41CgT6DuTEL0sKwKgMH51vjNrHmNKEGifsU1F+0m
-	 dazG7mXD8e0+oNdIEysWmNhhBVwWfKDTQJ7DINMKKbm/kqmwZ/yISrbHCvwwE/cRi+ZzL
-	 bGtwG5i1dQCHCzVrXDSKVRRHmfuvbSFH/B5Llj5+dvJpIdq8c4d5ecMae63nHKsrY5VIh
-	 KVQTWkwa4yPK6D3XIX1pY4L0a2PbxJ/sZPeygMyM/sEK8W0RQUBvn9h3CpSNIAhXFqw==
+	bh=hLSdzCAvQITMX5jVijkInY294aZfrmfOVfZEkoz3zkg=;
+	b=4Jmm/qaVBEeZ+c5yI7zlkk3+grbbnKqFM5RamuCanQE0Ucymc5Bfnosfv36tmC+dTdpk
+	 +BXIHrE7Iz78Nlh2XP4Y96hH/KsOS6pSrMYBmKVTD8F6sMHPjmM85WmzOC5g/zSl33LVS
+	 xJy0ojzDngentRsTXINK0W3Z/jNr2C2UzzPe/sdYchq8nU6A8piT4qMj8mFnyCxDObDk5
+	 mnz4xsiqvYh/DouZ1jgTJmHvqi238elLUBhcTLWePu2vsJQng6exokugf+PLxkkuEkFuZ
+	 iXWw/D2amPPRs/TqptalKni0NWy+lSgvt1D7JVIPwqI+Q7P9v4FG3lLd27g7SV9hpjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb28iIMo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhrHQG1M;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A55D606A695
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 12:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF18606A6AF;
+	Tue, 22 Dec 2026 12:59:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb28iIMo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhrHQG1M
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797944367;
-	b=qVk34xUDeIaArW55B1at7iaOL0ebN9rxveWSBcmeQfsXVN08t1L4tt31R+Dcp3OxiMp4
-	 cgGhxKOSz7Ad/RXJxmKXYUFeVQLLuBX5K+QnjtGQ3gJEenA3HvJmO1OsqpFWMLfOoV2B3
-	 DyovyatUZM3qyH9PPvV/7Y61EAvfDw+p2PhLu57aD1S0rnINePxhQl7ra+06t/kCq+Yme
-	 Q+6wgMBBjN5jzafjIU3w65RJLyFyYdzviNkFCv8+xGhTvEoF/6WTij+mWvzxrOEOBRybJ
-	 F/X9qkNrY/972vjq7nhpt9b49qe8SEMOtGKY8WfkSyoPjxR7XvSGmB8sSzY0Jvj7NVA==
+	b=VsimdOULn/345MiNEgworLZ0OAW1Di+ZLgzWXS2LFameYfvE6/4VAYdfXMI6LkltS1ZH
+	 RGQ1vTyxTGJsqe3eQEBwMnvmz3UanhE4JWlX/xIQhPl8avj5zQkhqyMtsuEiliYNUpIWB
+	 Yxr7cMdHtP1k+8CkH+LhC/S6H95yzRYPTx8g7x0nvqqTUMaByrgck5JuieoIMGQorDqaE
+	 LC6ZCBJ+K4mrSc/G7uBj02dYDb2ypXyr7cyRvRj5gs1yYglwI9od+z0/7+BrfsQqHUded
+	 WzWZIIQyJVaPaBbCfECAbnNCGjM8PXh9CxlAN5auEfECrJQ3UtF5tQJYF3aKz89I+og==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797944367;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R3dUG4kvSoxWvHkPAGonmvfsfYg0BCxTf7aoa26lyb0=;
-	b=WJapOYOSnhebcATvj8mb0q/vWtNxc72o1TFHYsMV7T2kgH6ZGv3CKsFIlI71iE9BYa/z
-	 YYuBH/RQQzYJB0u73sPeF1d3X68EMs0g2Ciu6xAa80sbiE2k5XW7lFuWfSU7LkueSrMuZ
-	 oLo/93A7nqhPuzqMgpToNTGZ+NnI9n+Q21hWKyWTalB0My5Oouex8Q3uH70U/zAOu0yNe
-	 2idn5q4KE3v4I853DtpzPvNvyEw5CNY0sjY8yh/l6DyN5zjLwN3te9XWyr8kwnqD5lJ5g
-	 rG1yq+VK8r3OuErIAovAe1G5J/Q9KpVpJ2JZenjq5E0BirsaRp88Lrm0EXHKDqutbbw==
+	bh=hLSdzCAvQITMX5jVijkInY294aZfrmfOVfZEkoz3zkg=;
+	b=ilL9vAHVsf9avlb1eFo8m3qmPr2ktw3Bv9bXAKVkE0x/MNOnDirxLNOotQRpufQG0YYQ
+	 sOKbzn/nBsQQeu5MONphUQwsswzOEqyYwN3TNujAIeH7rgSTfoLqCp9IH4ooWHyEwH5Kn
+	 ZgbhO9T2G/xGy3WWBtrbQHABaMjTwOfbsqeuHp6IQejiL0YuN2jGpsOukZqznnjnNrO/f
+	 GQLFvpXEt0HogxCC4ChPLu74xiZ+7OyL4sMyVWRTJM8CQzBHSHR0pPZLlZ4OJG8fQPUYb
+	 5qMsaFYJ2unRX9RBe4vcHMqKyC7q4YWNaOhSo1Yl6kjs0fEwyzyaBdqD5wF8A3Oe33A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F6A71F00ACA;
-	Tue, 22 Dec 2026 12:59:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B3DF41F000DC;
+	Tue, 22 Dec 2026 12:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797944367;
-	bh=R3dUG4kvSoxWvHkPAGonmvfsfYg0BCxTf7aoa26lyb0=;
+	bh=hLSdzCAvQITMX5jVijkInY294aZfrmfOVfZEkoz3zkg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Xb28iIMoD4B7QFOGiIC6fB6mxU8nbzzGmKf4NCM3XfwF5tm8GHi5Vv9C8aBGdHB8G
-	 mY4ia7zIZV3sn73IABCgx9RDEtAVSHq1Dw2EBRk1/Hy8FGm2bnDtTsfze+hjjmFBUo
-	 srHOkaQrULrBJOYiP9lg/G6SAYOTjJfzgFK2IvjhCTMuPt5ogwgEAe7lyQSmtShq/S
-	 m0F2mquuNpb8Pvr8G9b+o4BXbe6VeCoydAGbmWJRzrIourentksjCfjxWD5tiTZxdY
-	 Dq53r1HeanVTSyonni5907QlXgy3xgz+wDMyVJbYS//bhFEhEjSuh01ia3TAqPg4Eg
-	 cGwgeAyu5uQRg==
+	b=MhrHQG1MCAYOuONeSXnWgkkPcx4pwCGLWZGr681dBmB12n4UgkKSWXMz71HArJV81
+	 1p7oz5JiU/iHilNiKhWCbfNZxvVQPG5Hjaa+GvkMI1FHZ1uy/iMIQ/XhmHOhE031hi
+	 Emhy9kqCT/zh2rhxhRxTgIMFf7B8NWOQwOrzas4566c5tjmWXPjG5ARxjI3C0t6kMt
+	 2t96krT3tO/mx2oyYoaKQmcd/nwTiuEk26s5EVGGsrfPWY5o9Zp2P9OoC6gMzCVyFW
+	 i6DUKEJTR+ILDP4PprQKFJ3VDKzS7k1dFWejNEEn81Uk4q8l+S34Invemlq+bSnZfO
+	 MaKLHCUVhohHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1BA0556800;
-	Tue, 22 Dec 2026 12:59:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 41C9C567F2;
+	Tue, 22 Dec 2026 12:59:23 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 13:59:29 +0100
-Subject: [PATCH v7 12/14] ntfs: return a short count when a compressed
- write fails midway
+Date: Tue, 22 Dec 2026 13:59:25 +0100
+Subject: [PATCH v7 08/14] ntfs: do not compress a file that has clusters
+ allocated
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -84,20 +84,21 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ntfs-compress-fix-v7-12-f530d07951cd@proton.me>
+Message-Id: <20261222-b4-ntfs-compress-fix-v7-8-f530d07951cd@proton.me>
 References: <20261222-b4-ntfs-compress-fix-v7-0-f530d07951cd@proton.me>
 In-Reply-To: <20261222-b4-ntfs-compress-fix-v7-0-f530d07951cd@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
  Baolin Liu <liubaolin12138@163.com>
-Cc: ntfs@lists.linux.dev, Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2978;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2520;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=J0muBbtipIjEZ3mGBQuUUPf+OPKOPaqTFk5l8DoOgQM=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmytEo3Ab1kTL522XfypedokFsk1LlPOpX3a3Lfc/ntki
- NUjSbbKjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAEzEJY+RYSXLD3X3kFLLx1OO
- nOh1e3XifLaV9b0130KS1lZbSd6vKmFkmH3qBsO5yErjftN8m5YzJ55MZY44qh3+wdZ2ZTXX2x4
- tdgA=
+ bh=FoeoBV2KY44lFUZ1D+ZgNLrp8+WAvR0E+PDrtk4EdXE=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmytEvWe6D0xim+/d81/Md/Efc6KK6fPxb1ZJ+vv9ME/I
+ Kjxqy5TRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACZScoyR4eLOQ/M+x+kUeLrk
+ x3xPXX2yY8fS5IflU1POK8lxb9Q9KMHIsOnoch3LNz+y301Y80Zw/bagYysFTO78lW3Q73764d3
+ bCH4A
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -108,93 +109,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-When ntfs_compress_write() runs out of space or fails in another way
-after it wrote some compression blocks, it returns only the error.
-For a write that extends the file, the rollback then takes the written
-blocks away again. On a nearly full volume, a 1 MiB write fails with
--ENOSPC although most of it would fit.
+Setting FILE_ATTR_COMPRESSED through the system.ntfs_attrib extended
+attribute is refused for a file that holds data. It is allowed
+for an empty file with clusters that fallocate() with
+FALLOC_FL_KEEP_SIZE allocated past the end of the file. Compressed data
+is kept in blocks of 16 clusters, and nothing makes that allocation end
+on such a block.
 
-Return the number of bytes written before the error, as buffered writes
-do, and move the iterator back to there. A caller that writes the rest
-then gets the error, if it lasts.
+A write that stays within the allocated size does not extend
+the allocation, so ntfs_write_cb() tries to replace the runs of a whole
+block that is allocated only in part, and the write fails with -EIO.
 
-tests/compressed_short_copy.sh in linux-ntfs [1] fails without this
-change.
+To reproduce it, fallocate() one cluster of an empty file with
+FALLOC_FL_KEEP_SIZE, set the compressed attribute, and write one
+cluster.
 
-Link: https://github.com/xerrni/linux-ntfs [1]
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Refuse to compress a file that has clusters allocated. Also refuse
+to write to a compressed file whose allocation does not end
+on a compression block, because a volume can already hold such a file.
+A later patch replaces a whole block in the runlist at once and relies
+on this.
+
+Fixes: fc053f05ca28 ("ntfs: add reparse and ea operations")
+Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/compress.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ fs/ntfs/ea.c   | 9 +++++++++
+ fs/ntfs/file.c | 9 +++++++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-index 581d4536a5b..ccec106a5de 100644
---- a/fs/ntfs/compress.c
-+++ b/fs/ntfs/compress.c
-@@ -1650,7 +1650,7 @@ int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 
- 	while (count) {
- 		pgoff_t index;
--		size_t copied, bytes;
-+		size_t copied, bytes, done = 0;
- 		unsigned int page_offset;
- 		bool full_cb;
- 		int off;
-@@ -1724,19 +1724,25 @@ int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 		 */
- 		short_copy = !copied || (full_cb && bytes);
- 		if (short_copy) {
--			iov_iter_revert(from, copied);
- 			err = -EFAULT;
- 			goto release_pages;
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index 63c705a01df..1a49038e44b 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -759,6 +759,15 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
+ 			err = -EOPNOTSUPP;
+ 			goto err_out;
  		}
- 
- 		err = ntfs_write_cb(ni, pos, pages, pages_per_cb, page_offset, ctx, &ws);
-+		if (!err)
-+			done = copied;
- 		if (!err && pos + copied > ni->initialized_size) {
- 			mutex_lock(&ntfs_base_inode(ni)->mrec_lock);
- 			err = ntfs_attr_set_initialized_size(ni, pos + copied);
- 			mutex_unlock(&ntfs_base_inode(ni)->mrec_lock);
-+			/* The block is in place, but shows only up to there. */
-+			if (err)
-+				done = clamp_t(loff_t, ni->initialized_size - pos,
-+					       0, copied);
- 		}
- 
- release_pages:
-+		iov_iter_revert(from, copied - done);
- 		for (i = 0; i < pages_per_cb; i++) {
- 			folio = page_folio(pages[i]);
- 			if (!err) {
-@@ -1753,11 +1759,11 @@ int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 		/* Start over, and read the pages of a whole block this time. */
- 		if (short_copy && !fatal_signal_pending(current))
- 			continue;
-+		written += done;
- 		if (err)
- 			goto out;
- 
--		pos += copied;
--		written += copied;
-+		pos += done;
- 		count = iov_iter_count(from);
++		/*
++		 * fallocate() can have allocated clusters past the end of the
++		 * file.  They need not end on a compression block, and
++		 * they hold no compressed data.
++		 */
++		if ((new_aflags & ATTR_IS_COMPRESSED) && ni->allocated_size) {
++			err = -EOPNOTSUPP;
++			goto err_out;
++		}
  	}
  
-@@ -1765,10 +1771,8 @@ int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 	ntfs_compress_workspace_free(&ws);
- 	kvfree(ctx);
- 	kfree(pages);
--	if (err < 0)
--		written = err;
--
--	return written;
-+	/* The caller gets the error when it retries the rest, if it lasts. */
-+	return written ? written : err;
- }
+ 	old_name_ofs = le16_to_cpu(a->name_offset);
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 5a041108cec..82c3b2f205e 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1125,6 +1125,15 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		goto out_lock;
+ 	}
  
- const struct ntfs_codec_ops ntfs_lznt1_codec_ops = {
++	/* Compressed data is written in whole compression blocks. */
++	if (NInoNonResident(ni) && NInoCompressed(ni) &&
++	    ni->allocated_size & (ni->itype.compressed.block_size - 1)) {
++		ntfs_error(vi->i_sb, "Inode 0x%llx has a partly allocated compression block",
++			   ni->mft_no);
++		ret = -EIO;
++		goto out_lock;
++	}
++
+ 	err = ntfs_file_modified(iocb);
+ 	if (err) {
+ 		ret = err;
 
 -- 
 2.56.1
