@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958315;
-	b=VhQeqQaufgxoxgsO+IxgWp08/YbqkM1StpLoBkzJqSimaC6+SKpBIjRU6qilKlI3l8jX
-	 si8TeCjMI5Gij6hEvgBqHcsTW3kAVtxlIivQIbh6LaEVfLMKSvmsKWkbE2MPTkPmM3u1d
-	 iACv5aRXcIomA0xjNorwwjFJhS+rNlSIedHdwTsi8Nut1gPHJ6mmTmI4Lv5SQTAvKME6N
-	 BEvO3KSy//nTGa5An5Ipxsg+lFriftXmM2Ips2I+SyGvnp7qzTYMw8qUrdHysYIxoY2U7
-	 W+/NDZx2nXrtQ6AZZW6vuSj0zqcGU02YQnNxM6TwABSspNPAj6+nLUcwte7CSp4aVeg==
+	t=1797958486;
+	b=WPwzp0nb36qT6xAuPkPOnFdiYbOboW0FiISZc+1cc/f0qgsOQWoXDuOFPJh/mpzuTsP+
+	 dYPmpBud+uDV9YaoIYF5Ge9yaQASmR21S0Tdn26nUVG0iP0Xr5f8zz7p3PPa0xlSRPShL
+	 F2QmXYPurgAZE7P0r3l8lECTR6Qk7/3g6ph5EvmoKuefWs4MQcNw/I8a9Fmacfy0Caxey
+	 05fOphYrv05kOTfdN5Omwn+KzLcYV4uDPULUSWteufzwaAi+V46MybAeY9U9GH+yl1WSB
+	 qakYdPk7zNB0/MDfdzEcuBA/007lLK3h6vakcqsiGTLqpBVBQkNT+GBW5I9nADEof/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958486;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tXuvtY3v5yBLV7l0xDScowA9HGac++yNXqU3t6Z+ACk=;
-	b=rTOnQFAmJoXuJkiST04S73aMgupk/Vz0m+KAYBmBC8jpRj+qfFdep1/hxjMfXdpchPr9
-	 UDHPoE1qGN8JWKYA/NCUN54Hrt6kkqY1P01YnmMvepnuf4r6nefXMU69yIgNLvjyyn6wO
-	 zl1Ik3BmfA8C16pGNdb6H/mxPdiWwstutn/hu+8X56tu0MH+jAmvGQveYGHugorWaZ9cq
-	 qmzy2CDBJ4khN6IY14QBHI6ovSJvIoNgCUDEyQrqj5gWHW7Q9DbD5rmdR1AIGOYYAGCaG
-	 srgiBapDGHtwc7nfYEdutvjz6zIUtb15wdXBLEB3IFo9ZXREUAHFQI87zXbmuSSdCBg==
+	bh=OyFPxXoUppkBsvUg5wxfn2JIVRRI0/76jVq539Vcd00=;
+	b=yLVPTAgye6oGp+5Rff49aScGc/W9peHBVxqlXo0eb+3/lPLpiTMC81Kat2N9b9RTS5tv
+	 F+LHggtTSUMeDOL2bFkFr0cuVnu56GXlzI9+Oce6EGkngzHX8iujDp7DflVWef7w2xZAK
+	 qK7MRzetp4JwUDjXVXTE4JLjATkSgZmWFeiyPg2kUIdOJ6pKl7tUh6Jx6XOXJqkM4pfIA
+	 GE61W4sqHjUKtmL6npsMQ8OnHPGQ8LCIZxUnIktuSsiA1/T+AYCjKC5jlI7web/uH6kIP
+	 cDgKkjXq11ZefRzj8fbqRZPjkkl21otVx0B96MFIjrSruaufPGWLWDmXzTo0Jpy3keg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTK08ZBZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQZe9Jad;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9FD606A333
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 16:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FD3606A31A;
+	Tue, 22 Dec 2026 16:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTK08ZBZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915811F000D9;
-	Tue, 22 Dec 2026 16:51:55 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQZe9Jad
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 505B11F000D9;
+	Tue, 22 Dec 2026 16:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797958315;
-	bh=tXuvtY3v5yBLV7l0xDScowA9HGac++yNXqU3t6Z+ACk=;
+	s=k20260515; t=1797958486;
+	bh=OyFPxXoUppkBsvUg5wxfn2JIVRRI0/76jVq539Vcd00=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BTK08ZBZgnVvUctsoD7i2BG0jzH2ApFfb27KG66d9/ce4VZMw41ln5bsD449hVj1M
-	 E+/Y0Xa3ieQoL+xS0kbXp8fgfD5WiezWys19/fYg4Ha4cm/Z6OCftYSmxVg0xVyCWw
-	 a+jyHzn6H0nGrJj0gRqI4ohjRsgM2C08HrQa2YPwgE5OYRqryT228n1Jx26nFACIqO
-	 wiI7cMnHVCL4Ju7VWovMj6DwAcXwrEusl7TyEbo4zYxhJ5dEjiBa7ewA79DC3jLXm4
-	 F7OKDWRFf/hU3Cy5JeRxs/WWOZrnNActMOBWJHC5tqPOlBAM/2i/6iHpLdF69edEi9
-	 tfIJ2i4H2+JYg==
-Message-ID: <sashiko-outbox-284637@kernel.org>
+	b=bQZe9Jad0Ps7fxIuGpw2YCElSDWkP2l23IXSrunaVLQxTuh0eBj7M/D78h3AaLoRs
+	 qOdSlquKeet2GmPt2d9eir0stHCRXsjiAcIu1XswVyThvaQicZbsaauI/Ni+q6zR7j
+	 UMId4YfvBSzZg0tBp+bqaGtVnHkGil0MlvZzzesXClJ7ZZb9kV/bNd7Rbvk9gghcix
+	 vbGzKk8OrT3o7vTid3DiKGiLsofDzj4xQPhhr+SO+sGQEhlDJa8cagqNofP3Af3SzP
+	 WqVrcvGJpESjEgPpW+FINXneylfVlI+W6J2c9QuXSszN2Y07smqVq1wKtTsx9brt1E
+	 8X1XlrnaSQrIQ==
+Message-ID: <sashiko-outbox-284651@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 03/16] ntfs: reserve the clusters of a compression
- block before allocating
+Subject: Re: [PATCH v14 07/23] ntfs: release the delalloc reservations of an
+ evicted inode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222-b4-ntfs-compress-fix-v8-3-5d8186590318@proton.me>
-References: <20261222-b4-ntfs-compress-fix-v8-0-5d8186590318@proton.me>
- <20261222-b4-ntfs-compress-fix-v8-3-5d8186590318@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v14-7-bd44bfa84fa7@proton.me>
+References: <20261222-b4-ntfs-delalloc-fixes-v14-0-bd44bfa84fa7@proton.me>
+ <20261222-b4-ntfs-delalloc-fixes-v14-7-bd44bfa84fa7@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,152 +61,110 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 16:51:55 +0000
+Date: Tue, 22 Dec 2026 16:54:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ntfs: error path wipes and double-releases
-  vol->dirty_clusters
-- [Medium] ntfs: asymmetric locking and stale free_clusters check break
-  reservation
-- [Medium] ntfs: extra vol->lcnbmp_lock round-trip per block in
-  ntfs_cb_cluster_alloc()
+- [Medium] ntfs: unreliable i_dealloc_clusters release on shrink
+  truncation error
+- [Medium] ntfs: unconditional runlist scan on eviction in
+  ntfs_evict_big_inode()
 --
 
-commit 438349e605fe201ba4d33eb2980027fece735849
+commit b9536b16a13fcd6f3e6c31cc5830d2c35d4d5ede
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: reserve the clusters of a compression block before allocating
+ntfs: release the delalloc reservations of an evicted inode
 
-This commit reserves all clusters for a compression block in
-vol->dirty_clusters under vol->lcnbmp_lock before allocating runs in
-ntfs_cb_cluster_alloc(), then allocates each run with is_dealloc=3Dtrue
-and releases any remaining reservation on error.
+This commit releases delayed-allocation cluster reservations from the
+runlist during inode eviction in ntfs_evict_big_inode() and on runlist
+truncation failure in ntfs_non_resident_attr_shrink(), while removing
+the counter-based release from ntfs_non_resident_dealloc_clusters().
 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index f5317fbc51c60..79f81ed79244e 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 583e3cb4ef6c6..23963b75abda1 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+
 [ ... ]
-> @@ -1362,13 +1364,28 @@ static struct runlist_element *ntfs_cb_cluster_al=
-loc(struct ntfs_volume *vol,
->  		return ERR_PTR(-ENOMEM);
+
+> @@ -4639,8 +4657,12 @@ static int ntfs_non_resident_attr_shrink(struct nt=
+fs_inode *ni,
+>  		if (ntfs_rl_truncate_nolock(vol, &ni->runlist, first_free_vcn)) {
+>  			/*
+>  			 * Failed to truncate the runlist, so just throw it
+> -			 * away, it will be mapped afresh on next use.
+> +			 * away, it will be mapped afresh on next use.  Its
+> +			 * delalloc runs go with it: give back what is still
+> +			 * reserved for them.
+>  			 */
+> +			ntfs_release_dirty_clusters(vol, ni->i_dealloc_clusters);
+> +			ni->i_dealloc_clusters =3D 0;
+>  			kvfree(ni->runlist.rl);
+>  			ni->runlist.rl =3D NULL;
+>  			ntfs_error(vol->sb, "Eeek! Run list truncation failed.\n");
+
+[Severity: Medium]
+Can releasing ni->i_dealloc_clusters here leak or double-release
+vol->dirty_clusters?
+
+At this commit, ntfs_write_da_iomap_begin_non_resident() decrements
+ni->i_dealloc_clusters outside ni->runlist.lock and zeroes it on mapping
+errors while LCN_DELALLOC runs remain.  Releasing that stale counter
+before clearing ni->runlist.rl corrupts vol->dirty_clusters until unmount.
+
+Later commits in the series ("ntfs: punch out the delalloc reservation of
+a failed buffered write", "ntfs: do not subtract allocated delalloc
+clusters twice", "ntfs: count the delalloc clusters of every attribute
+extent") fix those races, but ni->i_dealloc_clusters stays 32-bit.
+
+Because ntfs_rl_truncate_nolock() leaves ni->runlist.rl intact on error
+under ni->runlist.lock, deferring ntfs_release_delalloc_from() until
+truncation succeeds and calling ntfs_release_delalloc_from(ni, 0) on
+failure avoids relying on the counter.
+
+This change to ntfs_non_resident_attr_shrink() is also omitted from the
+commit message.
+
+[ ... ]
+
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index e2618ef8426a6..c198780502c9f 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+
+[ ... ]
+
+> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
 > =20
->  	/*
-> -	 * Compressed data is written right away and never reserved delayed
-> -	 * allocation: the clusters reserved for other files are not free.
-> +	 * The clusters reserved for the delayed allocation of other files are
-> +	 * not free.  The lock keeps the check and the reservation together.
->  	 */
-> +	if (!NVolFreeClusterKnown(vol))
-> +		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
-> +	down_write(&vol->lcnbmp_lock);
-> +	if (ntfs_available_clusters_count(vol, count) < count) {
-> +		up_write(&vol->lcnbmp_lock);
-> +		kvfree(rlc);
-> +		return ERR_PTR(-ENOSPC);
-> +	}
-> +	ntfs_hold_dirty_clusters(vol, count);
-> +	up_write(&vol->lcnbmp_lock);
+>  	truncate_inode_pages_final(&vi->i_data);
+> =20
+> +	/*
+> +	 * The dirty folios dropped above never reach writeback.  Give back
+> +	 * the reservations of the delalloc runs they had, for named streams
+> +	 * and attribute inodes as well as for base inodes.
+> +	 */
+> +	if (NInoNonResident(ni) && ni->runlist.rl)
+> +		ntfs_release_delalloc_evicted(ni);
+> +
+>  	if (!vi->i_nlink) {
+>  		if (!NInoAttr(ni)) {
+>  			/* Never called with extent inodes */
 
 [Severity: Medium]
-Does taking vol->lcnbmp_lock around ntfs_available_clusters_count() and
-ntfs_hold_dirty_clusters() actually keep the check and reservation atomic?
+Does this unconditionally scan ni->runlist.rl on every evicted
+non-resident inode, even when it has never had delayed allocations?
 
-Delayed-allocation writers in ntfs_write_simple_iomap_begin_non_resident()
-check available space and hold or release vol->dirty_clusters without taking
-vol->lcnbmp_lock, and ntfs_non_resident_dealloc_clusters() also releases it
-unlocked:
+NInoNonResident(ni) is also set on read-only mounts, clean files, and
+indexed directories (AT_INDEX_ALLOCATION).  During icache reclaim
+(prune_icache_sb()) or unmount (evict_inodes()), this turns an O(1)
+kvfree() into a linear walk over cold runlist pages right before free.
 
-CPU0                                  CPU1
-ntfs_write_simple_iomap_begin_non_resident()
-  ntfs_available_clusters_count()
-                                      ntfs_cb_cluster_alloc()
-                                        down_write(&vol->lcnbmp_lock)
-                                        ntfs_available_clusters_count()
-                                        ntfs_hold_dirty_clusters()
-                                        up_write(&vol->lcnbmp_lock)
-  ntfs_hold_dirty_clusters()  <-- over-reserves past vol->free_clusters
-
-ntfs_available_clusters_count() also reads vol->free_clusters and
-vol->dirty_clusters separately, so an unlocked reader can see a torn pair
-while ntfs_cluster_alloc() converts a reservation into allocated clusters,
-and concurrent calls to non-atomic ntfs_release_dirty_clusters() can
-underflow vol->dirty_clusters below zero or zero out an active reservation.
-
-In addition, ntfs_cluster_alloc() reads vol->free_clusters before taking
-vol->lcnbmp_lock, so a waiting is_dealloc=3Dfalse caller can bypass -ENOSPC
-with a stale free count and steal clusters reserved by
-ntfs_cb_cluster_alloc().
-
-Over-committing clusters causes compressed writes or delayed-allocation
-writeback to fail later with -ENOSPC and corrupts free-space accounting.
-Holding vol->lcnbmp_lock across the run-by-run allocation of a compression
-block would serialize competing writers without touching vol->dirty_clusters
-or passing is_dealloc=3Dtrue.
-
->  	while (got < count) {
-> +		/* This takes the clusters out of the reservation. */
->  		rl =3D ntfs_cluster_alloc(vol, vcn + got, count - got, -1,
-> -					DATA_ZONE, false, true, false);
-> +					DATA_ZONE, false, true, true);
->  		if (IS_ERR(rl)) {
-> +			down_write(&vol->lcnbmp_lock);
-> +			ntfs_release_dirty_clusters(vol, count - got);
-> +			up_write(&vol->lcnbmp_lock);
->  			if (n && ntfs_cluster_free_from_rl(vol, rlc))
->  				ntfs_error(vol->sb, "Failed to free hot clusters.");
->  			kvfree(rlc);
-
-[Severity: Medium]
-Can this error path wipe concurrent reservations and double-release
-count - got from vol->dirty_clusters?
-
-When ntfs_cluster_alloc() fails in its allocation loop (for example -EIO
-from ntfs_read_metadata_folio(), -ENOMEM, or -ENOSPC after exhausting all
-zones), it resets vol->dirty_clusters for the whole volume before dropping
-vol->lcnbmp_lock:
-
-fs/ntfs/lcnalloc.c:ntfs_cluster_alloc() {
-	...
-	atomic64_set(&vol->dirty_clusters, 0);
-
-out_restore:
-	up_write(&vol->lcnbmp_lock);
-
-Because the early free_clusters < count check jumps straight to out_restore:
-without clearing vol->dirty_clusters, ntfs_cb_cluster_alloc() cannot tell
-whether its reservation was already wiped.  When the out: path ran, all
-concurrent reservations were zeroed and reacquiring vol->lcnbmp_lock to
-release count - got then subtracts from or zeroes fresh reservations taken
-in the unlocked window.
-
-Similarly, any unrelated ntfs_cluster_alloc() error wipes an active
-ntfs_cb_cluster_alloc() reservation mid-loop, and non-atomic
-ntfs_release_dirty_clusters() still races with unlocked callers in
-fs/ntfs/iomap.c and fs/ntfs/inode.c, leading to cluster over-commitment,
-spurious -ENOSPC, and inaccurate statfs free-space reporting.
-
-[Severity: Medium]
-Is the extra vol->lcnbmp_lock round-trip and vol->dirty_clusters traffic per
-compression block necessary on the common unfragmented path?
-
-Every compressed write now acquires and drops the volume-global
-vol->lcnbmp_lock to reserve clusters and immediately reacquires it in
-ntfs_cluster_alloc(), doubling lock acquisitions on contiguous blocks and
-adding atomic updates to vol->dirty_clusters (which shares a cacheline with
-vol->free_clusters and vol->free_mft_records).  Because vol->lcnbmp_lock is
-held across $Bitmap writeback in ntfs_file_fsync() and ntfs_dir_fsync() as
-well as bitmap reads, this increases contention and latency stalls under
-concurrent volume I/O.
-
-On the error path, vol->lcnbmp_lock is also dropped right before
-ntfs_cluster_free_from_rl() reacquires it instead of calling
-ntfs_cluster_free_from_rl_nolock() under one lock hold.  Allocating the runs
-of a compression block under a single vol->lcnbmp_lock hold (or only
-reserving the remainder when a first run comes up short) would avoid the
-extra lock round-trip on unfragmented writes.
+Because LCN_DELALLOC runs are only inserted in
+ntfs_write_simple_iomap_begin_non_resident(), gating the eviction scan on
+an ni->state flag (or checking vol->dirty_clusters) would keep clean
+inode teardown O(1).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-co=
-mpress-fix-v8-0-5d8186590318@proton.me?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-de=
+lalloc-fixes-v14-0-bd44bfa84fa7@proton.me?part=3D7
