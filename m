@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958735;
-	b=K858v876vt9YV4CJAYDhvUDVY6NfmbtI3FScqgDerNy29MLClAlhvm/Bayag89tvj6d/
-	 fKBA1qCYiKITIHCsYVn7H3UOmwf0fFBwNfEu24dF2Z0Qo1JRstAC38j5aGBF2boV2yiyN
-	 x2bR0+rAssVlXrXJxyC5geHjokMA/8MzfDyOCMQnqUZslZ0q1NKbbuedzGWBhDKpvM53w
-	 sANr5vGjOHX0TeFZgkoFDh50tl3BzPoZRnHPeFmK1aBYOOkK+ovovKL8jO2Z+iSf5M95Z
-	 TBbY6on2VBqJDXpRQpAPaFDchSDMIiDXdWC1xUy+mxlHi8YXNITDE9inDXLhI61H+Pw==
+	t=1797958954;
+	b=W8ki3dC2E5k0ubYB23jvjeIo3GAJ4l1hjfsTpeE6LqnlQDyddffy+DWaP1+R8I0C6dHk
+	 C3bD17iLVTRG2Sa1J5oTavabnvdU0j7ZihBKSiWiPi5owEURobACsfuDeeaO2uXe2MmHl
+	 KZMcRSc8mWWTAt0831QEI0EYBmfVP/KtnpofevCGL1MfyCxuvbDGJ/o5FvXcTIGrvcIoo
+	 hQLXZ6k6hrUau45VqMsqt4oJVFn1prWbbWo/w4AjfGz0ZAKdKnRJQ0Yzto+m4GKdj5W46
+	 YU3CWyGPOSfZgKIZslUW4UqIoUfSRSMgSZc9gq0TJ4QduhZFFV0n9Xj+Q86oc/cH76g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958954;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/wdBoiMtNKUsULA0FBZbq9R99ga7nVcSd6iISwibYRs=;
-	b=uNxWp0fTZQtRAePAFson6uCJt5R/MWg1nFLR2FyzY+ejylpFjMeUP2RKKdtretLkyu+d
-	 AncBwlICKJC0M7D8PEZkgJMemo1nk8uN8l1f9+sS0Novyn4tOey4thvWxlY4j/T1dHjN5
-	 FDFGInB1wjRMKFF/QJWVH6qL65FJCY0tOxl0jO3el1rt/NemX7A+K9Vev+6s2HL8tllvn
-	 EMD/nBzZZ/mNoES/W4bS6i2MGtLK5i+sYcHTDCzHGU073xSOw6PgVKHe4PeQF+jTAgGYX
-	 HP8957uO1T09tEpUlH1XkYHfgJG3mRNy3TqKAMFR37CAAtlm8g4UY09Ibu69ivll/Tw==
+	bh=ZmuEr5Q+t4K2OfQr1mpHSeB+UjZ24SXK96Ugd1+PUGw=;
+	b=A6kJH02sD60RbhhkO0N2LI8BHehvdoY0ZGhHkBOtSSS5zBP21mXeLuzzP6t14PJr5ixd
+	 x0G7geX2w6JaorgdFIAAW6OB4J99RMkrs8G7ZToxMyyaOqF8NomANCuQeT76xHz5/I5Ve
+	 sz/W/+2S7easGGUtDxyiZW1f6HWMmJouL/AgvXnQK+tlFmQhz0ai/u23eYVzFtBjixyol
+	 /Zm71Y3HoooKxul9N0pmNIirENwepLHxHXSutnenLZ7caX1LYdI1jxfkj9BNqnzXt9r8G
+	 ShLIYkSliElaX5iF5XYJiGMT/rIFYm6w/CEUmvMxJJaDnQJp5yIqYVINvLlC0MxagLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKqG2gZo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2ZSS8Oh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60360606A336
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 16:58:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C598606A333
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 17:02:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKqG2gZo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D502C1F000DD;
-	Tue, 22 Dec 2026 16:58:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2ZSS8Oh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206AA1F000E7;
+	Tue, 22 Dec 2026 17:02:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797958734;
-	bh=/wdBoiMtNKUsULA0FBZbq9R99ga7nVcSd6iISwibYRs=;
+	s=k20260515; t=1797958954;
+	bh=ZmuEr5Q+t4K2OfQr1mpHSeB+UjZ24SXK96Ugd1+PUGw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gKqG2gZoHslNmV1cWsHf52lnrIJmYCWuymxc3smWCpPWmGOOrBOCCQFs6KtW1IYAP
-	 uiBO7+veWS95mvWZj56Hp2uUah9Wg/U8vbmgE8kQCbig1sYdooCqfiwaAZ3p+dpIpM
-	 vzY+KycsF7xLAbLHS7I+aXprnLpBCMVTdHLiAflEXFz4du1oLCLJzaOl2w/rX+QQ5A
-	 zCDzbDo0/hu75lWaSWlozFvcCx4H09E9+Kt7meHFunrHFyi6uSmiEo9ITY1+xmKOEY
-	 7W0rAGQ1KWkPk9bQmHBo7O05AaTl3zbgOXf1VDMbaHYXpGh17qfOhJ3tOg7YVOW6rL
-	 1lQbRh5Zey6fw==
-Message-ID: <sashiko-outbox-284656@kernel.org>
+	b=N2ZSS8OhY/EbaPrQD5rU56vluGwzhrgs6UGIY9wpYv8i+2f/NhSXPSGazszRgWfE8
+	 rIxKXNFG/j0hBnukx3ALPxrohAmTTd8PCYyo/2SMn/jexcexjpT7u6FbbBDKEhJkCz
+	 oINEArjDrV04gf2t8mDUuxuPSXRni8VZ9n6m0WXOSi83ASwJDl3VgMWUReXmF/XeON
+	 jLmEkYL/LtscgGdAdfij61S6weJbBTBnJHJeJT4B/NgMkACdIY4bR5zZpgy5na008X
+	 iwdV0Y/QUSCqa1I/lVY3gM7MFSepDdnefi5ya9RJ3WFbVzmiQRNd4/nf5mECauGDTd
+	 xKKKsqKMJfQew==
+Message-ID: <sashiko-outbox-284662@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 5/9] ntfs: do not hold mrec_lock while readdir copies
- names to user space
+Subject: Re: [PATCH v7 9/9] ntfs: stop readdir in an index that is not a
+ tree
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222-ntfs-metadata-folio-nofs-v7-5-7b0302ea8641@proton.me>
+In-Reply-To: <20261222-ntfs-metadata-folio-nofs-v7-9-7b0302ea8641@proton.me>
 References: <20261222-ntfs-metadata-folio-nofs-v7-0-7b0302ea8641@proton.me>
- <20261222-ntfs-metadata-folio-nofs-v7-5-7b0302ea8641@proton.me>
+ <20261222-ntfs-metadata-folio-nofs-v7-9-7b0302ea8641@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,63 +61,138 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 16:58:54 +0000
+Date: Tue, 22 Dec 2026 17:02:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: unscaled actor->count check in ntfs_readdir() defeats
-  32 KiB sizing
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ntfs: 64-bit division by 82 in ntfs_readdir_fits() breaks
+  32-bit builds
+- [Medium] ntfs: ntfs_readdir_fits() bounds size by untrusted
+  vol->nr_clusters
+- [Medium] ntfs: local nr reset in ntfs_readdir_fill() defeats limit
+  across batches
+- [Low] ntfs: loop-invariant i_size_read() and division repeated per
+  entry
 --
 
-commit d3419bc7c1f9c8fc3c11a34e1bf5f934c9369c2b
+commit b26d7f45b022b4c26e2702d893a97ccbc4da7f7b
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: do not hold mrec_lock while readdir copies names to user space
+ntfs: stop readdir in an index that is not a tree
 
-This commit copies directory index entries into a temporary buffer under
-mrec_lock in ntfs_readdir_fill() and emits them from ntfs_readdir() after
-dropping the lock, avoiding a deadlock when dir_emit() faults on a user
-buffer backed by a file in the same directory.
+This commit bounds the number of index entries visited during
+ntfs_readdir() based on the index size, returning -EIO if exceeded, and
+adds cond_resched() and fatal signal checks to the walk.
 
 Link: https://github.com/xerrni/linux-ntfs [1]
 
 > diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-> index c0853ae213645..de734a3d003c0 100644
+> index fb2a7762f220f..edcde693bfb8a 100644
 > --- a/fs/ntfs/dir.c
 > +++ b/fs/ntfs/dir.c
 
 [ ... ]
 
-> @@ -1090,6 +1054,124 @@ static int ntfs_readdir(struct file *file, struct=
- dir_context *actor)
->  	return err;
+> @@ -756,6 +758,29 @@ static int ntfs_ia_blocks_readahead(struct ntfs_inod=
+e *ia_ni, loff_t pos)
+>  	return 0;
 >  }
 > =20
-> +static int ntfs_readdir(struct file *file, struct dir_context *actor)
+> +/*
+> + * Are there bytes for @nr entries in the index?  In a damaged one, seve=
+ral
+> + * entries can point to the same block, and those in it as well.  The wa=
+lk down
+> + * all these ways takes hours, although the index is small.
+> + */
+> +static bool ntfs_readdir_fits(struct ntfs_index_context *ictx, u64 nr)
 > +{
+> +	struct ntfs_inode *ndir =3D ictx->idx_ni;
+> +	struct ntfs_volume *vol =3D ndir->vol;
+> +	u64 size =3D vol->mft_record_size;
+> +
+> +	/* The size of the index can be wrong, too. */
+> +	if (ictx->ia_ni)
+> +		size +=3D min_t(u64, i_size_read(VFS_I(ictx->ia_ni)),
+> +			      ntfs_cluster_to_bytes(vol, vol->nr_clusters));
+
+[Severity: Medium]
+Does clamping to vol->nr_clusters protect against a crafted boot sector?
+
+parse_ntfs_boot_sector() computes vol->nr_clusters from the on-disk
+number_of_sectors and only checks it against 1ULL << 32; it is never
+checked against the backing block device size (vol->nr_blocks in
+ntfs_fill_super() is unused).
+
+A tiny image can advertise a multi-terabyte volume and matching
+$INDEX_ALLOCATION size, inflating this bound to hundreds of billions of
+entries and letting a non-tree index spin under ndir->mrec_lock.  Clamping
+against bdev_nr_bytes(vol->sb->s_bdev) would bound the walk by the actual
+device size.
+
+> +	if (nr <=3D size / offsetof(struct index_entry, key.file_name.file_name=
+))
+> +		return true;
+
+[Severity: High]
+Will this 64-bit division break 32-bit builds?
+
+size is a u64 and offsetof(struct index_entry, key.file_name.file_name)
+evaluates to 82, which is not a power of two.  Since CONFIG_NTFS_FS has no
+64BIT dependency, this emits a call to __udivdi3 or __aeabi_uldivmod and
+fails to link on 32-bit targets; using div_u64() from linux/math64.h
+avoids that.
 
 [ ... ]
 
-> +	/* This is a large directory if an earlier call did not read all of it.=
- */
-> +	if (private && private->key_length && actor->count > SZ_8K)
-> +		size =3D SZ_32K;
+> @@ -790,6 +815,7 @@ static int ntfs_readdir_fill(struct file *file, const=
+ struct dir_context *actor,
+>  	struct rb_root ra_root =3D RB_ROOT;
+>  	struct file_ra_state *ra;
+>  	unsigned int nofs_flags;
+> +	u64 nr =3D 0;
 
 [Severity: Medium]
-Should this check scale actor->count by 5 and allow actor->count <=3D 0,
-matching the growth condition in the loop below?
+Does resetting nr to 0 on every ntfs_readdir_fill() call allow a non-tree
+index to bypass the limit across batches?
 
-An ntfs_readdir_entry is up to five times as large as a user dirent, so a
-4 KiB or 8 KiB getdents64() buffer fails actor->count > SZ_8K and starts
-at SZ_8K on every call.  Callers that pass actor->count =3D=3D 0, such as
-nfsd_readdir_open(), also fail this check.
+buf is capped at SZ_32K and each struct ntfs_readdir_entry takes at least
+96 bytes, so a batch returns after at most 342 non-skipped entries.  With
+7 or more 4 KiB index blocks, ntfs_readdir_fits() allows over 342 entries,
+so a non-tree index can fill batch after batch and return EOF.
 
-On each subsequent call over a large directory, the loop then frees the
-8 KiB buffer, reallocates 16 KiB (or 32 KiB), and repeats
-ntfs_readdir_fill() with another mrec_lock acquisition and B+tree lookup.
-Using (actor->count <=3D 0 || 5LL * actor->count + SZ_1K > SZ_8K) here
-would avoid the extra allocations and lookups.
+Also, if ntfs_readdir_fits() fails after entries were buffered,
+private->not_a_tree is set while private->end_in_iterate stays false.
+getdents64() drops -EIO and the next call skips the private->not_a_tree
+check in ntfs_readdir(), repeating the walk and logging ntfs_error().
+
+Tracking nr in struct ntfs_file_private (and resetting it only when
+actor->pos !=3D private->curr_pos) would enforce the bound across batches.
+
+[ ... ]
+
+> @@ -935,6 +961,16 @@ static int ntfs_readdir_fill(struct file *file, cons=
+t struct dir_context *actor,
+>  		if (!next)
+>  			break;
+>  nextdir:
+> +		if (!ntfs_readdir_fits(ictx, ++nr)) {
+> +			private->not_a_tree =3D true;
+> +			err =3D -EIO;
+> +			goto out;
+> +		}
+
+[Severity: Low]
+Can the entry limit be cached instead of recomputed on every iteration?
+
+When ictx->ia_ni is set, ntfs_readdir_fits() runs i_size_read() (an
+acquire barrier or 32-bit SMP seqcount loop that prevents hoisting) and a
+64-bit division on every visited entry, including skipped ones.
+
+Since ndir->mrec_lock is held across the loop and ictx->ia_ni can only be
+opened lazily once, recomputing the limit only when nr exceeds a cached
+bound avoids that per-entry work.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-ntfs-metad=
-ata-folio-nofs-v7-0-7b0302ea8641@proton.me?part=3D5
+ata-folio-nofs-v7-0-7b0302ea8641@proton.me?part=3D9
