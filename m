@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900537;
-	b=FPJ6QYHCUB0+WT121aZfXOXnnIZbwDFJk3XpSLxZspZn1BSWpMCKe6cb6XoppgpWrGIr
-	 z1jPdQxY5LMGbCxm4c6jDjupIve2Ewie2FhmTexTVN6/3NInYdUPCyT3Q2kf6d1UyUoAX
-	 OK7kCFx1Uh/HDkn3S+O054BvmbldapK1k8DozsHBA0BF/nd1IlAtVmvWtF3IHMDAGz6Xj
-	 c1eIfIJkheha4ptAoBBnJ4ZyVk+uA+/RoBw1Rs71dU4V0V0CEO+dPhYqHZD3fUuCs0FM5
-	 pLRiVKCtZKtomGZAkgd53ObUb2bpjZU9dQUVjwOPvX6QZSnfNb5ydTgYSomdAVg/jxg==
+	t=1797900695;
+	b=bd+1c2+xFySPonhVa0NCYMT0MY3gDs3F5Cwq+cPnUC59MprroB99/xRJ55Xkg+z6Pc82
+	 n5Ho6vGsDqRw4HKcN9I5xsFh+r5OO8ax1pN3rkBcZy/wiAdpqpydBfmd5UhDmKUZw36Bn
+	 pPe0RdaI5t7pl0ScUsyx8XFwVEjkSGIqZO1kirxDNe9RGxSN/QYZlLpFTnW8psPg9l8D+
+	 MWpHVsSHGaBI8DKVsNMpJNH2wa8gdAFGSi/eEvoF4Wb2X1e0xGeOHVNFSKr7HDzipFXuJ
+	 2GVmlH6CKgheAG9jCJ3opbktfbYRjUMf91buckfdyygsv3yLCFBZQ7eoAcqwHr9qIhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900695;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=79VWUS1rBJjSb/2h6u1hD7hT3+6jud8laoYzT14Bdkw=;
-	b=MOlDr7VGAQZ8fz40ITfWzn7k/Iu8fVuERTAk5uQMT9eE+TbtpWn+oPPbBeAdz5LhkL72
-	 RvveptP5oS7MG/iKa5RqOF86VRBZXmoo+ROkouxiS2h79QbhQV4fmZdqKbq9D6fVjBkR/
-	 qCHbITEPAUgWIK8QRJG1QB3j0eQVssGpe9pyDEqC4/UlXWxeu5QhThY6yG4lm5eLMs6+a
-	 PBNpGVphrNm6palei0kLaZJlMcvUwgNcTIa+jYYCV8uoKXyP3rlU3yLmZ02TJ5MISTrnL
-	 C03utpOiWrosi/CiDQCXIb5QXRqP9g2g2Jb2F4aqFkyuppYJRypkm0XlMdSE2ZA/S8A==
+	bh=IV/BKKUNXGMtCIRkMGsyR8G28pDlTvSCVvfemtVB5Fc=;
+	b=JxHi/CifHt+2eh8mRTD7CPFRv7PP3LGQJ+GnJi4KuV6JtX7kJyCoTMphZCE/gy7ucgRP
+	 uaspgsfB1BnQJso+MDfP893jk5HPk9oedeubZ2lAZsvFppMpmER+Xpej4oEfZbA1b1Kk5
+	 vfY12FpjJtcwauFPLmI7aPkE+lGDwSiW39614iNgL4UK428q7ZG8DhXsHbthqA4OIx63z
+	 mnCwTeCWHMitsMzZMH3Rq+dXCaN52mjvWrLhKxVGqWniUT33SN9B4aVEhb+Za/sjxKV8J
+	 gDE1QT9Wvhgrc8mDIIQcOWg/VCV3CZc31dfHb8bDBxY6AnufnS7wMosR7UrtyQOMInQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X35OKblp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oemQihgA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12463606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 00:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F7A606A31A
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 00:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X35OKblp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910011F000D9;
-	Tue, 22 Dec 2026 00:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oemQihgA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C091F000D9;
+	Tue, 22 Dec 2026 00:51:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797900536;
-	bh=79VWUS1rBJjSb/2h6u1hD7hT3+6jud8laoYzT14Bdkw=;
+	s=k20260515; t=1797900694;
+	bh=IV/BKKUNXGMtCIRkMGsyR8G28pDlTvSCVvfemtVB5Fc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X35OKblpKJTMlS1rwDnNfUKYmsOMMyguHfVuo2muqj1rk26/JY8q0otVDObXiC0qK
-	 TZ8pXKRcrUjNCc2a/xenv9Y+GsfR/EN1gTOqwKKbffCILCcZkzAVwlE9PkzCxFoLLx
-	 nZgvsAb+Wa+vlxz2VlrIAZUUp0OfnDwSjcS3CdGhBEkvV/iX3mpCzZTXr63u87uLJ+
-	 lWyHNMu/hO8IsIhIQ+XLFEgpdZotov3Yd9NNgi1qCmKfeorCMuMEz0bdyy8EbJWU0h
-	 iKFTAUxfkPQvCZ9XwVaGJWx4IdpZQKGIocc45tlDO4UwXKHOhKaq1r6pzE5QNIsLUJ
-	 UXc/IiI4nK5KQ==
-Message-ID: <sashiko-outbox-283574@kernel.org>
+	b=oemQihgA1/qcsMwDtf6bOcFGjOMQR3+4x/z2a1WMTu/6q/FaWdvoUtf6yMNPF8uko
+	 4eSQAxeoXxnufYPiSN3AAe340XC0ktPsdPourUF9t8DHIsoEjtGOTVgUCSP7Lfi6zY
+	 7h5qEciMio5WSQ+BCcdRpKfJHhQGdyi/hRV3hBjMU0mLq98/Jr8EioBOnw0Sw+p5Gw
+	 3dVtOn5ynZ41S+01k6eQtoXJl73Xrb93t3jpHMMO1WJT1sRP30j/wjbT7tWnJUMmO5
+	 AQ3f5IphR1PP7e5zZKRmJY+g6PZEgOk9FKdfKRjKcuDznlRuVCkn+2e2DncMjbCLfE
+	 JlsCjblrYBD+w==
+Message-ID: <sashiko-outbox-283575@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 11/11] ntfs: reserve the clusters of a compression
- block before allocating
+Subject: Re: [PATCH v6 10/11] ntfs: check that a one-cluster extent covers
+ its attribute
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222-b4-ntfs-compress-fix-v6-11-3390e58438d8@proton.me>
+In-Reply-To: <20261222-b4-ntfs-compress-fix-v6-10-3390e58438d8@proton.me>
 References: <20261222-b4-ntfs-compress-fix-v6-0-3390e58438d8@proton.me>
- <20261222-b4-ntfs-compress-fix-v6-11-3390e58438d8@proton.me>
+ <20261222-b4-ntfs-compress-fix-v6-10-3390e58438d8@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,121 +61,153 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:48:56 +0000
+Date: Tue, 22 Dec 2026 00:51:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ntfs: error path double-releases and races on
-  vol->dirty_clusters
-- [Medium] ntfs: extra vol->lcnbmp_lock round-trip per block in
-  ntfs_cb_cluster_alloc()
+- [Medium] ntfs: ntfs_read_inode_mount() skips $MFT runlist check when
+  highest_vcn is 0
+- [Medium] ntfs: non-base extent with lowest_vcn 1 and highest_vcn 0
+  bypasses validation
 --
 
-commit fafed3bee0e9d013a3c8ef40443eb0bafba0c662
+commit 525f0852995a196ed142421bd1ed99af9f5a7ede
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: reserve the clusters of a compression block before allocating
+ntfs: check that a one-cluster extent covers its attribute
 
-This commit reserves all clusters needed for a compression block under
-vol->lcnbmp_lock before allocating runs in ntfs_cb_cluster_alloc(), then
-draws each allocated run from vol->dirty_clusters.
+This commit updates ntfs_mapping_pairs_decompress() to treat a
+highest_vcn of zero like any other extent when vcn is 1 and to require
+single-extent coverage otherwise, and removes the highest_vcn !=3D 0 guard
+from ntfs_attr_map_whole_runlist().
 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index 95f65810a6d3d..d69d2df4e3115 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
-
-[ ... ]
-
-> @@ -1367,13 +1369,26 @@ static struct runlist_element *ntfs_cb_cluster_al=
-loc(struct ntfs_volume *vol,
->  		return ERR_PTR(-ENOMEM);
-> =20
->  	/*
-> -	 * Compressed data is written right away and never reserved delayed
-> -	 * allocation: the clusters reserved for other files are not free.
-> +	 * The clusters reserved for the delayed allocation of other files are
-> +	 * not free.  The lock keeps the check and the reservation together.
->  	 */
-> +	if (!NVolFreeClusterKnown(vol))
-> +		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
-> +	down_write(&vol->lcnbmp_lock);
-> +	if (ntfs_available_clusters_count(vol, count) < count) {
-> +		up_write(&vol->lcnbmp_lock);
-> +		kvfree(rlc);
-> +		return ERR_PTR(-ENOSPC);
-> +	}
-> +	ntfs_hold_dirty_clusters(vol, count);
-> +	up_write(&vol->lcnbmp_lock);
-> =20
->  	while (got < count) {
-> +		/* This takes the clusters out of the reservation. */
->  		rl =3D ntfs_cluster_alloc(vol, vcn + got, count - got, -1,
-> -					DATA_ZONE, false, true, false);
-> +					DATA_ZONE, false, true, true);
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index c7c23bbe53174..362d0d32b4dca 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -3540,7 +3540,7 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *=
+ni)
+>  		ntfs_error(sb, "Couldn't find attribute for runlist mapping");
+>  		goto err_out;
+>  	}
+> -	if (not_mapped && highest_vcn && highest_vcn !=3D last_vcn - 1) {
+> +	if (not_mapped && highest_vcn !=3D last_vcn - 1) {
+>  		err =3D -EIO;
+>  		ntfs_error(sb,
+>  			"Failed to load full runlist: inode: %llu highest_vcn: 0x%llx last_vc=
+n: 0x%llx",
 
 [Severity: Medium]
-Does this add an unnecessary vol->lcnbmp_lock round-trip on every
-compression block?
+Does ntfs_read_inode_mount() need the same update for $MFT/$DATA?  It
+still guards its completeness check with highest_vcn:
 
-Even on unfragmented volumes where one contiguous run satisfies the
-whole block, ntfs_cb_cluster_alloc() now acquires and drops
-vol->lcnbmp_lock to bump vol->dirty_clusters, and ntfs_cluster_alloc()
-immediately reacquires the same lock to release it.
-
-vol->lcnbmp_lock is volume-global and is held across synchronous $Bitmap
-writeback in ntfs_file_fsync() as well as metadata reads, so doubling
-exclusive lock acquisitions per block increases contention and stalls on
-concurrent workloads.
-
-Allocating under a single vol->lcnbmp_lock hold, or only reserving the
-remaining clusters when the first run is short, would avoid the extra
-lock round-trip and dirty_clusters traffic on the common contiguous
-path.
-
->  		if (IS_ERR(rl)) {
-> +			ntfs_release_dirty_clusters(vol, count - got);
-
-[Severity: Medium]
-Can this error path double-release and race on vol->dirty_clusters?
-
-When ntfs_cluster_alloc() fails during the bitmap scan (for example with
--ENOSPC or a folio read error), its out: path zeroes vol->dirty_clusters
-before dropping vol->lcnbmp_lock, whereas early failures jump to
-out_restore: and leave the counter alone:
-
-fs/ntfs/lcnalloc.c:ntfs_cluster_alloc() {
+fs/ntfs/inode.c:ntfs_read_inode_mount() {
 	...
-	atomic64_set(&vol->dirty_clusters, 0);
+	if (highest_vcn && highest_vcn !=3D last_vcn - 1) {
+		ntfs_error(sb, "Failed to load the complete runlist for $MFT/$DATA. Run c=
+hkdsk.");
+	...
+}
 
-out_restore:
-	up_write(&vol->lcnbmp_lock);
+With this change, a damaged $MFT/$DATA attribute with a one-cluster base
+extent, highest_vcn =3D=3D 0, allocated_size larger than one cluster, and no
+second extent now gets trailing LCN_RL_NOT_MAPPED entries from
+ntfs_mapping_pairs_decompress().
 
-Because both paths return an indistinguishable ERR_PTR(), the
-unconditional ntfs_release_dirty_clusters(vol, count - got) here
-double-releases after out:, subtracting from or zeroing reservations
-taken by other writers once vol->lcnbmp_lock is dropped.
+Mount still succeeds because highest_vcn is 0, violating the assumption
+that $MFT is fully mapped at mount time; later MFT writeback in
+ntfs_map_mft_io_locked() returns -EAGAIN and defers writeback instead of
+failing with -EIO.
 
-The atomic64_set() in ntfs_cluster_alloc() also wipes active
-reservations of other concurrent writers across the volume.
+Checking whether next_vcn is still LCN_RL_NOT_MAPPED (like not_mapped
+here) when highest_vcn !=3D last_vcn - 1 would catch this without
+rejecting valid multi-cluster single-extent $MFT/$DATA attributes that
+leave highest_vcn at 0.
 
-In addition, ntfs_release_dirty_clusters() is called here without
-vol->lcnbmp_lock, exposing its non-atomic check-then-modify sequence in
-fs/ntfs/volume.h:
+> diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+> index 2815989a7cfb6..77650c2af5188 100644
+> --- a/fs/ntfs/runlist.c
+> +++ b/fs/ntfs/runlist.c
+> @@ -1034,30 +1034,31 @@ struct runlist_element *ntfs_mapping_pairs_decomp=
+ress(const struct ntfs_volume *
+>  				vol->cluster_size - 1) >>
+>  				vol->cluster_size_bits) - 1;
+>  		/*
+> -		 * A highest_vcn of zero means this is a single extent
+> -		 * attribute so simply terminate the runlist with LCN_ENOENT).
+> +		 * A highest_vcn of zero is right for an extent of one cluster.
+> +		 * With any other length it is not set: then this has to be the
+> +		 * only extent.
+>  		 */
+> -		if (deltaxcn) {
+> +		if (!deltaxcn && vcn !=3D 1) {
+> +			if (unlikely(vcn - 1 !=3D max_cluster))
+> +				goto mpa_err;
+> +		} else if (deltaxcn < max_cluster) {
+>  			/*
+>  			 * If there is a difference between the highest_vcn and
+>  			 * the highest cluster, the runlist is either corrupt
+>  			 * or, more likely, there are more extents following
+>  			 * this one.
+>  			 */
+> -			if (deltaxcn < max_cluster) {
+> -				ntfs_debug("More extents to follow; deltaxcn =3D 0x%llx, max_cluster=
+ =3D 0x%llx",
+> -						deltaxcn, max_cluster);
+> -				rl[rlpos].vcn =3D vcn;
+> -				vcn +=3D rl[rlpos].length =3D max_cluster -
+> -						deltaxcn;
+> -				rl[rlpos].lcn =3D LCN_RL_NOT_MAPPED;
+> -				rlpos++;
+> -			} else if (unlikely(deltaxcn > max_cluster)) {
+> -				ntfs_error(vol->sb,
+> -					   "Corrupt attribute. deltaxcn =3D 0x%llx, max_cluster =3D 0x%llx",
+> -					   deltaxcn, max_cluster);
+> -				goto mpa_err;
+> -			}
+> +			ntfs_debug("More extents to follow; deltaxcn =3D 0x%llx, max_cluster =
+=3D 0x%llx",
+> +					deltaxcn, max_cluster);
+> +			rl[rlpos].vcn =3D vcn;
+> +			vcn +=3D rl[rlpos].length =3D max_cluster - deltaxcn;
+> +			rl[rlpos].lcn =3D LCN_RL_NOT_MAPPED;
+> +			rlpos++;
+> +		} else if (unlikely(deltaxcn > max_cluster)) {
+> +			ntfs_error(vol->sb,
+> +				   "Corrupt attribute. deltaxcn =3D 0x%llx, max_cluster =3D 0x%llx",
+> +				   deltaxcn, max_cluster);
+> +			goto mpa_err;
+>  		}
+>  		rl[rlpos].lcn =3D LCN_ENOENT;
+>  	} else /* Not the base extent. There may be more extents to follow. */
 
-CPU0                              CPU1
-ntfs_cb_cluster_alloc()           ntfs_cb_cluster_alloc()
-  ntfs_release_dirty_clusters()
-    atomic64_read() < nr_clusters
-                                    down_write(&vol->lcnbmp_lock)
-                                    ntfs_hold_dirty_clusters()
-                                    up_write(&vol->lcnbmp_lock)
-    atomic64_set(..., 0)          <-- wipes CPU1's reservation
+[Severity: Medium]
+Can a non-base extent with lowest_vcn =3D=3D 1 and highest_vcn =3D=3D 0 byp=
+ass
+validation and leave trailing LCN_RL_NOT_MAPPED runs?
 
-Two concurrent releasers can also both pass the check and drive
-vol->dirty_clusters negative, causing ntfs_available_clusters_count() to
-overestimate free clusters and over-commit space.
+Now that a one-cluster base extent with highest_vcn =3D=3D 0 and a larger
+allocated_size inserts LCN_RL_NOT_MAPPED, ntfs_attr_map_whole_runlist()
+looks up next_vcn =3D=3D 1.  If a second extent has lowest_vcn =3D=3D 1,
+highest_vcn =3D=3D 0, and fewer clusters than allocated_size,
+ntfs_mapping_pairs_decompress() skips the deltaxcn check and the
+!lowest_vcn block, leaving the remaining clusters LCN_RL_NOT_MAPPED.
+
+In ntfs_attr_map_whole_runlist(), next_vcn becomes 1 again, which passes
+the strict next_vcn < lowest_vcn check (1 < 1).  On the next iteration
+VCN 1 is already mapped so not_mapped becomes 0, ntfs_attr_lookup()
+returns -ENOENT, the not_mapped check is skipped, and
+NInoSetFullyMapped(ni) is set despite the unmapped tail.
+
+Callers that rely on NInoFullyMapped(ni), such as
+ntfs_non_resident_attr_collapse_range(), then mutate the runlist and
+fail with -EINVAL in ntfs_mapping_pairs_build(), leaving in-memory
+runlist and sizes out of sync with disk.
+
+Rejecting highest_vcn =3D=3D 0 for non-base extents in
+ntfs_mapping_pairs_decompress() or using next_vcn <=3D lowest_vcn in
+ntfs_attr_map_whole_runlist() would prevent this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-co=
-mpress-fix-v6-0-3390e58438d8@proton.me?part=3D11
+mpress-fix-v6-0-3390e58438d8@proton.me?part=3D10
