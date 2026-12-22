@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938960;
-	b=4jrXIMOUx5r+uTjZdU3nkNYwfPQVe9Qv51K8ud3D2HzzptYwJTLWTCAsalNKtqzaF5S4
-	 Wp2Xes3Ms29smsx5shaU/7soXvZcpbNxII4Y0/Rj1PbabMq+BErYhNt8R0zfsGr8uJZ2s
-	 RNcnI6y5P2npccBXc16sUv360Z/8ZQDuWx8iIQ/lWi8aWZGzVf+uFTfiCiCmI6BxJXHeG
-	 KR7KFMh11AhjEnDcllR6vA//QLaHNn/3vlFUe4TA3NpQRGtUeV5a08Foa8lpAcKWXOtl7
-	 O7Jxm+VWZ/MCnoHiFr7TVa1F4kpoVeFzJNihUyxb1J90uY4XVVuSB2nYcEA7+P7a+bg==
+	t=1797939499;
+	b=k5iOnc8IqHWWbi0EvaLGnNgnQluj46AGhSHM2sx1+01RnuspPQbnkK4egozdteJ8QJBe
+	 iDKzTMubQzuEcrKcjto+DTfWOHqaDh81yQqkRByjtNEOCfIaeDI30sejrtJt8gKr2xC7t
+	 Wa8VlgUmf+wCKUbdxggoYRwrpE62ChUDQOYPzt5YjXWbJzlHJcUsiia+LCw1UXYAQ2/Nc
+	 +ocNVCz9iwMwvQ0kC/rz4dopzw9UUdFVKttLT8mjo5x+YLpzSFP2IgsCy/2bzQOprje8v
+	 OaP5gbf+LpodBd8tSEDPfaSPwLKY8YbEN1Hm5iNdMtgj5LgUpaZH3AlclifeQMlXuRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939499;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ujgGTWNXlOPC9wxynVY0q39dtDLow14ckHj6WH3o6r4=;
-	b=Ldf3bFVtIr8w0e7ykN0U6E9cJBh69eChunuy80GN2I37udMTAfCy6KuIqdHozw17w7nL
-	 e5xNm3/L95x6cy+lkEP5UDM3DXnsqXu3eIwsNFBAqvUrXC8B2Np38EPU6VbNUglliLVrC
-	 /H0SZ4W8HMMl+VQf1aAqey6/n1qe0kD5kq+nKq0csVHThgZCsGAESKMFjy1sECGiL7mBe
-	 NAmU9EdR4ppcRwO4P3glRVvWMjIat4CxNIF0ecKDP6gCHTXo+GfWIoWE5amAX9cagXxLI
-	 uI5KFKtnl19dgw4F90JRUsHWrx5cAXA1Nx/DsyOE+4dpUO+dsrSOCCujGvqpzBfFf5A==
+	bh=gO6l7RAg+hLi309CfIHTnjRieufhUjTsec1NHNp+0dE=;
+	b=MUnLtrDw5e+Omk/iE8Y5dkbJHGGKlzAuOOJzgHsskzuLyEniDPuFju5aiExIlUnMwNHg
+	 4eusq1NkWwbhqQhxtOtbAFzashUW+DIMtjdNPzzNsqY6P4bnspHLnWsxcD+/OT11sclvt
+	 3YC0B6Pl31JDOnAerMRngxK7WL6IkyugIDiGS2cUx3fpRi6MpLuOzLD4D/wOEml6BpwP/
+	 ozNGai7qw6Tr9xY/BmNwAr5kak2Epp3aeL6QqLOkekivEcxBbk7QDLvnyqk2eNMu570pN
+	 s4ddi6rwkEk9LLM8fiV0a/YtpFffQ+8Lmtpt6p0ZwzeIHt8pVpH42+dJC8h+Wllg5AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNO+UQPi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN1uyZHP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A029606A31A
-	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 11:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FC2606A695
+	for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 11:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNO+UQPi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A251F000D9;
-	Tue, 22 Dec 2026 11:29:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN1uyZHP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB8A1F000D9;
+	Tue, 22 Dec 2026 11:38:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938960;
-	bh=ujgGTWNXlOPC9wxynVY0q39dtDLow14ckHj6WH3o6r4=;
+	s=k20260515; t=1797939499;
+	bh=gO6l7RAg+hLi309CfIHTnjRieufhUjTsec1NHNp+0dE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZNO+UQPiJVra2FHf3VXkyOZZ/Y4RJpnlNFpoU325dCch3dCm1FL8kKDkgQ6fjeeIz
-	 ETB6NzP9OWsrgCPB6zx3m0W5PFpGdyeYOPgON/gaa20de7qjiQwDASFEmDr22ujavj
-	 enPegk7jQ6+LJY+xFGYTG3v05a8juqYg8ojANqazr/ekIkgYfLNU3jwNmMNruepaBL
-	 i1y1La4UGrC536tWQ+SzcmAsEeVBestFIkOKb1uk1tz5OWEfmXuP9FtQfM1akDXTAP
-	 qnJeA+3myJoz3Gcnlm4HFHYbzbMmutRdCWu9ySJLMxDVHfpKrOfeSmOJAvw65vfVDw
-	 +s5CVz3eKO4Ow==
-Message-ID: <sashiko-outbox-284197@kernel.org>
+	b=PN1uyZHPjqzJ/kzfDTPdflsj83kGcJ0TSKGjImLm6dbB1MtIUAKNOdRqQ/AUUjxxl
+	 1Bzstz5nI5DPPseiCaJLknE7fL69jjyxLQ5BrTX1jWp0TVvF5ivQXnQpCdD3mtWXtG
+	 gsDJqiOOeOSEyThU40KYGENbu3q7DdEJTFrGMQFPcvuDXcIJjZIyPQoGLa9eS4G5SX
+	 YlIeKd78tRFylSwhsSLRCSA/xeCOspKd+VmWa5BuTpjuv9dctZOhIHU9fuy2FiaQuH
+	 1gPmMA3fVwyJ6OBHOY6l+sep+Ngijxbb8rbJeVKl4MTnzRsw09FrUjQ5ef/dO9JCTg
+	 D5io4TcYiz5eA==
+Message-ID: <sashiko-outbox-284210@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: remove the extents when collapse range frees all
- clusters
+Subject: Re: [PATCH] ntfs: make the attribute resident under the runlist
+ lock in collapse range
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyungjae Lee" <holyting07@gmail.com>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261222111540.3098627-1-holyting07@gmail.com>
-References: <20261222111540.3098627-1-holyting07@gmail.com>
+In-Reply-To: <20261222112508.3098685-1-holyting07@gmail.com>
+References: <20261222112508.3098685-1-holyting07@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -60,31 +60,29 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:29:19 +0000
+Date: Tue, 22 Dec 2026 11:38:18 +0000
 
-> When FALLOC_FL_COLLAPSE_RANGE removes every cluster of a non-resident
-> attribute, ntfs_non_resident_attr_collapse_range() skips the mapping
-> pairs update because allocated_size is 0, makes the first extent
-> resident with ntfs_attr_make_resident() and frees the collapsed
-> clusters. ntfs_attr_make_resident() converts only that record. If the
-> attribute has more than one extent, the other extent records and their
-> attribute list entries stay, with mapping pairs that still describe
-> the freed clusters. Once those clusters are allocated again, two
-> records claim them, and deleting the file frees them while they are
-> in use.
+> When a collapse range removes all clusters of a non-resident attribute,
+> ntfs_non_resident_attr_collapse_range() drops ni->runlist.lock and then
+> calls ntfs_attr_make_resident(). ntfs_attr_make_resident() walks the
+> runlist in ntfs_cluster_free(), which expects it to be locked for
+> writing, and then frees ni->runlist.rl and clears it.
 >=20
-> Write the mapping pairs also when no clusters are left, as
-> ntfs_non_resident_attr_shrink() does before it makes an attribute
-> truncated to zero resident. This removes the extent records that are
-> no longer needed.
+> FIEMAP does not take the inode lock. ntfs_read_iomap_begin_non_resident()
+> takes only the runlist lock, and maps and merges runlist fragments under
+> it. FIEMAP on the same file while collapse range makes the attribute
+> resident therefore uses the runlist array after it was freed, frees it a
+> second time when it merges a fragment, or dereferences ni->runlist.rl
+> after it was cleared. It can also map the collapsed clusters back in
+> while the attribute record still holds the old mapping pairs.
 >=20
-> The problem was found with an AI assistant using a stress test, and
-> the fix and this changelog were written with the same assistant.
-> Tested under QEMU on x86_64 with KASAN and lockdep: with the change,
-> collapsing a whole file with five extents leaves only the first
-> extent, now resident, and no clusters mapped by a record but free in
-> $Bitmap; collapses of part of a file, of a sparse file and of a file
-> with one extent give the same results as before.
+> Keep the runlist lock held from the runlist update until
+> ntfs_attr_make_resident() has returned.
+>=20
+> The problem was found with an AI assistant, and the fix and this
+> changelog were written with the same assistant. Tested under QEMU on
+> x86_64: with the change, FIEMAP running against repeated whole-file
+> collapse ranges gives no KASAN or lockdep report.
 >=20
 > Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 > Cc: stable@vger.kernel.org
@@ -94,5 +92,5 @@ Date: Tue, 22 Dec 2026 11:29:19 +0000
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222111540.3098=
-627-1-holyting07@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222112508.3098=
+685-1-holyting07@gmail.com?part=3D1
