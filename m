@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020105;
-	b=ZZpCPNcEJ6LLdUQB7OX8MvVqAPtlilRm8n0GOoe8gq3buyqrroXbnh/fQwLA86ReROtP
-	 6wAiQnlCnFBcPHHiBtlhHLuSk5E5F64e5qcDXz6/Z+cjylfJ8EFT5vFNCh2AoM+U9+B11
-	 fdnngAJPTMuyJRWrul18w6HGHb8U7O9slXr2AhXionIHw4ELXauiKDyTFPOVZKZVzCKMc
-	 Ioya1BqBy9BgQTH8+Dw3cwF6b3UmWMQhcOLh2wy7ddFSvT6Vc8jFKFF6vEC3RUVrWl9A+
-	 /Nf+09bVrX56RfLIiMaetvGZeDfhkkKAojza9b9geX92GF3ftCVMRIbkH4YrfAkWgQg==
+	t=1798020861;
+	b=GjbOphzacMV+O63/qf+5lf8/93WMDgX6pOzzJW+JIy9aJdhj6Tjv3yjAv6fV50w3Fm2X
+	 /sfhrv7hq4NGT99kJIPOTMz4cBO28ABM7ry6Ale62bbOCAWPmApAysqIG3zu6FXVhf5eu
+	 HWkP9+g9EP/U6b49C5pCSXnBL1v5QuwmWkLddz2ER3GQwt2VOPs2Rv4wqo6r2EMph3FJs
+	 vs77ARrL/jQNhk1HnDjEf5gmeK4chQgEr+0pRZ42qMjFHGBCyrPxzrvFx6dw7yVY8CFRD
+	 n8aCDNQ/zlHCubmJjjSnAKa9dauGRKE1FwURPECWboedgZlF6lwh4GTC1XzKlDHxrOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020105;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=olTU+104jqJndOXo8ofbrnbZi8Uiw04ii0g3LBKsA6g=;
-	b=Ub7I1vnIIE++GNDoeA2GOtpDoziPidELE8GaT1b4dEdRFHrlE5M5Kev3PdJTqGKBORyP
-	 VzYvZdR2/7bnQQbAl1Hkr2W0AfnA6F6P+tnube6CI6jM4J+5+rSwjZYPBJeKnaLse/CwY
-	 jjc7K/ykFPRT8/eQKHwaYJVnmglDJxBMpRwIGjV7EIDTxslhmh4v94mk3t+HDkZNSd6VX
-	 FnWkg44/e6qD+S6V9QTkGOs+ZcVezpBO66D0lCcUQKJl5XzF3paeAlhEuTW8KwQu2MU2V
-	 AUpUVrz6TjgSHAL0xbolEm7NTsJfTsymtwNSEp8A5lNw2qlNFmmxRGLZ/LL716Hu+tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020861;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HH8LWfSB+2dZHeRsoS2T+HIK+6r2JVWpg4ZiHOoyFuc=;
+	b=Ukp83+KW8s4wE3ihwNsBJ+rvXi17cFo1hWHF7LRNubnzGJEDQHtHLlmtPOJaTh46ctTz
+	 XUwkpgrnHARx+glqC7BIGEAVx/d5dYQCaT68+LOtmbUvm2I6b6VsfUfUDHfz9Tfo6HokX
+	 vBodPxPX310W3J5wGd7jGzJPeik4PkhW1AUukbzMrhc2aYfm09nnzrH1JPIgldyRvWcMs
+	 pD+NeUKw4VQCS+HTwtJ75p67fSuoyB33PWO/Zr6qkCKgjlRw+ed7CjvwZU48tWlMkf5me
+	 y5tNxQM2706jIccJNhvBr102GI+OYVSlQ9LLEg/Msb12mtPHIvHyf5Gc+6vGwtSvndQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJF4Lf3N;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A00F606A338
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 10:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A00F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: d588e1e8feb711f19a56ed5b684f684d-20261223
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5ada351c-3872-4687-8551-81087eea9963,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:36a7f3174a8f7cb4a94bfbc25364f826,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:2,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d588e1e8feb711f19a56ed5b684f684d-20261223
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1297870352; Wed, 23 Dec 2026 18:01:34 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH 1/2] ntfs: don't reuse a cached writeback mapping across releases
-Date: Wed, 23 Dec 2026 18:01:25 +0800
-Message-Id: <20261223100126.2087574-2-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223100126.2087574-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FAF606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 10:14:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJF4Lf3N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034041F000DA;
+	Wed, 23 Dec 2026 10:14:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798020861;
+	bh=HH8LWfSB+2dZHeRsoS2T+HIK+6r2JVWpg4ZiHOoyFuc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gJF4Lf3NLfz3/etP2ZZhkNHWFU8HC4luF5Y5MzgFKmi6R3aHdP+R5lK9y6Qhq6aXN
+	 BcmaYz/0T9cuU/HFxeBYs8Rf1z5wwlw/jO5uxVYgN0adsDsR3tdjIPyaB+Pc7S+8ue
+	 /Hl8wlKD9hzXNG6wkHOHO8LKKRyCWnlKmnwGx0OU4Ep5toGFXmP94iSnJXVypuJ3IF
+	 ERhHyZph7Vr2EvVv+3c0wYSK9JHVvPIPEGud53nVTlUDP3tdFtjQMiKCs0yCF1CO85
+	 GD0b2HfA7HPiEKwPQ+VN1NIInIDrySJt74bxv1psVSiBvfT0xMpzsI88toR010YJuy
+	 5XfV6u4j1l8uw==
+Message-ID: <sashiko-outbox-285901@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ntfs: retry a metadata folio read that crossed a
+ release
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongling Zeng" <zenghongling@kylinos.cn>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261223100126.2087574-3-zenghongling@kylinos.cn>
 References: <20261223100126.2087574-1-zenghongling@kylinos.cn>
+ <20261223100126.2087574-3-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -73,131 +61,198 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 10:14:20 +0000
 
-ntfs_writeback_range() maps a range once and then keeps using that
-mapping for every folio that falls inside it, so a writeback pass that
-outlives a cluster release submits the later folios to clusters that are
-no longer the attribute's own. A release can happen while the pass runs:
-the rollback of a failed attribute write, a truncation and the $MFT
-record reservation error path all release clusters, and none of them
-excludes the pass, which maps under the mft record lock but submits the
-bio after releasing it.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Critical] ntfs: -EAGAIN from __ntfs_read_metadata_folio() breaks
+  callers and panics
+- [High] ntfs: invalidate_mapping_pages() fails to evict stale metadata
+  folios
+- [High] ntfs: global release retries cause read amplification and
+  lcnbmp_lock convoy
+- [Medium] ntfs: concurrent readers bypass stale_check in
+  __ntfs_read_metadata_folio()
+- [Medium] ntfs: __ntfs_read_metadata_folio() skips invalidation when
+  returning -EAGAIN
+- [Low] ntfs: Fixes tag cites 136760737a76 instead of b041ca562526
+--
 
-Count the releases on the volume and keep the count with the mapping,
-which is what iomap's validity_cookie is for. Reuse the mapping only
-while the count is unchanged, so a stale one is remapped instead.
+commit 8c264f89bc8b5f23e7f7c984e2f6afd6c3e55be9
+Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-The count is bumped both before and after a release, because a mapping
-taken while the clusters are being handed back has to be caught by the
-second bump. The three release paths all end in
-ntfs_inc_free_clusters(), which carries it. The bump before the release
-is enough on its own only because the writeback path maps under the same
-mft record lock that releases the clusters, which leaves nothing to
-observe in between.
+> ntfs: retry a metadata folio read that crossed a release
+>
+> ntfs_read_metadata_folio() maps the clusters of an attribute and submits
+> the bio with only the runlist lock held, so a release that runs in
+> between leaves the folio in the cache filled from clusters that have
+> been handed to someone else. The folio stays uptodate, and a later read
+> of the same offset hits the cache instead of the disk.
+>
+> Check the volume release count around the read and retry when it moved,
+> the same count the writeback side uses. The retries are bounded so that
+> a stream of releases cannot loop forever; past the bound the read fails
+> rather than return a folio whose contents came from released clusters.
+> ntfs_attr_readall() and the index reads of ntfs_ib_read() reach this
+> path.
+>
+> The check covers a read that crosses a release. A folio cached before
+> one is still served from the cache, and dropping those would mean
+> storing the count per folio.
+>
+> A folio that another thread has finished reading is checked the same
+> way, since this one cannot tell whose read filled it.
+> ntfs_read_device_folio() serves the block device mapping, whose owner is
+> not an ntfs inode, so it takes the count from the super block.
+>
+> Fixes: 136760737a76 ("ntfs: don't let a fatal signal interrupt metadata r=
+eads")
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 
-The count is per volume: two of the three release paths only have the
-volume at hand. A release then invalidates cached mappings of other
-attributes as well, at the cost of one extra mapping per affected range.
+[Severity: Low]
+Should the Fixes tag point to b041ca562526 ("ntfs: update iomap and address
+space operations") instead of 136760737a76 ("ntfs: don't let a fatal signal
+interrupt metadata reads")?
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
----
- fs/ntfs/iomap.c    | 7 ++++++-
- fs/ntfs/lcnalloc.c | 4 ++++
- fs/ntfs/mft.c      | 1 +
- fs/ntfs/volume.h   | 3 +++
- 4 files changed, 14 insertions(+), 1 deletion(-)
+Commit 136760737a76 only added an uninterruptible wait wrapper around
+metadata reads, whereas b041ca562526 introduced
+ntfs_read_iomap_begin_non_resident(), where ni->runlist.lock is dropped
+before the read bio is submitted.
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 616a40a7925a..959d4439ba46 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -856,7 +856,11 @@ DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
- static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- 		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
- {
--	if (offset < wpc->iomap.offset ||
-+	u64 seq = atomic64_read(&NTFS_I(wpc->inode)->vol->cluster_release_seq);
-+
-+	/* Read before the mapping: a release during it is caught. */
-+	if (wpc->iomap.validity_cookie != seq ||
-+	    offset < wpc->iomap.offset ||
- 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
- 		int error;
- 
-@@ -866,6 +870,7 @@ static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- 				NTFS_IOMAP_FLAGS_WRITEBACK);
- 		if (error)
- 			return error;
-+		wpc->iomap.validity_cookie = seq;
- 	}
- 
- 	return iomap_add_to_ioend(wpc, folio, offset, end_pos, len);
-diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
-index 7e00016f42ad..e3ad458d7cf8 100644
---- a/fs/ntfs/lcnalloc.c
-+++ b/fs/ntfs/lcnalloc.c
-@@ -44,6 +44,8 @@ int ntfs_cluster_free_from_rl_nolock(struct ntfs_volume *vol,
- 	if (!rl)
- 		return 0;
- 
-+	atomic64_inc(&vol->cluster_release_seq);
-+
- 	if (!NVolFreeClusterKnown(vol))
- 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
- 
-@@ -886,6 +888,8 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
- 	if (start_vcn < 0 || count < -1)
- 		return -EINVAL;
- 
-+	atomic64_inc(&vol->cluster_release_seq);
-+
- 	if (!NVolFreeClusterKnown(vol))
- 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
- 
-diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
-index c998fc1d1e9a..a0aae8ed8fa3 100644
---- a/fs/ntfs/mft.c
-+++ b/fs/ntfs/mft.c
-@@ -1608,6 +1608,7 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
- 	}
- 	/* Deallocate the cluster. */
- 	down_write(&vol->lcnbmp_lock);
-+	atomic64_inc(&vol->cluster_release_seq);
- 	if (ntfs_bitmap_clear_bit(vol->lcnbmp_ino, lcn)) {
- 		ntfs_error(vol->sb, "Failed to free allocated cluster.%s", es);
- 		NVolSetErrors(vol);
-diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
-index ed5c0ccb9cd9..3155ad6d8e31 100644
---- a/fs/ntfs/volume.h
-+++ b/fs/ntfs/volume.h
-@@ -86,6 +86,7 @@
-  * @nls_utf8: NLS table for UTF-8.
-  * @free_waitq: Wait queue for threads waiting for free clusters or MFT records.
-  * @free_clusters: Track the number of free clusters.
-+ * @cluster_release_seq: Bumped when clusters are released.
-  * @bad_clusters: Number of clusters recorded in $BadClus:$Bad.
-  * @free_mft_records: Track the free mft records.
-  * @dirty_clusters: Number of clusters that are dirty.
-@@ -161,6 +162,7 @@ struct ntfs_volume {
- 	bool nls_utf8;
- 	wait_queue_head_t free_waitq;
- 	atomic64_t free_clusters;
-+	atomic64_t cluster_release_seq;
- 	atomic64_t free_mft_records;
- 	atomic64_t dirty_clusters;
- 	u8 sparse_compression_unit;
-@@ -267,6 +269,7 @@ static inline void ntfs_inc_free_clusters(struct ntfs_volume *vol, s64 nr)
- 	if (!NVolFreeClusterKnown(vol))
- 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
- 	atomic64_add(nr, &vol->free_clusters);
-+	atomic64_inc(&vol->cluster_release_seq);
- }
- 
- static inline void ntfs_dec_free_clusters(struct ntfs_volume *vol, s64 nr)
+> diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+> index d0d1a8402bc4d..0e4f7b199ab4d 100644
+> --- a/fs/ntfs/aops.c
+> +++ b/fs/ntfs/aops.c
 
-base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
--- 
-2.25.1
+[ ... ]
 
+> @@ -329,13 +321,14 @@ struct folio *ntfs_read_metadata_folio(struct addre=
+ss_space *mapping,
+>  		folio_put(folio);
+>  	}
+>  repeat:
+> +	seq =3D atomic64_read(&vol->cluster_release_seq);
+>  	folio =3D __filemap_get_folio(mapping, index, FGP_LOCK | FGP_CREAT,
+>  				    mapping_gfp_mask(mapping));
+>  	if (IS_ERR(folio))
+>  		return folio;
+>  	/* $MFT updates clear uptodate under the folio lock, so check it locked=
+. */
+>  	if (folio_test_uptodate(folio))
+> -		goto unlock;
+> +		goto stale_check;
+
+[Severity: Medium]
+Can concurrent readers still bypass stale_check and return a stale folio?
+
+A thread that enters repeat: after a cluster release has already bumped
+vol->cluster_release_seq samples the post-release seq and compares against
+that instead of the seq when the bio started:
+
+CPU0                                CPU1
+__ntfs_read_metadata_folio()
+  seq =3D N
+  __filemap_get_folio(FGP_LOCK)
+  read_folio() submits bio
+  (cluster release: seq -> N + 2)
+                                    __ntfs_read_metadata_folio()
+                                      seq =3D N + 2
+                                      __filemap_get_folio(FGP_LOCK)
+  bio completes, sets uptodate,
+  unlocks folio
+                                      acquires folio lock
+                                      folio_test_uptodate() -> true
+                                      stale_check: seq =3D=3D N + 2  <-- st=
+ale
+                                      returns stale folio
+
+The lockless filemap_get_folio() fast path at the top of the function has
+the same gap: between bio completion and re-locking the folio, and between
+folio_unlock() and invalidate_mapping_pages(), another reader can return the
+uptodate stale folio directly and pin its refcount.
+
+[ ... ]
+
+> @@ -357,13 +350,61 @@ struct folio *ntfs_read_metadata_folio(struct addre=
+ss_space *mapping,
+>  		folio_put(folio);
+>  		return ERR_PTR(-EIO);
+>  	}
+> -unlock:
+> +stale_check:
+> +	/* The clusters behind this read may have been released meanwhile. */
+> +	if (atomic64_read(&vol->cluster_release_seq) !=3D seq) {
+> +		folio_unlock(folio);
+> +		folio_put(folio);
+> +		if (++retry > 8)
+> +			return ERR_PTR(-EAGAIN);
+
+[Severity: Critical]
+Can returning ERR_PTR(-EAGAIN) here remount the volume read-only or panic
+the kernel?
+
+ntfs_read_metadata_folio() was introduced in 136760737a76 ("ntfs: don't let
+a fatal signal interrupt metadata reads") because metadata callers do not
+retry transient errors and treat failures as volume errors.  No caller
+handles -EAGAIN; they call ntfs_error(), which invokes ntfs_handle_error()
+and sets SB_RDONLY under errors=3Dremount-ro or calls panic() under
+errors=3Dpanic.
+
+Because vol->cluster_release_seq is volume-global and __ntfs_cluster_free()
+increments it before taking vol->lcnbmp_lock, concurrent unlinks or
+truncates queuing on lcnbmp_lock can exhaust the 8 retries while the lock
+holder reads $Bitmap pages (or while an unprivileged user runs getxattr()
+via ntfs_attr_readall()).  Even under errors=3Dcontinue, multi-page updates
+such as __ntfs_bitmap_set_bits_in_run() abort mid-update or fail rollback,
+leaving $Bitmap inconsistent.
+
+[Severity: Medium]
+When the retry limit is reached, does returning ERR_PTR(-EAGAIN) before
+invalidate_mapping_pages() leave the stale folio cached as uptodate?
+
+Because folio_unlock() is called without clearing uptodate and invalidation
+is skipped on the final mismatch, the next caller will hit the lockless
+filemap_get_folio() fast path and return the stale folio without re-reading
+from disk.
+
+> +		invalidate_mapping_pages(mapping, index, index);
+> +		cond_resched();
+> +		goto repeat;
+> +	}
+
+[Severity: High]
+Will invalidate_mapping_pages() actually evict the stale folio on a cold
+read?
+
+A newly created order-0 folio from __filemap_get_folio(FGP_CREAT) is added
+to the per-CPU lru_add batch by filemap_add_folio(), holding an extra
+reference.  invalidate_mapping_pages() does not drain per-CPU LRU batches,
+so mapping_evict_folio() sees the elevated refcount and returns 0; it also
+skips dirty or writeback folios, and find_lock_entries() omits large folios
+(possible on sb->s_bdev->bd_mapping) when start =3D=3D end =3D=3D index.
+
+Because the 0 return value is ignored and uptodate is not cleared, jumping
+to repeat refreshes seq, locks the exact same un-evicted folio, passes
+stale_check, and returns the stale contents to callers such as
+ntfs_get_ea(), potentially exposing reassigned cluster data or corrupting
+metadata.
+
+[Severity: High]
+Could retrying across a volume-global cluster_release_seq cause read
+amplification and a vol->lcnbmp_lock convoy?
+
+Unlike writeback, where a mismatch only repeats an in-memory runlist lookup,
+this check spans a full storage read, so unrelated unlinks or truncates can
+force up to 9x read amplification on cold metadata pages.  Worse,
+__ntfs_cluster_free() increments vol->cluster_release_seq before taking
+down_write(&vol->lcnbmp_lock), so freeing threads waiting on lcnbmp_lock
+repeatedly invalidate $Bitmap reads issued by ntfs_cluster_alloc() under
+that exclusive lock, stalling all cluster allocations and frees.
+
+When invalidate_mapping_pages() fails to evict a dirty or batched metadata
+folio, mapping_try_invalidate() also calls deactivate_file_folio(),
+prematurely demoting hot metadata folios toward reclaim.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223100126.2087=
+574-1-zenghongling@kylinos.cn?part=3D2
