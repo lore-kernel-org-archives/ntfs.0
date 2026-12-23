@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001022;
-	b=eMuCFrD85Yi9QHo8Wk3TLaxD2C7s5e9PSCvMQQLb1X6DkrZETyENdqksS8L6fGbNwlCX
-	 MmVddO5GZzEr+p3R9gj3X4zv/55tmyXPqVqWGl+qfxSd7cGqgEuND8XchRkcwV8cc5ACh
-	 DFEHtX92cu0cGeUrGv2WJW7FSuoyouzTx5RPkWPACAIwNjYtSf9eOfYX9pu3yqxJCEhVK
-	 x9CtirDV74D3onkXEqHXw1xHtW9iM+xs7i8LbZcqMbEIu3G+rTt/1QSGz2u49mI9LjEQU
-	 S9qoioBymSnKW4KDbrjsqpQizx8RYBZ+4lDxebKsR1pdOwEIYJMibkoe7Dn/JUo9FGg==
+	t=1798001023;
+	b=TrMRyzYvZpeoItArUSduBkdKCFQb5tAnJIa9asgB/XcgFvfsNYCRi8LWjdAfHILoC3ok
+	 M7fAyrexmns37txgq9j4PZWT+g7B2IHBHbTMm66OzsEW3t36AfZz/4PQfoTv1pLYhCbsu
+	 5DZZtTK6mIoxA9ttU2IvpZGlkWzkNQVy4zoJHMBQtuuX1P9wJMkRgWXHXKFJSCW5ADs+u
+	 MJUPVRyrW3G1qEew+xTPoZ/Iw5Y5cm5bbtkX5CRvOT+RANCKKR3rgX/xqsvM4xBQLhEnD
+	 EiclA60LGV+mp1RHPGg2+KN+Cvqikc/FWNRzrcKRkRAJOTZb0i66+dodHbr7PtMdhAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001023;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hri/sp/96KRO+1xMkXHnZQXvgaBQ3wAQkzBIDS3LbGQ=;
-	b=BgBeeUH90bL9oOlr+KEAHR4maaYmJImVPhtelCv38CU6u8HIGquBz9CezQJUsOKPm9bH
-	 K4QjwtXmunfNMWNGZTQ64cpDPvoE8VaTdIKxsiVtIlr9fkoT8voXwRtzI4CH9xEunjLPD
-	 OW5wlQzxh1FZrEWVi7KVFa49iJXMTOMJMe0KNWiLEyBtgSNz8rjR+OOB2uP/0Ty7SuEhB
-	 D92EYUuJ3RNR+m8pG8ClSs0VQ9W/47MUSd/RFjs5cFjqNizAWazdT0EQGJdZTBhA8CsmC
-	 8Gz3/ThBOB0jDMjT819AyT2KUOytZhpGLDYeGcqAkLpT3ZpBYPNhlIY2TTe+tgV4ZOg==
+	bh=9hZUmUtSmU9ot+Gdq3NjVokx1oH0+TF8RM5sQ5RmLnk=;
+	b=YVz5KNkkhzoMiVZdHj7ydPUzfJ/Z9AcrOKR/sONabz+pfLk0D5lS4RKj53W4cRrqsIYJ
+	 Lr0zLmHCTIcoZC4GzjQ9QQkO4uQ0THke3AfuBVG8D2xMCL44uB7+D6qzCG8nrm2c1rf9P
+	 oLXYJcMw9BKdv3tF07DNIdqeuTAExoS3NkszLnAGtAmc7EcV1FNK19pqAxuOogoVnEwcX
+	 IU0Fr/sN0Rr4StPNXxwl4nRhuzwRNSWDX2NTC5KZSl6xhB58vBrsuz+zs4GEQY6PVGCde
+	 QRq/0Mm+Jtjj00LqxAGGjD2jqXZvuO5KeHDMdKXraiZo+JJv6wLy6BD2FGJ6QuQuo5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzeqaNvj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U09jtV6L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D96606A31A
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 04:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93369606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 04:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzeqaNvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7069B1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U09jtV6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F321F000DA;
 	Wed, 23 Dec 2026 04:43:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798001022;
-	bh=hri/sp/96KRO+1xMkXHnZQXvgaBQ3wAQkzBIDS3LbGQ=;
+	s=k20260515; t=1798001023;
+	bh=9hZUmUtSmU9ot+Gdq3NjVokx1oH0+TF8RM5sQ5RmLnk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KzeqaNvjOTrrHUwBt/6DWgWKM2+EEzlc9iXrnSAHP1wey5Y+jmj3qnJA8ThZ8+OKJ
-	 XS7wRv69/58sryyiQK9Nik9TafPU4Am09jasibrRWWW6FwHhrh7uXmSnsYe0vnxuwU
-	 vsBE9xN5E1U8kpEG3Rc4idhCeWA0kj6CtoNGOoQyBu9mj3mABdthYk/fU7WtNhLy6R
-	 yMxZJyhii3B2SsU+HmkN3yr1LiYY80oBFI5Ti/j1hLApiOo7eRK5NnMyGq+qWI8rnT
-	 3y4O108lPb1OnC45RJgaaxcbbgO27oMF6agcrurUBt69C/6xrxss0vo6GylvunOnao
-	 JfkXiirmRejfg==
-Message-ID: <sashiko-outbox-285521@kernel.org>
+	b=U09jtV6LQevnV9sCIGVsU0U5GRGMSsrvkdiED3pdUgbm65K721ES1kOfbA1rkHhGb
+	 x+LQckAgpiQ7acstA6KQSIdHH0aXtrxuA+h+p8zn8qJe7a8P4Gfe923YXFIrOpBySq
+	 GwUlHZyL5SdE6G+5kOi01KoeLIVrBRby3X9p6F5KxDsG1bL7Cnterk5nGWG2E0oxoO
+	 Bzlb6kie7MYJaWov+YHiieHyA93Tux2NKyrwsVE2LGbGgvpHgAPHrWe/0rbSW4oZgl
+	 yFeyEU83OGGz4ToJGHga7qDeqLXMLZhpl2ymLWVB2Iia0Jjvfu3AN7k3Xps1OnFz8y
+	 P1uHMJOrYnIcg==
+Message-ID: <sashiko-outbox-285522@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 6/6] ntfs: share the size trim between the write
- path rollbacks
+Subject: Re: [PATCH v14 0/6] ntfs: synchronize the in-memory size handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongling Zeng" <zenghongling@kylinos.cn>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261223040018.1875121-7-zenghongling@kylinos.cn>
+In-Reply-To: <20261223040018.1875121-1-zenghongling@kylinos.cn>
 References: <20261223040018.1875121-1-zenghongling@kylinos.cn>
- <20261223040018.1875121-7-zenghongling@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -63,95 +61,19 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 23 Dec 2026 04:43:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ntfs: ntfs_attr_trim_size() commit message and API comment
-  contradict code
---
+Sashiko has finished reviewing this 6-patch series:
 
-commit 2b09d76fc9578db3602444107fa9e1b3d94a1e14
-Author: Hongling Zeng <zenghongling@kylinos.cn>
+- Patches 3-5: no issues found.
+- Patch 1 ("ntfs: roll back the size update when the attribute l..."): 3
+  potential issues (2 Medium, 1 Low)
+- Patch 2 ("ntfs: read initialized_size under size_lock in the i..."): 1
+  potential issue (1 Medium)
+- Patch 6 ("ntfs: share the size trim between the write path rol..."): 1
+  potential issue (1 Low)
 
-ntfs: share the size trim between the write path rollbacks
-
-This commit extracts the non-resident attribute size trimming logic shared
-by ntfs_write_rollback() and ntfs_inode_rollback_enlarge() into
-ntfs_attr_trim_size() and makes ntfs_attr_set_data_size() static.
-
-> The callers keep their own mrec lock, page cache handling and size
-> sync: the write path locks the base record and truncates under the
-> invalidate lock, while the internal attributes of
-> ntfs_inode_attr_pwrite() run under the record lock their callers
-> hold.
->
-> Refactor only, no functional change.
-> Spell out what the helper expects of its caller: which mft record lock is
-> held, that the caller owns the folios beyond the new data size (a named
-> stream drops them, an internal attribute of ntfs_inode_attr_pwrite() keeps
-> them and drains the writeback), that a compressed attribute is not handled
-> here, and that the new data size must not fall below the initialized one.
-
-[ ... ]
-
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index b5a0f4114ab7c..c3d14a96f93f3 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-
-[ ... ]
-
-> @@ -5397,6 +5397,31 @@ int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni=
-, const s64 newsize,
->  	return err;
->  }
-> =20
-> +/*
-> + * ntfs_attr_trim_size - trim a non-resident attribute without freeing t=
-he
-> + * allocation that predates the update
-> + *
-> + * Free only the clusters allocated beyond @old_alloc_size, then set the
-> + * data size to @new_data_size.
-> + *
-> + * The caller holds the mft record lock of the record owning the attribu=
-te,
-> + * and has dealt with the folios beyond @new_data_size.  Not for a
-> + * compressed attribute, and @new_data_size must not be below
-> + * ni->initialized_size.
-> + */
-> +int ntfs_attr_trim_size(struct ntfs_inode *ni, loff_t new_data_size,
-> +			loff_t old_alloc_size)
-> +{
-> +	loff_t keep =3D max(new_data_size, old_alloc_size);
-> +	int err =3D 0;
-> +
-> +	if (ni->allocated_size > keep)
-> +		err =3D __ntfs_attr_truncate_vfs(ni, keep, keep);
-> +	if (!err && ni->data_size !=3D new_data_size)
-> +		err =3D ntfs_attr_set_data_size(ni, new_data_size);
-> +	return err;
-> +}
-
-[Severity: Low]
-Are the commit message and the comment on ntfs_attr_trim_size() accurate
-about its page-cache and locking preconditions?
-
-The commit message says the comment notes that internal attributes keep
-folios past the new data size and drain writeback.  That detail is not in
-the comment, and ntfs_inode_rollback_enlarge() actually drops folios from
-keep =3D max(old_data_size, old_alloc_size) onward with truncate_inode_page=
-s().
-
-__ntfs_attr_truncate_vfs() calls ntfs_non_resident_attr_shrink() with
-pagecache_truncated =3D true, so callers must drain writeback and drop
-folios at and beyond max(new_data_size, old_alloc_size).  Saying only
-"has dealt with the folios beyond @new_data_size" leaves that unspecified.
-
-For internal attributes, ntfs_inode_rollback_enlarge() also acquires
-ni->mrec_lock (matching ntfs_write_iomap_begin_non_resident()), not just
-base_ni->mrec_lock.  Both the comment and the commit message omit
-ni->mrec_lock for internal attributes.
+Detailed reviews have been sent as separate replies to patches 1, 2, and
+6.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223040018.1875=
-121-1-zenghongling@kylinos.cn?part=3D6
+121-1-zenghongling@kylinos.cn
