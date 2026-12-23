@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021421;
-	b=rKZworEBRiRMjlIoWtkMG/+2hpTcCZEmRTGIclcPOhJW9CSTK1nF4y3EmjaLueQXYk49
-	 aTv8wXF+Ql/TpaVdWxCstZHeNb4OxUx8S6kME1GK4aFyJEIUc7zzzetmHd0TGjKCQX9/1
-	 X7d1VVSRedeRtNal63/XKNmQiQA79rA/cuxVKlXZheUuiF85Zgy2LIx3LKSAPM+MBvcN7
-	 WMsKaU4NE57syYFHaNJ/aZz9HP6BINYq8gbZH6lAtsg2ZkthxHFT11+RmTtLvcF+pLi5h
-	 dSPo3vwnZRtlpr90KFdKPhHWBqNy+c9T9orc0nIyBR44vzBPVH27jq2Dvi0xXhNj55A==
+	t=1798025389;
+	b=abuoX/TV6oEeH0ch3ZNL6/ZXpOCRRxI7ccrNlONLrI2QPwnIxyIl8OME5h4f2igX82p3
+	 W+TMwM+nkLvqYETnLrkbmxTJJRSdLZD3TWWArEzpnA3x12a48LjoG8WysF6PLUwm+aKMF
+	 hN0GzRp8HelUJeEcGtmrS2l0+N0P6VxO5ESJH3nUhhhqc6FMfER9ZJowxcHzwY/jDRqzi
+	 5c7I28Ht1R9k+vsTLyUTzV+Z1WG/hZBYpIbm1k6T7RRrxxwx//ob5Xf+DlnzSMfr/Xd1G
+	 F/j0hMfTMHEnyrhqGteYlD/NPHPHJTxxcsGYiFT3xfCE0KTniK0YzAcstvK3Qo0JhJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xkHDx0E347jAUNPPqW3zeXeY4zy8/ZvtDVWj1wyUvHw=;
-	b=jcjEOS8Dv8dSwPJGZKy7OwGdqrkTsySS8HsgPLZhZZW3O0Gj8jpJGH11b7gmFMqu4zTc
-	 Eiy/B+qVGXIzX148O9ZzEhkp9ag/U3T7tJKga3k4QrIs0YBxCBy8j9Goyn5CoPtF0JcTo
-	 iuAgzuhQShuH5QHHq3wCLIu5C8iVkLTR93Pwyt6StfwyYCLe4BzhUT/PNA+uNOrCh54mL
-	 4sevDXiWNKelJgpsN0uvtT8M9wa1P80x43WWv+PnHAblwZZu/cXUcAzEbHpItjdBJyfT9
-	 GYkKWsXqk/PKtmOJFTsU5eL1qTeWMFtx8QS8Xp9fkQxC/zqcw5oZR0EpkQdvo1v/Jpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025389;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=c4nLvIZBy78UbY54nf8PhLD4/3BtbbfCKNa6+ogX9VE=;
+	b=Pf5pdgDV+es1wrbDFlMK/ICC9ed4MIPOC5VkuEu0OLh1HS1Tm61DJj3lbk6mDuBrE0Uy
+	 9htt1Xd0xKDJZXXTW76t7aCBrkHtsuM5HOdSPXIE9tISyBQex2Myi7yGahOuNOj0SAhML
+	 CUVMcOJ4u5r2RWiPEvhIdnQyqHskdW1oo5hajPb2lmwPHy2/qVdOVCaPECIFZA3Hs9H7E
+	 NMNZrnEoWk+Wcz7RBMu9mUseOiEyftp0bYcwdTp5k95Fwf7LJVwuigCT7oGfXLMqd3fas
+	 FYYq4O9us+saQ9SDC7RfjYDQTblQgSi/XVxO0kbceCmyML1pWjeWXpDFSHJWyFamLtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwzlILgd;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSueRPPp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753CB606A31A
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 10:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5D6606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 11:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwzlILgd
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-924912b2c25so15900506d6.2
-        for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 02:23:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798021420; x=1798626220; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xkHDx0E347jAUNPPqW3zeXeY4zy8/ZvtDVWj1wyUvHw=;
-        b=VwzlILgdhecjALRmVQdp8E3Xs6fZHLefBMkAuIsMkRJXemgiXO4QDWgKlaGYRSANze
-         nLqpUQPgZ+W8C7POI97tYAg1F7hTwCkjqbOmtHe10mhqrtaRfsvyY9+h1uWRtxJrRCN6
-         ihweXOTcN87LhVOLLTKNt954hMazj2sKCLRjtPzd0Ookr8QtWTtVdHj+ypKGPN0La8Op
-         6SICIoydT0X6kklCKFt9kvwdwC5AoUdPLLSTZfBuB20i3vTYcT8pNTnSSlAm1XqxQFbW
-         YEPfPPwHeBvQmT/UorqQ6lItpwnflMCAqwwHP/rgf3kVQCwap3lAI5J1JNctUs6iI4Bm
-         PW0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021420; x=1798626220;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xkHDx0E347jAUNPPqW3zeXeY4zy8/ZvtDVWj1wyUvHw=;
-        b=b5b9B57cNTTGCBtTPjF55ysP//O3aqUd0MYTTx7o+tusuoSWv06irDSTLAv1nftXyP
-         6BQtajdt1FTRFpW3zVEL6QRMZlAF+oVfpT9VbeWeCcs72PQa+1/hosAm0vsrM7cvxAgm
-         KXpesGmUGjEOJSJMWWPHHLs1Mlj6HXWGnIAFQ1hCtJHh26o891rHXjczlNlEVwCCjS3Q
-         H00cWj3RNeewleo9hjGx9iEiCa2IVtBudqiTvy422VMUk2mhr38MKKQIWCEqs1pLQX/p
-         YarOJrBYib2JC9PSi41Ofr6xo8erl7TkACwyHRlyUjoS03yFr9ranqsOhFZPNTn0LNTd
-         fFpQ==
-X-Forwarded-Encrypted: i=1; AL+hErE95ho3gZg+yN4x7uAitoSZi1GwTY8apWtrfAu4IGGsYRqc/Jg1BLM9kzjUHC5dKm4X6J0W@lists.linux.dev
-X-Gm-Message-State: AB4q+uEPhs8s6eANHi8IRIXzxbcM1+PW3wk6pY7lQIWP6vR1QR1PpRP0
-	8uuJ9mS2YCayNp54XtDDMo2vDRR9n4MTWzg/LLOvdwbc1MAuNJq+IB4F
-X-Gm-Gg: AZFdTZdr8jVigA5kmZ4iAn5GxhWy+D1Kl4lAK2sArYjZvVS0CFGfpQA6sL2KLx/FUPf
-	jix9gpVQIQZKT7K3HVOuVNgDjyN6EUNkk+r3t+HsGa4/TMndoC8Uk9hD1IIMV+ku1fccaYMJi+n
-	sNhnvlQG8FD8F6PS634xCvorz36tywb7fsWS59mwEC1BAfVkzy2wdgRnUExbIBChZVc56nNM5+a
-	Cde2xJ6fNFH+PyuMr0yiuUAmas9XlpQxUTRhJ7XOvnV5eO1/1B+sIb1+qnQGp0jk36j8FW7twxh
-	18d32C7P5Ik3HE96kZI7YvVVpPBS+FiO4tA0ycnWTzPYIuatS88WTdtOvO8EGkmcWfm0EPTsrw6
-	ZZjL37nOiHZkmw87EdUTtyUM1rHVqnYVeI3fD36ThETjhwLgP5rm+0xpEsEtA00Zrh4to46i/qD
-	pYP9vfq+B7o2I8lbYOZ8EVQX12eyweH8vdPgqLOmXXwqYNMmo6L0I1APW0TB3bvwZ4KKHJedVUX
-	RL1e1Nb9+hJvrftFVpnWTbyDdkBkZijGfC96H+trlvfJsZoVFQokX+nNC/q1GnNfrZj5TufFpF1
-	mZldX4Lje1/oTHOPtwXiSHP+vuuZHo2HW3Ld+NpFcX73qh3ihTC1ERcuBpVIK7UZ/5SXw54qJ/z
-	AcfnQbOflI/mhj1FsZMAI2dA36w58o1qPIrdIxt8dOz3hP0CLYNf8RJ8fpZrPteppcF7RFxwatQ
-	==
-X-Received: by 2002:a05:6214:5707:b0:924:9d15:9cc4 with SMTP id 6a1803df08f44-9249fc688c7mr96099716d6.13.1798021420363;
-        Wed, 23 Dec 2026 02:23:40 -0800 (PST)
-Received: from battlestation.localdomain ([65.254.2.140])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92479c8e698sm96746916d6.39.2026.12.23.02.23.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:23:40 -0800 (PST)
-From: Richard Varone <rich.varone271@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com,
-	ntfs@lists.linux.dev
-Subject: Re: [PATCH] ntfs: accept old mapping pairs in an attribute that ntfs3 emptied
-Date: Wed, 23 Dec 2026 05:23:37 -0500
-Message-ID: <20261223102337.3830943-1-rich.varone271@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-285738@kernel.org>
-References: <sashiko-outbox-285738@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSueRPPp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDCE91F000DA
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 11:29:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025388;
+	bh=c4nLvIZBy78UbY54nf8PhLD4/3BtbbfCKNa6+ogX9VE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GSueRPPpOlB5WAKxHUrvXVxFbTqpmhnVshZ+BnGrbJmPzzXcUB6PPMsDQFoOouMw9
+	 puvXdhnfQ53U0DMBunvAXjarMu36ftlEwqsLCB8Q8eSExbeJYaK1flbavo7egJD0GW
+	 F5d22I7wfRe9+3xM8qMyQVMWpeRIA8mIrjVutiRjqcSQV8RKKxFKFNiO7vUFYQafU/
+	 uvsVXc7Q5+vjOIbVN4xiMg0W9ef2JEzYXcMhFFZbshLtJgKZVLzWitCeYqsmO1/Pz4
+	 M/v8eByroj/Mk9f/Et8bIYmtuWyoBcDmjobZL4vtoLirDB2sQmMTTMg3B4BiXedKVx
+	 j3LLNGXDkRTiQ==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c526cd606f0so249569466b.3
+        for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 03:29:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH7l7PEed6EpgovADsHcwgqx2pfA9ZwD/HDRtrK8Q3U1QldJYGyeyGLL0nDwoGNFW/lMyqL@lists.linux.dev
+X-Gm-Message-State: AB4q+uGT5CKJbfdhfzuMRegsA3qE9gW0sKbgXn/0Tl/t2euDCmO7Y0BZ
+	Y2QOOj57zoldvhXIm6sn4A8cmbtxWXEskk/wKKZHzNhucHtuRAVDV7mFqftOFYe6VDxv6nkgjlg
+	rYO8u1tteq5pgnVbGcImNzVg9dKEVVVY=
+X-Received: by 2002:a17:907:9d1a:b0:c31:c767:adfb with SMTP id
+ a640c23a62f3a-c59ea4a028fmr372563366b.0.1798025387535; Wed, 23 Dec 2026
+ 03:29:47 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -101,17 +59,49 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261222112508.3098685-1-holyting07@gmail.com>
+In-Reply-To: <20261222112508.3098685-1-holyting07@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 23 Dec 2026 20:29:32 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_72yE2gDyVZtvyGtZNw2qJsyaatsUv2_NWeaNVQcF6mw@mail.gmail.com>
+X-Gm-Features: Aa3M54rJYejqVjs7RZ-89f6N9WJpdCCzygZSd2GZVkAl9MPg-AotN8xJPxcDN24
+Message-ID: <CAKYAXd_72yE2gDyVZtvyGtZNw2qJsyaatsUv2_NWeaNVQcF6mw@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: make the attribute resident under the runlist lock
+ in collapse range
+To: Kyungjae Lee <holyting07@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, liubaolin@kylinos.cn, 
+	ntfs@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Does the Fixes tag point to the right commit?
-
-Yes, it does. The failing check in ntfs_mapping_pairs_decompress() is
-older than both commits. Before 495e90fa3348, the extend path in attrib.c
-did not decode the mapping pairs of an attribute without clusters:
-
-	if (!rl && !allocated_size)
-		goto first_alloc;
-
-495e90fa3348 removed this shortcut, so writing to such a file has failed
-since then. 11ccc9107dc4 did not change the check. This is from reading
-the code, I did not build the old commits.
+On Tue, Dec 22, 2026 at 8:25=E2=80=AFPM Kyungjae Lee <holyting07@gmail.com>=
+ wrote:
+>
+> When a collapse range removes all clusters of a non-resident attribute,
+> ntfs_non_resident_attr_collapse_range() drops ni->runlist.lock and then
+> calls ntfs_attr_make_resident(). ntfs_attr_make_resident() walks the
+> runlist in ntfs_cluster_free(), which expects it to be locked for
+> writing, and then frees ni->runlist.rl and clears it.
+>
+> FIEMAP does not take the inode lock. ntfs_read_iomap_begin_non_resident()
+> takes only the runlist lock, and maps and merges runlist fragments under
+> it. FIEMAP on the same file while collapse range makes the attribute
+> resident therefore uses the runlist array after it was freed, frees it a
+> second time when it merges a fragment, or dereferences ni->runlist.rl
+> after it was cleared. It can also map the collapsed clusters back in
+> while the attribute record still holds the old mapping pairs.
+>
+> Keep the runlist lock held from the runlist update until
+> ntfs_attr_make_resident() has returned.
+>
+> The problem was found with an AI assistant, and the fix and this
+> changelog were written with the same assistant. Tested under QEMU on
+> x86_64: with the change, FIEMAP running against repeated whole-file
+> collapse ranges gives no KASAN or lockdep report.
+>
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+Applied it to #ntfs-next.
+Thanks!
