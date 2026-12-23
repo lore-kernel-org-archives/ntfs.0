@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010167;
-	b=n5X6FEQVsC5mZXWS6ny+mQkB9IwLc9oIeEmIYNMit+SvGho4QntuR+yy+OYI8JyEG5ZJ
-	 CZ+9aG1oJpJJAwo1HbYqKkrBz0j5duiLj6wjRpxSYG9PuRqnxG9wUcYOd148303dnJ3SX
-	 whizpfS+aulCatBCCbYxZJdsL3h8ZPYYmSKVjdHUI4I2NBh0bFt9JrWphiMVcHLx47Zy/
-	 VYo0bfUrM7hMskIZk2oRCDcrvdV/m88ZiFtvqNv0GqgUsOqbs3pZGixtgj7MXh77tW4mi
-	 VaH5ff2eN46n9dEvtIDV/V7SsF5Shf7i/AQG10fjRyMMK2lbW0Cf5V/8QeMXGVmTOZw==
+	t=1798010937;
+	b=a4VElo479RZB6q26jNHNvGmIhpucpTlhly6v42Zn0gekdMIcX/myx+yjdgUQBPb8Stwn
+	 6xxoYPWBMbwk/rgjMsSsLTNtJKWjW8df9cAg2gMnPa4Fih+JVaz8n/mNqvTApLfZFLF+a
+	 /WKqxe9G6x+nsTRdjVtGa0hCIbwQFIkHnfmQ+wsrjU4Pz6a3+ZrGli3I/lFObsPJppAqD
+	 9BsBAS+xdZLSuqzr1avqyhcNW4YQP2yc7I7UmmXJGnTH1cnkQ/MXdcdDdqfFzKjkUNC3q
+	 HP8Ca52kHxzfxRtPELttFjUCIviJ/gi+TLbuFbZZ0f4BLFOGneeh5BYi2k5sdvkwlJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010167;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Hu6QKDSw0GvipPyRnTO7xHdYkNjXbTBsSKNTdf7vdlI=;
-	b=MfcIXwLqSbGwaT8cQiMkGWmrmwARCWzMEAN+iY2uR/CRIt9dqe1Xz9SmFmDj/FkdizbL
-	 WBiRidaPxPaIEQecBJfAr/R4SBAtX1Q1ZpY+7QjEzWEC0ZgFktqccrU6ICNVAJi1/vMf/
-	 dGsJdObEf106jEJycmptw1MjUPuwrjXKkNPYxoCTxdQJk7mkYBTl3gq1inpJBzdrrceZL
-	 OQMpinBPXyKyajRxv2S/93bHgZWHc1rR4sgfXF2LSsxw2tlALRlPNNvrvid1aOVABFyXO
-	 undIsomqqY1kFiexgJGgCSqfJg65B40Qx2QSxJO4c0+Tw2jY27pJKEXYQ7ZDPcgJgeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010937;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SkSCzQqhIfbbGU6OkY6TQlpoEAc5PnQyuZfYznd1BNo=;
+	b=uP/79kIpJSz/AZTjQ2WJ7XcxmylEo6ncVTkl50chmZtr1CnKCNMNl5jN9U/e6BR0GeWv
+	 8DjftdGJcta0XXU4/tlFbFcrDrkVZjbMsNUPI5gHkO6C3ZlgZkwVsWfiZNwCUZ92JXo64
+	 JzmmRPpHVi65hNZvU28ku8ePqvmQAtRs1zqke/zmYJ0YD6t+7fwCDgQp6SO9+ijvW4lq5
+	 TWt+nvs6zfqADCnkbqHvztHISSGvHEd+tgNOrwc45ZQNSyUeaBaDyemW5c/TtqMyChjHb
+	 ERHmBBeNaNWDPjkHodrjGq0zqVJxp/yZ1KPyb1fs4SSYq2IdoypRKlezqPjgnofedTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GmHJ8q3O;
-	arc=none smtp.remote-ip=91.218.175.183
-Received: from mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ+B4nVJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A252606A334
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 07:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A252606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3120C606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 07:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GmHJ8q3O
-X-Envelope-To: ntfs@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=RE9mH6tMlB3jNrzq6ZH0n8JStR7bNSjd/P+mGpbohwg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798010164; v=1; x=1798614964;
- b=GmHJ8q3OMJZEuA4uxU85aloOPYKT+OophTABpidMRKhXhKdPEjaV1mxQnjhx49hmTFPipX+o
- jWKWa7XQuxwhkoHF9eQ43ai+yVzoMszdQfFhS7OHMDiTvI6u+rTcuQkZ6z3QsXsAaUtTVIO/7A+
- pFW4QH60LjOlVnQfjQVGNqsY=
-X-Envelope-To: ntfs@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b4dd65596c8ad3b6;
-	Wed, 23 Dec 2026 07:16:03 +0000
-X-Mizu-Trace-ID: b4dd65596c8ad3b6
-X-Migadu-Flow: FLOW_OUT
-From: baolin.liu@linux.dev
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v4 10/10] ntfs: enable large folios for ordinary files
-Date: Wed, 23 Dec 2026 15:14:24 +0800
-Message-ID: <20261223071424.2567274-11-baolin.liu@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223071424.2567274-1-baolin.liu@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ+B4nVJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC18F1F000D9;
+	Wed, 23 Dec 2026 07:28:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798010937;
+	bh=SkSCzQqhIfbbGU6OkY6TQlpoEAc5PnQyuZfYznd1BNo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NJ+B4nVJwSHZRaLegNeaw3dcwpisScauZx01Pd0eSPLpQbb4P+eEdFAbELtdDffaL
+	 l0E2yzpWQ3AfHD7BGc538flSVfDy03PM4rDFn+e72A/9HuUjIvyeddMJJ/Zv4+zQMh
+	 +Bsvi6f1+FVb5k6KfK1amY71/pwm6xsItc9OktYIbw/ikCgpgdBvfK9LYT+kKG/OjS
+	 T+lKjgYLAh16glS6a6eF/WcwK5/+9GSuwkYgcfuLPdGQKgqCOiGwCZ/sr4zFk0lzof
+	 E19ZU/6JbekgOmxov7JtVf79zF49yG99NXwgkclPf+91gf2ga2CeJKp6E/yauJoOEZ
+	 YYj7wjyTYqiYA==
+Message-ID: <sashiko-outbox-285728@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 05/10] ntfs: keep space for MFT growth during delayed
+ allocation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: baolin.liu@linux.dev
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261223071424.2567274-6-baolin.liu@linux.dev>
 References: <20261223071424.2567274-1-baolin.liu@linux.dev>
+ <20261223071424.2567274-6-baolin.liu@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -67,185 +61,219 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 07:28:56 +0000
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] ntfs: ntfs_attr_map_cluster() hardcodes is_dealloc=3Dtrue
+  bypassing reserve
+- [High] ntfs: ntfs_write_cb() hardcodes is_dealloc=3Dtrue bypassing
+  metadata reserve
+- [Medium] ntfs: volume_full check breaks AT_ATTRIBUTE_LIST resize and
+  error logging
+- [Medium] ntfs: zero-length resident resize bypasses volume_full
+  reserve guard
+- [Medium] ntfs: fallocate() on sparse holes bypasses metadata reserve
+- [Medium] ntfs: unlocked TOCTOU check in ntfs_allocate_range() bypasses
+  reserve
+--
 
-Enable large page-cache folios for ordinary, unnamed regular-file data
-streams. The iomap read, readahead, buffered-write and writeback paths
-already support them. Keep the minimum order at zero for base-page
-fallback.
+commit 77958a1485cf83b8c44d2c1f4d3e3c203b8c20a6
+Author: Baolin Liu <liubaolin@kylinos.cn>
 
-At inode initialization, exclude metadata, the files below $Extend,
-SYSTEM-marked files, directories, named/internal streams, MST-protected
-data, encrypted files, and files already using native or WOF compression.
-Newly created files, O_TMPFILE files and resident files that grow
-nonresident use the same initialization path. The preceding compression
-changes handle empty files that change compression state without changing
-their folio policy.
+ntfs: keep space for MFT growth during delayed allocation
 
-Document the CONFIG_TRANSPARENT_HUGEPAGE dependency and retained-VMA
-restrictions. No mount option or on-disk format change is needed.
+This commit reserves up to 2% of the volume (capped at 4096 clusters) for
+MFT and attribute list growth, excluding it from new file data allocations,
+new-file MFT growth, and statfs f_bavail.
 
-ntfs_iomap_put_folio_non_resident() now zeroes only up to the last sector
-of the write, not to the end of the folio: a buffered write reads only
-those from the device, and ->read_folio() zeroes the rest past the
-initialized size.  Zeroing to the end of a 2 MiB folio cost that per
-small write.
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 6145d62531e39..b26af2f4f3183 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
 
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
----
- Documentation/filesystems/ntfs.rst | 19 ++++++++++
- fs/ntfs/inode.c                    | 10 ++++++
- fs/ntfs/iomap.c                    | 57 +++++++++++++-----------------
- 3 files changed, 53 insertions(+), 33 deletions(-)
+[ ... ]
 
-diff --git a/Documentation/filesystems/ntfs.rst b/Documentation/filesystems/ntfs.rst
-index fd324f59ee..d5cc9917a9 100644
---- a/Documentation/filesystems/ntfs.rst
-+++ b/Documentation/filesystems/ntfs.rst
-@@ -12,6 +12,7 @@ The Linux NTFS filesystem driver
-    - Linux file attributes
-    - Temporary files
-    - Space accounting
-+   - Large folios
-    - Supported mount options
- 
- 
-@@ -98,6 +99,24 @@ an allocation policy, not an on-disk allocation; it is independent of the
- placement preference controlled by ``mft_zone_multiplier``.
- 
- 
-+Large folios
-+============
-+
-+With ``CONFIG_TRANSPARENT_HUGEPAGE`` enabled, ordinary regular files support
-+large page-cache folios through iomap. This includes newly created files,
-+``O_TMPFILE`` files and resident files that grow into non-resident data.
-+The minimum folio order remains zero; allocation may fall back to base pages.
-+No mount option or on-disk format change is needed.
-+
-+System metadata, directories, named streams, encrypted files and files loaded
-+with native or WOF compression retain their existing folio policy. Empty files
-+can still switch native compression on or off through ``system.ntfs_attrib``
-+or ``system.ntfs_attrib_be``. The mapping keeps its original folio order limits;
-+the native compression paths also handle large folios encountered after a
-+switch. Shared writable mappings created before enabling compression cannot
-+write compressed data; such writes fault with ``SIGBUS``.
-+
-+
- Supported mount options
- =======================
- 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9ce6d028eb..a86bde5275 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -684,6 +684,8 @@ static struct lock_class_key ntfs_dir_inval_lock_key;
- 
- void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
- {
-+	struct ntfs_inode *ni = NTFS_I(inode);
-+
- 	if (S_ISDIR(mode)) {
- 		if (!NInoAttr(NTFS_I(inode))) {
- 			inode->i_op = &ntfs_dir_inode_ops;
-@@ -708,6 +710,14 @@ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
- 		else
- 			inode->i_mapping->a_ops = &ntfs_aops;
- 	}
-+
-+	/* Enable large folios only for ordinary, uncompressed data streams. */
-+	if (S_ISREG(mode) && ni->type == AT_DATA && !ni->name_len &&
-+	    !NInoAttr(ni) && ni->mft_no >= FILE_first_user &&
-+	    !NInoExtendSys(ni) && !(ni->flags & FILE_ATTR_SYSTEM) &&
-+	    !NInoMstProtected(ni) && !NInoCompressed(ni) &&
-+	    !NInoWofCompressed(ni) && !NInoEncrypted(ni))
-+		mapping_set_large_folios(inode->i_mapping);
- }
- 
- static bool ntfs_non_resident_sizes_inconsistent(struct inode *vi,
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 8b4c7a66cc..3dd81dfd69 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -12,52 +12,43 @@
- #include "ntfs.h"
- #include "iomap.h"
- 
-+/*
-+ * Zero what the copy may have brought in from the device past the
-+ * initialized size.  iomap_write_begin() reads the sectors of the write,
-+ * from round_down(@pos) to @end_up, into a folio that is not uptodate,
-+ * through a completion that, unlike ntfs_iomap_read_end_io(), leaves the
-+ * tail of the sector holding the initialized size as it is on disk.
-+ * Nothing else of the folio was read for this write: what lies there was
-+ * either brought in by ->read_folio(), which zeroes past the initialized
-+ * size, or is not uptodate yet.  The zeroing therefore ends with @end_up;
-+ * with large folios, zeroing to the end of the folio would be many times
-+ * the size of a small write.
-+ */
- static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- 					      unsigned int len, struct folio *folio)
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	unsigned long sector_size = 1UL << inode->i_blkbits;
-+	loff_t fpos = folio_pos(folio);
- 	loff_t start_down, end_up, init;
-+	size_t zero_end;
- 
- 	start_down = round_down(pos, sector_size);
- 	end_up = (pos + len - 1) | (sector_size - 1);
- 	init = ni->initialized_size;
-+	zero_end = min_t(loff_t, folio_size(folio), end_up + 1 - fpos);
- 
- 	if (init >= start_down && init <= end_up) {
--		if (init < pos) {
--			loff_t offset = offset_in_folio(folio, pos + len);
--
--			if (offset == 0)
--				offset = folio_size(folio);
--			folio_zero_segments(folio,
--					    offset_in_folio(folio, init),
--					    offset_in_folio(folio, pos),
--					    offset,
--					    folio_size(folio));
--
--		} else  {
--			loff_t offset = max_t(loff_t, pos + len, init);
--
--			offset = offset_in_folio(folio, offset);
--			if (offset == 0)
--				offset = folio_size(folio);
-+		if (init < pos)
-+			folio_zero_segments(folio, init - fpos, pos - fpos,
-+					    pos + len - fpos, zero_end);
-+		else
- 			folio_zero_segment(folio,
--					   offset,
--					   folio_size(folio));
--		}
--	} else if (init <= pos) {
--		loff_t offset = 0, offset2 = offset_in_folio(folio, pos + len);
--
--		if ((init >> folio_shift(folio)) == (pos >> folio_shift(folio)))
--			offset = offset_in_folio(folio, init);
--		if (offset2 == 0)
--			offset2 = folio_size(folio);
--		folio_zero_segments(folio,
--				    offset,
--				    offset_in_folio(folio, pos),
--				    offset2,
--				    folio_size(folio));
--	}
-+					max_t(loff_t, pos + len, init) - fpos,
-+					zero_end);
-+	} else if (init <= pos)
-+		folio_zero_segments(folio, start_down - fpos, pos - fpos,
-+				    pos + len - fpos, zero_end);
- 	folio_unlock(folio);
- 	folio_put(folio);
- }
--- 
-2.53.0
+> @@ -2132,9 +2137,11 @@ static int __ntfs_attr_make_non_resident(struct nt=
+fs_inode *ni, const u32 data_s
+>  		/* Start by allocating clusters to hold the attribute value. */
+>  		rl =3D ntfs_cluster_alloc(vol, 0,
+>  				ntfs_bytes_to_cluster(vol, new_size),
+> -				-1, DATA_ZONE, true, false, false);
+> +				-1, ntfs_attr_alloc_zone(ni), true, false, false);
+>  		if (IS_ERR(rl)) {
+>  			err =3D PTR_ERR(rl);
+> +			if (volume_full)
+> +				*volume_full =3D true;
+>  			ntfs_debug("Failed to allocate cluster%s, error code %i.",
+>  					str_plural(ntfs_bytes_to_cluster(vol, new_size)),
+>  					err);
 
+[Severity: Medium]
+Can a zero-length resident attribute bypass the volume_full guard here?
+
+When a 0-byte resident attribute (such as an empty $DATA attribute or named
+stream) is resized in a full base MFT record, data_size is 0 so new_size is=
+ 0
+and the cluster allocation block is skipped, leaving *volume_full false.
+ntfs_attr_record_resize() then fails with -ENOSPC because the non-resident
+header is larger than the 24-byte resident record, so
+ntfs_resident_attr_resize() falls through to ntfs_mft_record_alloc() with
+base_ni set and grows $MFT out of vol->mft_reserved_clusters.
+
+[ ... ]
+
+> @@ -5120,6 +5130,15 @@ static int ntfs_resident_attr_resize(struct ntfs_i=
+node *attr_ni, const s64 newsi
+>  		/* Resize non-resident attribute */
+>  		return ntfs_non_resident_attr_expand(
+>  				attr_ni, newsize, prealloc_size, holes, NULL);
+> +	} else if (volume_full) {
+> +		/*
+> +		 * There is no cluster for the value.  Room elsewhere could
+> +		 * only keep the attribute resident in a new extent record,
+> +		 * and growing the MFT for that record would come out of the
+> +		 * metadata reserve, which belongs to the writes that were
+> +		 * acknowledged before the space ran out.
+> +		 */
+> +		goto put_err_out;
+>  	} else if (err !=3D -ENOSPC && err !=3D -EPERM) {
+>  		ntfs_error(sb, "Failed to make attribute non-resident");
+>  		goto put_err_out;
+
+[Severity: Medium]
+Does this unconditional volume_full exit break resident AT_ATTRIBUTE_LIST
+growth and suppress non-ENOSPC error logging?
+
+For AT_ATTRIBUTE_LIST, which cannot be moved into an extent record, returni=
+ng
+here skips the fallback that calls ntfs_inode_free_space() to move another
+attribute out of the base record into already-attached extents or free MFT
+records without allocating clusters, causing avoidable -ENOSPC failures
+during writeback.
+
+Also, __ntfs_attr_make_non_resident() sets *volume_full on any
+ntfs_cluster_alloc() error rather than only -ENOSPC, so genuine -EIO or
+-ENOMEM failures hit this branch before the ntfs_error() below and are no
+longer logged.
+
+[ ... ]
+
+> @@ -5587,8 +5607,8 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s6=
+4 vcn_start, s64 *lcn_start,
+>  		}
+>  	}
+> =20
+> -	rlc =3D ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from, DATA_ZON=
+E,
+> -			false, true, true);
+> +	rlc =3D ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from,
+> +				 ntfs_attr_alloc_zone(ni), false, true, true);
+>  	if (IS_ERR(rlc)) {
+>  		err =3D PTR_ERR(rlc);
+>  		goto out;
+
+[Severity: High]
+Should is_dealloc be (lcn =3D=3D LCN_DELALLOC) instead of hardcoded true he=
+re?
+
+Because ntfs_cluster_alloc() enforces vol->mft_reserved_clusters only when
+!is_dealloc, passing true here lets non-delalloc LCN_HOLE allocations, such
+as O_DIRECT writes via ntfs_write_da_iomap_begin_non_resident(), bypass both
+vol->mft_reserved_clusters and vol->dirty_clusters.  On success,
+ntfs_cluster_alloc() also calls ntfs_release_dirty_clusters(vol, rl->length=
+),
+draining unrelated files' delayed-allocation reservations so acknowledged
+buffered writes can fail with -ENOSPC at writeback.
+
+[ ... ]
+
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 5a041108cecf8..b666c283f6dd2 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1483,7 +1483,8 @@ static int ntfs_allocate_range(struct ntfs_inode *n=
+i, int mode, loff_t offset,
+>  		need_space =3D end_vcn - start_vcn;
+>  	if (need_space > 0 &&
+>  	    need_space > (atomic64_read(&vol->free_clusters) -
+> -			  atomic64_read(&vol->dirty_clusters))) {
+> +			  atomic64_read(&vol->dirty_clusters) -
+> +			  vol->mft_reserved_clusters)) {
+>  		err =3D -ENOSPC;
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Does need_space miss sparse holes below ni->allocated_size?
+
+When fallocate() targets a hole below ni->allocated_size (for example after
+ftruncate() or FALLOC_FL_PUNCH_HOLE), need_space is non-positive and this
+reserve check is skipped.  ntfs_attr_fallocate() then allocates clusters via
+ntfs_attr_map_cluster() with is_dealloc=3Dtrue, draining
+vol->mft_reserved_clusters and spuriously decrementing vol->dirty_clusters.
+
+[Severity: Medium]
+Can concurrent fallocate() or writeback race with this unlocked check and
+consume vol->mft_reserved_clusters?
+
+CPU0 (fallocate)                  CPU1 (writeback)
+ntfs_allocate_range()
+  read free_clusters (5000)
+                                  ntfs_cluster_alloc(..., is_dealloc=3Dtrue)
+                                    down_write(&vol->lcnbmp_lock)
+                                    free_clusters -=3D 900  (4100)
+                                    dirty_clusters -=3D 900 (0)
+                                    up_write(&vol->lcnbmp_lock)
+  read dirty_clusters (0)
+  5000 - 0 - 4096 =3D 904 ok        <-- sees 904 instead of 4
+  ntfs_attr_fallocate()
+    ntfs_attr_map_cluster()       <-- allocates into metadata reserve
+
+ntfs_fallocate() holds only per-inode locks and does not reserve clusters
+before ntfs_attr_map_cluster() calls ntfs_cluster_alloc() with
+is_dealloc=3Dtrue.  Concurrent fallocate() calls on different files can
+similarly both pass this check and exhaust the reserve.
+
+> diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+> index fb2dc765779ff..1e58c13186b0c 100644
+> --- a/fs/ntfs/lcnalloc.c
+> +++ b/fs/ntfs/lcnalloc.c
+
+[ ... ]
+
+> @@ -223,8 +228,11 @@ struct runlist_element *ntfs_cluster_alloc(struct nt=
+fs_volume *vol, const s64 st
+> =20
+>  	/* Take the lcnbmp lock for writing. */
+>  	down_write(&vol->lcnbmp_lock);
+> -	if (is_dealloc =3D=3D false)
+> +	if (!is_dealloc) {
+>  		free_clusters -=3D atomic64_read(&vol->dirty_clusters);
+> +		if (zone =3D=3D DATA_ZONE || noreserve)
+> +			free_clusters -=3D vol->mft_reserved_clusters;
+> +	}
+
+[Severity: High]
+Does gating vol->mft_reserved_clusters on !is_dealloc allow compressed file
+writes to bypass the metadata reserve?
+
+fs/ntfs/compress.c:ntfs_write_cb() {
+	...
+	rlc =3D ntfs_cluster_alloc(vol, new_vcn, new_length, -1, DATA_ZONE,
+			false, true, true);
+	...
+}
+
+ntfs_file_write_iter() dispatches compressed writes synchronously to
+ntfs_compress_write() -> ntfs_write_cb() without holding a delayed-allocati=
+on
+reservation.  Because ntfs_write_cb() hardcodes is_dealloc=3Dtrue, compress=
+ed
+writes bypass both vol->mft_reserved_clusters and vol->dirty_clusters and
+spuriously call ntfs_release_dirty_clusters(), which can cause acknowledged
+buffered writes on other files to fail with -ENOSPC at writeback.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223071424.2567=
+274-1-baolin.liu@linux.dev?part=3D5
