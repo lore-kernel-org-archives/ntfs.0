@@ -1,47 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006032;
-	b=Uvcb5rgzfg88BlMty1cL+zR4+nsjJo5wGB9ACIrVpq4zAKiDT0p7uje53eVXASN6i8IH
-	 Ml4pEJe+L+RWr4xVMZiGW8zgY08WAanUzSVumyDxBnB7OKKKoRj2+FgaPtsXd9KMHhtFg
-	 2FHK6ubNC6+TzmpOW4aDkrkdUXAONtQ1MHiDzuh+Sk0QlLjPqrzdsh6DTipP3JHo4TpFF
-	 l5Gv99kRztkFJDGWgXLSbw8pfNLA+m4Uzco0KPb8LXs+Cs44P1o2WKSd5Vpt613BKZhvw
-	 GlsGSB0jws/Vu9dfM4VMDfORjFPBrg8Y1CJGIUX2PZz8B0VPi+Hf5vV5jPy0KYIFTXQ==
+	t=1798006558;
+	b=w+lmtFWPTJy/D5Qw1hwHtYx1JS04xHbrH0DnWRMl3KhfPfkvY6v8xHnq2icwv+bnBplo
+	 02aH7AN9hXGOwfpySkg8dHUdUlo1AgB/spjIvkY5r60jQ16adgnOeFCW8ZMjXu4ENflx2
+	 iYiCgXRE4hY4epNaAb4IjhYnVRaxiwOnoX/B97Euwd9wLcV6Yzv6h+dQHF4i4ywQrCEkQ
+	 wvR4Qxwl2PRVbeFngqXHu6JdkkRS3RauULRMNALz1MZRkG/Ff+awCrNmF0SVCzMHkX0uF
+	 FXI3As8inDfZ6HISDnldWU1matM9ZNlwYwiH3JMyZBRbruMw8yul6Nnsb3oBTXphVaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006032;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6Nb9w5858Ttse9KFmxZZJJjYANbX9E6iZO8FfGS6REM=;
-	b=NQ8SKOr/lgLf5ieRyzybEoDeF1mushpZ31en+DPTY8B/r02Yh7LCuVNfIsTlX0XfBQN0
-	 CVwYbslVwXviJXBXtwoIOV8tuLv2COvr5il0sXqZjHUESP/nOKBn6yokp1Dsnu8lBgubM
-	 uBBRJY10C7XUoitmbs5JEtC4wGPUOuU0FLuhIhHV4ydRKpXCqwnbS9/Yo1zk9Cx6mpjpw
-	 fV7YNviBd5Sb7NeyLIc+dQDf5v4JICIqrqDDC0JP6uB0okzzvlR4rNfc+ArIG4gxdLMCL
-	 we91BVirqCvWaHcvwT6+AdUaXCis2II2/iK8QMcTe8DBQ0Pn5C10Ytg4BXip6Mq4wsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006558;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:From:User-Agent:
+	 MIME-Version:To:CC:Subject:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=x4RiHKkRHhH1cl9Atd5ZSlVLzgKG82PofVW2iJBJmmE=;
+	b=vmX0CAljxjmFnjX/O48nBG3XNwM+i/NMKirpVqg9o/HEbP4S9ee1Usu7vqbeTHZvT60X
+	 Pzl8y0WuyvuQ8mR3kZjXgfPDgKxMA9mLBZBHF4gyh2Qv/SlzD2dtzAG0kLx8UXXvGgkUN
+	 XG0cO5fF0UKkSe6/eYcX/4W2yVTQx4HoF2HgddJzDtrlTz+XX+t8MsWIwwkvRdLQ64c8k
+	 QqHzwyahHtYFT32JfzycRizgqE+iKkfoPDn1YxDlKgL2DuDx53zEm+T36tGqIP1VggPjp
+	 CjeO6lR6AUYFfDCqP/+KKD7oy9b4001p0qSjFKogUYSsFsVDkRjMlSNOVCI7X8hjzvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fxdl+Euz;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=WX70stsv;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA4B606A31A
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 06:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA4B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E51606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 06:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E51606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fxdl+Euz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=6Nb9w5858Ttse9KFmxZZJJjYANbX9E6iZO8FfGS6REM=;
-	b=fxdl+Euzd6HUOd+QMqttE1BHW+kdqow6hVmKl1TpccrQysafz95HuGRc5/N0Ev
-	UbonawT2dM/jxp8IPdMHHhqjczLmxt7CLIITf9lNjCqXjoLB0YLc45tLJJ3JBpK+
-	gjk1vSvVeUgvrLB3hgdGiBbiaYNso3TqMbCVlbuzotkWY=
-Message-ID: <207bf70d-0e25-4cf2-a2ec-9f6d652f23b3@163.com>
-Date: Wed, 23 Dec 2026 14:06:53 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=WX70stsv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=Message-ID:Date:From:MIME-Version:To:Subject:
+	Content-Type; bh=x4RiHKkRHhH1cl9Atd5ZSlVLzgKG82PofVW2iJBJmmE=;
+	b=WX70stsvT4igheB2r3xpOiWLIY6tcTd7SleG+AF4VCyRjP/PlLmB95C6t+nYNT
+	wvsk4b0h9Aorqno71gCGXoGkVGyZDP7PdgZwGyhAy+1x9bz3MedwKmgFp1Qxh/Um
+	8w3eBXBqBbnCp/e7N0vMOeSvtw9ozsNEa9L9ULYiUiUwQ=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PykvCgD3X70AZytrJGtCFw--.28934S2;
+	Wed, 23 Dec 2026 14:15:28 +0800 (CST)
+Message-ID: <6B2B66E0.3000001@126.com>
+Date: Wed, 23 Dec 2026 14:14:56 +0800
+From: Hongling Zeng <zhongling0719@126.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:31.0) Gecko/20100101 Thunderbird/31.2.0
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -51,88 +56,168 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/16] ntfs: trace volume synchronization, shutdown and
- errors
-To: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
- Dandan Wu <wudandan@kylinos.cn>, Baolin Liu <liubaolin@kylinos.cn>
-References: <20261221095207.2997647-1-dand_wu@163.com>
- <20261221095207.2997647-13-dand_wu@163.com> <ayoFVmXLeQTHhbU9@hyunchul-PC01>
-Content-Language: en-US
-From: =?UTF-8?B?5ZC05Li55Li5?= <dand_wu@163.com>
-In-Reply-To: <ayoFVmXLeQTHhbU9@hyunchul-PC01>
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org, 
+ hyc.lee@gmail.com
+CC: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ liubaolin@kylinos.cn
+Subject: Re: [PATCH v14 0/6] ntfs: synchronize the in-memory size handling
+References: <20261223040018.1875121-1-zenghongling@kylinos.cn>
+In-Reply-To: <20261223040018.1875121-1-zenghongling@kylinos.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H5T9ZCtrpHY3RA--.22855S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyrCFyUtF1UArW7ZF47urg_yoW8ZrWDpF
-	Z3KFy2kr4rAr47Xasrtr48Zr1Ivr1agr4UCryrK3ZavasIqr17WFn7KFyY9FW0yr97Cr1f
-	JF4UCrZ8Z3yj9FUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRV6wNUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6QH+lmsrZQG5gwAA3e
+X-CM-TRANSID:PykvCgD3X70AZytrJGtCFw--.28934S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKryxAry7CFWxGFWrJryUGFg_yoWxurWfpF
+	ZIgrn8tr1qy3yI9rnxtr48X3WFkws5Jr15GFy3tF1xA34DWr1xXFyfK34FqrWDCrZ2qayD
+	trs8W3s7CF98AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbiSdUUUUU=
+X-CM-SenderInfo: x2kr0wpolqwiqxrzqiyswou0bp/xtbBrgB-UGsrZwC07gAA38
 
+Hi all:
+     I am dropping v14, please do not review it further. Sorry for the 
+number
+of revisions.
 
+1/6 is not ready and it is not a wording problem. Freeing the clusters
+of an attribute while its page cache is in use is not excluded by
+anything: on UML with PROVE_LOCKING, 60s of concurrent xattr, write and
+fallocate load put a cluster release inside an in-flight metadata read
+3658 times. The folio that read leaves behind is then backed by clusters
+that are gone. Each revision so far has answered one such window with
+another check, which only moved it.
 
-在 2026/12/22 13:06, Hyunchul Lee 写道:
-> Hi Dandan,
-> 
->   static struct workqueue_struct *ntfs_wq;
-> @@ -491,14 +492,16 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
->   	flags &= ~(le16_to_cpu(clear_bits) & le16_to_cpu(VOLUME_FLAGS_MASK));
->   	if (dirty_if_errors && NVolErrors(vol))
->   		flags |= le16_to_cpu(VOLUME_IS_DIRTY);
->   	ntfs_debug("Entering, old flags = 0x%x, new flags = 0x%x.",
->   			le16_to_cpu(vol->vol_flags), flags);
->   
-> -	if (le16_to_cpu(vol->vol_flags) == flags)
-> -		goto done;
-> +	if (le16_to_cpu(vol->vol_flags) == flags) {
-> +		mutex_unlock(&ni->mrec_lock);
-> +		return 0;
-> +	}
->   
->   	ctx = ntfs_attr_get_search_ctx(ni, NULL);
->   	if (IS_ERR(ctx)) {
->   		err = PTR_ERR(ctx);
->   		ctx = NULL;
->   		goto put_unm_err_out;
-> @@ -511,21 +514,23 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
->   
->   	vi = (struct volume_information *)((u8 *)ctx->attr +
->   			le16_to_cpu(ctx->attr->data.resident.value_offset));
->   	vol->vol_flags = vi->flags = cpu_to_le16(flags);
->   	mark_mft_record_dirty(ctx->ntfs_ino);
->   	ntfs_attr_put_search_ctx(ctx);
-> -done:
->   	mutex_unlock(&ni->mrec_lock);
->   	ntfs_debug("Done.");
-> -	return 0;
-> +	err = 0;
-> +	goto trace_out;
->   put_unm_err_out:
->   	if (ctx)
->   		ntfs_attr_put_search_ctx(ctx);
->   	mutex_unlock(&ni->mrec_lock);
->   	ntfs_error(vol->sb, "Failed with error code %i.", -err);
-> +trace_out:
-> +	trace_ntfs_volume_flags(vol, set_bits, clear_bits, dirty_if_errors, err);
-> 
-> ntfs_sync_volume_dirty_state() always passes the same set_bits,
-> clear_bits arguments, but the resulting dirty bit depends on
-> NVolErrors(vol). As a result, setting and clearing VOLUME_IS_DIRTY can
-> produce the same output.
-> 
-> How about storing the old and new volume flags under ni->mrec_lock?
-> 
-> --
-> Thanks,
-> Hyunchul Lee
-
-Hi Hyunchul,
-
-Thank you for the review. I'll incorporate your suggestions and fix the
-issues reported by sashiko, and send out v5 shortly.
+So I will post the writeback and metadata-read exclusion first, and 1/6
+after it. The rest comes back as a series of five: 2/6, 4/6 and 5/6
+unchanged, 3/6 without its ntfs_enlarge_attribute() hunks, and the trim
+refactor from 6/6. They build with W=1 on x86_64 and um without new
+warnings, checkpatch reports no errors or warnings, and they ran on UML
+with no lockdep or BUG reports and no data lost on re-read.
 
 Thanks,
-Dandan
+Hongling
+
+在 2026年12月23日 12:00, Hongling Zeng 写道:
+> The in-memory size fields of an ntfs inode - data_size,
+> initialized_size, allocated_size and the compressed size - are meant to
+> be protected by size_lock, but the iomap readers and the runtime
+> writers reach them without the lock in several paths, and the mmap
+> write fault path extends initialized_size without the MFT record lock
+> every other caller of ntfs_attr_set_initialized_size() holds.
+>
+> The first patch fixes a bug found while auditing those paths: a failed
+> write leaves the attribute extended. The next four close the races: the
+> iomap paths take a coherent snapshot of initialized_size, the writers
+> publish the sizes under size_lock, the fault path is serialized with the
+> MFT record lock, and the mmap prepare path reads initialized_size under
+> the size lock. The last patch extracts the size trim that the two
+> write-path rollbacks share, without changing behaviour.
+>
+> On an internal attribute the rollback still races the page cache: a writer
+> can dirty a folio in the range that is dropped or freed, a reader can fill
+> it again before the clusters go away, and a writeback pass can keep using
+> an extent it mapped before the free. The attribute paths take no lock that
+> excludes the other users of that mapping, unlike the file paths, which take
+> the mapping invalidate lock across their size updates. Giving the attribute
+> paths the same exclusion is a separate change and is not attempted here.
+>
+> This series is based on ntfs-next.
+>
+> Tested on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs: no
+> lockdep or BUG reports, and no data lost on re-read after dropping the
+> page cache, with and without fault injection. The rollback was also
+> driven with the attribute lookup failed on purpose, and gives up on the
+> trim when the page cache of the attribute is still busy. Named streams
+> were driven through NTFS_IOC_STREAM_WRITE: the size came back on every
+> failed write and no folio was left over the freed clusters. Compile-tested
+> on x86_64 and um with W=1.
+>
+> Changes in v14:
+>
+> - 1/6: use truncate_inode_pages() for the drop.  The range form computed
+>    (LLONG_MAX + 1) >> PAGE_SHIFT for the last index, which is 0 once pgoff_t
+>    is 32 bits, so nothing was dropped there.
+>
+> - 1/6: skip the writeback check for a named stream.  The stream ioctl holds
+>    the inode lock and the mapping invalidate lock across the write, so no
+>    other thread is on that mapping and the second truncate pass waits for
+>    the folios it drops; the check only made the rollback give up on every
+>    non-empty stream.  The i_size restore added in v13 goes with it.
+>    (sashiko)
+>
+> - 6/6: drop the clause saying that an internal attribute keeps its folios,
+>    which 1/6 changed.  (sashiko)
+>
+> Changes in v13:
+>
+> - 1/6: drop the page cache at or past the size to keep before freeing the
+>    clusters, so a folio filled before the shrink is not read back once its
+>    clusters have been handed to someone else, and let i_size follow
+>    data_size when the rollback gives up on a named stream.
+>
+> Changes in v12:
+>
+> - 1/6: gate the trim on the page cache.  Writeback maps a range under
+>    mrec_lock but submits the bio after releasing it, so a cluster the trim
+>    frees can be under I/O when the drain returns.  Take the record lock
+>    first, and skip the trim when filemap_range_has_writeback() finds a
+>    dirty, locked or writeback folio at or past the size to keep.  Shorten
+>    the comment to match.  (sashiko)
+>
+> - 2/6: init the two initialized_size snapshots to zero.  Both are
+>    assigned on every path that reads them, but gcc cannot see it through
+>    container_of() and warns under W=2.  (sashiko)
+>
+> - 3/6 to 6/6: no change, patch-id verified against v11.
+>
+> Changes in v11:
+>
+> - 1/6: no code change.  Correct the locking rationale: the rollback is
+>    entered with the attribute inode's mrec_lock released, and callers such
+>    as ntfs_setxattr() do hold the base inode's record lock across the
+>    write, which writeback of an internal attribute does not take, while
+>    the resident read and write paths, which do take it with a folio
+>    locked, cannot be on this attribute while it stays non-resident under
+>    that lock.
+>
+> - 3/6: ntfs_enlarge_attribute() dropped the second read of
+>    initialized_size and the test on it.  The grow in between moves
+>    allocated_size and data_size only, and the record lock the caller
+>    holds across the call excludes the other writers, so the test could
+>    not have been false.  (Baolin Liu)
+>
+> - Rebased onto the current ntfs-next tip, three commits in, one of them
+>    rewriting the synchronous attribute write next to the code added here.
+>    No other change.
+>
+> Changes in v10:
+>
+> - 1/6: fix the reason given in the locking comment.  It is the writeback
+>    path that locks a folio before ni->mrec_lock; the resident readers are
+>    not an example on a path already limited to non-resident attributes.
+>
+> - 2/6: take the snapshot of initialized_size only when the head-cluster
+>    condition reads it, so that an aligned write, which is the common case,
+>    does not take size_lock twice back to back.  Both write paths had the
+>    same redundant acquisition.
+>
+>
+> Hongling Zeng (6):
+>    ntfs: roll back the size update when the attribute lookup fails
+>    ntfs: read initialized_size under size_lock in the iomap paths
+>    ntfs: update the in-memory sizes under the size lock
+>    ntfs: serialize the mmap write fault initialized size update
+>    ntfs: read initialized_size under size_lock in the mmap prepare path
+>    ntfs: share the size trim between the write path rollbacks
+>
+>   fs/ntfs/aops.c   |  13 +++-
+>   fs/ntfs/attrib.c | 107 +++++++++++++++++++++++++++------
+>   fs/ntfs/attrib.h |   3 +-
+>   fs/ntfs/ea.c     |   3 +
+>   fs/ntfs/file.c   |  32 +++++-----
+>   fs/ntfs/index.c  |   5 ++
+>   fs/ntfs/inode.c  | 153 +++++++++++++++++++++++++++++++++++++++++------
+>   fs/ntfs/iomap.c  | 118 +++++++++++++++++++++++++++---------
+>   8 files changed, 349 insertions(+), 85 deletions(-)
+>
+>
+> base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
 
