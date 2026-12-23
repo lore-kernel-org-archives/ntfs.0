@@ -1,70 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007480;
-	b=X2KqTElYCvLQZ28xAbupC+S9cQETVzqomszNcPuDCzq+Auv6E4Tc+Fivo7U/FPBVhz5I
-	 FtXEEz6IueH8kL4YOi4Uxi/NjP++JaQeFPOWRkipeoo26ipWhxo7LI8iVppUQf2yWR9sz
-	 qEzvMTZ5K9jFGCXETSg46KsGVgstNDc4xuprDh71s8vNqQdBwTcwg+DUtqUKgMYEZZlMl
-	 m3ecNxnTR/DmMJ/1k5gIb8463QK4HiTMhp/UF4KGBr/4Sz6ggGWOKmca/5F9UVOyYaJfh
-	 VO9UWyPIgJzsdYHfuXYAkmmdxyRUUpXs91w956rA7MarNAzweyXZPPOmSx4JGJzK2Vw==
+	t=1798007852;
+	b=4Fk/Ou470zmC4oRIyDvjVdbByl0EecohhVQ7iaxhqxlo1QCVhLDRRhyFOVTV7sE0qsIo
+	 VLFiqalXnMnhrW+5efQ8fnC+dKcbYhmUBCmOHjOtr0RG3haecgM2/Rc/Z8VLbXI5YPa9V
+	 5t3LHjBT/XQGOWmSMjmPNv//Qn6FgB3KqkF27wxceToRoVDQb86CS1n6ZH5XtG8P6a4wB
+	 dCKyO6lrsuVrFwI7m/mN0Fdyp4ZfUv3ZIY+C2kae78zRSnR1pKegsbf9S9Prf/mR4YzkF
+	 SFNDmjj/54O3fyLxk5yG0MMRcUI96eou2GzMqHFoJcd+jygw2g2ajuw9OXMk2q+ynoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007480;
-	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=coL63A1wM5O9CVqKeKvfR5XAFD+1/Zj7b9QoUUaHjtw=;
-	b=YYdkTIXkmHSOW7Vm2Fe4u32LY9RDfqnUZbvY5tTEUeovG6oK43C0j7eFT3W2sNyPrvp7
-	 W4uY7dSxFe2JXD4BXGqLQ3h7UgylB1tOqNl/YatrvWiOYG7+fwvzthgEp11yfL8z0HNC/
-	 xjJinZjdctBxlK9XPZfpKCE6VFeFWwPEAL1BKG8wvmfOm+1AmyYTKkfuVULTrINuXXamX
-	 u4T4d2DWE5VKfRB+3e6nrDvlAfpjrPDB3UeOmV6KjLG7gNo+2UsVOShX9RolmyA5ZIhfE
-	 Bv6rPY0FUzS6q9gJoXqep3yDu2biSxN6NNzhoyE5ZdpKp8cZbOVZ3bgOkjdH3b4rXAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007852;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=AhhY86qGxm3Coky6gDIlxFWcQGuM+/tKqmoPM83lBYE=;
+	b=3J0Pkz9A8VTj+Ngtqzu7x1yRgpA4hPx9v3tpYDlpsnk1r/MzCCOi6nmfq/x1bNSBIeht
+	 y5fW0yuvS0eADRSCaM6zshw0cIH6CNb9CG+P5zHuhBZv2S1MysSl05ddagbd4mKmcgg1X
+	 qGi1wMrXtJnNVtRr6wI2hNSkgEAJsoXLJ5GMELZZpjGEmNfReT44WtI1tLFl0nNmHbwiA
+	 WTZWY5cr1y58EC7lNn2+FvAj7NoVJvszr0zTawQckhojbK4HXj/4jgl8KomxbC5kNuiib
+	 VyEjUEw1k1j/6zG5XFQQ1zr/2zXmyZjZHHT7gk/w/IsBRufz4qChH1rRpgmXWkV2gQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fyn56Nxf;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7CE606A338
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 06:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7CE606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 7132e15cfe9a11f19a56ed5b684f684d-20261223
-X-CID-CACHE: Type:Local,Time:202612231421+08,HitQuantity:1
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:984b602c-dc17-4fca-82ca-5911f0cbe05a,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:1a8edd2e65eb0d6660aa3ea0e65da0d9,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7132e15cfe9a11f19a56ed5b684f684d-20261223
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 405543883; Wed, 23 Dec 2026 14:31:10 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH 2/5] ntfs: update the in-memory sizes under the size lock
-Date: Wed, 23 Dec 2026 14:31:01 +0800
-Message-Id: <20261223063104.1954641-3-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223063104.1954641-1-zenghongling@kylinos.cn>
-References: <20261223063104.1954641-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37356606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 06:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37356606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fyn56Nxf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=AhhY86qGxm3Coky6gDIlxFWcQGuM+/tKqmoPM83lBYE=;
+	b=fyn56NxfaPwx6Ua4d85KErmGw6eVYcqIEE7i35McDJ/AWA/OuTp4ed/KJJ4+WR
+	tIjacfgA1W83EjhHwqh5WKi2Uskt8SlLAn+Qvg6WS2ncm37ysHXdpwxMZgVQuD7Q
+	U5cMz9r32unEs4k98apj3gNsNsOoB2VlP8sjjpJZfNesI=
+Received: from [IPV6:2409:8951:626:808:12c7:f917:a010:ca65] (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAneQgabCtrnFytMg--.31927S2;
+	Wed, 23 Dec 2026 14:37:15 +0800 (CST)
+Message-ID: <c6a42e90-2005-4dff-8177-decf98f2157d@163.com>
+Date: Wed, 23 Dec 2026 14:37:09 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -74,390 +54,542 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ntfs: map all extents if the first one has a single
+ cluster
+To: Richard Varone <rich.varone271@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev
+References: <20261222114623.154272-1-rich.varone271@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261222114623.154272-1-rich.varone271@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgAneQgabCtrnFytMg--.31927S2
+X-Coremail-Antispam: 1Uf129KBjvAXoWfCw4fZr1DJFWUJF1kurWxZwb_yoW8ZF4kKo
+	WF9w4avw4DKrZYkw4qka1fJrZxuFW7ur15AF4j9w4Yya4Sq34kC3W3tw47XayrGFWFgr1U
+	ta48WrsayFZ0qr9xn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUOsjbUUUUU
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hvGkWsrbBtDpgAA30
 
-The runtime mutation paths update data_size, initialized_size and
-allocated_size without size_lock, racing with the readers that use the
-lock to obtain a coherent snapshot.
 
-Protect the shrink and expand tails, make-resident and resident-resize
-paths, insert/collapse range, KEEP_SIZE rollback, preallocation
-trimming, the index root reparent, the compressed size recalculation,
-and the writers in ntfs_attr_set_data_size() and ntfs_new_attr_flags().
-Group assignments that form one logical size-state update into the same
-critical section where possible.
 
-The attribute record updates and the record dirtying stay outside the
-lock; they are serialized by the mft record lock.  The checks that gate a
-few of the stores, such as the bounds of ntfs_attr_set_data_size(), also
-read the fields without the lock: they run under the same record lock,
-which already serializes them against the other writers, so size_lock is
-still only needed to publish the new value to readers.  The inode load,
-creation and eviction paths are unchanged, because the inode is not
-concurrently visible there.  All the paths here are already serialized
-against one another by the inode lock or the relevant MFT record lock;
-size_lock only publishes the result to readers.
+在 2026/12/22 19:46, Richard Varone 写道:
+> truncate() to a smaller size can replace data that the file should keep
+> with zeros, although it returns success. This happens if the first extent
+> of the file covers exactly one cluster, more extents follow, and the
+> runlist is not in memory yet, for example after a mount. Extending such a
+> file fails with EIO, and a write() to its second cluster with ERANGE.
+> 
+> Such a file is valid: when its MFT record is full, its mapping pairs
+> continue in other MFT records. ntfs3 made 14 of them in a test with 140
+> files that got hard links and then grew by one cluster at a time.
+> 
+> ntfs_mapping_pairs_decompress() ends the runlist of the first extent with
+> an LCN_RL_NOT_MAPPED element if more extents follow, but only if
+> highest_vcn is not zero. It takes zero as "there is a single extent", but
+> zero is also the highest_vcn of a first extent with one cluster. The
+> runlist then ends with LCN_ENOENT after that cluster, so
+> ntfs_attr_map_whole_runlist() skips all other extents and still marks the
+> runlist as fully mapped. On truncate, ntfs_rl_truncate_nolock() extends
+> this short runlist to the new size with a hole, and the hole is written to
+> the disk in place of the clusters of the file.
+> 
+> If highest_vcn is zero, use the number of decoded clusters and the
+> allocated size to see whether more extents follow. If so, the runlist of
+> the first extent now ends with an LCN_RL_NOT_MAPPED element.
+> 
+> If the other extents are missing on a damaged volume, that element stays,
+> but the checks at the end of ntfs_attr_map_whole_runlist() and
+> ntfs_read_inode_mount() skip a highest_vcn of zero and take the runlist as
+> complete. Make them refuse it if the runlist is still not mapped where the
+> next extent should start.
+> 
+> A highest_vcn of zero can also mean that it is not set. This is accepted as
+> before for a single extent of several clusters that covers the allocated
+> size. Refuse it in two cases that gave no error so far: in a later extent,
+> which can never end at VCN 0, and in a first extent of several clusters
+> that ends before the allocated size.
+> 
+> The problem was found by an AI assistant (Claude) that looked for the
+> cause of a failed stress test. It also wrote the fix and this message.
+> An automatic review by sashiko-bot found the gap in the two checks, and
+> Ernest Borowski pointed out the two cases with a wrong length.
+> 
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Richard Varone <rich.varone271@gmail.com>
+> ---
+> Changes in v2:
+> - ntfs_attr_map_whole_runlist() and ntfs_read_inode_mount() now refuse a
+>    runlist that is still not mapped after a first extent of one cluster,
+>    as the sashiko-bot review of v1 found and proposed.
+> - ntfs_mapping_pairs_decompress() now refuses a highest_vcn of zero in a
+>    later extent, and in a first extent of several clusters that ends before
+>    the allocated size. Ernest Borowski pointed out both cases.
+> - Rebased on ntfs-next d2faffaa16da.
+> Thanks to both.
+> 
+> v1: Message-ID <20261220051805.3370732-1-rich.varone271@gmail.com>
+> 
+> Tested in QEMU on x86_64 with KASAN and lockdep. The script of v1, 4 KiB
+> clusters, ntfs3 makes the files:
+> 
+>                                    files that lost data
+>    ntfs-next d2faffaa16da          14 of 140
+>    ntfs-next with this patch        0 of 140
+>    v7.4                            14 of 140
+>    v7.4 with this patch             0 of 140
+> 
+> The script below makes damaged images from nothing; its header describes
+> them. ntfs should refuse to truncate the file in 1, 3 and 4, and to mount
+> image 2:
+> 
+>                                    1        2        3        4
+>    ntfs-next d2faffaa16da          -        -        -        -
+>    ntfs-next with v1               refused  -        -        -
+>    ntfs-next with this patch       refused  refused  refused  refused
+>    v7.4                            -        -        -        -
+>    v7.4 with this patch            refused  refused  refused  refused
+> 
+> Refused means that ftruncate() or mount() fails, - means that it returns
+> success. In 5, a single extent whose highest_vcn is not set still works on
+> all of them.
+> 
+> In image 3 only highest_vcn is wrong and the mapping pairs are whole.
+> ntfs could read such a file before; with this patch, reading past its
+> first extent fails with EIO.
+> 
+> On ntfs-next the kernel log of these runs has no KASAN or lockdep report.
+> On v7.4 every boot warns in mm/slab_common.c, as ntfs3 and ntfs both create
+> a kmem_cache named ntfs_inode_cache, and a truncate can give a lockdep
+> report on &ni->extent_lock and &mft_ni_runlist_lock_key, with or without
+> this patch.
+> 
+> Not tested: other architectures and a full xfstests run.
+> 
+> The script:
+> 
+> #!/bin/sh
+> # SPDX-License-Identifier: GPL-2.0
+> #
+> # ntfs: damaged attributes pass as complete if the highest VCN of an extent
+> # is zero.
+> #
+> # The script makes damaged images from nothing. ntfs must refuse 1 to 4 and
+> # accept 5:
+> # 1. ntfs3 makes files as the script of v1 does, so that in some of them the first
+> #    extent of the data has one cluster and a second extent follows in another
+> #    MFT record. The script removes the second extent from the attribute list
+> #    of one such file. ntfs then truncates the file: this must fail.
+> # 2. mkntfs with 64 KiB clusters makes $MFT a single extent of one cluster.
+> #    The script raises its allocated size to two clusters in $MFT and $MFTMirr,
+> #    as if the extent with the second cluster was lost. ntfs must refuse to
+> #    mount the image.
+> # 3. The file of 1 again, but with its second extent still in the list. The
+> #    script only sets the highest VCN of that extent to zero, which its mapping
+> #    pairs contradict. The truncate must fail.
+> # 4. ntfs3 makes a file of 5 clusters in one extent. The script sets the
+> #    highest VCN to zero and the length of the run to 2 clusters. The truncate
+> #    must fail.
+> # 5. Another such file, but only the highest VCN is set to zero. This is not
+> #    seen as damage: a highest VCN of zero can mean that it is not set. ntfs
+> #    must read the file and truncate it with the right contents.
+> #
+> # Run it as root on a test machine. It needs the drivers ntfs and ntfs3 (with
+> # NTFS_FS=y, ntfs3 can only be a module), a free loop device, and mkntfs,
+> # ntfsinfo and ntfscat from ntfs-3g or ntfsprogs-plus. It only uses image files
+> # in a new temporary folder and removes them at the end. It takes 1 to 2
+> # minutes on a debug kernel.
+> #
+> # Exit status: 0 = all as above, 1 = at least one is not, 2 = cannot tell.
+> 
+> dir=$(mktemp -d) || exit 2
+> mnt=$dir/mnt rec=$dir/rec clu=4096 big=65536
+> 
+> cleanup() {
+> 	umount "$mnt" 2> /dev/null
+> 	rm -rf --one-file-system "$dir"
+> }
+> trap cleanup EXIT
+> trap 'exit 2' INT TERM
+> cannot_tell() { echo "CANNOT TELL: $*"; exit 2; }
+> # up <driver> [options]: mount $img, 1 if it is refused; -i: no ntfs-3g helper
+> up() {
+> 	mount -i -t "$1" -o "loop${2:+,$2}" "$img" "$mnt" 2> /dev/null || return 1
+> 	grep -q " $mnt $1 " /proc/mounts || cannot_tell "no $1 mount"
+> }
+> down() { umount "$mnt" || cannot_tell "umount failed"; }
+> 
+> # u <file> <offset> <bytes>: the little-endian number at <offset> of <file>
+> u() { od -An -t u"$3" -j "$2" -N "$3" "$1" | tr -d ' '; }
+> # le <file> <offset> <bytes>: the same for any number of bytes
+> le() {
+> 	v=0 s=0
+> 	for b in $(od -An -t u1 -j "$2" -N "$3" "$1"); do
+> 		v=$((v + (b << s))) s=$((s + 8))
+> 	done
+> 	echo $v
+> }
+> # put <offset> <bytes> <value>: write <value> little-endian at <offset> of $img
+> put() {
+> 	v=$3 i=0 s=
+> 	while [ $i -lt "$2" ]; do
+> 		s="$s\\$(printf %03o $((v & 255)))"
+> 		v=$((v >> 8)) i=$((i + 1))
+> 	done
+> 	# shellcheck disable=SC2059
+> 	printf "$s" | dd of="$img" bs=1 seek="$1" conv=notrunc 2> /dev/null
+> }
+> # get <offset> <number>: copy the MFT record <number> at <offset> of $img to
+> # $rec, with its update sequence applied. Records with the update sequence at
+> # byte 42 have no record number: ntfs3 makes such records on a volume of mkntfs.
+> get() {
+> 	dd if="$img" of="$rec" bs=1024 skip="$1" count=1 iflag=skip_bytes \
+> 		2> /dev/null || cannot_tell "cannot read MFT record $2"
+> 	[ "$(od -An -c -N4 "$rec" | tr -d ' ')" = FILE ] ||
+> 		cannot_tell "no MFT record at byte $1"
+> 	usa=$(u "$rec" 4 2) i=1
+> 	[ "$usa" -lt 48 ] || [ "$(u "$rec" 44 4)" = "$2" ] ||
+> 		cannot_tell "the MFT record at byte $1 is not number $2"
+> 	while [ $i -lt "$(u "$rec" 6 2)" ]; do
+> 		dd if="$rec" of="$rec" bs=1 skip=$((usa + 2 * i)) \
+> 			seek=$((i * 512 - 2)) count=2 conv=notrunc 2> /dev/null
+> 		i=$((i + 1))
+> 	done
+> }
+> # attr <type>: set a to the offset in $rec of the first attribute of <type>
+> attr() {
+> 	a=$(u "$rec" 20 2)
+> 	while [ "$a" -lt 1016 ]; do
+> 		[ "$(u "$rec" "$a" 4)" = "$1" ] && return
+> 		len=$(u "$rec" $((a + 4)) 4)
+> 		[ "$len" -gt 0 ] || break
+> 		a=$((a + len))
+> 	done
+> 	cannot_tell "no attribute $1 in the MFT record"
+> }
+> # edit <record offset> <offset in record> <bytes> <value>: write a field of an
+> # MFT record on the image, if it does not hold a place of the update sequence
+> edit() {
+> 	i=$2
+> 	while [ "$i" -lt $(($2 + $3)) ]; do
+> 		[ $((i % 512)) -lt 510 ] || cannot_tell "field at $2 holds byte $i"
+> 		i=$((i + 1))
+> 	done
+> 	put $(($1 + $2)) "$3" "$4"
+> }
+> # where <number>: set o to the byte offset of MFT record <number> in $img
+> where() {
+> 	o=
+> 	while read -r vcn lcn len; do
+> 		b=$(($1 * 1024 - vcn * clu))
+> 		[ $b -ge 0 ] && [ $b -lt $((len * clu)) ] && o=$((lcn * clu + b))
+> 	done <<-EOF2
+> 	$(ntfsinfo -v -i 0 "$img" | awk '/^Dumping attribute/ { d = $3 == "$DATA" }
+> 		d && $1 ~ /^0x/ && NF == 3')
+> 	EOF2
+> 	[ -n "$o" ] || cannot_tell "MFT record $1 is not in the runlist of \$MFT"
+> }
+> 
+> # number <file>: set n to the number of the MFT record of <file> in $img
+> number() {
+> 	n=$(ntfsinfo -F "$1" "$img" 2> /dev/null | awk '/^Dumping Inode/ { print $3; exit }')
+> 	[ -n "$n" ] || cannot_tell "no MFT record number of $1"
+> }
+> # pairs: after attr, set mp to the offset in $rec of the mapping pairs, and
+> # next to the offset after the first run
+> pairs() {
+> 	[ "$(u "$rec" $((a + 8)) 1)" = 1 ] || cannot_tell "the attribute is resident"
+> 	mp=$((a + $(u "$rec" $((a + 32)) 2)))
+> 	h=$(u "$rec" $mp 1)
+> 	next=$((mp + 1 + (h & 15) + (h >> 4)))
+> }
+> # shorten <file> <bytes>: ntfs truncates <file> of $img; set r to the result
+> shorten() {
+> 	if ! up ntfs; then
+> 		r="mount refused"
+> 		return
+> 	fi
+> 	if truncate -s "$2" "$mnt/$1" 2> "$dir/err"; then
+> 		r="truncate not refused"
+> 	else
+> 		r="truncate refused: $(cat "$dir/err")"
+> 	fi
+> 	down
+> }
+> 
+> for tool in mkntfs ntfsinfo ntfscat od dd cmp losetup; do
+> 	command -v $tool > /dev/null || cannot_tell "$tool is missing"
+> done
+> mkdir "$mnt"
+> 
+> # 1. ntfs3 makes the files, as in the script of v1
+> img=$dir/img1
+> truncate -s 256M "$img"
+> mkntfs -F -Q -c $clu "$img" > "$dir/log" 2>&1 || cannot_tell "mkntfs failed"
+> up ntfs3 || cannot_tell "ntfs3 cannot mount image 1"
+> files=
+> mkdir "$mnt/links"
+> for cluster in 0 1 2 3 4 5 6; do
+> 	for links in 1 2 3 4 5 6 7; do
+> 		for len in $(seq 12 2 50); do
+> 			f=f$links-$len
+> 			yes "$f, cluster $cluster" | head -c $clu > "$dir/block"
+> 			dd if="$dir/block" of="$mnt/$f" bs=$clu seek=$cluster \
+> 				conv=notrunc,fsync 2> /dev/null ||
+> 				cannot_tell "write with ntfs3 failed"
+> 			[ $cluster = 0 ] || continue
+> 			files="$files $f"
+> 			for i in $(seq $((7 + links))); do
+> 				[ "$i" -le 7 ] && n=62 || n=$len
+> 				ln "$mnt/$f" "$mnt/links/$(printf "%-${n}s" "$f-$i" | tr ' ' x)" ||
+> 					cannot_tell "ln with ntfs3 failed"
+> 			done
+> 		done
+> 	done
+> done
+> down
+> up ntfs || cannot_tell "ntfs cannot mount the undamaged image 1"
+> down
+> cp --sparse=always "$img" "$dir/img3"
+> 
+> # find a file with a first extent of one cluster and a second and last
+> # extent; remove the entry of the second extent from its attribute list
+> shape=$(for f in $files; do
+> 	ntfsinfo -v -F "$f" "$img" 2> /dev/null | awk -v f="$f" '
+> 		/^Dumping attribute/ { data = $3 == "$DATA" }
+> 		data && /Lowest VCN/ { low = $3; if (low == 1) second = 1 }
+> 		data && /Highest VCN/ && low == 0 && $3 == 0 { first = 1 }
+> 		END { if (first && second) printf "%s ", f }'
+> done)
+> victim='' al=$dir/al
+> for f in $shape; do
+> 	n=$(ntfsinfo -F "$f" "$img" 2> /dev/null | awk '/^Dumping Inode/ { print $3; exit }')
+> 	[ -n "$n" ] || continue
+> 	ntfscat -a 0x20 -i "$n" "$img" > "$al" 2> /dev/null || continue
+> 	# the first entry is $STANDARD_INFORMATION, always in the base record
+> 	[ "$(u "$al" 0 4)" = 16 ] && [ "$(u "$al" 16 4)" = "$n" ] ||
+> 		cannot_tell "MFT record $n is not the base record of $f"
+> 	# the unnamed $DATA has exactly two entries, of lowest VCN 0 and 1; ntfs3
+> 	# puts entries of other types after them
+> 	e=0 end=$(wc -c < "$al") cut='' more='' ext=''
+> 	while [ $e -lt "$end" ]; do
+> 		len=$(u "$al" $((e + 4)) 2)
+> 		[ "$len" -gt 0 ] || cannot_tell "attribute list entry of length 0"
+> 		if [ "$(u "$al" $e 4)" = 128 ] && [ "$(u "$al" $((e + 6)) 1)" = 0 ]; then
+> 			case $(u "$al" $((e + 8)) 8) in
+> 			0) ;;
+> 			1) cut=$e cutlen=$len ext=$(u "$al" $((e + 16)) 4) ;;
+> 			*) more=1 ;;
+> 			esac
+> 		fi
+> 		e=$((e + len))
+> 	done
+> 	[ -n "$cut" ] && [ -z "$more" ] || continue
+> 	where "$n"
+> 	get "$o" "$n"
+> 	attr 32
+> 	# with this many names the list is not resident: take its first run
+> 	[ "$(u "$rec" $((a + 8)) 1)" = 1 ] || continue
+> 	mp=$((a + $(u "$rec" $((a + 32)) 2)))
+> 	h=$(u "$rec" $mp 1)
+> 	run=$(le "$rec" $((mp + 1)) $((h & 15)))
+> 	lcn=$(le "$rec" $((mp + 1 + (h & 15))) $((h >> 4)))
+> 	[ "$lcn" -gt 0 ] && [ $((run * clu)) -ge "$end" ] || continue
+> 	# write the list without the entry, then shrink its data size
+> 	{
+> 		head -c "$cut" "$al"
+> 		tail -c +$((cut + cutlen + 1)) "$al"
+> 		head -c "$cutlen" /dev/zero
+> 	} > "$al.new"
+> 	dd if="$al.new" of="$img" bs=1 seek=$((lcn * clu)) conv=notrunc \
+> 		2> /dev/null || cannot_tell "cannot write the attribute list"
+> 	edit "$o" $((a + 48)) 8 $((end - cutlen))
+> 	edit "$o" $((a + 56)) 8 $((end - cutlen))
+> 	victim=$f
+> 	break
+> done
+> echo "files whose first extent has one cluster: $(echo "$shape" | wc -w)"
+> [ -n "$victim" ] || cannot_tell "none of them has exactly two extents"
+> echo "1. $victim (MFT record $n): the attribute list no longer has its second extent"
+> 
+> shorten "$victim" $((2 * clu + 100))
+> r1=$r
+> echo "1. $r1"
+> 
+> # 2. $MFT of one cluster claims a second one, in $MFT and in $MFTMirr
+> img=$dir/img2
+> truncate -s 256M "$img"
+> mkntfs -F -Q -c $big "$img" >> "$dir/log" 2>&1 || cannot_tell "mkntfs -c $big failed"
+> up ntfs ro || cannot_tell "ntfs cannot mount the undamaged image 2"
+> down
+> mft=$(($(u "$img" 48 8) * big)) mirr=$(($(u "$img" 56 8) * big))
+> get "$mirr" 0
+> cp "$rec" "$dir/mirr"
+> get "$mft" 0
+> cmp -s "$rec" "$dir/mirr" || cannot_tell "\$MFTMirr differs from \$MFT"
+> attr 128
+> [ "$(u "$rec" $((a + 24)) 8)" = 0 ] && [ "$(u "$rec" $((a + 40)) 8)" = $big ] ||
+> 	cannot_tell "\$MFT is not a single extent of one cluster"
+> edit "$mft" $((a + 40)) 8 $((2 * big))
+> edit "$mirr" $((a + 40)) 8 $((2 * big))
+> echo "2. \$MFT: allocated size raised from 1 to 2 clusters of $big bytes"
+> if up ntfs ro; then
+> 	ls "$mnt" > /dev/null
+> 	r2="mount not refused"
+> 	down
+> else
+> 	r2="mount refused"
+> fi
+> echo "2. $r2"
+> 
+> # 3. the same file in a copy without damage 1: its second extent, in the MFT
+> # record $ext, has highest VCN 0
+> img=$dir/img3
+> where "$ext"
+> get "$o" "$ext"
+> attr 128
+> [ "$(u "$rec" $((a + 16)) 8)" = 1 ] || cannot_tell "MFT record $ext does not hold the second extent"
+> [ "$(u "$rec" $((a + 24)) 8)" -gt 0 ] || cannot_tell "the second extent already has highest VCN 0"
+> edit "$o" $((a + 24)) 8 0
+> echo "3. $victim: highest VCN of the second extent set to 0"
+> shorten "$victim" $((2 * clu + 100))
+> r3=$r
+> echo "3. $r3"
+> 
+> # 4. and 5. two files of 5 clusters in one extent, with highest VCN 0
+> img=$dir/img4
+> truncate -s 64M "$img"
+> mkntfs -F -Q -c $clu "$img" >> "$dir/log" 2>&1 || cannot_tell "mkntfs failed"
+> up ntfs3 || cannot_tell "ntfs3 cannot mount image 4"
+> seq 100000 | head -c $((5 * clu)) > "$dir/data"
+> for f in short unset; do
+> 	dd if="$dir/data" of="$mnt/$f" bs=$((5 * clu)) conv=fsync 2> /dev/null ||
+> 		cannot_tell "write with ntfs3 failed"
+> done
+> down
+> for f in short unset; do
+> 	number $f
+> 	where "$n"
+> 	get "$o" "$n"
+> 	attr 128
+> 	pairs
+> 	[ "$(u "$rec" $((a + 24)) 8)" = 4 ] && [ "$(u "$rec" $((a + 40)) 8)" = $((5 * clu)) ] &&
+> 		[ "$(u "$rec" $((mp + 1)) 1)" = 5 ] && [ "$(u "$rec" $next 1)" = 0 ] ||
+> 		cannot_tell "$f is not one run of 5 clusters"
+> 	edit "$o" $((a + 24)) 8 0
+> 	[ $f = unset ] || edit "$o" $((mp + 1)) 1 2
+> done
+> echo "4. short: one extent with highest VCN 0, 2 of 5 allocated clusters"
+> shorten short $((2 * clu + 100))
+> r4=$r
+> echo "4. $r4"
+> echo "5. unset: one extent with highest VCN 0, 5 of 5 allocated clusters"
+> r5="read and truncated"
+> up ntfs || cannot_tell "ntfs cannot mount image 4"
+> cmp -s "$dir/data" "$mnt/unset" || r5="not read right"
+> down
+> shorten unset $((2 * clu + 100))
+> [ "$r" = "truncate not refused" ] || r5=$r
+> up ntfs || cannot_tell "ntfs cannot mount image 4 again"
+> head -c $((2 * clu + 100)) "$dir/data" | cmp -s - "$mnt/unset" || r5="$r5, then wrong contents"
+> down
+> echo "5. $r5"
+> 
+> case "$r1 / $r2 / $r3 / $r4" in
+> *"not refused"*) echo "FAIL"; exit 1;;
+> esac
+> [ "$r5" = "read and truncated" ] || { echo "FAIL"; exit 1; }
+> echo "PASS"
+> 
+>   fs/ntfs/attrib.c  |  2 +-
+>   fs/ntfs/inode.c   |  4 +++-
+>   fs/ntfs/runlist.c | 16 +++++++++++-----
+>   3 files changed, 15 insertions(+), 7 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 6ab27cc1dc78..b3dbe387c20e 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -3540,7 +3540,7 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+>   		ntfs_error(sb, "Couldn't find attribute for runlist mapping");
+>   		goto err_out;
+>   	}
+> -	if (not_mapped && highest_vcn && highest_vcn != last_vcn - 1) {
+> +	if (not_mapped && highest_vcn != last_vcn - 1) {
+>   		err = -EIO;
+>   		ntfs_error(sb,
+>   			"Failed to load full runlist: inode: %llu highest_vcn: 0x%llx last_vcn: 0x%llx",
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index e2618ef8426a..202a42ec089d 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -2374,7 +2374,9 @@ int ntfs_read_inode_mount(struct inode *vi)
+>   		ntfs_error(sb, "$MFT/$DATA attribute not found. $MFT is corrupt. Run chkdsk.");
+>   		goto put_err_out;
+>   	}
+> -	if (highest_vcn && highest_vcn != last_vcn - 1) {
+> +	if ((highest_vcn && highest_vcn != last_vcn - 1) ||
+> +	    (!highest_vcn &&
+> +	     ntfs_rl_vcn_to_lcn(ni->runlist.rl, next_vcn) == LCN_RL_NOT_MAPPED)) {
+>   		ntfs_error(sb, "Failed to load the complete runlist for $MFT/$DATA. Run chkdsk.");
+>   		ntfs_debug("highest_vcn = 0x%llx, last_vcn - 1 = 0x%llx",
+>   				(unsigned long long)highest_vcn,
+> diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+> index 2399f4b08532..7d8a609ad42e 100644
+> --- a/fs/ntfs/runlist.c
+> +++ b/fs/ntfs/runlist.c
+> @@ -1018,10 +1018,11 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+>   		goto io_error;
+>   	/*
+>   	 * If there is a highest_vcn specified, it must be equal to the final
+> -	 * vcn in the runlist - 1, or something has gone badly wrong.
+> +	 * vcn in the runlist - 1, or something has gone badly wrong.  Only the
+> +	 * first extent can have a highest_vcn of zero.
+>   	 */
+>   	deltaxcn = le64_to_cpu(attr->data.non_resident.highest_vcn);
+> -	if (unlikely(deltaxcn && vcn - 1 != deltaxcn)) {
+> +	if (unlikely((deltaxcn || lowest_vcn) && vcn - 1 != deltaxcn)) {
+>   mpa_err:
+>   		ntfs_error(vol->sb, "Corrupt mapping pairs array in non-resident attribute.");
+>   		goto err_out;
+> @@ -1034,10 +1035,13 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+>   				vol->cluster_size - 1) >>
+>   				vol->cluster_size_bits) - 1;
+>   		/*
+> -		 * A highest_vcn of zero means this is a single extent
+> -		 * attribute so simply terminate the runlist with LCN_ENOENT).
+> +		 * A highest_vcn of zero means that it is not set, or that this
+> +		 * extent has a single cluster.  More extents can follow in the
+> +		 * second case, and the allocated size tells.  In the first case
+> +		 * this is the only extent, so it has to cover the allocated
+> +		 * size: simply terminate the runlist with LCN_ENOENT.
+>   		 */
+> -		if (deltaxcn) {
+> +		if (deltaxcn || (vcn == 1 && max_cluster > 0)) {
+>   			/*
+>   			 * If there is a difference between the highest_vcn and
+>   			 * the highest cluster, the runlist is either corrupt
+> @@ -1058,6 +1062,8 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+>   					   deltaxcn, max_cluster);
+>   				goto mpa_err;
+>   			}
+> +		} else if (unlikely(vcn <= max_cluster)) {
+> +			goto mpa_err;
+>   		}
+>   		rl[rlpos].lcn = LCN_ENOENT;
+>   	} else /* Not the base extent. There may be more extents to follow. */
 
-LOCKING PROTOCOL:
-- size_lock protects: data_size, initialized_size, allocated_size,
-  itype.compressed.size (allocated size for compressed files)
-- itype.compressed.block_size, block_size_bits, block_clusters are NOT
-  protected by size_lock (reader and writer access patterns confirmed)
+Hi Richard,
+    Thanks for the patch.
+    Looks good to me.
+    Tested on d2faffaa16da (4 KiB clusters, QEMU): truncate to 8292 after
+a fresh mount loses data in 0 of 140 files made by ntfs3 with a one-
+cluster first extent (14 on ntfs-next), and the files ntfs writes itself
+behave as on ntfs-next.
 
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/attrib.c | 79 +++++++++++++++++++++++++++++++++++++-----------
- fs/ntfs/ea.c     |  3 ++
- fs/ntfs/file.c   |  3 ++
- fs/ntfs/index.c  |  5 +++
- 4 files changed, 73 insertions(+), 17 deletions(-)
-
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 6ab27cc1dc78..d0318d67b2a0 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2436,6 +2436,7 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	int err = 0;
-+	unsigned long flags;
- 
- 	if (!NInoNonResident(ni))
- 		return -EINVAL;
-@@ -2450,7 +2451,9 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- 		goto out_ctx;
- 
- 	ctx->attr->data.non_resident.initialized_size = cpu_to_le64(new_size);
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->initialized_size = new_size;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	mark_mft_record_dirty(ctx->ntfs_ino);
- out_ctx:
- 	ntfs_attr_put_search_ctx(ctx);
-@@ -2468,6 +2471,7 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
- {
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
-+	unsigned long flags;
- 	int err = 0;
- 
- 	if (!NInoNonResident(ni) || new_size < ni->initialized_size ||
-@@ -2484,7 +2488,9 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
- 		goto out_ctx;
- 
- 	ctx->attr->data.non_resident.data_size = cpu_to_le64(new_size);
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->data_size = new_size;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	/* Update data size in the index. */
- 	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
- 		NInoSetFileNameDirty(ni);
-@@ -3776,6 +3782,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 		struct ntfs_inode *locked_ni, bool defer_attrlist)
- {
- 	int sparse, err = 0;
-+	unsigned long flags;
- 	struct ntfs_inode *base_ni;
- 	struct super_block *sb = ni->vol->sb;
- 
-@@ -3881,7 +3888,9 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 			goto out;
- 		}
- 
-+		write_lock_irqsave(&ni->size_lock, flags);
- 		ni->itype.compressed.size = new_compr_size;
-+		write_unlock_irqrestore(&ni->size_lock, flags);
- 		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
- 	}
- 
-@@ -4341,6 +4350,7 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
- 	struct attr_record *a = ctx->attr;
- 	int name_ofs, val_ofs, err;
- 	s64 arec_size, freed;
-+	unsigned long flags;
- 
- 	ntfs_debug("Entering for inode 0x%llx, attr 0x%x.\n",
- 			(unsigned long long)ni->mft_no, ni->type);
-@@ -4446,8 +4456,10 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
- 	ni->flags &= ~FILE_ATTR_SPARSE_FILE;
- 	NInoClearEncrypted(ni);
- 	ni->flags &= ~FILE_ATTR_ENCRYPTED;
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->initialized_size = ni->data_size;
- 	ni->allocated_size = ni->itype.compressed.size = (ni->data_size + 7) & ~7;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	ni->itype.compressed.block_size = 0;
- 	ni->itype.compressed.block_size_bits = ni->itype.compressed.block_clusters = 0;
- 	return 0;
-@@ -4471,6 +4483,10 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 	s64 first_free_vcn;
- 	s64 nr_freed_clusters;
- 	int err;
-+	unsigned long flags;
-+	s64 allocated_size, blocks;
-+	bool update_data, update_initialized;
-+	bool compressed, set_blocks;
- 	struct ntfs_inode *base_ni;
- 	bool runlist_locked = locked_ni == ni;
- 
-@@ -4541,14 +4557,18 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 	 * above the data size to keep preallocated clusters, so never raise
- 	 * them.
- 	 */
--	if (newsize < ni->data_size) {
-+	write_lock_irqsave(&ni->size_lock, flags);
-+	update_data = newsize < ni->data_size;
-+	update_initialized = newsize < ni->initialized_size;
-+	if (update_data)
- 		ni->data_size = newsize;
--		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
--	}
--	if (newsize < ni->initialized_size) {
-+	if (update_initialized)
- 		ni->initialized_size = newsize;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
-+	if (update_data)
-+		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
-+	if (update_initialized)
- 		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
--	}
- 	mark_mft_record_dirty(ctx->ntfs_ino);
- 	ntfs_attr_put_search_ctx(ctx);
- 
-@@ -4616,16 +4636,21 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 		}
- 
- 		/* Prepare to mapping pairs update. */
--		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
--
--		if (NInoSparse(ni) || NInoCompressed(ni)) {
--			if (nr_freed_clusters) {
--				ni->itype.compressed.size -=
--					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
--				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
--			}
--		} else
--			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+		allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
-+		compressed = NInoSparse(ni) || NInoCompressed(ni);
-+		set_blocks = !compressed || nr_freed_clusters;
-+		write_lock_irqsave(&ni->size_lock, flags);
-+		ni->allocated_size = allocated_size;
-+		if (compressed && nr_freed_clusters) {
-+			ni->itype.compressed.size -=
-+				ntfs_cluster_to_bytes(vol, nr_freed_clusters);
-+			blocks = ni->itype.compressed.size;
-+		} else {
-+			blocks = allocated_size;
-+		}
-+		write_unlock_irqrestore(&ni->size_lock, flags);
-+		if (set_blocks)
-+			VFS_I(base_ni)->i_blocks = blocks >> 9;
- 
- 		/* Write mapping pairs for new runlist. */
- 		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
-@@ -4904,7 +4929,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 		}
- 
- 		/* Prepare to mapping pairs update. */
-+		write_lock_irqsave(&ni->size_lock, flags);
- 		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
-+		write_unlock_irqrestore(&ni->size_lock, flags);
- 		if (ni->type == AT_ATTRIBUTE_LIST && !runlist_locked) {
- 			/*
- 			 * Making room for the list's mapping pairs can resize
-@@ -4950,7 +4977,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 	}
- 
- 	/* Update data size. */
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->data_size = newsize;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
- 	/* Update data size in the index. */
- 	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
-@@ -4996,7 +5025,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 			ntfs_error(sb, "Failed to restore old mapping pairs");
- 
- 		if (NInoSparse(ni) || NInoCompressed(ni)) {
--			ni->itype.compressed.size =  org_compressed_size;
-+			write_lock_irqsave(&ni->size_lock, flags);
-+			ni->itype.compressed.size = org_compressed_size;
-+			write_unlock_irqrestore(&ni->size_lock, flags);
- 			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
- 		} else
- 			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-@@ -5032,6 +5063,7 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
- 	struct ntfs_volume *vol = attr_ni->vol;
- 	struct super_block *sb = vol->sb;
- 	int err = -EIO;
-+	unsigned long flags;
- 	struct ntfs_inode *base_ni, *ext_ni = NULL;
- 
- attr_resize_again:
-@@ -5080,10 +5112,12 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
- 					newsize);
- 		if (!err) {
- 			/* Update attribute size everywhere. */
-+			write_lock_irqsave(&attr_ni->size_lock, flags);
- 			attr_ni->data_size = attr_ni->initialized_size = newsize;
- 			attr_ni->allocated_size = (newsize + 7) & ~7;
- 			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
- 				attr_ni->itype.compressed.size = attr_ni->allocated_size;
-+			write_unlock_irqrestore(&attr_ni->size_lock, flags);
- 			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
- 				NInoSetFileNameDirty(attr_ni);
- 			goto resize_done;
-@@ -5886,6 +5920,7 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	struct ntfs_volume *vol = ni->vol;
- 	struct ntfs_attr_search_ctx *ctx;
-+	unsigned long flags;
- 	int ret;
- 
- 	if (ni->type != AT_DATA)
-@@ -5902,10 +5937,12 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 		return ret;
- 	}
- 
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->allocated_size += ntfs_cluster_to_bytes(vol, len);
- 	ni->data_size += ntfs_cluster_to_bytes(vol, len);
- 	if (ntfs_cluster_to_bytes(vol, start_vcn) < ni->initialized_size)
- 		ni->initialized_size += ntfs_cluster_to_bytes(vol, len);
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
- 	up_write(&ni->runlist.lock);
- 	if (ret)
-@@ -5943,6 +5980,8 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 	int dst_cnt;
- 	int ret;
- 	size_t new_rl_cnt;
-+	unsigned long flags;
-+	s64 allocated_size;
- 
- 	if (ni->type != AT_DATA)
- 		return -EOPNOTSUPP;
-@@ -5976,6 +6015,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 	ni->runlist.rl = rl;
- 	ni->runlist.count = new_rl_cnt;
- 
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->allocated_size -= ntfs_cluster_to_bytes(vol, len);
- 	if (ni->data_size > ntfs_cluster_to_bytes(vol, start_vcn)) {
- 		if (ni->data_size > ntfs_cluster_to_bytes(vol, (start_vcn + len)))
-@@ -5990,8 +6030,10 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 		else
- 			ni->initialized_size = ntfs_cluster_to_bytes(vol, start_vcn);
- 	}
-+	allocated_size = ni->allocated_size;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 
--	if (ni->allocated_size > 0) {
-+	if (allocated_size > 0) {
- 		ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
- 		if (ret) {
- 			up_write(&ni->runlist.lock);
-@@ -6101,6 +6143,7 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 	int err = 0;
- 	struct runlist_element *rl;
- 	bool balloc;
-+	unsigned long flags;
- 
- 	if (ni->type != AT_DATA)
- 		return -EINVAL;
-@@ -6148,7 +6191,9 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 				err = -EIO;
- 				goto out_unmap;
- 			}
-+			write_lock_irqsave(&ni->size_lock, flags);
- 			ni->data_size = old_data_size;
-+			write_unlock_irqrestore(&ni->size_lock, flags);
- 			i_size_write(VFS_I(ni), old_data_size);
- 			if (NInoNonResident(ni))
- 				ctx->attr->data.non_resident.data_size =
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 63c705a01df9..121eedc6a8c3 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -679,6 +679,7 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 	__le16 new_aflags;
- 	u16 old_name_ofs, old_mp_ofs;
- 	int mp_size, mp_ofs, name_ofs, old_arec_size, arec_size, err;
-+	unsigned long flags;
- 
- 	m = map_mft_record(ni);
- 	if (IS_ERR(m))
-@@ -838,7 +839,9 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 		if (new_aflags & ATTR_IS_COMPRESSED || ni->vol->major_ver < 3)
- 			a->data.non_resident.compression_unit = 4;
- 		a->data.non_resident.compressed_size = 0;
-+		write_lock_irqsave(&ni->size_lock, flags);
- 		ni->itype.compressed.size = 0;
-+		write_unlock_irqrestore(&ni->size_lock, flags);
- 		if (a->data.non_resident.compression_unit) {
- 			ni->itype.compressed.block_size = 1U <<
- 				(a->data.non_resident.compression_unit +
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a041108cecf..8b948b946f61 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -95,6 +95,7 @@ static int ntfs_trim_prealloc(struct inode *vi)
- 	s64 vcn_ds, vcn_tr;
- 	ssize_t rc;
- 	int err = 0;
-+	unsigned long flags;
- 
- 	inode_lock(vi);
- 	mutex_lock(&mrec_ni->mrec_lock);
-@@ -121,7 +122,9 @@ static int ntfs_trim_prealloc(struct inode *vi)
- 			ni->runlist.rl = NULL;
- 			ntfs_error(vol->sb, "Preallocated block rollback failed");
- 		} else {
-+			write_lock_irqsave(&ni->size_lock, flags);
- 			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
-+			write_unlock_irqrestore(&ni->size_lock, flags);
- 			err = ntfs_attr_update_mapping_pairs_locked(
- 					ni, 0, ni);
- 			if (err)
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index f80cd42ed0d1..39e669b390e9 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -1376,6 +1376,7 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 	u32 old_value_length;
- 	int ix_root_size;
- 	int ret = 0;
-+	unsigned long flags;
- 
- 	ntfs_debug("Entering\n");
- 
-@@ -1431,9 +1432,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 		if (ret)
- 			goto resize_failed;
- 
-+		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
- 		icx->idx_ni->data_size = ix_root_size;
- 		icx->idx_ni->initialized_size = ix_root_size;
- 		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
-+		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
- 		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
- 	}
- 
-@@ -1453,9 +1456,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 		if (ret)
- 			goto resize_failed;
- 
-+		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
- 		icx->idx_ni->data_size = ix_root_size;
- 		icx->idx_ni->initialized_size = ix_root_size;
- 		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
-+		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
- 		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
- 	}
- 	ntfs_ie_set_vcn(ie, new_ib_vcn);
--- 
-2.25.1
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
