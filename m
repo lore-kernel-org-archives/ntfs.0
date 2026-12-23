@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001935;
-	b=cAGuZKAvktB1hfGfJkClR++JZfGEZCN7HtcoNxWuSx+XEtMgbjN25O5OXFAHfkz1qiuw
-	 barEfxEhy0RfR5N362bxiT0FL/Av3jleANjAicn7InOFKh5hya89suhxGqh0NqmG/o7Gb
-	 xLnGXoT2mI43CX+FQ3quvWRMLI5KI3y+c0gPlhxi23d3dvk5MIFMcLUARRQxg60zJX1GQ
-	 dSJHWU6YyQhUrciHVOKpLSVzfrUDJJjIAGRQLTZZE6GMALvreLujrOzeWbYw++VvNgntu
-	 73p7d6UKSPmCOI9qeyvLyzqOKP/v2/cCBQ3GL3sVZoza2As5TaEAqAENk10Ow8B70Ag==
+	t=1798006032;
+	b=Uvcb5rgzfg88BlMty1cL+zR4+nsjJo5wGB9ACIrVpq4zAKiDT0p7uje53eVXASN6i8IH
+	 Ml4pEJe+L+RWr4xVMZiGW8zgY08WAanUzSVumyDxBnB7OKKKoRj2+FgaPtsXd9KMHhtFg
+	 2FHK6ubNC6+TzmpOW4aDkrkdUXAONtQ1MHiDzuh+Sk0QlLjPqrzdsh6DTipP3JHo4TpFF
+	 l5Gv99kRztkFJDGWgXLSbw8pfNLA+m4Uzco0KPb8LXs+Cs44P1o2WKSd5Vpt613BKZhvw
+	 GlsGSB0jws/Vu9dfM4VMDfORjFPBrg8Y1CJGIUX2PZz8B0VPi+Hf5vV5jPy0KYIFTXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VlNZKRUv4gEyzDlvQMml8CwgsARvafqTyiP/nD1+gqM=;
-	b=j9Obrr1zFpOYN16Xhs4QdilJHwbJw26LoHhzVRvnOnI7FkjUmVuFrUDLdzlplmTKu0j0
-	 Rp+xnw918uS+1lKImdxLAMFXG10K1P+84kZYjhHJjLmQnm03H74FJ9457E6e/CH1dNyPo
-	 GlDIJ1IRq6pkZ3DhDY53YczPXJvl6Nt3och2H07XiiKEMEg6MuGqEkwqYcWNL5EYQM/ke
-	 33MeWjXHlaG5ipmVbu7DFJBw/zkrPGha8qgoCmqLAByx2RptwOnbN53nG8fEGHEnj3+nG
-	 /0ZvRraHISTVdJSIUYEZm6m2uW6lC9m9GFciIpwYtCnoTQiIQBjxafd9UHV1y8PeiSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006032;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=6Nb9w5858Ttse9KFmxZZJJjYANbX9E6iZO8FfGS6REM=;
+	b=NQ8SKOr/lgLf5ieRyzybEoDeF1mushpZ31en+DPTY8B/r02Yh7LCuVNfIsTlX0XfBQN0
+	 CVwYbslVwXviJXBXtwoIOV8tuLv2COvr5il0sXqZjHUESP/nOKBn6yokp1Dsnu8lBgubM
+	 uBBRJY10C7XUoitmbs5JEtC4wGPUOuU0FLuhIhHV4ydRKpXCqwnbS9/Yo1zk9Cx6mpjpw
+	 fV7YNviBd5Sb7NeyLIc+dQDf5v4JICIqrqDDC0JP6uB0okzzvlR4rNfc+ArIG4gxdLMCL
+	 we91BVirqCvWaHcvwT6+AdUaXCis2II2/iK8QMcTe8DBQ0Pn5C10Ytg4BXip6Mq4wsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4yooTH8;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fxdl+Euz;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC028606A31A
-	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 04:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC028606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA4B606A31A
+	for <ntfs@lists.linux.dev>; Wed, 23 Dec 2026 06:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA4B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4yooTH8
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f156ce1844so825971b3a.1
-        for <ntfs@lists.linux.dev>; Tue, 22 Dec 2026 20:58:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001934; x=1798606734; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VlNZKRUv4gEyzDlvQMml8CwgsARvafqTyiP/nD1+gqM=;
-        b=O4yooTH8/EN5gY95RITzm0JVeMThW+Cway2reWNDqaFZroIQBR+AKNpfCQzooQ8Uj4
-         /4BsgAMy4RcJEp68zoEZaAg+0Rc2Oh2IGSRfIDPVD4ZegjbT811OTYyt1ALqzq2F+Ozx
-         WoMdxODsQIVdJ4+NFeBG2tbYpBGgqQtUsx+U8RwnLt/ne9/MHUwS5MNbsnAcErYJwj8o
-         RErCjxBaEhcZ/7PK8Wp8uWAXTr/ve1sBdOshwbutN0ROJ9oqaMhET5ZWb1g2JBLYo/rK
-         ohpgZej/bMi9N+VmIuYf5JeYngGrUeB7/rBB9QoysJr2mmmWf7hghZ5m4FFq3iV/jxdN
-         VDjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001934; x=1798606734;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VlNZKRUv4gEyzDlvQMml8CwgsARvafqTyiP/nD1+gqM=;
-        b=0bDwqT8FujwaA/7eFDEGwfVQqhV1zt70AgWQrG2ci45M9JIUPXv1oW5T2KbAmC2z2j
-         glk1mHg4IzRjJ+UKIorT70o8cD7ANQ4OK6gzYgchtNsTnOy/5ONP0gRAyBvngBu5OWio
-         bRMJqXq2ktEE8is5l9dsrRM7J81vrSZ36U4IVk4O7kRGMgxsP5Qyy/PLeY1RuTgxeu1n
-         pPOebz4aih5Wkbr48KJtSIyg5FZ2b7PNOH9N/lULnbI6lR/UQa+v5pc36YxYrblHpBAo
-         pi3tUb8Ono1oXiui88pxyglnOWPzq3zdKYtGJqc6do4ZXcytTQdAdgLc8h3F748trz/M
-         I+2g==
-X-Forwarded-Encrypted: i=1; AL+hErH9zWBxPwwC2o/Ie7y79mHHUAKFTGwU1veqRhItGuMHDrQNPF4U8eGQ+Vw/4ZDjVgXHNMZc@lists.linux.dev
-X-Gm-Message-State: AB4q+uHqo+i83nD3r5j40VR0n2QTjTbEF5H9WI5gnufFdcBTIs0ZPLAb
-	xqnYvmf6joUMuTz5EdfFAlg7aT5d2ri4QErATYsDEoCxgf0hK4OByoXp/nJ0xQ==
-X-Gm-Gg: AZFdTZffoY99kYhWc8hJG99nt8IOXWYAuv8njjvp0nYqXCN4cH6GdAxjUQqi5riAKMZ
-	VUto/kZg41s/mPQ4fUyTRp0LwXCyY5++xcWrQMKs1NFHOqiiSElXyq4gRoHwkuGUlx810hxTRUW
-	AraNamEyFXHJcxQwjDlp0Bhf4AaTnXa7mJu3nFyu1/NY+zmE1EuwQ7dy2xF0SleINHzsPEjHULt
-	zBNBs1n8LV1OUnbhwRNyZw+2gIRqOrEAb2maEzhGQiPP54E55IBc2syhKoSA7M8qS0N9/UASH5b
-	WHkZ/CAVejZfPha4oaMVAOJPPlQTbFdsqAHTjOiEclDnompRRh6cYdYB/7sw6l42nRfwYk2nTEz
-	vyXULmd9iaTVjc6V6d23WTWAZy001CtUzjLi4jmIAMsXL6Rofu7zNW3uRwa41iFr2z8t/luD4R8
-	5STmNPe/QE6Ulg3VRfXyc6eaj0pIjH7ycxzi6m/UQbc7TG7eWNSgQO2E1a0qxJXQDGGU/C7HjQV
-	+i7vFkdsApo78NVFmNPM9ZvCyDWWSq3Gl1Ud6IFvM0SXYNnrU0lI8mPMl2giiLypSPk2ZGHgJiH
-	ec8WEfRr9+u7fJDcXcp8JhmUQkpgoEcgleDlPOV15hPM7svZRpICQi0Gy/aYEpG/UjYeXffTh4/
-	xseJR
-X-Received: by 2002:a05:6a00:928f:b0:8e3:3a31:40f8 with SMTP id d2e1a72fcca58-8f274dc82eamr3370262b3a.30.1798001933973;
-        Tue, 22 Dec 2026 20:58:53 -0800 (PST)
-Received: from localhost ([211.173.3.137])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246273c8dsm9656821b3a.41.2026.12.22.20.58.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:58:52 -0800 (PST)
-Date: Wed, 23 Dec 2026 13:58:50 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Richard Varone <rich.varone271@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com,
-	ernest.borowski.git@proton.me, ntfs@lists.linux.dev
-Subject: Re: [PATCH v2] ntfs: map all extents if the first one has a single
- cluster
-Message-ID: <aytVCqjs1chm8qSC@hyunchul-PC01>
-References: <20261222114623.154272-1-rich.varone271@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fxdl+Euz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=6Nb9w5858Ttse9KFmxZZJJjYANbX9E6iZO8FfGS6REM=;
+	b=fxdl+Euzd6HUOd+QMqttE1BHW+kdqow6hVmKl1TpccrQysafz95HuGRc5/N0Ev
+	UbonawT2dM/jxp8IPdMHHhqjczLmxt7CLIITf9lNjCqXjoLB0YLc45tLJJ3JBpK+
+	gjk1vSvVeUgvrLB3hgdGiBbiaYNso3TqMbCVlbuzotkWY=
+Message-ID: <207bf70d-0e25-4cf2-a2ec-9f6d652f23b3@163.com>
+Date: Wed, 23 Dec 2026 14:06:53 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -98,60 +51,88 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222114623.154272-1-rich.varone271@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 12/16] ntfs: trace volume synchronization, shutdown and
+ errors
+To: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
+ Dandan Wu <wudandan@kylinos.cn>, Baolin Liu <liubaolin@kylinos.cn>
+References: <20261221095207.2997647-1-dand_wu@163.com>
+ <20261221095207.2997647-13-dand_wu@163.com> <ayoFVmXLeQTHhbU9@hyunchul-PC01>
+Content-Language: en-US
+From: =?UTF-8?B?5ZC05Li55Li5?= <dand_wu@163.com>
+In-Reply-To: <ayoFVmXLeQTHhbU9@hyunchul-PC01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H5T9ZCtrpHY3RA--.22855S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyrCFyUtF1UArW7ZF47urg_yoW8ZrWDpF
+	Z3KFy2kr4rAr47Xasrtr48Zr1Ivr1agr4UCryrK3ZavasIqr17WFn7KFyY9FW0yr97Cr1f
+	JF4UCrZ8Z3yj9FUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRV6wNUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6QH+lmsrZQG5gwAA3e
 
-On Tue, Dec 22, 2026 at 06:46:23AM -0500, Richard Varone wrote:
-> truncate() to a smaller size can replace data that the file should keep
-> with zeros, although it returns success. This happens if the first extent
-> of the file covers exactly one cluster, more extents follow, and the
-> runlist is not in memory yet, for example after a mount. Extending such a
-> file fails with EIO, and a write() to its second cluster with ERANGE.
-> 
-> Such a file is valid: when its MFT record is full, its mapping pairs
-> continue in other MFT records. ntfs3 made 14 of them in a test with 140
-> files that got hard links and then grew by one cluster at a time.
-> 
-> ntfs_mapping_pairs_decompress() ends the runlist of the first extent with
-> an LCN_RL_NOT_MAPPED element if more extents follow, but only if
-> highest_vcn is not zero. It takes zero as "there is a single extent", but
-> zero is also the highest_vcn of a first extent with one cluster. The
-> runlist then ends with LCN_ENOENT after that cluster, so
-> ntfs_attr_map_whole_runlist() skips all other extents and still marks the
-> runlist as fully mapped. On truncate, ntfs_rl_truncate_nolock() extends
-> this short runlist to the new size with a hole, and the hole is written to
-> the disk in place of the clusters of the file.
-> 
-> If highest_vcn is zero, use the number of decoded clusters and the
-> allocated size to see whether more extents follow. If so, the runlist of
-> the first extent now ends with an LCN_RL_NOT_MAPPED element.
-> 
-> If the other extents are missing on a damaged volume, that element stays,
-> but the checks at the end of ntfs_attr_map_whole_runlist() and
-> ntfs_read_inode_mount() skip a highest_vcn of zero and take the runlist as
-> complete. Make them refuse it if the runlist is still not mapped where the
-> next extent should start.
-> 
-> A highest_vcn of zero can also mean that it is not set. This is accepted as
-> before for a single extent of several clusters that covers the allocated
-> size. Refuse it in two cases that gave no error so far: in a later extent,
-> which can never end at VCN 0, and in a first extent of several clusters
-> that ends before the allocated size.
-> 
-> The problem was found by an AI assistant (Claude) that looked for the
-> cause of a failed stress test. It also wrote the fix and this message.
-> An automatic review by sashiko-bot found the gap in the two checks, and
-> Ernest Borowski pointed out the two cases with a wrong length.
-> 
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Richard Varone <rich.varone271@gmail.com>
 
-Looks good to me.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
---
+在 2026/12/22 13:06, Hyunchul Lee 写道:
+> Hi Dandan,
+> 
+>   static struct workqueue_struct *ntfs_wq;
+> @@ -491,14 +492,16 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
+>   	flags &= ~(le16_to_cpu(clear_bits) & le16_to_cpu(VOLUME_FLAGS_MASK));
+>   	if (dirty_if_errors && NVolErrors(vol))
+>   		flags |= le16_to_cpu(VOLUME_IS_DIRTY);
+>   	ntfs_debug("Entering, old flags = 0x%x, new flags = 0x%x.",
+>   			le16_to_cpu(vol->vol_flags), flags);
+>   
+> -	if (le16_to_cpu(vol->vol_flags) == flags)
+> -		goto done;
+> +	if (le16_to_cpu(vol->vol_flags) == flags) {
+> +		mutex_unlock(&ni->mrec_lock);
+> +		return 0;
+> +	}
+>   
+>   	ctx = ntfs_attr_get_search_ctx(ni, NULL);
+>   	if (IS_ERR(ctx)) {
+>   		err = PTR_ERR(ctx);
+>   		ctx = NULL;
+>   		goto put_unm_err_out;
+> @@ -511,21 +514,23 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
+>   
+>   	vi = (struct volume_information *)((u8 *)ctx->attr +
+>   			le16_to_cpu(ctx->attr->data.resident.value_offset));
+>   	vol->vol_flags = vi->flags = cpu_to_le16(flags);
+>   	mark_mft_record_dirty(ctx->ntfs_ino);
+>   	ntfs_attr_put_search_ctx(ctx);
+> -done:
+>   	mutex_unlock(&ni->mrec_lock);
+>   	ntfs_debug("Done.");
+> -	return 0;
+> +	err = 0;
+> +	goto trace_out;
+>   put_unm_err_out:
+>   	if (ctx)
+>   		ntfs_attr_put_search_ctx(ctx);
+>   	mutex_unlock(&ni->mrec_lock);
+>   	ntfs_error(vol->sb, "Failed with error code %i.", -err);
+> +trace_out:
+> +	trace_ntfs_volume_flags(vol, set_bits, clear_bits, dirty_if_errors, err);
+> 
+> ntfs_sync_volume_dirty_state() always passes the same set_bits,
+> clear_bits arguments, but the resulting dirty bit depends on
+> NVolErrors(vol). As a result, setting and clearing VOLUME_IS_DIRTY can
+> produce the same output.
+> 
+> How about storing the old and new volume flags under ni->mrec_lock?
+> 
+> --
+> Thanks,
+> Hyunchul Lee
+
+Hi Hyunchul,
+
+Thank you for the review. I'll incorporate your suggestions and fix the
+issues reported by sashiko, and send out v5 shortly.
+
 Thanks,
-Hyunchul Lee
+Dandan
+
