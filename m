@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095782;
-	b=chYkq6MoP1fX+otdAgHB4pp4A252UJJopxVgomv6KmCcx6QObr+97hGvr9A+ZEAVreg4
-	 guubWMhWWaZJEMGzdrmv2jE5NvOvcyypOmnCpHL8oB3EanWsyQpLR1x+j9Wc6j1rijr97
-	 1EnucixEZooxV3+SoFxKfzd+PG340MUzGs0EDM1GCiyHrJzBqsjc8xNuIGPQj1U7NxCQR
-	 e4POzK35MY8gYxLlmR0XzWax851B7Seor+0xgmKIYLmf8OSb8vzexHlWC4+ACKC5g6hSY
-	 6ON9YvyH927DKauOT5YXteTK7mgVQeJVdnk0brYkL9q1FOIN+zwKHDxblv7Ll6298QA==
+	t=1798095784;
+	b=Aq3nZvqoDBnOK6fCxMzdLfvvTuqcj6CnFnGcHQXF1V+7MKM9s9EY+PFawW3L99z4pSGl
+	 R8xc0n9M7ol8y8i5+TGqakDwcwDvL4RqB7r18BsfgmYpYITPf/vHJ9SVP78MQwGxnhjSj
+	 rcr65eZmJ9yLm0r0vaz74fIAeovhrImzVZ0zkXjEjXe+7hak0B357rXg+jz9QS7rmGOEo
+	 MpojLER75F4k5mU04r/w7EU9vs3BQ/f2kwcrOLlRXOSQIkCLkYXh/t2qhxsGdmUG0N+BB
+	 cwtu5Ztd1kDKw5t3pMPhPONw+ysya1a0imK+De3GcuYKwGysjxFhIjwOrmc3vKnEiEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095784;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=NsRtrzmQmGHXC6xxvBCNs4TOzwQAbzLgFVJk82mREZ4=;
-	b=NR0eSrNWaSJQ4WYSstJS54VR7PDOJdVK77guwta8LDwsMap9TxbnoYMo6Y7yuA+7ne0X
-	 2unC7L5SvFzn6iA8XQdHGBXiMzcHQ84768vCyYLQoXYRF5h+s5cPFAVL/hlgKyTO4hCoJ
-	 zN//Aeys4py8yXXuFHplCVChsdIxs3qUhmqovpnCw2HG6AFh4QDba6+1FWlA+KLsIyp9e
-	 7fWXLWYeM8uJMX+AFiYJ4okEcHv304j66hYLVWhGtAdkfOIWM1pCrbABqJiMRpIi8LWpm
-	 MRtm7dxkK4Ol51fzn9b3/DqkhIp1f2Ftmk6Vu2JefDhCpbb5gczcXqZPY9yY0SnwFLQ==
+	bh=m7A1YIKGygLYHImePQQaPrSPUaWhD6XQ9aNWfIjyINQ=;
+	b=qj/Dzpx/9DhfpAniwCFheUHtBbMmrxsMe9BDjpAx3MN5jeCaswXx9c9q6sxe2VvUq8pn
+	 fzns75gLdaiJufuWayeuAZUze1jLbszw5UvbRt9Gxcy0Gn56t8gCY+vMD0vxO9ey+c9Hr
+	 mDocGMsheDNPNagrMSMNlX9bdi3XLglUtMAFD2F2D5IBNMXqz55vk530nQbqgbtmmGEX2
+	 l8gQPWtMPYqRMPK74wZA9SaLfREiY7mruPoM1YkdUeklgZVie/z/jTQbPpAqsEPImyove
+	 wBym8EoXHmcPaYSY3zTqhE48m5uF/TRrVueG+kdJ32NZflQokwRcWIu1YAKmSdnBZyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="DNP/9Asl";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hGH5LA+l;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5277606A31F
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:03:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5277606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE21606A31F
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE21606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DNP/9Asl
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hGH5LA+l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ns
-	RtrzmQmGHXC6xxvBCNs4TOzwQAbzLgFVJk82mREZ4=; b=DNP/9Asl9wiO7BGp+W
-	UOt1uBPHpJmPwTuFsN7URD8K59WOXZq9g8K+uX/aiqyVdURuD7u21WJG7N6AgxAM
-	9X64kDFi86VyVKHZ7JneaLfRx4uVnfGdQk7i2JomtI7UqE+f3wcqdJGhzBvJEpcm
-	jOJUmjRN2m+35hBC6Iyvv8xnk=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=m7
+	A1YIKGygLYHImePQQaPrSPUaWhD6XQ9aNWfIjyINQ=; b=hGH5LA+l1lyHOGjHoM
+	wch3f7wRcPYqaiYG8j4JUep8hCpbQ2hP+iBiV9cVl5ZCpHjR12KMbgAdI0V7/79z
+	n1TLSlJAPVOm86nQUAjbJd2eTxV7vBqa7Dvk6v/McB2VnZyUIx8SXYHMmt65Lp7D
+	1ny+rwFzbXA3/p6YxPw87O0eU=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3v56Swyxr7mrBNg--.33618S4;
-	Thu, 24 Dec 2026 15:02:49 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3v56Swyxr7mrBNg--.33618S6;
+	Thu, 24 Dec 2026 15:02:53 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -51,9 +51,9 @@ Cc: ntfs@lists.linux.dev,
 	dand_wu@163.com,
 	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v5 10/16] ntfs: trace index lookup, updates and block splits
-Date: Thu, 24 Dec 2026 15:01:16 +0800
-Message-Id: <20261224070122.1439722-11-dand_wu@163.com>
+Subject: [PATCH v5 12/16] ntfs: trace volume synchronization, shutdown and errors
+Date: Thu, 24 Dec 2026 15:01:18 +0800
+Message-Id: <20261224070122.1439722-13-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261224070122.1439722-1-dand_wu@163.com>
 References: <20261224070122.1439722-1-dand_wu@163.com>
@@ -67,390 +67,191 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3v56Swyxr7mrBNg--.33618S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3uw4DXF1rGFyUZw13JryDtrb_yoWkXF43pF
-	17Arnakay8Xr1a9wn3tF4FyF1a9ayFkr1DKryUWay7C3s2qr1xKF1ktr1Ygr93trZ2y343
-	XF4jg3yruF1UXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRjQ6JUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6Rn8lGssw5n2ZAAA3X
+X-CM-TRANSID:PygvCgD3v56Swyxr7mrBNg--.33618S6
+X-Coremail-Antispam: 1Uf129KBjvJXoW3KFyDWFWfur13ZFyfAw17GFg_yoWDuF1Dpa
+	n2yF9Ikr48Jr42939aq3yFgr4fZ34rCr4jkryUW343Aw4xtr1DWr48tFyYvasYkrWvkw1f
+	XF4j93909ay7uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRbtxfUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6R39lWssw533RwAA31
 
 From: Dandan Wu <wudandan@kylinos.cn>
 
-Trace index lookup, insertion, removal and block I/O results. Also record
-split and root-reparent requests to help follow index growth. Identify
-the index by MFT number and UTF-16LE name.
+Trace sync_fs, shutdown and volume flag changes with their results.
+Capture the old and new volume flags under mrec_lock, including dirty-bit
+updates driven by volume errors. Failed updates report unchanged flags;
+skip requests that leave the state unchanged.
+Record the error policy and read-only state before handling an error.
+Error events carry the calling function and unexpanded format string
+with trailing newlines removed, and precede printk rate limiting.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Co-developed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 ---
- fs/ntfs/index.c      |  52 +++++++++++-----
- fs/ntfs/ntfs_trace.h | 142 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 178 insertions(+), 16 deletions(-)
+ fs/ntfs/debug.c      |   2 +
+ fs/ntfs/ntfs_trace.h | 118 +++++++++++++++++++++++++++++++++++++++++++
+ fs/ntfs/super.c      |  53 +++++++++++++------
+ 3 files changed, 158 insertions(+), 15 deletions(-)
 
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index f80cd42ed0d1..95d4d239a27e 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -17,12 +17,13 @@
- #include <linux/overflow.h>
- 
- #include "collate.h"
- #include "index.h"
- #include "ntfs.h"
- #include "attrlist.h"
+diff --git a/fs/ntfs/debug.c b/fs/ntfs/debug.c
+index f241ebc97d37..4ff781b0fd10 100644
+--- a/fs/ntfs/debug.c
++++ b/fs/ntfs/debug.c
+@@ -3,12 +3,13 @@
+  * NTFS kernel debug support.
+  *
+  * Copyright (c) 2001-2004 Anton Altaparmakov
+  */
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ #include "debug.h"
 +#include "ntfs_trace.h"
  
  /*
-  * ntfs_index_entry_inconsistent - Check the consistency of an index entry
-  *
-  * Make sure data and key do not overflow from entry.
-  * As a side effect, an entry with zero length is rejected.
-@@ -120,32 +121,37 @@ static int ntfs_ib_write(struct ntfs_index_context *icx, struct index_block *ib)
- 	s64 ret, vcn = le64_to_cpu(ib->index_block_vcn);
- 
- 	ntfs_debug("vcn: %lld\n", vcn);
- 
- 	ret = ntfs_icx_ia_ensure(icx);
- 	if (ret)
--		return ret;
-+		goto trace_out;
- 
- 	ret = pre_write_mst_fixup((struct ntfs_record *)ib, icx->block_size);
--	if (ret)
--		return -EIO;
-+	if (ret) {
-+		ret = -EIO;
-+		goto trace_out;
-+	}
- 
- 	ret = ntfs_inode_attr_pwrite(VFS_I(icx->ia_ni),
- 			ntfs_ib_vcn_to_pos(icx, vcn), icx->block_size,
- 			(u8 *)ib, icx->sync_write);
- 
- 	/* Perform data restoration before returning */
- 	post_write_mst_fixup((struct ntfs_record *)ib);
- 
- 	if (ret != icx->block_size) {
- 		ntfs_debug("Failed to write index block %lld, inode %llu",
- 				vcn, (unsigned long long)icx->idx_ni->mft_no);
--		return ret;
-+		goto trace_out;
- 	}
- 
--	return 0;
-+	ret = 0;
-+trace_out:
-+	trace_ntfs_index_write_block(icx, vcn, ret);
-+	return ret;
- }
- 
- static int ntfs_icx_ib_write(struct ntfs_index_context *icx)
+  * __ntfs_warning - output a warning to the syslog
+  * @function:	name of function outputting the warning
+  * @sb:		super block of mounted ntfs filesystem
+  * @fmt:	warning string containing format specifications
+@@ -77,12 +78,13 @@ void __ntfs_error(const char *function, struct super_block *sb,
+ 		const char *fmt, ...)
  {
- 	int err;
+ 	struct va_format vaf;
+ 	va_list args;
+ 	int flen = 0;
  
-@@ -825,32 +831,38 @@ static int ntfs_ib_read(struct ntfs_index_context *icx, s64 vcn, struct index_bl
- 	s64 pos, ret;
- 
- 	ntfs_debug("vcn: %lld\n", vcn);
- 
- 	ret = ntfs_icx_ia_ensure(icx);
- 	if (ret)
--		return ret;
-+		goto trace_out;
- 
- 	pos = ntfs_ib_vcn_to_pos(icx, vcn);
- 
- 	ret = ntfs_inode_attr_pread(VFS_I(icx->ia_ni), pos, icx->block_size, (u8 *)dst);
- 	if (ret != icx->block_size) {
- 		if (ret == -1)
- 			ntfs_error(icx->idx_ni->vol->sb, "Failed to read index block");
- 		else
- 			ntfs_error(icx->idx_ni->vol->sb,
- 				"Failed to read full index block at %lld\n", pos);
--		return -EIO;
-+		ret = -EIO;
-+		goto trace_out;
- 	}
- 
- 	post_read_mst_fixup((struct ntfs_record *)((u8 *)dst), icx->block_size);
- 	if (ntfs_index_block_inconsistent(icx->idx_ni->vol, dst,
- 					  icx->block_size, vcn, icx->cr,
--					  icx->idx_ni->mft_no))
--		return -EIO;
--	return 0;
-+					  icx->idx_ni->mft_no)) {
-+		ret = -EIO;
-+		goto trace_out;
-+	}
-+	ret = 0;
-+trace_out:
-+	trace_ntfs_index_read_block(icx, vcn, ret);
-+	return ret;
- }
- 
- static int ntfs_icx_parent_inc(struct ntfs_index_context *icx)
- {
- 	if (icx->pindex >= MAX_PARENT_VCN - 1) {
- 		ntfs_error(icx->idx_ni->vol->sb, "Index is over %d level deep", MAX_PARENT_VCN);
-@@ -913,18 +925,21 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
- 	int err = 0;
- 
- 	ntfs_debug("Entering\n");
- 
- 	if (!key) {
- 		ntfs_error(sb, "key: %p  key_len: %d", key, key_len);
--		return -EINVAL;
-+		err = -EINVAL;
-+		goto trace_out;
- 	}
- 
- 	ir = ntfs_ir_lookup(ni, icx->name, icx->name_len, &icx->actx);
--	if (!ir)
--		return -EIO;
-+	if (!ir) {
-+		err = -EIO;
-+		goto trace_out;
-+	}
- 
- 	icx->block_size = le32_to_cpu(ir->index_block_size);
- 	if (icx->block_size < NTFS_BLOCK_SIZE) {
- 		err = -EINVAL;
- 		ntfs_error(sb,
- 			"Index block size (%d) is smaller than the sector size (%d)",
-@@ -1008,20 +1023,21 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
- 		ntfs_attr_put_search_ctx(icx->actx);
- 		icx->actx = NULL;
- 	}
- 	kvfree(ib);
- 	if (!err)
- 		err = -EIO;
--	return err;
-+	goto trace_out;
- done:
- 	icx->entry = ie;
- 	icx->data = (u8 *)ie + offsetof(struct index_entry, key);
- 	icx->data_len = le16_to_cpu(ie->key_length);
- 	ntfs_debug("Done.\n");
-+trace_out:
-+	trace_ntfs_index_lookup(icx, key_len, err);
- 	return err;
--
- }
- 
- static struct index_block *ntfs_ib_alloc(s64 ib_vcn, u32 ib_size,
- 		u8 node_type)
- {
- 	struct index_block *ib;
-@@ -1374,12 +1390,13 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 	s64 new_ib_vcn;
- 	u32 index_length;
- 	u32 old_value_length;
- 	int ix_root_size;
- 	int ret = 0;
- 
-+	trace_ntfs_index_reparent(icx);
- 	ntfs_debug("Entering\n");
- 
- 	ir = ntfs_ir_lookup2(icx->idx_ni, icx->name, icx->name_len);
- 	if (!ir) {
- 		ret = -ENOENT;
- 		goto out;
-@@ -1723,12 +1740,13 @@ static int ntfs_ib_split(struct ntfs_index_context *icx, struct index_block *ib)
- 	struct split_info *si;
- 	LIST_HEAD(ntfs_cut_tail_list);
- 
- 	ntfs_debug("Entering\n");
- 
- resplit:
-+	trace_ntfs_index_split(icx, ib);
- 	ret = ntfs_icx_parent_dec(icx);
- 	if (ret)
- 		goto out;
- 
- 	median  = ntfs_ie_get_median(&ib->index);
- 	new_vcn = ntfs_ibm_get_free(icx);
-@@ -1833,12 +1851,13 @@ int ntfs_ie_add(struct ntfs_index_context *icx, struct index_entry *ie)
- 
- 	ntfs_ie_insert(ih, ie, icx->entry);
- 	ntfs_index_entry_mark_dirty(icx);
- 
- err_out:
- 	ntfs_debug("%s\n", ret ? "Failed" : "Done");
-+	trace_ntfs_index_add(icx, ret);
- 	return ret;
- }
- 
- /*
-  * ntfs_index_add_filename - add filename to directory index
-  * @ni:		ntfs inode describing directory to which index add filename
-@@ -2173,14 +2192,15 @@ int ntfs_index_rm(struct ntfs_index_context *icx)
- 	} else {
- 		ret = ntfs_index_rm_leaf(icx);
- 		if (ret)
- 			goto err_out;
- 	}
- 
--	return 0;
-+	ret = 0;
- err_out:
-+	trace_ntfs_index_remove(icx, ret);
- 	return ret;
- }
- 
- int ntfs_index_remove(struct ntfs_inode *dir_ni, const void *key, const u32 keylen)
- {
- 	int ret = 0;
++	trace_ntfs_error(sb, function, fmt);
+ 	if (function)
+ 		flen = strlen(function);
+ 	va_start(args, fmt);
+ 	vaf.fmt = fmt;
+ 	vaf.va = &args;
+ #ifdef DEBUG
 diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-index f8182c3f235b..73c97f326efa 100644
+index 148aef2ecf69..a2d3f740d04e 100644
 --- a/fs/ntfs/ntfs_trace.h
 +++ b/fs/ntfs/ntfs_trace.h
-@@ -990,12 +990,154 @@ DEFINE_EVENT_CONDITION(ntfs_reserve_clusters_class, ntfs_release_reserved_cluste
- 	TP_PROTO(struct ntfs_volume *vol, const struct ntfs_inode *ni,
- 		 s64 clusters),
- 	TP_ARGS(vol, ni, clusters),
- 	TP_CONDITION(clusters > 0)
+@@ -1240,12 +1240,130 @@ TRACE_EVENT(ntfs_compress_write_block,
+ 		  __print_hex_str(__get_dynamic_array(name),
+ 				  __get_dynamic_array_len(name)),
+ 		  __entry->pos, __entry->uncompressed_size, __entry->stored_size,
+ 		 __entry->error)
  );
  
-+TRACE_EVENT(ntfs_index_lookup,
-+	TP_PROTO(struct ntfs_index_context *icx, u32 key_len, int error),
-+	TP_ARGS(icx, key_len, error),
++TRACE_EVENT(ntfs_sync_fs_enter,
++	TP_PROTO(struct ntfs_volume *vol, int wait),
++	TP_ARGS(vol, wait),
 +	TP_STRUCT__entry(
-+		__field(u64, ino)
 +		__field(dev_t, dev)
-+		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
-+		__field(u32, key_len)
++		__field(int, wait)
++	),
++	TP_fast_assign(
++		__entry->dev = vol->sb->s_dev;
++		__entry->wait = wait;
++	),
++	TP_printk("dev %d:%d wait %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->wait)
++);
++
++TRACE_EVENT(ntfs_shutdown_enter,
++	TP_PROTO(struct ntfs_volume *vol, u32 flags),
++	TP_ARGS(vol, flags),
++	TP_STRUCT__entry(
++		__field(dev_t, dev)
++		__field(u32, flags)
++	),
++	TP_fast_assign(
++		__entry->dev = vol->sb->s_dev;
++		__entry->flags = flags;
++	),
++	TP_printk("dev %d:%d flags 0x%x",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->flags)
++);
++
++DECLARE_EVENT_CLASS(ntfs_volume_error_class,
++	TP_PROTO(struct ntfs_volume *vol, int error),
++	TP_ARGS(vol, error),
++	TP_STRUCT__entry(
++		__field(dev_t, dev)
 +		__field(int, error)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = icx->idx_ni->vol->sb->s_dev;
-+		__entry->ino = icx->idx_ni->mft_no;
-+		if (icx->name_len)
-+			memcpy(__get_dynamic_array(name), icx->name,
-+			       icx->name_len * sizeof(__le16));
-+		__entry->key_len = key_len;
++		__entry->dev = vol->sb->s_dev;
 +		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx name %s key_len %u error %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->key_len, __entry->error)
++	TP_printk("dev %d:%d error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->error)
 +);
 +
-+DECLARE_EVENT_CLASS(ntfs_index_read_block_class,
-+	TP_PROTO(struct ntfs_index_context *icx, s64 vcn, s64 ret),
-+	TP_ARGS(icx, vcn, ret),
++DEFINE_EVENT(ntfs_volume_error_class, ntfs_sync_fs_exit,
++	TP_PROTO(struct ntfs_volume *vol, int error),
++	TP_ARGS(vol, error)
++);
++
++DEFINE_EVENT(ntfs_volume_error_class, ntfs_shutdown_exit,
++	TP_PROTO(struct ntfs_volume *vol, int error),
++	TP_ARGS(vol, error)
++);
++
++TRACE_EVENT(ntfs_volume_flags,
++	TP_PROTO(struct ntfs_volume *vol, u16 old_flags, u16 new_flags,
++		 __le16 set_bits, __le16 clear_bits, bool dirty_if_errors,
++		 int error),
++	TP_ARGS(vol, old_flags, new_flags, set_bits, clear_bits, dirty_if_errors,
++		error),
 +	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(s64, vcn)
 +		__field(dev_t, dev)
-+		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
 +		__field(int, error)
++		__field(u16, old_flags)
++		__field(u16, new_flags)
++		__field(u16, set_bits)
++		__field(u16, clear_bits)
++		__field(bool, dirty_if_errors)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = icx->idx_ni->vol->sb->s_dev;
-+		__entry->ino = icx->idx_ni->mft_no;
-+		if (icx->name_len)
-+			memcpy(__get_dynamic_array(name), icx->name,
-+			       icx->name_len * sizeof(__le16));
-+		__entry->vcn = vcn;
-+		__entry->error = ret > 0 ? -EIO : ret;
-+	),
-+	TP_printk("dev %d:%d ino 0x%llx name %s vcn %lld error %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->vcn, __entry->error)
-+);
-+
-+DEFINE_EVENT(ntfs_index_read_block_class, ntfs_index_read_block,
-+	TP_PROTO(struct ntfs_index_context *icx, s64 vcn, s64 ret),
-+	TP_ARGS(icx, vcn, ret)
-+);
-+
-+DEFINE_EVENT(ntfs_index_read_block_class, ntfs_index_write_block,
-+	TP_PROTO(struct ntfs_index_context *icx, s64 vcn, s64 ret),
-+	TP_ARGS(icx, vcn, ret)
-+);
-+
-+DECLARE_EVENT_CLASS(ntfs_index_add_class,
-+	TP_PROTO(struct ntfs_index_context *icx, int error),
-+	TP_ARGS(icx, error),
-+	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(dev_t, dev)
-+		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
-+		__field(int, error)
-+	),
-+	TP_fast_assign(
-+		__entry->dev = icx->idx_ni->vol->sb->s_dev;
-+		__entry->ino = icx->idx_ni->mft_no;
-+		if (icx->name_len)
-+			memcpy(__get_dynamic_array(name), icx->name,
-+			       icx->name_len * sizeof(__le16));
++		__entry->dev = vol->sb->s_dev;
++		__entry->old_flags = old_flags;
++		__entry->new_flags = new_flags;
++		__entry->set_bits = le16_to_cpu(set_bits);
++		__entry->clear_bits = le16_to_cpu(clear_bits);
++		__entry->dirty_if_errors = dirty_if_errors;
 +		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx name %s error %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->error)
++	TP_printk("dev %d:%d old_flags 0x%x new_flags 0x%x set_bits 0x%x clear_bits 0x%x dirty_if_errors %d error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->old_flags, __entry->new_flags,
++		  __entry->set_bits, __entry->clear_bits, __entry->dirty_if_errors,
++		 __entry->error)
 +);
 +
-+DEFINE_EVENT(ntfs_index_add_class, ntfs_index_add,
-+	TP_PROTO(struct ntfs_index_context *icx, int error),
-+	TP_ARGS(icx, error)
-+);
-+
-+DEFINE_EVENT_CONDITION(ntfs_index_add_class, ntfs_index_remove,
-+	TP_PROTO(struct ntfs_index_context *icx, int error),
-+	TP_ARGS(icx, error),
-+	TP_CONDITION(icx)
-+);
-+
-+TRACE_EVENT(ntfs_index_split,
-+	TP_PROTO(struct ntfs_index_context *icx, const struct index_block *ib),
-+	TP_ARGS(icx, ib),
++TRACE_EVENT(ntfs_error,
++	TP_PROTO(const struct super_block *sb, const char *function,
++		 const char *fmt),
++	TP_ARGS(sb, function, fmt),
 +	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(s64, vcn)
 +		__field(dev_t, dev)
-+		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
++		__field(unsigned int, on_errors)
++		__string(function, function)
++		__string(format, fmt)
++		__field(bool, readonly)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = icx->idx_ni->vol->sb->s_dev;
-+		__entry->ino = icx->idx_ni->mft_no;
-+		if (icx->name_len)
-+			memcpy(__get_dynamic_array(name), icx->name,
-+			       icx->name_len * sizeof(__le16));
-+		__entry->vcn = le64_to_cpu(ib->index_block_vcn);
-+	),
-+	TP_printk("dev %d:%d ino 0x%llx name %s vcn %lld",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->vcn)
-+);
++		const struct ntfs_volume *vol = sb ? sb->s_fs_info : NULL;
++		char *format = __get_str(format);
++		size_t len = __get_dynamic_array_len(format) - 1;
 +
-+TRACE_EVENT(ntfs_index_reparent,
-+	TP_PROTO(struct ntfs_index_context *icx),
-+	TP_ARGS(icx),
-+	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(dev_t, dev)
-+		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
++		__entry->dev = sb ? sb->s_dev : 0;
++		__entry->on_errors = vol ? vol->on_errors : 0;
++		__entry->readonly = sb ? sb_rdonly(sb) : false;
++		__assign_str(function);
++		__assign_str(format);
++		while (len && format[len - 1] == '\n')
++			format[--len] = '\0';
 +	),
-+	TP_fast_assign(
-+		__entry->dev = icx->idx_ni->vol->sb->s_dev;
-+		__entry->ino = icx->idx_ni->mft_no;
-+		if (icx->name_len)
-+			memcpy(__get_dynamic_array(name), icx->name,
-+			       icx->name_len * sizeof(__le16));
-+	),
-+	TP_printk("dev %d:%d ino 0x%llx name %s",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)))
++	TP_printk("dev %d:%d on_errors 0x%x readonly %d function %s format %s",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->on_errors, __entry->readonly,
++		  __get_str(function), __get_str(format))
 +);
 +
  #endif /* _NTFS_TRACE_H */
@@ -459,4 +260,180 @@ index f8182c3f235b..73c97f326efa 100644
  #define TRACE_INCLUDE_PATH .
  #undef TRACE_INCLUDE_FILE
  #define TRACE_INCLUDE_FILE ntfs_trace
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index a939484a01ae..94796e576901 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -21,12 +21,13 @@
+ #include "mft.h"
+ #include "ntfs.h"
+ #include "ea.h"
+ #include "bitmap.h"
+ #include "volume.h"
+ #include "stream.h"
++#include "ntfs_trace.h"
+ 
+ /* A global default upcase table and a corresponding reference count. */
+ static __le16 *default_upcase;
+ static unsigned long ntfs_nr_upcase_users;
+ 
+ static struct workqueue_struct *ntfs_wq;
+@@ -493,27 +494,31 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
+ 		const __le16 set_bits, const __le16 clear_bits,
+ 		const bool dirty_if_errors)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vol->vol_ino);
+ 	struct volume_information *vi;
+ 	struct ntfs_attr_search_ctx *ctx;
+-	u16 flags;
++	u16 flags, old_flags, new_flags;
+ 	int err;
+ 
+ 	mutex_lock(&ni->mrec_lock);
+ 
+-	flags = le16_to_cpu(vol->vol_flags);
++	old_flags = le16_to_cpu(vol->vol_flags);
++	new_flags = old_flags;
++	flags = old_flags;
+ 	flags |= le16_to_cpu(set_bits) & le16_to_cpu(VOLUME_FLAGS_MASK);
+ 	flags &= ~(le16_to_cpu(clear_bits) & le16_to_cpu(VOLUME_FLAGS_MASK));
+ 	if (dirty_if_errors && NVolErrors(vol))
+ 		flags |= le16_to_cpu(VOLUME_IS_DIRTY);
+ 	ntfs_debug("Entering, old flags = 0x%x, new flags = 0x%x.",
+ 			le16_to_cpu(vol->vol_flags), flags);
+ 
+-	if (le16_to_cpu(vol->vol_flags) == flags)
+-		goto done;
++	if (old_flags == flags) {
++		mutex_unlock(&ni->mrec_lock);
++		return 0;
++	}
+ 
+ 	ctx = ntfs_attr_get_search_ctx(ni, NULL);
+ 	if (IS_ERR(ctx)) {
+ 		err = PTR_ERR(ctx);
+ 		ctx = NULL;
+ 		goto put_unm_err_out;
+@@ -524,23 +529,27 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
+ 	if (err)
+ 		goto put_unm_err_out;
+ 
+ 	vi = (struct volume_information *)((u8 *)ctx->attr +
+ 			le16_to_cpu(ctx->attr->data.resident.value_offset));
+ 	vol->vol_flags = vi->flags = cpu_to_le16(flags);
++	new_flags = flags;
+ 	mark_mft_record_dirty(ctx->ntfs_ino);
+ 	ntfs_attr_put_search_ctx(ctx);
+-done:
+ 	mutex_unlock(&ni->mrec_lock);
+ 	ntfs_debug("Done.");
+-	return 0;
++	err = 0;
++	goto trace_out;
+ put_unm_err_out:
+ 	if (ctx)
+ 		ntfs_attr_put_search_ctx(ctx);
+ 	mutex_unlock(&ni->mrec_lock);
+ 	ntfs_error(vol->sb, "Failed with error code %i.", -err);
++trace_out:
++	trace_ntfs_volume_flags(vol, old_flags, new_flags, set_bits, clear_bits,
++				dirty_if_errors, err);
+ 	return err;
+ }
+ 
+ /*
+  * ntfs_set_volume_flags - set bits in the volume information flags
+  * @vol:	ntfs volume on which to modify the flags
+@@ -2279,37 +2288,44 @@ static void ntfs_put_super(struct super_block *sb)
+ 
+ int ntfs_force_shutdown(struct super_block *sb, u32 flags)
+ {
+ 	struct ntfs_volume *vol = NTFS_SB(sb);
+ 	int ret;
+ 
+-	if (NVolShutdown(vol))
+-		return 0;
++	trace_ntfs_shutdown_enter(vol, flags);
++	if (NVolShutdown(vol)) {
++		ret = 0;
++		goto trace_out;
++	}
+ 
+ 	/* After an error there is nothing to flush and freezing fails. */
+ 	if ((flags == FS_SHUTDOWN_FLAGS_DEFAULT ||
+ 	     flags == FS_SHUTDOWN_FLAGS_LOGFLUSH) && sb_emergency_ro(sb))
+ 		flags = FS_SHUTDOWN_FLAGS_NOLOGFLUSH;
+ 
+ 	switch (flags) {
+ 	case FS_SHUTDOWN_FLAGS_DEFAULT:
+ 	case FS_SHUTDOWN_FLAGS_LOGFLUSH:
+ 		ret = bdev_freeze(sb->s_bdev);
+ 		if (ret)
+-			return ret;
++			goto trace_out;
+ 		bdev_thaw(sb->s_bdev);
+ 		NVolSetShutdown(vol);
+ 		break;
+ 	case FS_SHUTDOWN_FLAGS_NOLOGFLUSH:
+ 		NVolSetShutdown(vol);
+ 		break;
+ 	default:
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto trace_out;
+ 	}
+ 
+-	return 0;
++	ret = 0;
++trace_out:
++	trace_ntfs_shutdown_exit(vol, ret);
++	return ret;
+ }
+ 
+ static void ntfs_shutdown(struct super_block *sb)
+ {
+ 	ntfs_force_shutdown(sb, FS_SHUTDOWN_FLAGS_NOLOGFLUSH);
+ 
+@@ -2317,17 +2333,22 @@ static void ntfs_shutdown(struct super_block *sb)
+ 
+ static int ntfs_sync_fs(struct super_block *sb, int wait)
+ {
+ 	struct ntfs_volume *vol = NTFS_SB(sb);
+ 	int ret, err = 0;
+ 
+-	if (NVolShutdown(vol))
+-		return -EIO;
++	trace_ntfs_sync_fs_enter(vol, wait);
++	if (NVolShutdown(vol)) {
++		err = -EIO;
++		goto trace_out;
++	}
+ 
+-	if (!wait)
+-		return 0;
++	if (!wait) {
++		err = 0;
++		goto trace_out;
++	}
+ 
+ 	/*
+ 	 * The volume dirty bit is deliberately not cleared here: a sync
+ 	 * running concurrently with an in-flight modification could clear
+ 	 * and persist a bit that was just set, leaving the modification
+ 	 * on a volume that is clean on disk.  The bit is only cleared at
+@@ -2347,12 +2368,14 @@ static int ntfs_sync_fs(struct super_block *sb, int wait)
+ 	if (ret && !err)
+ 		err = ret;
+ 
+ 	ret = blkdev_issue_flush(sb->s_bdev);
+ 	if (ret && !err)
+ 		err = ret;
++trace_out:
++	trace_ntfs_sync_fs_exit(vol, err);
+ 	return err;
+ }
+ 
+ /*
+  * get_nr_free_clusters - return the number of free clusters on a volume
+  * @vol:	ntfs volume for which to obtain free cluster count
 
