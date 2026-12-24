@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087914;
-	b=GSxPLZHqredyEH7pbhkpKBbsajxQl/7Q5v/KQtTjAgyTiLgUPD3+0LDhU+MNUYdc9mug
-	 JdvVMRp0oIsKH5S2FV9IBQLZ5++qzOzdz34GPRPY9sACOyY7gk397Z3SmJ8kSNK3Rg0ai
-	 l3odEI5g7D+ehMs1m8m6wctPfThN4jPj/ba8wkAJztTPvXHV9/2pQoYquNulkLAKC1f/H
-	 tgk+SlTKqZiKjt7bULwawbWjAP0MYV6yuZ9ojbHpmPg+FoSmeNrfYaG2kUeHk6tzpDkVa
-	 W+Exe2qKj4zNiNgN64exb5Fe9/LUz/moqN5Fb0WZ/GaZZfClAkcD4S8IR9DvCgFpFIw==
+	t=1798095712;
+	b=3eGIQp3TLIGx4hSLYSHwsFHEjYNrIxNZ6Yb1f+P58hlNrdtFhyz1vSOE1vYju73xsaub
+	 uJJAO+qAApnzCTOZlLE//iwXYbEzAe/02akQbWL8/gLfwnw/RSEZf3+nTx1VFdhLURzvs
+	 31HQfVSifzWSlnXeuz72jVh75SrJ9wuO0FFBf+vGdUyklu4XxXtcU7TMwtSyqXIpzJqi3
+	 blUdR4PZzDen2cFpzqZYa8wTU0xZ1cIP6tiNaiK4gKKEt467es2OCyHVcKi+S+H6eJQL/
+	 6EnIFnHqQ9bzMgD0m+X/Dwgi55NY5sdi9oyuzRAzGbS95YkXe3NTiQREEmYHrFUr0oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087914;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NVMrgejlDedf3E41xUAQzCwHh61fgCpLmCssUSMLtZg=;
-	b=AxwMQ9Ov5+U6Wzuc0C7eh3vmBqvo3hLY9PXcRyWntCTgop2VDoECu989WFe8aKuc0kEp
-	 ay6V46ReQSdZyUMVw5BVINsUij6HGm4jaTzhxUCxJiqa44+/cZgWbBo52EH5VUrjQo3Lu
-	 745BwBX6XNEX1+MvaiqN8kIWaUJda/Qzj9jV+I9WVxYY9W6oda/tQ/ncxQqXDmWiSM7BL
-	 gXErdILebCGxHAGDFKyws0qmuRsX+2ajYzPGXLmmiM1jc2sTlzpFdN0Wd+xmEnquFP43S
-	 d7YldfooLRfufb+WOlMP3S+XaZM4DSRs4ysSr+ia5Cqw7YS/FOXa+FEIkQJq6kzkyKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095712;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3PhhCmCRssIHaGF8NnMfnlQU/6zG6y7bRUbfz1HbczE=;
+	b=dxE4GchZPm7bv1yN6EQzHNHv2a3JAafuwxXlaHjBphkaWLHDfGRfztHOmIgK9R4uSB99
+	 g5BQsZcY76tw++FjTfss5ymFdiYTxvlfa6LIGKgUzTGBzQAqWGw6/u6d2HRfS52rKCPty
+	 N8kUBqWELPg3sjc6QtfZqeE4FG0a8+XJpeebyR4CATKsQb8wthbOwzByM2D+1rhcqSstr
+	 NcJa5y2kO+SutfXzfKWIsyk+YsIr+VmQbRNM4APM4dJyWxJYyPhxPu70E060WvQtdcR2F
+	 LSKw9wdGiKDLVFpsHMJuxaxoT0h0KIuh42e0HGvAwYyJXmnPGpMwpsuVm+EMTddnicw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3tBHeLm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NKmQ+3XF;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEB6606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 04:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5B5606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5B5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3tBHeLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A111F000D9;
-	Thu, 24 Dec 2026 04:51:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798087914;
-	bh=NVMrgejlDedf3E41xUAQzCwHh61fgCpLmCssUSMLtZg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Z3tBHeLmiBhq7g3EQZuNv/+1QHhCc1uThB8CgR1ZJ27kbZUQs4KIorvlZilwfWFA6
-	 lRaKCQN+M+aVzxCCnsDAQ8jiivc7KNaOewrpnoqm32i7qQA8bmIIsNBeyhEPJrvunf
-	 8W404EUFz7fDIGUg4sQyLEOG4TiiozIewjW3kh9YOQcxpMZo/FiuMpD72CCXoN//oF
-	 KLQAFUPz5pyq9vC1jRmajoSnSaEhOiArN322YSSba6sKMoh7Dkc4AX+xj73KM+HkJq
-	 uSV5VU09EiKvKN5o0t4TlvDyCcsgDT4HLYPaiQyCRbXcDB+YXcBkgUTz2sxZdp29R6
-	 ziW5yV2TVkLhA==
-Message-ID: <sashiko-outbox-286884@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] fs/ntfs: fix invalid name_offset when an attribute
- becomes sparse
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhu Tianhao" <zhutianhao75@hotmail.com>, ntfs@lists.linux.dev
-In-Reply-To: <SY0P300MB03126739BB051930E2F33FA1DE26A@SY0P300MB0312.AUSP300.PROD.OUTLOOK.COM>
-References: <SY0P300MB03126739BB051930E2F33FA1DE26A@SY0P300MB0312.AUSP300.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NKmQ+3XF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=3P
+	hhCmCRssIHaGF8NnMfnlQU/6zG6y7bRUbfz1HbczE=; b=NKmQ+3XFYRn/lWnTGQ
+	Lh0ylobypfPxBcg3wtXN+pyf1gAvPYVW57+dOd90SNUWq1gJZU9EmHsnpVeJO0wy
+	Q1W7znsaU3hjp5G0XWSheruuBBLWZjmfxRA0E2/U233k1p62WbF53c2kJA6T46JW
+	3gGUrefb0q62LJTS/PkT4D5zU=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3v7tNwyxrfMVwNg--.18864S2;
+	Thu, 24 Dec 2026 15:01:35 +0800 (CST)
+From: Dandan Wu <dand_wu@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	dand_wu@163.com,
+	Dandan Wu <wudandan@kylinos.cn>
+Subject: [PATCH v5 00/16] ntfs: add local trace events for filesystem-specific operations
+Date: Thu, 24 Dec 2026 15:01:06 +0800
+Message-Id: <20261224070122.1439722-1-dand_wu@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,84 +62,97 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:51:54 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgD3v7tNwyxrfMVwNg--.18864S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrW8XFW3Xr1fXr18Zw1kZrb_yoW5KFy5pF
+	ZrCF95tw13tr4xtrZ2v3yUJFy0kas3G3y2qr4jg34xXrn7WF18JFWxK3W0vFykAry3K34v
+	vF4UZw47Wry5ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piOeOPUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6hDqgmssw1C-xAAA39
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] fs/ntfs: 8-byte mp_ofs rounding bypasses 8-byte space check on
-  sparse upgrade
-- [Low] fs/ntfs: commit message misnames
-  ntfs_non_resident_attr_value_is_valid()
---
+From: Dandan Wu <wudandan@kylinos.cn>
 
-commit a775a94e74fc0320f016170388007c6a8dce90d1
-Author: Zhu Tianhao <zhutianhao75@hotmail.com>
+This series adds 76 local NTFS trace events to connect fsync and file
+changes to cluster allocation, attributes, directory indices and MFT
+activity. It also covers named streams, EAs, LZNT1 compression, volume
+state and LogFile handling. Definitions and instantiation stay in
+fs/ntfs, following XFS's local trace layout.
 
-fs/ntfs: fix invalid name_offset when an attribute becomes sparse
+Ordinary buffered/direct I/O, iomap results and writeback progress use
+the existing iomap and writeback events. NTFS events provide attribute
+and stream identity, filesystem-specific requests and results, and
+namespace attempts that fail before a successful-operation notification.
 
-This commit adds ntfs_attr_set_sparse_layout() and uses it in
-ntfs_attr_update_meta() to recompute name_offset and mapping_pairs_offset
-from the non-resident header size when toggling ATTR_IS_SPARSE, instead of
-shifting both offsets by 8 bytes.
+Attribute and stream names are recorded as UTF-16LE bytes; dentry and EA
+names are strings. File data, EA values and index keys are not recorded.
+Event names and fields may change between kernel versions, so tracing
+tools should check the running kernel's formats.
 
-> Note that ntfs_attr_record_is_valid() (a83e82b0ec3a, "ntfs: validate
-> non-resident attribute offsets") deliberately validates name_offset only
-> when name_length is non-zero, because name_offset =3D 0 is valid for an
-> unnamed attribute.
+The series contains 15 code patches followed by a documentation patch,
+based on ntfs-next at ac9b790b8ed2d225382caa0d815b68bcdf4bac1e. Each code
+patch adds its event definitions and call sites together.
 
-[Severity: Low]
-Commit a83e82b0ec3a ("ntfs: validate non-resident attribute offsets")
-modified ntfs_non_resident_attr_value_is_valid(); there is no
-ntfs_attr_record_is_valid() in fs/ntfs/.
+Validated with W=1 x86-64 built-in/module, tracing-disabled and x86-32
+builds. QEMU tests exercised all 76 events, including write rollback,
+MFT errors and volume dirty-bit transitions.
 
-[ ... ]
+Changes since v4:
 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 6ab27cc1dc786..2cf865ce45acb 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -3767,6 +3767,34 @@ int ntfs_attr_record_move_away(struct ntfs_attr_se=
-arch_ctx *ctx, int extra)
+  - Trace attribute truncation and data-size updates during failed or
+    short extending writes. Reuse the truncate events and share a class
+    for initialized-size and data-size results.
+  - Share the LZNT1 read/write entry event class.
+  - Strip trailing newlines from the format recorded by ntfs_error.
+  - Capture old and new volume flags under mrec_lock so dirty-bit changes
+    driven by the volume error state are visible.
+  - Rebase onto the current ntfs-next and update the event documentation.
 
-[ ... ]
+v4: https://lore.kernel.org/ntfs/20261221095207.2997647-1-dand_wu@163.com/
 
-> +static void ntfs_attr_set_sparse_layout(struct attr_record *a, bool spar=
-se)
-> +{
-> +	u16 name_ofs, mp_ofs;
-> +
-> +	name_ofs =3D (offsetof(struct attr_record,
-> +			     data.non_resident.compressed_size) +
-> +		    (sparse ? sizeof(a->data.non_resident.compressed_size) : 0) +
-> +		    7) & ~7;
-> +	mp_ofs =3D (name_ofs + a->name_length * sizeof(__le16) + 7) & ~7;
+Baolin Liu (1):
+  ntfs: add local trace events for fsync
 
-[Severity: High]
-Can rounding mp_ofs up to an 8-byte boundary bypass the space check in
-ntfs_attr_update_meta() and corrupt the MFT record?
+Dandan Wu (15):
+  ntfs: trace cluster allocation and freeing
+  ntfs: trace file size changes and fallocate operations
+  ntfs: trace inode lookup, eviction and metadata writeback
+  ntfs: trace MFT record allocation and I/O
+  ntfs: trace directory and namespace operations
+  ntfs: trace attribute lookup, resizing and residency changes
+  ntfs: trace cluster mapping and mapping-pair updates
+  ntfs: trace delayed allocation reservation accounting
+  ntfs: trace index lookup, updates and block splits
+  ntfs: trace LZNT1 compressed reads and writes
+  ntfs: trace volume synchronization, shutdown and errors
+  ntfs: trace LogFile checking and emptying
+  ntfs: trace named stream operations and validation
+  ntfs: trace extended attribute get and set results
+  ntfs: document trace event coverage and interpretation
 
-ntfs_non_resident_attr_value_is_valid() allows 2-byte-aligned
-mapping_pairs_offset as long as attr_len - mp_offset >=3D 8, so rounding
-mp_ofs up can grow mapping_pairs_offset by up to 14 bytes instead of 8.
+ Documentation/filesystems/ntfs.rst |   77 ++
+ fs/ntfs/Makefile                   |    5 +-
+ fs/ntfs/attrib.c                   |  121 ++-
+ fs/ntfs/compress.c                 |   46 +-
+ fs/ntfs/debug.c                    |    2 +
+ fs/ntfs/dir.c                      |    2 +
+ fs/ntfs/ea.c                       |   60 +-
+ fs/ntfs/file.c                     |   58 +-
+ fs/ntfs/index.c                    |   52 +-
+ fs/ntfs/inode.c                    |   47 +-
+ fs/ntfs/iomap.c                    |   11 +-
+ fs/ntfs/lcnalloc.c                 |   53 +-
+ fs/ntfs/logfile.c                  |   31 +-
+ fs/ntfs/mft.c                      |   64 +-
+ fs/ntfs/named_stream.c             |   35 +-
+ fs/ntfs/namei.c                    |   11 +
+ fs/ntfs/ntfs_trace.c               |    6 +
+ fs/ntfs/ntfs_trace.h               | 1471 ++++++++++++++++++++++++++++
+ fs/ntfs/super.c                    |   53 +-
+ fs/ntfs/volume.h                   |   21 +-
+ 20 files changed, 2043 insertions(+), 183 deletions(-)
+ create mode 100644 fs/ntfs/ntfs_trace.c
+ create mode 100644 fs/ntfs/ntfs_trace.h
 
-For a named attribute in a full MFT record with name_length =3D 1,
-name_offset =3D 0x40, mapping_pairs_offset =3D 0x42, and a->length =3D 0x50,
-a->length - mapping_pairs_offset is 14.  This bypasses the =3D=3D 8 check in
-ntfs_attr_update_meta() and sets mp_ofs to 0x50 =3D=3D a->length.
 
-In __ntfs_attr_update_mapping_pairs(), cur_max_mp_size and exp_max_mp_size
-then become 0.  Because ntfs_get_size_for_mapping_pairs() treats
-max_mp_size <=3D 0 as INT_MAX, mp_size is clamped to 0, the MFT record is
-marked dirty, and ntfs_mapping_pairs_build() fails with -EINVAL.
+base-commit: ac9b790b8ed2d225382caa0d815b68bcdf4bac1e
 
-That leaves the mutated attribute dirty on disk with ATTR_IS_SPARSE set
-and no mapping-pairs space.  On an image where a->length is not 8-byte
-aligned, mp_ofs can even exceed a->length.
-
-Computing the new mp_ofs before mutating the attribute, checking
-a->length <=3D new_mp_ofs in ntfs_attr_update_meta(), and passing the
-actual growth to ntfs_attr_record_move_away() would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SY0P300MB03126739BB=
-051930E2F33FA1DE26A@SY0P300MB0312.AUSP300.PROD.OUTLOOK.COM?part=3D1
