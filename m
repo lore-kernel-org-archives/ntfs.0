@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096172;
-	b=iGjsVR+FIRmWMT+VVo01a7NzQvKb6w7tEKxk0inmKfsdcxYQ7PPW2BD+ZGDUjJoz4vot
-	 q8Yq6hfmg2jaVoMGr1/owRSuJk9+iiPPoNqhdKHasZWFLig3e/A/4BW8PXf1KVX/x5APt
-	 BV/amKUE6cknFr4yXAToy1J/SPFz48/rdh0t7JuBOyKmIeCY3xYWacvnUWPviwvWW7g6m
-	 AvywRfIaGf/QvkMz5NjeALaKKu/BV8MWlN+g8+lTP71iNn1qPpjfZh8MsZ6qXBXPiSHIS
-	 XPdByoV30/fdXktMR+ZKE+KSqEHNALs5Rhg9Ie2HKp7+fR8wNB7KvgzLcC66AASYTVA==
+	t=1798096665;
+	b=FeHYoJ/BUXX42FkghsTr70zevvQ94qMx0OGdqqu4i37cv2wufZtn8QKtd0HROv33h5pe
+	 LjZlkRfw76W+YKnd+lyPJfEvOJ26TD0LlKcVTqZW+1B9imk9Z5i64B36v0tkuoxJKnhww
+	 hB+phNWDlr5davEg0DfQSJaP9puKEMT3sGN6XdvsVm0r+vfn6be4anNlGM7I93uapY5N1
+	 RuWHNHMYTPS6Ke8M7xMuaCN3+e9efD3qd/lsAg3NJWyZHORQRWOyCwa1TeVHj/K0/Ijnm
+	 aJBcJpUXqXO1pMdpqFLZ+fNFwp7WlazGS3H2kaeIPc0xmJtlU9QHFC1ah5ZScpzAy+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096172;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=9/EOxuYVvaEJA1BL/fd4/XkuoCF5l0mKt0xhSGa6G9E=;
-	b=EG25RuRcwLYACSX53e5Ge6dRYiYIc983eavgoWMx7iErZgAcTfPEE/RtOLTrJxId4BkP
-	 sxIkl4mXpTslbmYlRyCy/Zi5mbrNM2wLyftS5kXdI3ew835iEH26eCcEhIEnLgFcvO1Hf
-	 ftemGVsHfDRV/kUQd+emLprxXy+Z/1LLaUGtiY3H3L5ezTJ5Pf3BWsxH2QGiY1tDqlSV3
-	 AQw8zdTEd7bK9LdrP5MSGFUqPkQST0FmxKP7snZnOCdk2RYOQVWEMX6HPJVSYM0lAAkL9
-	 dH9LN1BbMQLA18yzkIyKG9elvimxbzHzipNIcGKBFm8ihk7hFHK70Yz8aE9H84HxlIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096665;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=O1Zb/uW/Ok/EfF8vrtn9Dbz6TkVzxyxkxB004rPKvzE=;
+	b=ov5IFeFqAos3lEAsubKo3l+oT7xwpmJAAbI0lmN5zYCSfUhuDYZESYZQgvdsToXSSP4Y
+	 Bf/83diy0vs3MrnNso7QfwZfZJzODTAV5ZuphHc2KiTBnOVxxCrMAgzN0rF/kpSMmUbQX
+	 YbYD8Vawr/bvQeXGE6w1EWUROrvLxlBbJ4t70DNQNMJS5eKqDV1gRWu+G/52xBdOqXUFL
+	 LXr6G726SkyEAkFreA6iUqKmZsgEcPXmgAcmpq1qprP1or0bclaEyHVDqs/XIfd5xZ2X9
+	 +u8qIj1OL0bXSVkaIlqm17QDTQEH+iGsKi0VK3VEn9R5o5cOsuQgdtrCO1WLkIhRiyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YY14EUq3;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2dSG0BC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB2A606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB2A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF842606A321
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YY14EUq3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=9/EOxuYVvaEJA1BL/fd4/XkuoCF5l0mKt0xhSGa6G9E=;
-	b=YY14EUq3hLS4vcbOYKIjxMtxueq4SrcsSh32WTeouz/IdiPrGHqpIQsvMZW2rm
-	yQwY0MNCa9jWebDC3Un5cXl6wXyqLVJ/NkRCFS3+dgKfmCq4QJhyDFs1LsvvqxBW
-	oLjP7hLMXiDAmqIlf03r9B8mtrGZplEFIypuiN75dsOzQ=
-Received: from [IPV6:2409:8950:7a7:782:c2c6:aa3d:dd8f:a2db] (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3_9UaxSxry6jLQg--.55023S2;
-	Thu, 24 Dec 2026 15:09:15 +0800 (CST)
-Message-ID: <9488ed12-da01-480a-944b-900dc2e80df0@163.com>
-Date: Thu, 24 Dec 2026 15:09:14 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2dSG0BC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6AB61F000DA;
+	Thu, 24 Dec 2026 07:17:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798096664;
+	bh=O1Zb/uW/Ok/EfF8vrtn9Dbz6TkVzxyxkxB004rPKvzE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T2dSG0BCbAgDMHc8GDaKHKxj6kwk7gNjueqRnuyUez6SP4GObV2NoxsCNdtVavmEm
+	 jfH1gFUXWqilg9vHpk6j1cuboR5pWh6pc7NPaHxS37phdjJDmhJN4qZLeV8Uda3zlX
+	 16KxNI6hf+6qI7ZYTYU8Ea84Eo8644PHKgHIofatms/GKor9F4eusrMszE10hVRglU
+	 ewvX8C+lo47blgUt1mCjZ2Sr6Gy9fp/geGE2Dmonsw5q2L8XHmnPfqNODLYsZlWmYb
+	 jxVn+J9GdGxWf7Eb0w9Fj2SgKsB1k/nBGJmz7l9nyHD+fgOoF91xmZEKo70eStTPZW
+	 PF1fNUM5ByK0g==
+Message-ID: <sashiko-outbox-286988@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 12/16] ntfs: trace volume synchronization, shutdown
+ and errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dandan Wu" <dand_wu@163.com>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261224070122.1439722-13-dand_wu@163.com>
+References: <20261224070122.1439722-1-dand_wu@163.com>
+ <20261224070122.1439722-13-dand_wu@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,304 +61,57 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ntfs: validate collation rule of view indexes
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261224011549.58785-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261224011549.58785-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_9UaxSxry6jLQg--.55023S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ZrWUZF17Aw43tryxKw13CFg_yoWDWrWUpF
-	9ruFn3tFWxJF12yFsaqFWUXFyFkw1kKr1UKry7W3Wxt3Zaq3WkKF10qr1Fgr95trZ5A348
-	XF4qq3yDGa1DXFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UxpnLUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RtdKGssxRtFiQAA3S
+Date: Thu, 24 Dec 2026 07:17:44 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: trace_ntfs_error() misses emergency read-only state
+--
 
+commit 0ae05e674d724ab01c4c560de1c191d96af732a5
+Author: Dandan Wu <wudandan@kylinos.cn>
 
-在 2026/12/24 09:15, Ruofan Zhu 写道:
-> The $Reparse and $ObjId view indexes are expected to use
-> COLLATION_NTOFS_ULONGS.  A corrupted index root with another collation
-> rule makes the lookup path call the collation function with a key whose
-> size does not match, leading to a stack-out-of-bounds read in
-> ntfs_file_compare_values().
-> 
-> Validate that extend_sys view indexes use COLLATION_NTOFS_ULONGS when
-> loading the inode, require the MFT_RECORD_IS_VIEW_INDEX flag for the
-> $Reparse and $ObjId system files, and reject keys that do not cover the
-> file_name_length of the file name attribute in ntfs_collate_file_name().
-> Pass the real attribute value length when updating file names in
-> ntfs_inode_sync_filename().
-> 
-> It is still possible for a crafted $Reparse or $ObjId inode with an
-> unnamed $DATA attribute to skip the view index validation when it is
-> loaded.  Reject such inodes when opening the view index, validate the
-> index root and entries and their collation rule in ntfs_index_lookup()
-> and ntfs_read_locked_index_inode(), and reject unsupported index block
-> sizes before using them.
-> 
-> Fixes: af0db57d4293 ("ntfs: update inode operations")
-> 
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-> ---
->   fs/ntfs/collate.c   | 15 ++++++++++++--
->   fs/ntfs/index.c     | 48 +++++++++++++++++++++++++++++++++++++++++++++
->   fs/ntfs/inode.c     | 41 +++++++++++++++++++++++++++++++++-----
->   fs/ntfs/object_id.c |  9 +++++++++
->   fs/ntfs/reparse.c   |  9 +++++++++
->   5 files changed, 115 insertions(+), 7 deletions(-)
-> 
-> diff --git a/fs/ntfs/collate.c b/fs/ntfs/collate.c
-> index 5417288..02d1b9a 100644
-> --- a/fs/ntfs/collate.c
-> +++ b/fs/ntfs/collate.c
-> @@ -90,16 +90,27 @@ static int ntfs_collate_ntofs_ulongs(struct ntfs_volume *vol,
->    * ntfs_collate_file_name - Which of two filenames should be listed first
->    * @vol: ntfs volume
->    * @data1: first filename to collate
-> - * @data1_len: length in bytes of @data1(unused)
-> + * @data1_len: length in bytes of @data1
->    * @data2: second filename to collate
-> - * @data2_len: length in bytes of @data2(unused)
-> + * @data2_len: length in bytes of @data2
->    */
->   static int ntfs_collate_file_name(struct ntfs_volume *vol,
->   		const void *data1, const u32 data1_len,
->   		const void *data2, const u32 data2_len)
->   {
-> +	const struct file_name_attr *fn1 = data1;
-> +	const struct file_name_attr *fn2 = data2;
->   	int rc;
->   
-> +	if (data1_len < offsetof(struct file_name_attr, file_name) ||
-> +	    data2_len < offsetof(struct file_name_attr, file_name))
-> +		return -EINVAL;
-> +	if (fn1->file_name_length * sizeof(__le16) >
-> +	    data1_len - offsetof(struct file_name_attr, file_name) ||
-> +	    fn2->file_name_length * sizeof(__le16) >
-> +	    data2_len - offsetof(struct file_name_attr, file_name))
-> +		return -EINVAL;
-> +
->   	rc = ntfs_file_compare_values(data1, data2,
->   				      true, IGNORE_CASE, vol->upcase, vol->upcase_len);
->   	if (!rc)
-> diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-> index f80cd42..af792d0 100644
-> --- a/fs/ntfs/index.c
-> +++ b/fs/ntfs/index.c
-> @@ -20,6 +20,8 @@
->   #include "index.h"
->   #include "ntfs.h"
->   #include "attrlist.h"
-> +#include "object_id.h"
-> +#include "reparse.h"
->   
->   /*
->    * ntfs_index_entry_inconsistent - Check the consistency of an index entry
-> @@ -910,6 +912,7 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
->   	struct index_root *ir;
->   	struct index_entry *ie;
->   	struct index_block *ib = NULL;
-> +	struct attr_record *a;
->   	int err = 0;
->   
->   	ntfs_debug("Entering\n");
-> @@ -923,7 +926,23 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
->   	if (!ir)
->   		return -EIO;
->   
-> +	a = icx->actx->attr;
-> +	if (ntfs_index_root_inconsistent(ni->vol, a, ir, ni->mft_no)) {
-> +		err = -EIO;
-> +		ntfs_error(sb, "Index root in inode %llu is corrupt.",
-> +			   (unsigned long long)ni->mft_no);
-> +		goto err_out;
-> +	}
-> +
->   	icx->block_size = le32_to_cpu(ir->index_block_size);
-> +	if (!is_power_of_2(icx->block_size) ||
-> +	    icx->block_size > PAGE_SIZE) {
-> +		err = -EOPNOTSUPP;
-> +		ntfs_error(sb, "Invalid index block size (%u) in inode %llu.",
-> +			   icx->block_size,
-> +			   (unsigned long long)ni->mft_no);
-> +		goto err_out;
-> +	}
->   	if (icx->block_size < NTFS_BLOCK_SIZE) {
->   		err = -EINVAL;
->   		ntfs_error(sb,
-> @@ -932,6 +951,35 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
->   		goto err_out;
->   	}
->   
-> +	if (icx->name_len == 4 &&
-> +	    !memcmp(icx->name, I30, 4 * sizeof(__le16)) &&
-> +	    (ir->type != AT_FILE_NAME ||
-> +	     ir->collation_rule != COLLATION_FILE_NAME)) {
-> +		err = -EIO;
-> +		ntfs_error(sb, "Invalid $I30 index root in inode %llu.",
-> +			   (unsigned long long)ni->mft_no);
-> +		goto err_out;
-> +	}
-> +	if (icx->name_len == 2 &&
-> +	    (!memcmp(icx->name, reparse_index_name, 2 * sizeof(__le16)) ||
-> +	     !memcmp(icx->name, objid_index_name, 2 * sizeof(__le16))) &&
-> +	    (ir->type || ir->collation_rule != COLLATION_NTOFS_ULONGS)) {
-> +		err = -EIO;
-> +		ntfs_error(sb, "Invalid view index root in inode %llu.",
-> +			   (unsigned long long)ni->mft_no);
-> +		goto err_out;
-> +	}
-> +
-> +	if (ntfs_index_entries_inconsistent(ni->vol, &ir->index,
-> +					    icx->block_size,
-> +					    ir->collation_rule,
-> +					    ni->mft_no)) {
-> +		err = -EIO;
-> +		ntfs_error(sb, "Index entries in inode %llu are corrupt.",
-> +			   (unsigned long long)ni->mft_no);
-> +		goto err_out;
-> +	}
-> +
->   	if (ni->vol->cluster_size <= icx->block_size)
->   		icx->vcn_size_bits = ni->vol->cluster_size_bits;
->   	else
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index fb84328..09d8d75 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -1097,6 +1097,12 @@ view_index_meta:
->   				ntfs_error(vi->i_sb, "Indexed attribute is not zero.");
->   				goto unm_err_out;
->   			}
-> +			if (ir->collation_rule != COLLATION_NTOFS_ULONGS) {
-> +				ntfs_error(vi->i_sb,
-> +					   "View index has invalid collation rule.");
-> +				err = -EIO;
-> +				goto unm_err_out;
-> +			}
->   		} else {
->   			if (ir->type != AT_FILE_NAME) {
->   				ntfs_error(vi->i_sb, "Indexed attribute is not $FILE_NAME.");
-> @@ -1196,16 +1202,21 @@ view_index_meta:
->   			 */
->   			extend_sys = ntfs_is_extended_system_file(ctx);
->   			if (extend_sys > 0) {
-> -				if (m->flags & MFT_RECORD_IS_VIEW_INDEX) {
-> +				if (extend_sys == 2 || extend_sys == 3) {
-> +					if (!(m->flags & MFT_RECORD_IS_VIEW_INDEX)) {
-> +						ntfs_error(vi->i_sb,
-> +							"View index inode is not marked as a view index.");
-> +						err = -EIO;
-> +						goto unm_err_out;
-> +					}
->   					if (extend_sys == 2) {
->   						name = reparse_index_name;
->   						name_len = 2;
-> -						goto view_index_meta;
-> -					} else if (extend_sys == 3) {
-> +					} else {
->   						name = objid_index_name;
->   						name_len = 2;
-> -						goto view_index_meta;
->   					}
-> +					goto view_index_meta;
->   				}
->   				goto no_data_attr_special_case;
->   			}
-> @@ -1739,6 +1750,24 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi, struct inode *vi)
->   		goto unm_err_out;
->   	}
->   
-> +	if (ni->name_len == 4 &&
-> +	    !memcmp(ni->name, I30, 4 * sizeof(__le16))) {
-> +		if (ir->type != AT_FILE_NAME ||
-> +		    ir->collation_rule != COLLATION_FILE_NAME) {
-> +			ntfs_error(vi->i_sb,
-> +				   "$I30 index root has invalid type or collation rule.");
-> +			goto unm_err_out;
-> +		}
-> +	} else if (ni->name_len == 2 &&
-> +		   (!memcmp(ni->name, reparse_index_name, 2 * sizeof(__le16)) ||
-> +		    !memcmp(ni->name, objid_index_name, 2 * sizeof(__le16)))) {
-> +		if (ir->type || ir->collation_rule != COLLATION_NTOFS_ULONGS) {
-> +			ntfs_error(vi->i_sb,
-> +				   "View index root has invalid type or collation rule.");
-> +			goto unm_err_out;
-> +		}
-> +	}
-> +
->   	ni->itype.index.collation_rule = ir->collation_rule;
->   	ntfs_debug("Index collation rule is 0x%x.",
->   			le32_to_cpu(ir->collation_rule));
-> @@ -2858,7 +2887,9 @@ int ntfs_inode_sync_filename(struct ntfs_inode *ni)
->   			continue;
->   		}
->   
-> -		err = ntfs_index_lookup(fn, sizeof(struct file_name_attr), ictx);
-> +		err = ntfs_index_lookup(fn,
-> +				le32_to_cpu(ctx->attr->data.resident.value_length),
-> +				ictx);
->   		if (err) {
->   			ntfs_debug("Index lookup failed, inode %llu",
->   					index_ni->mft_no);
-> diff --git a/fs/ntfs/object_id.c b/fs/ntfs/object_id.c
-> index 89002c3..bc2e44f 100644
-> --- a/fs/ntfs/object_id.c
-> +++ b/fs/ntfs/object_id.c
-> @@ -79,6 +79,15 @@ static struct ntfs_index_context *open_object_id_index(struct ntfs_volume *vol)
->   	if (IS_ERR(vi))
->   		goto put_dir_vi;
->   
-> +	if (NTFS_I(vi)->type != AT_INDEX_ROOT ||
-> +	    NTFS_I(vi)->name != objid_index_name ||
-> +	    NTFS_I(vi)->name_len != 2 ||
-> +	    NTFS_I(vi)->itype.index.collation_rule != COLLATION_NTOFS_ULONGS) {
-> +		ntfs_error(vol->sb, "$ObjId inode is not a valid view index.");
-> +		iput(vi);
-> +		goto put_dir_vi;
-> +	}
-> +
->   	xo = ntfs_index_ctx_get(NTFS_I(vi), objid_index_name, 2);
->   	if (!xo)
->   		iput(vi);
-> diff --git a/fs/ntfs/reparse.c b/fs/ntfs/reparse.c
-> index 2a64802..e64b801 100644
-> --- a/fs/ntfs/reparse.c
-> +++ b/fs/ntfs/reparse.c
-> @@ -648,6 +648,15 @@ static struct ntfs_index_context *open_reparse_index(struct ntfs_volume *vol)
->   	if (IS_ERR(vi))
->   		goto put_dir_vi;
->   
-> +	if (NTFS_I(vi)->type != AT_INDEX_ROOT ||
-> +	    NTFS_I(vi)->name != reparse_index_name ||
-> +	    NTFS_I(vi)->name_len != 2 ||
-> +	    NTFS_I(vi)->itype.index.collation_rule != COLLATION_NTOFS_ULONGS) {
-> +		ntfs_error(vol->sb, "$Reparse inode is not a valid view index.");
-> +		iput(vi);
-> +		goto put_dir_vi;
-> +	}
-> +
->   	xr = ntfs_index_ctx_get(NTFS_I(vi), reparse_index_name, 2);
->   	if (!xr)
->   		iput(vi);
+ntfs: trace volume synchronization, shutdown and errors
 
-Hi Ruofan,
-    Thanks for the patch.
-    I ran v3 on top of current ntfs-next. With a $Reparse index that uses
-COLLATION_FILE_NAME, removing a symlink reaches ntfs_collate() with the
-12-byte reparse_index_key as the lookup key on the current code. With
-the patch the inode is rejected when it is loaded, and also by
-open_reparse_index() when the record has an unnamed $DATA attribute. On
-a mkfs.ntfs volume symlinks, a 500-file directory and the $I30 file name
-updates behave as before, with and without KASAN.
-    Looks good to me, thanks.
+This commit adds tracepoints for ntfs volume synchronization, shutdown,
+volume flag updates, and error reporting.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+> diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
+> index 148aef2ecf69d..a2d3f740d04e1 100644
+> --- a/fs/ntfs/ntfs_trace.h
+> +++ b/fs/ntfs/ntfs_trace.h
 
+[ ... ]
+
+> +TRACE_EVENT(ntfs_error,
+> +	TP_PROTO(const struct super_block *sb, const char *function,
+> +		 const char *fmt),
+> +	TP_ARGS(sb, function, fmt),
+> +	TP_STRUCT__entry(
+> +		__field(dev_t, dev)
+> +		__field(unsigned int, on_errors)
+> +		__string(function, function)
+> +		__string(format, fmt)
+> +		__field(bool, readonly)
+> +	),
+> +	TP_fast_assign(
+> +		const struct ntfs_volume *vol =3D sb ? sb->s_fs_info : NULL;
+> +		char *format =3D __get_str(format);
+> +		size_t len =3D __get_dynamic_array_len(format) - 1;
+> +
+> +		__entry->dev =3D sb ? sb->s_dev : 0;
+> +		__entry->on_errors =3D vol ? vol->on_errors : 0;
+> +		__entry->readonly =3D sb ? sb_rdonly(sb) : false;
+
+[Severity: Low]
+Should this use sb_rdonly_any(sb) instead of sb_rdonly(sb)?
+
+When an error occurs on a mounted volume with errors=3Dremount-ro,
+ntfs_handle_error() transitions it to read-only via
+sb_set_emergency_ro(sb) without setting SB_RDONLY.  Subsequent
+ntfs_error() calls on that volume will therefore record readonly as 0
+instead of 1.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224070122.1439=
+722-1-dand_wu@163.com?part=3D12
