@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130706;
-	b=GJSvz742TOptsjdKqu9pLeMuQK60TjuM/HrsBxullbI/W+e2txe6oEYsgY2uzxfRVE1+
-	 /cgvRokZ22/tCskO8aNGYJZt1702bW4PpvZWPDn1nwRXmyqu0W8rmPwcgMgxTyEwomv/p
-	 +Y//bLuR5mDrEoPA5Sagam5DYpx/U6i8XTde+asv9In4VGmLjy889amsUsWhaCKlvnECP
-	 6KFxPKdWLZMLQAxY1zKhQbLyhyId5Cr/gg8Vkxnf4cKC7ky6G8SOh3L6+2+uUusNNj+Uq
-	 Ieg2AtIIr0PTudtuEYXZzutukcfIv4rMfN15VUa6RQyKifDyFySpmdj+OTTsFjVfIyg==
+	t=1798131306;
+	b=ZsMGCBJbvoAOTzKygLERMROLQPKrciVgXvmwuV3FqMPqVEVj0ilc1xMsvvIjzHhpFO17
+	 0uepIyN3BiUm1DdvWSKDHuFnWMOj6/0oWYMrIUhYnsbgG6Rs2ojgupFSkZOgoy8j1mP05
+	 8xwrPeVmQbTkvuPSQ+e1xUVGsRBslnfrRCqV/9Hz+WqZb/aHTwGzzc32ZUuPHlyhJvrMG
+	 EXWXrL5LR+ujgoqRG6pCdloEBNB6rXXiTSxvjR7L27nmARStAHiIr7739gppWY6tJ4//0
+	 hB+Ew6eTtquKgHhM/NMirG16/bhkwZJJqgsoHWxvVwrtgZeqzmgqVVd8rVfu4sSynGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130706;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ISeL42UgplovR34hUYYX0TpIWx1bSkDLLkU2tV4R9WA=;
-	b=K+iqDgB6dyDyCQA96BSlxrtpHUvGgEsd02ScV7EdoWbu56QnuebCg25QD+E2rB+vVsbh
-	 ex2Unxc86j/422M83QNJ2ENQGhxbQjZvbX1zZksELCF4bxs6Y1OyYkMekbaBL40lm8hY6
-	 5lfLZ+WS8SuD2AAr1pZG91zMfNqLXEqo4xQbfQyfgSlw1xJKKCNcU0XJUu0l/VyUrwZZs
-	 Du7r63upriJcNB1koc2LQQ21qKlfKbJ6G+tqcNMkm0aTlYecDS3MfRelv3mEZ4u2kg8Vw
-	 eK1iGjLLXfAby8gn17IMhIwnxH2NcVZE9yzbiBzIljnY91hoexoPpzn3hAOwKJlRAQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131306;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ZPDAKESuKMgvl7MWleJBy1CQKVv4mWnkVmGGBhwm2MA=;
+	b=ObD617Aekq7d+u7IcL3dDxKykWb3+peBxltPO1k2y+rCia/9sMpRmokAk7TbR6c8NChL
+	 411aO67dmud6SE38sy8DHMLv5Kl/TanVtOCFC+NyOnbSiEYKc89VM/6soZYUyBJI26Doy
+	 8LeQ+JWLQcTHeZVo0jbxqhGEJPMr/UCnJw2VqYN9+aAKHAYcIZIWO4COxkm8A3rnfDj7z
+	 Ygqo09bfkCxkgqxSmAQxvv8wrjqPmWVv13ongFI2uXo3SryjbmWNCxLqhD4Qbp/p5G2ru
+	 SbSdSZ9nRYCet9C3UL9veRz+ac8Gl2R6pynZ0Vvmef2YvF3zOiVk/Qo8I4oTAqZdiww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BIliw105;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L4TDJ1YI;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCA6606A321;
-	Thu, 24 Dec 2026 16:45:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCA6606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA191606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:55:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA191606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BIliw105
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L4TDJ1YI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=ISeL42UgplovR34hUYYX0TpIWx1bSkDLLkU2tV4R9WA=;
-	b=BIliw105KK3MfrieUYcjWdBzvdbQmULdNXoyph7mTLgSkiccFaK97icfXNeeiD
-	C3wd4JsHNwtT6IvsX5SzfvmlZhwSczLOpOBaySrtWyMaKQYcXGIRIcbqVHKk77fx
-	KkwJdNdSm8PqjrSL5Q4kDiDxKOr4gXfw2+fuvlMFW1FdY=
-Message-ID: <c5c2cb55-5e55-4f0a-8ee1-27544e58c4a4@163.com>
-Date: Fri, 25 Dec 2026 00:44:46 +0800
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZP
+	DAKESuKMgvl7MWleJBy1CQKVv4mWnkVmGGBhwm2MA=; b=L4TDJ1YIuu1H4xP7p/
+	+6heCUwrkDRVDyHZ2bf5e/hp2OlMT9qal76Np2UOztvHJ0lhrA6WlhlzdTQ9fWTO
+	XJXUnTTSINILrdALmWig1vC+bn97+YM9s8GZ8PzJmOGFeBFzVDFR5i3GLqi+xpvS
+	q64GUcdWZPZTtHtys2N8GmEd4=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3P+FcTi1ry94iRA--.21675S2;
+	Fri, 25 Dec 2026 00:54:52 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>,
+	liubaolin <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev
+Subject: [PATCH v2] ntfs: strip base set-ID bits from named streams
+Date: Fri, 25 Dec 2026 00:54:51 +0800
+Message-ID: <20261224165451.2659182-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <ee044861-0438-4532-87f5-388d1875ac60@163.com>
+References: <20261218142114.154851-1-foresthhys@163.com> <sashiko-outbox-277941@kernel.org> <ee044861-0438-4532-87f5-388d1875ac60@163.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -51,382 +63,147 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION][NTFS] Linux 7.3.9 rejects $BadClus:$Bad covering the
- last partial cluster, forcing read-only mount
-From: liubaolin <liubaolin12138@163.com>
-To: =?UTF-8?B?0JzQuNGF0LDQudC70L7QstC40Ycg0JTQtdC90LjRgQ==?=
- <d3nchk@outlook.com>, "ntfs@lists.linux.dev" <ntfs@lists.linux.dev>
-Cc: "linkinjeon@kernel.org" <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>,
- "zenghongling@kylinos.cn" <zenghongling@kylinos.cn>,
- "liubaolin@kylinos.cn" <liubaolin@kylinos.cn>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM>
- <246f6161-eb73-4ac8-9884-cd4fad06b998@163.com>
-Content-Language: en-US
-In-Reply-To: <246f6161-eb73-4ac8-9884-cd4fad06b998@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHzJX+Sy1rWv+FQA--.60228S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3KFW8WFWrAw17tw13GrWruFg_yoWDtrWxpr
-	9Iy3W3trWDJr1DAws7ta1Sga4Yv34rtF1UGrn8Jr1xCrn8uF18tF1UKr1rua4Dury5Ww1q
-	vr1qg3srurn8AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UV7K3UUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gA5BGstTAAxBgAA3q
+X-CM-TRANSID:_____wD3P+FcTi1ry94iRA--.21675S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtFy7ZryUArWfJr4DJr4ktFb_yoW7CFW7pr
+	Z7GFs3KrsayFyxGa1kt340g3Wv9F1xA3y7KrsFga4xAanYqF1SgayS9r1fJFW8trWUWFy0
+	qa1UW3y7ur4UXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jLjjgUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8R3Q12stTl0uKwAA37
 
+ntfs: strip base set-ID bits from named streams
 
+A named stream inode is synthesized from its base inode by replacing
+S_IFMT but retaining the rest of the mode.  Directory set-ID bits
+therefore become active set-user-ID or set-group-ID bits on the
+regular stream inode, and a set-ID regular file exposes the same bits
+through its hidden streams.  Executing such a stream can assume the
+base owner's or group's credentials.
 
-在 2026/12/25 00:19, liubaolin 写道:
-> 
-> 
-> 在 2026/12/24 21:59, Михайлович Денис 写道:
->> Hello,
->>
->> I would like to report another NTFS mount regression affecting
->> the in-kernel fs/ntfs driver.
->>
->> I previously reported a regression involving $MFTMirr mismatches
->> on an NTFS volume with 64 KiB clusters.
->>
->> Previous discussion:
->> https://lore.kernel.org/ntfs/ee94181c-784f-4f9b-8697- 
->> cca5abec6b07@163.com/T/
->>
->> Thank you for investigating and fixing that issue.
->>
->> I have now tested Linux 7.3.9, which includes the following fix:
->>
->> 98b1c5b674e3 ("ntfs: limit MFT mirror comparisons to system records")
->>
->> The previous $MFTMirr error is no longer reported. However, the
->> same volume still cannot be mounted read-write because of a new
->> $BadClus validation failure.
->>
->> I have collected additional diagnostic information, including
->> the NTFS boot sector geometry, the complete $Bad stream mapping
->> and NVMe SMART information.
->>
->> 1. Suspected regression
->> -----------------------
->>
->> Upstream commit:
->>
->> 8506a8031ebfa0e60aaffe7cf4170826399b1f24
->> ("ntfs: validate and reserve bad clusters at mount")
->>
->> Linux 7.3.9 stable backport:
->>
->> 5111cf12a0508acae751a99f791efe154be0f947
->>
->> This commit appears to introduce a strict size and runlist
->> validation that may reject NTFS volumes where the $Bad stream
->> covers a final partial cluster.
->>
->> 2. Environment
->> --------------
->>
->> Distribution: Debian 13 Trixie
->> Architecture: x86_64
->> Kernel: 7.3.9+deb14-amd64
->> Kernel package: Official Debian binary package (7.3.9-1)
->> Previously working kernel: 7.2.12+deb13-amd64
->> NTFS driver: fs/ntfs (not ntfs3 or ntfs-3g)
->> CPU: AMD Ryzen 9 7950X
->> Storage: Samsung SSD 990 PRO 4TB
->> Firmware: 8B2QJXD7
->> Partition table: GPT
->> Logical sector size: 512 bytes
->> Physical sector size: 512 bytes
->> Windows environment: Windows Server 2025
->> Filesystem: NTFS 3.1
->> Cluster size: 65536 bytes
->> MFT record size: 1024 bytes
->>
->> Driver module:
->>
->> /lib/modules/7.3.9+deb14-amd64/kernel/fs/ntfs/ntfs.ko.xz
->>
->> 3. Observed behaviour
->> ---------------------
->>
->> Linux 7.2.12:
->> The volume could be mounted read-write and used normally,
->> although $MFTMirr mismatch warnings were present.
->>
->> Linux 7.3.4:
->> The volume was forced into read-only mode due to the previously
->> reported $MFTMirr mismatch.
->>
->> Linux 7.3.9:
->> The $MFTMirr mismatch is no longer reported, but the volume
->> is now forced into read-only mode due to $BadClus initialization
->> failure.
->>
->> The relevant fstab entry uses:
->>
->> UUID=<redacted> /mnt/Other ntfs defaults 0 0
->>
->> No explicit read-only mount option is configured.
->>
->> The block device itself is writable (RO=0 according to lsblk).
->>
->> Kernel log during normal boot:
->>
->> ntfs: volume version 3.1, dev nvme0n1p1, cluster size 65536
->> ntfs: (device nvme0n1p1): load_system_files(): Failed to initialize 
->> $BadClus (-5). Mounting read-only. Run fsck.ntfs or chkdsk.
->>
->> The resulting filesystem mount is read-only, with
->> errors=continue.
->>
->> No NVMe I/O errors were observed in the kernel log.
->>
->> 4. NTFS volume information
->> --------------------------
->>
->> I unmounted the volume and inspected it using ntfsinfo from
->> ntfs-3g 2022.10.3, independently of the kernel NTFS driver.
->>
->> ntfsinfo -m /dev/nvme0n1p1
->>
->> Volume Flags:              0x0000
->> Volume Version:            3.1
->> Sector Size:               512
->> Cluster Size:              65536
->> Index Block Size:          4096
->> Volume Size in Clusters:   61047135
->> MFT Record Size:           1024
->> FILE_MFTMirr Size:         64
->> Free Clusters:             26369092
->>
->> The NTFS dirty flag is clear.
->>
->> Physical partition size reported by blockdev --getsize64:
->>
->> 4000785104896 bytes
->>
->> 5. $BadClus metadata
->> --------------------
->>
->> ntfsinfo -i 8 -v /dev/nvme0n1p1
->>
->> MFT Record Number:         8
->> Filename:                  $BadClus
->> File attributes:           HIDDEN SYSTEM
->> MFT Record Flags:          IN_USE
->>
->> The unnamed $DATA attribute is resident and empty.
->>
->> The named $DATA attribute has the following properties:
->>
->> Attribute name:            $Bad
->> Attribute type:            $DATA (0x80)
->> Attribute length:          80
->> Resident:                  No
->> Attribute flags:           0x0000
->> Attribute instance:        1
->> Lowest VCN:                0
->> Highest VCN:               61047135 (0x3a3815f)
->> Mapping pairs offset:      72
->> Compression unit:          0
->> Data size:                 4000785104384 (0x3a3815ffe00)
->> Allocated size:            4000785104896 (0x3a381600000)
->> Initialized size:          0
->>
->> Runlist:
->>
->> VCN    LCN       Length
->> 0x0    <HOLE>    0x3a38160
->>
->> Total runs: 1
->>
->> The entire $Bad stream consists of a single hole covering
->> 61047136 clusters. There are no allocated bad cluster runs.
->>
->> 6. Independent verification of NTFS boot sector geometry
->> ---------------------------------------------------------
->>
->> To verify these values independently of ntfsinfo, I read the
->> first 512 bytes of the partition directly in read-only mode
->> and decoded the NTFS boot sector fields.
->>
->> Bytes per sector:          512
->> Sectors per cluster:       128
->> Cluster size:              65536 bytes
->> Total sectors:             7814033407
->> NTFS volume size:          4000785104384 bytes
->> Complete clusters:         61047135
->> Remaining sectors:         127
->> Remaining bytes:           65024
->> Rounded down size:         4000785039360
->> Rounded up size:           4000785104896
->> Boot sector signature:     55aa
->>
->> The results exactly match the $Bad stream metadata:
->>
->> $Bad data size =
->>      NTFS boot sector total sectors * bytes per sector
->>
->>      7814033407 * 512 = 4000785104384
->>
->> $Bad allocated size =
->>      NTFS volume size rounded up to the cluster boundary
->>
->>      61047136 * 65536 = 4000785104896
->>
->> $Bad runlist length =
->>      ceil(7814033407 / 128) = 61047136 clusters
->>
->> The NTFS volume size is exactly one sector smaller than the
->> partition size.
->>
->> 7. Suspected root cause
->> -----------------------
->>
->> In fs/ntfs/super.c, the number of volume clusters is calculated
->> by rounding down the sector count to complete clusters.
->>
->> For this volume:
->>
->> floor(7814033407 / 128) = 61047135 clusters
->>
->> The expected size in load_and_check_badclus() is therefore:
->>
->> 61047135 * 65536 = 4000785039360 bytes
->>
->> However, the actual values are:
->>
->> Expected size:             4000785039360
->> Actual data size:          4000785104384 (+65024 bytes)
->> Actual allocated size:     4000785104896 (+65536 bytes)
->>
->> The following validation appears to reject this layout:
->>
->>      ni->data_size != size || ni->allocated_size != size
->>
->> Both comparisons fail for this volume, even though the data
->> size matches the NTFS boot sector geometry exactly and the
->> allocated size is correctly rounded up to a cluster boundary.
->>
->> Additionally, ntfs_validate_badclus() appears to require the
->> runlist to cover exactly vol->nr_clusters.
->>
->> In this case:
->>
->> vol->nr_clusters:          61047135
->> $Bad runlist length:       61047136
->>
->> Therefore, relaxing the stream size validation alone may not
->> be sufficient. The runlist validation may also need to account
->> for the final partial cluster.
->>
->> The final additional cluster is part of a hole, not an allocated
->> bad cluster run.
->>
->> This appears to be a compatibility issue with partially filled
->> final clusters rather than evidence of actual bad sectors.
->>
->> I have not performed a kernel bisect or instrumented the driver,
->> so the exact failing branch remains to be confirmed.
->>
->> 8. NVMe SMART information
->> -------------------------
->>
->> The following information was obtained through UDisks2 from
->> the affected NVMe controller:
->>
->> Model:                     Samsung SSD 990 PRO 4TB
->> Firmware:                  8B2QJXD7
->> Available Spare:           100%
->> Available Spare Threshold: 10%
->> Percentage Used:           2%
->> Media and Data Integrity
->> Errors:                    0
->> Error Information Log
->> Entries:                   0
->> Warning Temperature Time:  0
->> Critical Temperature Time: 0
->>
->> The controller reports no media or data integrity errors and
->> no NVMe error log entries.
->>
->> 9. Related issue in the separate ntfs3 driver
->> ----------------------------------------------
->>
->> I also found a similar report concerning the handling of the
->> last partial cluster in the separate fs/ntfs3 implementation:
->>
->> [PATCH] fs/ntfs3: accept $Bad covering the last partial cluster
->>
->> https://lists.openwall.net/linux-kernel/2026/11/19/647
->>
->> My report concerns fs/ntfs, not fs/ntfs3, but the underlying
->> filesystem geometry may be relevant to both implementations.
->>
->> 10. Questions
->> -------------
->>
->> Could you please investigate the following?
->>
->> - Is this $BadClus:$Bad layout valid for an NTFS volume whose
->>    sector count is not an exact multiple of the cluster size?
->>
->> - Should the driver accept a $Bad data size matching the exact
->>    NTFS volume size, with an allocated size rounded up to the
->>    next cluster boundary?
->>
->> - Should the runlist validation accept an additional trailing
->>    hole covering the final partial cluster, while preserving
->>    the existing safety checks for actual bad cluster mappings?
->>
->> - Could this also affect volumes using other cluster sizes?
->>
->> The volume is currently unusable for read-write access with
->> the in-kernel fs/ntfs driver, despite the previous $MFTMirr
->> issue having been addressed.
->>
->> If this is confirmed as a regression, please consider backporting
->> the fix to all affected stable kernel series.
->>
->> I would be happy to provide additional diagnostic information
->> and test a fixed kernel.
->>
->> Thank you for your time and for your continued work on the
->> NTFS driver.
->>
->> Best regards
-> 
-> Hi,
->     Thanks for the detailed report, and for checking the boot sector
-> geometry against $Bad; that made it easy to reproduce.
->     The cause is as you describe. 8506a8031ebf requires $Bad to be
-> exactly nr_clusters * cluster_size bytes, while Windows sizes it to the
-> volume in bytes so that it also covers the last partial cluster.  I can
-> reproduce it on ntfs-next, with 64 KiB and with 4 KiB clusters.
-> 
-> I have posted a fix:
-> https://lore.kernel.org/all/20261224160834.3280951-1- 
-> liubaolin12138@163.com/
-> 
->     It accepts $Bad when its data size is the exact volume size and its
-> allocation is rounded up to the cluster, and it still requires every
-> mapped bad cluster to lie inside the volume.
->     Could you test it on the volume from the report?
->     I would also like to add a Reported-by tag for you.
->     How would you like your name to read?
-> 
-> Thanks,
-> Baolin.
+Derive stream modes without SUID or SGID.  When chmod or chown is
+performed through a stream, ignore ATTR_KILL_SUID and ATTR_KILL_SGID
+and merge only the permission bits into the base inode while preserving
+its set-ID bits under the base inode lock.  Stream metadata operations
+can then neither clear nor inject base set-ID bits.
 
-Hi,
-    A small update: v2 of the fix is here, please use this one for testing.
+Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
+Signed-off-by: Forest Huang <foresthhys@163.com>
 
-https://lore.kernel.org/all/20261224163013.3317969-1-liubaolin12138@163.com/
+---
 
-    It only drops an unused function parameter; the behaviour is the same.
+Changes in v2:
+- Strip SUID and SGID from stream modes for every base inode type, so
+  regular-file bases cannot leak set-ID bits through hidden streams.
+- Ignore ATTR_KILL_SUID and ATTR_KILL_SGID on stream setattr, and merge
+  only permission bits into the base inode while preserving its set-ID
+  bits under the base inode lock.
 
-Thanks,
-Baolin.
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, out-of-tree build.
+- Compiler: GCC 14.2.0.
+
+Testing:
+- Unpatched: directory and regular-file streams exposed set-ID bits,
+  and stream execution escalated to euid 0 or egid 1001; chmod/chown
+  through streams cleared or injected set-ID bits on the base inode.
+- Patched: streams exposed no set-ID bits and stream execution retained
+  the caller's IDs; chmod/chown through streams preserved the base
+  inode's set-ID bits.  The v1 patch failed the review regression
+  checks; v2 passed all of them.
+
+Original-bug reproducer and logs:
+https://gist.github.com/ForestHYS/5e9e79bc05445afabd6919b9cb723367
+
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 6a9f488e2..5249b6145 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -1398,10 +1398,11 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+ 	vi->i_generation = ni->seq_no = base_ni->seq_no;
+ 
+ 	/* Named data streams are regular files throughout initialization. */
+-	vi->i_mode = base_vi->i_mode & ~S_IFMT;
+ 	if (ni->type == AT_DATA && ni->name_len) {
+-		vi->i_mode |= S_IFREG;
++		vi->i_mode = ntfs_stream_mode_from_base(base_vi->i_mode);
+ 		vi->i_flags = base_vi->i_flags;
++	} else {
++		vi->i_mode = base_vi->i_mode & ~S_IFMT;
+ 	}
+ 
+ 	m = map_mft_record(base_ni);
+diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
+index 70c589207..c3752d199 100644
+--- a/fs/ntfs/named_stream.c
++++ b/fs/ntfs/named_stream.c
+@@ -74,7 +74,7 @@ void ntfs_stream_inode_refresh(struct inode *vi)
+ 	base_vi = VFS_I(ni->ext.base_ntfs_ino);
+ 	vi->i_uid = base_vi->i_uid;
+ 	vi->i_gid = base_vi->i_gid;
+-	vi->i_mode = (base_vi->i_mode & ~S_IFMT) | S_IFREG;
++	vi->i_mode = ntfs_stream_mode_from_base(base_vi->i_mode);
+ 	vi->i_flags = base_vi->i_flags;
+ 	inode_set_mtime_to_ts(vi, inode_get_mtime(base_vi));
+ 	inode_set_ctime_to_ts(vi, inode_get_ctime(base_vi));
+@@ -830,7 +830,7 @@ static int ntfs_stream_getattr(const struct mnt_idmap *idmap,
+ 		stat->attributes |= STATX_ATTR_APPEND;
+ 	stat->attributes_mask |= STATX_ATTR_COMPRESSED | STATX_ATTR_ENCRYPTED |
+ 			STATX_ATTR_IMMUTABLE | STATX_ATTR_APPEND;
+-	stat->mode = (stat->mode & ~S_IFMT) | S_IFREG;
++	stat->mode = ntfs_stream_mode_from_base(base_vi->i_mode);
+ 
+ 	if (request_mask & STATX_DIOALIGN) {
+ 		unsigned int align =
+@@ -859,13 +859,8 @@ static int ntfs_stream_setattr_common(const struct mnt_idmap *idmap,
+ 	struct iattr base_attr = *attr;
+ 	int err;
+ 
+-	base_attr.ia_valid &= ~ATTR_FILE;
++	base_attr.ia_valid &= ~(ATTR_FILE | ATTR_KILL_SUID | ATTR_KILL_SGID);
+ 	base_attr.ia_file = NULL;
+-	if (base_attr.ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID))
+-		base_attr.ia_valid &= ~ATTR_MODE;
+-	else if (base_attr.ia_valid & ATTR_MODE)
+-		base_attr.ia_mode = (base_attr.ia_mode & ~S_IFMT) |
+-				(base_vi->i_mode & S_IFMT);
+ 
+ 	if (attr->ia_valid & ATTR_SIZE) {
+ 		err = inode_permission(idmap, base_vi, MAY_WRITE);
+@@ -896,6 +891,12 @@ static int ntfs_stream_setattr_common(const struct mnt_idmap *idmap,
+ 			inode_unlock(base_vi);
+ 			goto out;
+ 		}
++		if (base_attr.ia_valid & ATTR_MODE)
++			base_attr.ia_mode =
++				(base_attr.ia_mode &
++				 ~(S_IFMT | S_ISUID | S_ISGID)) |
++				(base_vi->i_mode &
++				 (S_IFMT | S_ISUID | S_ISGID));
+ 		if (base_attr.ia_valid)
+ 			err = notify_change(idmap, base_dentry, &base_attr,
+ 					NULL);
+diff --git a/fs/ntfs/stream.h b/fs/ntfs/stream.h
+index 76b6c9cca..31f0755fa 100644
+--- a/fs/ntfs/stream.h
++++ b/fs/ntfs/stream.h
+@@ -14,6 +14,18 @@ struct ntfs_stream_path {
+ 	unsigned int stream_len;
+ };
+ 
++/*
++ * Compute the VFS mode of a named-stream inode from its base inode mode.
++ *
++ * Named streams are regular files, but never carry the set-ID bits of their
++ * base inode. Set-ID bits are meaningful on the base only and must not become
++ * active regular-file privilege bits on a stream.
++ */
++static inline umode_t ntfs_stream_mode_from_base(umode_t base_mode)
++{
++	return (base_mode & ~(S_IFMT | S_ISUID | S_ISGID)) | S_IFREG;
++}
++
+ int ntfs_check_bad_windows_name(struct ntfs_volume *vol,
+ 		const __le16 *name, unsigned int name_len);
+ int ntfs_check_stream_name(const __le16 *name, unsigned int name_len);
 
