@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798129861;
-	b=LcJwyWeAvDZ/Dmh3+6Vo3a0UrvZnR47Z6a++bqz4qFXoPH9eqlDV0xSEf+3JLckXU8lY
-	 xD4+Fs2fMksbm90SNfcEPkuZq9SUK8BWuUykaj790Nhsq8VrK55uC0vLTgmVWGiqaa6Hv
-	 Lm0CX3iRm4HkEnHrPE/L90GnP6oDdq6lX5drWlbfG93/bAA2qn0ZGC6jPemZ3BpoOWAS3
-	 QCS+Huu3/2m6IA44vwmbzmrdeFLHG/QUEuKv8ywsDprV+1pfwXDH890hoVN2hJTT79m4B
-	 xE+FMet0NEjWDUXnAKoGhr1IrHcZZIGR+6um3pegwG9vVHqsYRFh9Ua5Y7P5GuxmVhQ==
+	t=1798130217;
+	b=LUHGh3hmCXyKKyn3oSeryMM81wc5Lh/26G42IQp1HSMwbvMAhPiTh/ytVApV3vzjAjP8
+	 /F6yLjUmaCzIBxQZDo3Ah7kWQVyiAEdZ8L5PyaNcNpoaV3lFhq/Bm8IgNVD7X1cXy14wO
+	 4joqHLQaabGfGFvwRYpIKFOlVUr04V4dM4WZiBB5adhj/9DPzokDv51/ju/iVnO23Lm/l
+	 4MD2IRWA5QziXLTJtlX2dMQrwAnKQmzLMdFfbN7gv3SCAxZN60IR30+3in8sXvAasul3s
+	 4LNPUsJPU6B0hDWnEeoDYa8dIa+RqkZIxPHAREAbOALAB6E+8wSE5lDZ93Mm3TtjQhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798129861;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=OFHak3FvlPGL5yUOwLWm8tcLSdGh99ml643yNXjq/8Y=;
-	b=07eWrGytZIZe7TB29g92acHW/EC84mV+/PjTqERpzl2GTr78CH94YBPF1LPv8u3EYgwv
-	 +wjYZyPMb3wANQn1/pNQljRGgPuShCU+n44qh+zaIkwd/dE3+wqtaFfp6/jg4X9EAoPH0
-	 aGW4OIgFEU/ZZzW3ujt6ZGCsQzfOF5PhLiPFfzX/X2fzOvrXK6SrFfQNtBFu4vNu6IeGi
-	 sEqQVJwbwh929ULs4Wi1KhiwAUFi7d/PQC2blVegqptaqLiKm5PM/GyDCnKHmYeyrSFzT
-	 69qiVIS4+2805m9vEoAOUmhtcMJhm5kfI+dk8XD9Skbjd53cJ/6aIjsNZIQ/nKwcoHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130217;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jwOXf4pKuVEZ5ST1EXalO5uFfXcf8Qeck43Df7VflD8=;
+	b=XRR0PWHvPTL797XQxObzDgNZuLFWCU03dj0tVn3cicYLWd7QVBhJSa9LNxHkv7oh6ALW
+	 oHLpjm3zlnzMULftq9BmbvZsE4s356a9kItrpjaTHdOC7DM7t7CkYkRNkiAGxYXYDWFiv
+	 bU3lJ0pTaIuKHw7+5G/D97nRGnHQvA1wbqNafuSJgjOpLNvtg6R595lxNV5AkSfFcTul+
+	 SRdi6h2EMXHbBWsDzZpxJbxO+D5Cv0W/BXh93Q8EBWqoxYW4/hhxXupmYHhQjHzg096b3
+	 olg7rsLjYyAmmpSS5FNwV7Avxw8BB/3gF0IANYNITf5xGdVd5FiCf4VdjypWydQTPtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="iEK/EJgr";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lbYHck/X";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3FD606A31A;
-	Thu, 24 Dec 2026 16:30:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C3FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F39606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iEK/EJgr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OF
-	Hak3FvlPGL5yUOwLWm8tcLSdGh99ml643yNXjq/8Y=; b=iEK/EJgrifweoHG6kI
-	l98oYlyUo7iDK9RYeIYD/Dk5rD0Yf1zZZl7eA4OK1a4bNMLQGcYaZ/wdO+pXOEyc
-	7cvfKWLXLfGV14kHP2JC4SNoUkVw05aqWPRogkdnyQeRhEoeBwfufXVzHdX3Zncx
-	VSGQRe18ASl7KAimnx8A2FERk=
-Received: from liubaolin-ThinkPad-E15-Gen-2 (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD318afSC1ru8uDQA--.18369S2;
-	Fri, 25 Dec 2026 00:30:24 +0800 (CST)
-From: Baolin Liu <liubaolin12138@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	d3nchk@outlook.com,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	Baolin Liu <liubaolin12138@163.com>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v2] ntfs: accept $BadClus:$Bad covering the last partial cluster
-Date: Fri, 25 Dec 2026 00:30:13 +0800
-Message-ID: <20261224163013.3317969-1-liubaolin12138@163.com>
-X-Mailer: git-send-email 2.51.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbYHck/X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032E91F000D9;
+	Thu, 24 Dec 2026 16:36:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798130217;
+	bh=jwOXf4pKuVEZ5ST1EXalO5uFfXcf8Qeck43Df7VflD8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lbYHck/XTZyZRTF77DBbs5/oKwFZuzHVjZ7A//BAeJRha327FQij8qam4af5eJjkp
+	 hzujwfdNDeyIyom4T5iRq/WMd+VnnnsXL+B1CAi2IuDJO6Hv9L2Z2qtTyYeMpanUuD
+	 ptQ9Hhx/Z0bzj0W+cBnwM+FlClmyqOWpZQo0GwQmpXgve/G2+o4xtXMjGRhDEoao1d
+	 ns5qcLdzEfKG/GiTyDexobNeWCHk0FPBASyoQaWbRSj39T+J1JauusZKTUgFA2LSBE
+	 T92lYhNd+XXYN/SpIqbgsdrNt9V8evcFcxGndWA88HsXA2VqYXWXyHfJMbA86QuB+O
+	 piqe4ievT5N0A==
+Message-ID: <sashiko-outbox-287511@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ntfs: accept $BadClus:$Bad covering the last partial
+ cluster
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Baolin Liu" <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261224163013.3317969-1-liubaolin12138@163.com>
+References: <20261224163013.3317969-1-liubaolin12138@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -65,145 +60,27 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD318afSC1ru8uDQA--.18369S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFy7Jw17Zw18Kr4Duw48Zwb_yoW7Gw4xpr
-	Zayrs3K3WrJF9FgwsxKwsFgryfC345Gr4UJ3yDXw12grnayw1rJF1DKr9Y9FWvg3s8Jr1D
-	JanF9w47ur93Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pilksDUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QFgK2stSKFYRgAA3S
+Date: Thu, 24 Dec 2026 16:36:56 +0000
 
-Windows sizes $Bad to the volume in bytes, so on a volume that does not
-end on a cluster boundary $Bad covers one cluster more than nr_clusters,
-with its allocated size rounded up to that cluster.  Since commit
-8506a8031ebf ("ntfs: validate and reserve bad clusters at mount") such
-a volume is mounted read-only.
+> Windows sizes $Bad to the volume in bytes, so on a volume that does not
+> end on a cluster boundary $Bad covers one cluster more than nr_clusters,
+> with its allocated size rounded up to that cluster.  Since commit
+> 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount") such
+> a volume is mounted read-only.
+>=20
+> Accept this layout when the volume does end in a partial cluster, and
+> let ntfs_validate_badclus() take the number of clusters $Bad has to
+> cover.  Mapped runs are still limited to the volume when the runlist is
+> decoded.
+>=20
+> Fixes: 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/ntfs/DBAP190MB08704041C4667B4CE5B9D4038526A=
+@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM/
+> Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 
-Accept this layout when the volume does end in a partial cluster, and
-let ntfs_validate_badclus() take the number of clusters $Bad has to
-cover.  Mapped runs are still limited to the volume when the runlist is
-decoded.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/ntfs/DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM/
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
----
-Changes in v2:
-- Drop the unused vol parameter from ntfs_validate_badclus(), as
-  sashiko pointed out.
-- Link to v1: https://lore.kernel.org/all/20261224160834.3280951-1-liubaolin12138@163.com/
- fs/ntfs/super.c  | 34 +++++++++++++++++++++++++---------
- fs/ntfs/volume.h |  2 ++
- 2 files changed, 27 insertions(+), 9 deletions(-)
-
-diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-index a939484a01ae..6271fa33761b 100644
---- a/fs/ntfs/super.c
-+++ b/fs/ntfs/super.c
-@@ -995,7 +995,8 @@ static bool parse_ntfs_boot_sector(struct ntfs_volume *vol,
- 	 * Windows currently only uses 32 bits to save the clusters so we do
- 	 * the same as it is much faster on 32-bit CPUs.
- 	 */
--	ll = le64_to_cpu(b->number_of_sectors) >> sectors_per_cluster_bits;
-+	vol->nr_sectors = le64_to_cpu(b->number_of_sectors);
-+	ll = vol->nr_sectors >> sectors_per_cluster_bits;
- 	if (ll >= 1ULL << 32) {
- 		ntfs_error(vol->sb, "Cannot handle 64-bit clusters.");
- 		return false;
-@@ -1627,8 +1628,8 @@ static bool load_and_init_upcase(struct ntfs_volume *vol)
- 	return false;
- }
- 
--static int ntfs_validate_badclus(struct ntfs_volume *vol,
--		const struct runlist *runlist, s64 *bad_clusters)
-+static int ntfs_validate_badclus(const struct runlist *runlist, s64 clusters,
-+				 s64 *bad_clusters)
- {
- 	const struct runlist_element *rl = runlist->rl;
- 	s64 next_vcn = 0, bad = 0;
-@@ -1640,15 +1641,15 @@ static int ntfs_validate_badclus(struct ntfs_volume *vol,
- 	for (i = 0; i < runlist->count; i++) {
- 		if (!rl[i].length) {
- 			if (i != runlist->count - 1 ||
--			    rl[i].vcn != vol->nr_clusters ||
-+			    rl[i].vcn != clusters ||
- 			    rl[i].lcn != LCN_ENOENT ||
--			    next_vcn != vol->nr_clusters)
-+			    next_vcn != clusters)
- 				return -EIO;
- 			*bad_clusters = bad;
- 			return 0;
- 		}
- 		if (rl[i].vcn != next_vcn || rl[i].length < 0 ||
--		    rl[i].length > vol->nr_clusters - next_vcn)
-+		    rl[i].length > clusters - next_vcn)
- 			return -EIO;
- 		if (rl[i].lcn != LCN_HOLE) {
- 			/* Each bad cluster is mapped to its own volume offset. */
-@@ -1678,6 +1679,8 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
- 	struct ntfs_inode *ni;
- 	s64 free_bits = 0;
- 	u64 size = ntfs_cluster_to_bytes(vol, vol->nr_clusters);
-+	u64 volume_size = vol->nr_sectors << vol->sector_size_bits;
-+	s64 clusters = vol->nr_clusters;
- 	size_t i;
- 	int err;
- 
-@@ -1695,17 +1698,30 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
- 		goto iput_base;
- 	}
- 	ni = NTFS_I(bad_ino);
--	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni) ||
--	    ni->data_size != size || ni->allocated_size != size) {
-+	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni)) {
- 		err = -EIO;
- 		goto iput_bad;
- 	}
-+	if (ni->data_size != size || ni->allocated_size != size) {
-+		/*
-+		 * Windows sizes $Bad to the volume in bytes, so with a final
-+		 * partial cluster $Bad covers one cluster more than the volume
-+		 * holds, and its allocation is rounded up to that cluster.  The
-+		 * extra cluster lies beyond the volume, so it is always a hole.
-+		 */
-+		if (volume_size == size || ni->data_size != volume_size ||
-+		    ni->allocated_size != size + vol->cluster_size) {
-+			err = -EIO;
-+			goto iput_bad;
-+		}
-+		clusters++;
-+	}
- 
- 	down_write(&ni->runlist.lock);
- 	err = ntfs_attr_map_whole_runlist(ni);
- 	if (err)
- 		goto unlock;
--	err = ntfs_validate_badclus(vol, &ni->runlist, &vol->bad_clusters);
-+	err = ntfs_validate_badclus(&ni->runlist, clusters, &vol->bad_clusters);
- 	if (err)
- 		goto unlock;
- 	for (i = 0; i < ni->runlist.count - 1; i++) {
-diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
-index 911a27983e13..d43d6038916c 100644
---- a/fs/ntfs/volume.h
-+++ b/fs/ntfs/volume.h
-@@ -48,6 +48,7 @@
-  * @index_record_size: in bytes
-  * @index_record_size_mask: index_record_size - 1
-  * @index_record_size_bits: log2(index_record_size)
-+ * @nr_sectors: Volume size in sectors, as recorded in the boot sector.
-  * @nr_clusters: Volume size in clusters == number of bits in lcn bitmap.
-  * @mft_lcn: Cluster location of mft data.
-  * @mftmirr_lcn: Cluster location of copy of mft.
-@@ -125,6 +126,7 @@ struct ntfs_volume {
- 	u32 index_record_size;
- 	u32 index_record_size_mask;
- 	u8 index_record_size_bits;
-+	u64 nr_sectors;
- 	s64 nr_clusters;
- 	s64 bad_clusters;
- 	s64 mft_lcn;
--- 
-2.51.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224163013.3317=
+969-1-liubaolin12138@163.com?part=3D1
