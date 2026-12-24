@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095781;
-	b=ZnplCwHx1NMEE0saMPjaiAdD+tM4jgg9lvlsn4cK1gRzK7d4ludYuDUzDQm2zhpiu7Ku
-	 qMYTx2KYx+mK2dodE2Nkg8zRb9OVx1XfB4ns1NesIDidDXdKKiZe9qc0aEEHv0EhwL4Si
-	 OFNw5M6K1du1DeDZiZupheZVVufIQbVFO5MUcMje9PW70qyvxmobDhlhpu9kPXEBXtaR7
-	 5Raw8KjQsjGnT6ZPR4QppY1BfrqPvDT89Ht+XMM1P1U1n+hAo388rTOOhhoif4BOBS+h2
-	 qnlS2/7yrXlaYwqSLTzjdCIjzRbXMMGHk3odMwZ4TMKWpjRy72z+8hG9YpVumnVU/Ig==
+	t=1798095782;
+	b=chYkq6MoP1fX+otdAgHB4pp4A252UJJopxVgomv6KmCcx6QObr+97hGvr9A+ZEAVreg4
+	 guubWMhWWaZJEMGzdrmv2jE5NvOvcyypOmnCpHL8oB3EanWsyQpLR1x+j9Wc6j1rijr97
+	 1EnucixEZooxV3+SoFxKfzd+PG340MUzGs0EDM1GCiyHrJzBqsjc8xNuIGPQj1U7NxCQR
+	 e4POzK35MY8gYxLlmR0XzWax851B7Seor+0xgmKIYLmf8OSb8vzexHlWC4+ACKC5g6hSY
+	 6ON9YvyH927DKauOT5YXteTK7mgVQeJVdnk0brYkL9q1FOIN+zwKHDxblv7Ll6298QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095782;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=mND+2TdP4MeTbNORqc+hZ0AHGuI7PviORHYRuFZko+4=;
-	b=tL+k8QHX4YZJ1POa0Y72RDzhXUP8SHBznMGrHKrOkPxcW6ViLzF4kdl+jX8/3Fx2r3kg
-	 iGRAu4kpuczfOcCJ7FD8vn0fsGAwgOUyrX3TYedbYUl16nxGlyG4xzkRm5+a29JCxOzXn
-	 fQ+64rMYt0PediwPOPtqjZCshOM8Xu3RGDpZgi6wONO0HnteYDQ/yIJAeGV0L+KfQ7Fjr
-	 JgkmXdgk7eyONnOQ0eqJ7BXmalPRi8DrGh4wz4hVVwkyptlkJaPnQ8iDzfKgY5fcOxMSv
-	 a0NAarqoxJXxR0NrWQP+5VodWGnzSlIdwAbyCMMwxdDuRCiJChvhSjLCwucnWqSp+NA==
+	bh=NsRtrzmQmGHXC6xxvBCNs4TOzwQAbzLgFVJk82mREZ4=;
+	b=NR0eSrNWaSJQ4WYSstJS54VR7PDOJdVK77guwta8LDwsMap9TxbnoYMo6Y7yuA+7ne0X
+	 2unC7L5SvFzn6iA8XQdHGBXiMzcHQ84768vCyYLQoXYRF5h+s5cPFAVL/hlgKyTO4hCoJ
+	 zN//Aeys4py8yXXuFHplCVChsdIxs3qUhmqovpnCw2HG6AFh4QDba6+1FWlA+KLsIyp9e
+	 7fWXLWYeM8uJMX+AFiYJ4okEcHv304j66hYLVWhGtAdkfOIWM1pCrbABqJiMRpIi8LWpm
+	 MRtm7dxkK4Ol51fzn9b3/DqkhIp1f2Ftmk6Vu2JefDhCpbb5gczcXqZPY9yY0SnwFLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMYuCCfa;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="DNP/9Asl";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77B3606A321
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:03:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C77B3606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5277606A31F
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5277606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMYuCCfa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DNP/9Asl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=mN
-	D+2TdP4MeTbNORqc+hZ0AHGuI7PviORHYRuFZko+4=; b=hMYuCCfaS6fcNq/+s+
-	4GqWdIKoflT8nGnjv7SGDlaE6nBqZ9a6spQVpKpVGYJlunosllJM7kOSmgbRI+sS
-	3+o0+T4C+DI+dIErmalzV/iVL8sArZPFPU1Z+zhuE2L7co8V6uDAS+RPnG9WHtap
-	bJb+kIpvDTA1iKklqh8xCUx9g=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ns
+	RtrzmQmGHXC6xxvBCNs4TOzwQAbzLgFVJk82mREZ4=; b=DNP/9Asl9wiO7BGp+W
+	UOt1uBPHpJmPwTuFsN7URD8K59WOXZq9g8K+uX/aiqyVdURuD7u21WJG7N6AgxAM
+	9X64kDFi86VyVKHZ7JneaLfRx4uVnfGdQk7i2JomtI7UqE+f3wcqdJGhzBvJEpcm
+	jOJUmjRN2m+35hBC6Iyvv8xnk=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3v56Swyxr7mrBNg--.33618S5;
-	Thu, 24 Dec 2026 15:02:50 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3v56Swyxr7mrBNg--.33618S4;
+	Thu, 24 Dec 2026 15:02:49 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -51,9 +51,9 @@ Cc: ntfs@lists.linux.dev,
 	dand_wu@163.com,
 	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v5 11/16] ntfs: trace LZNT1 compressed reads and writes
-Date: Thu, 24 Dec 2026 15:01:17 +0800
-Message-Id: <20261224070122.1439722-12-dand_wu@163.com>
+Subject: [PATCH v5 10/16] ntfs: trace index lookup, updates and block splits
+Date: Thu, 24 Dec 2026 15:01:16 +0800
+Message-Id: <20261224070122.1439722-11-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261224070122.1439722-1-dand_wu@163.com>
 References: <20261224070122.1439722-1-dand_wu@163.com>
@@ -67,357 +67,390 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3v56Swyxr7mrBNg--.33618S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3tryfZw4kAryUZw4UKr4DArb_yoWDtr1rpF
-	y7uas5Cw4xJr9Fyws7trs09w43uFWxGFWUKry7W3sxA3Zaqrn7Kr1UKry09rZ5tr9Yywna
-	qF4DCrWrG3W5Xw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRLSdkUUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6Rv8lGssw5v21QAA3m
+X-CM-TRANSID:PygvCgD3v56Swyxr7mrBNg--.33618S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3uw4DXF1rGFyUZw13JryDtrb_yoWkXF43pF
+	17Arnakay8Xr1a9wn3tF4FyF1a9ayFkr1DKryUWay7C3s2qr1xKF1ktr1Ygr93trZ2y343
+	XF4jg3yruF1UXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRjQ6JUUUUU=
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6Rn8lGssw5n2ZAAA3X
 
 From: Dandan Wu <wudandan@kylinos.cn>
 
-Add LZNT1 read/write entry and exit events, plus block write results.
-Record uncompressed and padded stored sizes to distinguish sparse,
-compressed and incompressible blocks. Share the read/write entry class.
+Trace index lookup, insertion, removal and block I/O results. Also record
+split and root-reparent requests to help follow index growth. Identify
+the index by MFT number and UTF-16LE name.
 
-Co-developed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 ---
- fs/ntfs/compress.c   |  46 +++++++++++++-----
- fs/ntfs/ntfs_trace.h | 108 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 142 insertions(+), 12 deletions(-)
+ fs/ntfs/index.c      |  52 +++++++++++-----
+ fs/ntfs/ntfs_trace.h | 142 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 178 insertions(+), 16 deletions(-)
 
-diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-index 688d13239a8f..98abafff9024 100644
---- a/fs/ntfs/compress.c
-+++ b/fs/ntfs/compress.c
-@@ -24,12 +24,13 @@
- #include "ntfs_codec.h"
- #include "inode.h"
- #include "debug.h"
+diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
+index f80cd42ed0d1..95d4d239a27e 100644
+--- a/fs/ntfs/index.c
++++ b/fs/ntfs/index.c
+@@ -17,12 +17,13 @@
+ #include <linux/overflow.h>
+ 
+ #include "collate.h"
+ #include "index.h"
  #include "ntfs.h"
- #include "lcnalloc.h"
- #include "mft.h"
+ #include "attrlist.h"
 +#include "ntfs_trace.h"
  
  /*
-  * Constants used in the compression code
-  */
- enum {
- 	/* Token types and access mask. */
-@@ -512,32 +513,36 @@ int ntfs_read_compressed_block(struct folio *folio)
- 	int cb_max_page, err = 0;
- 	struct page **pages;
- 	int *completed_pages;
- 	unsigned char xpage_done = 0;
- 	struct page *lpage;
+  * ntfs_index_entry_inconsistent - Check the consistency of an index entry
+  *
+  * Make sure data and key do not overflow from entry.
+  * As a side effect, an entry with zero length is rejected.
+@@ -120,32 +121,37 @@ static int ntfs_ib_write(struct ntfs_index_context *icx, struct index_block *ib)
+ 	s64 ret, vcn = le64_to_cpu(ib->index_block_vcn);
  
-+	trace_ntfs_compress_read_enter(ni, folio_pos(folio),
-+				       folio_size(folio));
- 	ntfs_debug("Entering, page->index = 0x%lx, cb_size = 0x%x, nr_pages = %i.",
- 			index, cb_size, nr_pages);
- 	/*
- 	 * Bad things happen if we get here for anything that is not an
- 	 * unnamed $DATA attribute.
- 	 */
- 	if (ni->type != AT_DATA || ni->name_len) {
- 		unlock_page(page);
+ 	ntfs_debug("vcn: %lld\n", vcn);
+ 
+ 	ret = ntfs_icx_ia_ensure(icx);
+ 	if (ret)
+-		return ret;
++		goto trace_out;
+ 
+ 	ret = pre_write_mst_fixup((struct ntfs_record *)ib, icx->block_size);
+-	if (ret)
 -		return -EIO;
-+		err = -EIO;
-+		goto trace_out;
- 	}
- 
- 	pages = kmalloc_objs(struct page *, nr_pages, GFP_NOFS);
- 	completed_pages = kmalloc_objs(int, nr_pages + 1, GFP_NOFS);
- 
- 	if (unlikely(!pages || !completed_pages)) {
- 		kfree(pages);
- 		kfree(completed_pages);
- 		unlock_page(page);
- 		ntfs_error(vol->sb, "Failed to allocate internal buffers.");
--		return -ENOMEM;
-+		err = -ENOMEM;
-+		goto trace_out;
- 	}
- 
- 	/*
- 	 * We have already been given one page, this is the one we must do.
- 	 * Once again, the alignment guarantees keep it simple.
- 	 */
-@@ -559,13 +564,14 @@ int ntfs_read_compressed_block(struct folio *folio)
- 		kfree(pages);
- 		kfree(completed_pages);
- 		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
- 		ntfs_debug("Compressed read outside i_size - truncated?");
- 		SetPageUptodate(page);
- 		unlock_page(page);
--		return 0;
-+		err = 0;
-+		goto trace_out;
- 	}
- 	if (nr_pages < max_page)
- 		max_page = nr_pages;
- 
- 	for (i = 0; i < max_page; i++, offset++) {
- 		if (i != xpage)
-@@ -852,18 +858,21 @@ int ntfs_read_compressed_block(struct folio *folio)
- 
- 	/* We no longer need the list of pages. */
- 	kfree(pages);
- 	kfree(completed_pages);
- 
- 	/* If we have completed the requested page, we return success. */
--	if (likely(xpage_done))
--		return 0;
-+	if (likely(xpage_done)) {
-+		err = 0;
++	if (ret) {
++		ret = -EIO;
 +		goto trace_out;
 +	}
  
- 	ntfs_debug("Failed. Returning error code %s.", err == -EOVERFLOW ?
- 			"EOVERFLOW" : (!err ? "EIO" : "unknown error"));
--	return err < 0 ? err : -EIO;
-+	err = err < 0 ? err : -EIO;
-+	goto trace_out;
+ 	ret = ntfs_inode_attr_pwrite(VFS_I(icx->ia_ni),
+ 			ntfs_ib_vcn_to_pos(icx, vcn), icx->block_size,
+ 			(u8 *)ib, icx->sync_write);
  
- map_rl_err:
- 	ntfs_error(vol->sb, "ntfs_map_runlist() failed. Cannot read compression block.");
- 	goto err_out;
+ 	/* Perform data restoration before returning */
+ 	post_write_mst_fixup((struct ntfs_record *)ib);
  
- rl_err:
-@@ -884,13 +893,16 @@ int ntfs_read_compressed_block(struct folio *folio)
- 			if (i != xpage)
- 				put_page(page);
- 		}
+ 	if (ret != icx->block_size) {
+ 		ntfs_debug("Failed to write index block %lld, inode %llu",
+ 				vcn, (unsigned long long)icx->idx_ni->mft_no);
+-		return ret;
++		goto trace_out;
  	}
- 	kfree(pages);
- 	kfree(completed_pages);
--	return -EIO;
-+	err = -EIO;
+ 
+-	return 0;
++	ret = 0;
 +trace_out:
-+	trace_ntfs_compress_read_exit(ni, err);
-+	return err;
++	trace_ntfs_index_write_block(icx, vcn, ret);
++	return ret;
+ }
+ 
+ static int ntfs_icx_ib_write(struct ntfs_index_context *icx)
+ {
+ 	int err;
+ 
+@@ -825,32 +831,38 @@ static int ntfs_ib_read(struct ntfs_index_context *icx, s64 vcn, struct index_bl
+ 	s64 pos, ret;
+ 
+ 	ntfs_debug("vcn: %lld\n", vcn);
+ 
+ 	ret = ntfs_icx_ia_ensure(icx);
+ 	if (ret)
+-		return ret;
++		goto trace_out;
+ 
+ 	pos = ntfs_ib_vcn_to_pos(icx, vcn);
+ 
+ 	ret = ntfs_inode_attr_pread(VFS_I(icx->ia_ni), pos, icx->block_size, (u8 *)dst);
+ 	if (ret != icx->block_size) {
+ 		if (ret == -1)
+ 			ntfs_error(icx->idx_ni->vol->sb, "Failed to read index block");
+ 		else
+ 			ntfs_error(icx->idx_ni->vol->sb,
+ 				"Failed to read full index block at %lld\n", pos);
+-		return -EIO;
++		ret = -EIO;
++		goto trace_out;
+ 	}
+ 
+ 	post_read_mst_fixup((struct ntfs_record *)((u8 *)dst), icx->block_size);
+ 	if (ntfs_index_block_inconsistent(icx->idx_ni->vol, dst,
+ 					  icx->block_size, vcn, icx->cr,
+-					  icx->idx_ni->mft_no))
+-		return -EIO;
+-	return 0;
++					  icx->idx_ni->mft_no)) {
++		ret = -EIO;
++		goto trace_out;
++	}
++	ret = 0;
++trace_out:
++	trace_ntfs_index_read_block(icx, vcn, ret);
++	return ret;
+ }
+ 
+ static int ntfs_icx_parent_inc(struct ntfs_index_context *icx)
+ {
+ 	if (icx->pindex >= MAX_PARENT_VCN - 1) {
+ 		ntfs_error(icx->idx_ni->vol->sb, "Index is over %d level deep", MAX_PARENT_VCN);
+@@ -913,18 +925,21 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
+ 	int err = 0;
+ 
+ 	ntfs_debug("Entering\n");
+ 
+ 	if (!key) {
+ 		ntfs_error(sb, "key: %p  key_len: %d", key, key_len);
+-		return -EINVAL;
++		err = -EINVAL;
++		goto trace_out;
+ 	}
+ 
+ 	ir = ntfs_ir_lookup(ni, icx->name, icx->name_len, &icx->actx);
+-	if (!ir)
+-		return -EIO;
++	if (!ir) {
++		err = -EIO;
++		goto trace_out;
++	}
+ 
+ 	icx->block_size = le32_to_cpu(ir->index_block_size);
+ 	if (icx->block_size < NTFS_BLOCK_SIZE) {
+ 		err = -EINVAL;
+ 		ntfs_error(sb,
+ 			"Index block size (%d) is smaller than the sector size (%d)",
+@@ -1008,20 +1023,21 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
+ 		ntfs_attr_put_search_ctx(icx->actx);
+ 		icx->actx = NULL;
+ 	}
+ 	kvfree(ib);
+ 	if (!err)
+ 		err = -EIO;
+-	return err;
++	goto trace_out;
+ done:
+ 	icx->entry = ie;
+ 	icx->data = (u8 *)ie + offsetof(struct index_entry, key);
+ 	icx->data_len = le16_to_cpu(ie->key_length);
+ 	ntfs_debug("Done.\n");
++trace_out:
++	trace_ntfs_index_lookup(icx, key_len, err);
+ 	return err;
+-
+ }
+ 
+ static struct index_block *ntfs_ib_alloc(s64 ib_vcn, u32 ib_size,
+ 		u8 node_type)
+ {
+ 	struct index_block *ib;
+@@ -1374,12 +1390,13 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+ 	s64 new_ib_vcn;
+ 	u32 index_length;
+ 	u32 old_value_length;
+ 	int ix_root_size;
+ 	int ret = 0;
+ 
++	trace_ntfs_index_reparent(icx);
+ 	ntfs_debug("Entering\n");
+ 
+ 	ir = ntfs_ir_lookup2(icx->idx_ni, icx->name, icx->name_len);
+ 	if (!ir) {
+ 		ret = -ENOENT;
+ 		goto out;
+@@ -1723,12 +1740,13 @@ static int ntfs_ib_split(struct ntfs_index_context *icx, struct index_block *ib)
+ 	struct split_info *si;
+ 	LIST_HEAD(ntfs_cut_tail_list);
+ 
+ 	ntfs_debug("Entering\n");
+ 
+ resplit:
++	trace_ntfs_index_split(icx, ib);
+ 	ret = ntfs_icx_parent_dec(icx);
+ 	if (ret)
+ 		goto out;
+ 
+ 	median  = ntfs_ie_get_median(&ib->index);
+ 	new_vcn = ntfs_ibm_get_free(icx);
+@@ -1833,12 +1851,13 @@ int ntfs_ie_add(struct ntfs_index_context *icx, struct index_entry *ie)
+ 
+ 	ntfs_ie_insert(ih, ie, icx->entry);
+ 	ntfs_index_entry_mark_dirty(icx);
+ 
+ err_out:
+ 	ntfs_debug("%s\n", ret ? "Failed" : "Done");
++	trace_ntfs_index_add(icx, ret);
+ 	return ret;
  }
  
  /*
-  * Match length at or above which ntfs_best_match() will stop searching for
-  * longer matches.
-  */
-@@ -1344,12 +1356,13 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
- 		struct compress_context *ctx, struct ntfs_compress_workspace *ws)
- {
- 	struct ntfs_volume *vol = ni->vol;
- 	char *outbuf = ws->outbuf, *pbuf;
- 	u32 compsz, p, insz = ni->itype.compressed.block_size;
- 	s32 rounded, bio_size;
-+	u32 stored_size = 0;
- 	int sz;
- 	unsigned int bsz;
- 	bool fail = false, allzeroes;
- 	/* a single compressed zero */
- 	static char onezero[] = {0x01, 0xb0, 0x00, 0x00};
- 	/* a couple of compressed zeroes */
-@@ -1426,12 +1439,13 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
- 		goto out;
+  * ntfs_index_add_filename - add filename to directory index
+  * @ni:		ntfs inode describing directory to which index add filename
+@@ -2173,14 +2192,15 @@ int ntfs_index_rm(struct ntfs_index_context *icx)
  	} else {
- 		ntfs_copy_cb(pages, pages_per_cb, page_offset, ws, insz);
- 		bio_size = insz;
+ 		ret = ntfs_index_rm_leaf(icx);
+ 		if (ret)
+ 			goto err_out;
  	}
  
-+	stored_size = bio_size;
- 	new_length = ntfs_bytes_to_cluster(vol, round_up(bio_size, vol->cluster_size));
- 
- 	rlc = ntfs_cluster_alloc(vol, new_vcn, new_length, -1, DATA_ZONE,
- 			false, true, true);
- 	if (IS_ERR(rlc)) {
- 		err = PTR_ERR(rlc);
-@@ -1489,12 +1503,13 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
- 		ntfs_error(vol->sb, "Failed to free hot clusters.");
- 	kvfree(rlc);
- out:
- 	NInoSetFileNameDirty(ni);
- 	mark_mft_record_dirty(ni);
- 
-+	trace_ntfs_compress_write_block(ni, pos, insz, stored_size, err);
- 	return err;
+-	return 0;
++	ret = 0;
+ err_out:
++	trace_ntfs_index_remove(icx, ret);
+ 	return ret;
  }
  
- int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 		struct iov_iter *from)
+ int ntfs_index_remove(struct ntfs_inode *dir_ni, const void *key, const u32 keylen)
  {
-@@ -1505,28 +1520,32 @@ int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 	int pages_per_cb;
- 	int cb_size = ni->itype.compressed.block_size, cb_off, err = 0;
- 	int i, ip;
- 	size_t written = 0;
- 	struct address_space *mapping = VFS_I(ni)->i_mapping;
- 
-+	trace_ntfs_compress_write_enter(ni, pos, count);
- 	pages_per_cb = DIV_ROUND_UP(offset_in_page(pos & ~(cb_size - 1)) +
- 			cb_size, PAGE_SIZE);
- 
- 	pages = kmalloc_objs(struct page *, pages_per_cb, GFP_NOFS);
--	if (!pages)
--		return -ENOMEM;
-+	if (!pages) {
-+		err = -ENOMEM;
-+		goto trace_out;
-+	}
- 	ctx = kvzalloc_obj(*ctx, GFP_NOFS);
- 	if (!ctx) {
- 		kfree(pages);
--		return -ENOMEM;
-+		err = -ENOMEM;
-+		goto trace_out;
- 	}
- 	err = ntfs_compress_workspace_init(ni, &ws);
- 	if (err) {
- 		kvfree(ctx);
- 		kfree(pages);
--		return err;
-+		goto trace_out;
- 	}
- 
- 	while (count) {
- 		pgoff_t index;
- 		size_t copied, bytes;
- 		unsigned int page_offset;
-@@ -1633,13 +1652,16 @@ int ntfs_compress_write(struct ntfs_inode *ni, loff_t pos, size_t count,
- 	ntfs_compress_workspace_free(&ws);
- 	kvfree(ctx);
- 	kfree(pages);
- 	if (err < 0)
- 		written = err;
- 
--	return written;
-+	err = written;
-+trace_out:
-+	trace_ntfs_compress_write_exit(ni, err);
-+	return err;
- }
- 
- const struct ntfs_codec_ops ntfs_lznt1_codec_ops = {
- 	.id = NTFS_CODEC_LZNT1,
- 	.name = "lznt1",
- 	.decompress_pages = ntfs_decompress,
+ 	int ret = 0;
 diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-index 73c97f326efa..148aef2ecf69 100644
+index f8182c3f235b..73c97f326efa 100644
 --- a/fs/ntfs/ntfs_trace.h
 +++ b/fs/ntfs/ntfs_trace.h
-@@ -1132,12 +1132,120 @@ TRACE_EVENT(ntfs_index_reparent,
- 	TP_printk("dev %d:%d ino 0x%llx name %s",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
- 		  __print_hex_str(__get_dynamic_array(name),
- 				  __get_dynamic_array_len(name)))
+@@ -990,12 +990,154 @@ DEFINE_EVENT_CONDITION(ntfs_reserve_clusters_class, ntfs_release_reserved_cluste
+ 	TP_PROTO(struct ntfs_volume *vol, const struct ntfs_inode *ni,
+ 		 s64 clusters),
+ 	TP_ARGS(vol, ni, clusters),
+ 	TP_CONDITION(clusters > 0)
  );
  
-+DEFINE_EVENT(ntfs_inode_error_class, ntfs_compress_read_exit,
-+	TP_PROTO(struct ntfs_inode *ni, int error),
-+	TP_ARGS(ni, error)
-+);
-+
-+TRACE_EVENT(ntfs_compress_write_exit,
-+	TP_PROTO(struct ntfs_inode *ni, s64 ret),
-+	TP_ARGS(ni, ret),
++TRACE_EVENT(ntfs_index_lookup,
++	TP_PROTO(struct ntfs_index_context *icx, u32 key_len, int error),
++	TP_ARGS(icx, key_len, error),
 +	TP_STRUCT__entry(
 +		__field(u64, ino)
-+		__field(s64, written)
 +		__field(dev_t, dev)
-+		__field(u32, attr_type)
-+		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
++		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
++		__field(u32, key_len)
 +		__field(int, error)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = ni->vol->sb->s_dev;
-+		__entry->ino = ni->mft_no;
-+		__entry->attr_type = le32_to_cpu(ni->type);
-+		if (ni->name_len)
-+			memcpy(__get_dynamic_array(name), ni->name,
-+			       ni->name_len * sizeof(__le16));
-+		__entry->written = ret < 0 ? 0 : ret;
-+		__entry->error = ret < 0 ? ret : 0;
++		__entry->dev = icx->idx_ni->vol->sb->s_dev;
++		__entry->ino = icx->idx_ni->mft_no;
++		if (icx->name_len)
++			memcpy(__get_dynamic_array(name), icx->name,
++			       icx->name_len * sizeof(__le16));
++		__entry->key_len = key_len;
++		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s written %lld error %d",
++	TP_printk("dev %d:%d ino 0x%llx name %s key_len %u error %d",
 +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __entry->attr_type,
 +		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)), __entry->written,
++				  __get_dynamic_array_len(name)),
++		  __entry->key_len, __entry->error)
++);
++
++DECLARE_EVENT_CLASS(ntfs_index_read_block_class,
++	TP_PROTO(struct ntfs_index_context *icx, s64 vcn, s64 ret),
++	TP_ARGS(icx, vcn, ret),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(s64, vcn)
++		__field(dev_t, dev)
++		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
++		__field(int, error)
++	),
++	TP_fast_assign(
++		__entry->dev = icx->idx_ni->vol->sb->s_dev;
++		__entry->ino = icx->idx_ni->mft_no;
++		if (icx->name_len)
++			memcpy(__get_dynamic_array(name), icx->name,
++			       icx->name_len * sizeof(__le16));
++		__entry->vcn = vcn;
++		__entry->error = ret > 0 ? -EIO : ret;
++	),
++	TP_printk("dev %d:%d ino 0x%llx name %s vcn %lld error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
++		  __entry->vcn, __entry->error)
++);
++
++DEFINE_EVENT(ntfs_index_read_block_class, ntfs_index_read_block,
++	TP_PROTO(struct ntfs_index_context *icx, s64 vcn, s64 ret),
++	TP_ARGS(icx, vcn, ret)
++);
++
++DEFINE_EVENT(ntfs_index_read_block_class, ntfs_index_write_block,
++	TP_PROTO(struct ntfs_index_context *icx, s64 vcn, s64 ret),
++	TP_ARGS(icx, vcn, ret)
++);
++
++DECLARE_EVENT_CLASS(ntfs_index_add_class,
++	TP_PROTO(struct ntfs_index_context *icx, int error),
++	TP_ARGS(icx, error),
++	TP_STRUCT__entry(
++		__field(u64, ino)
++		__field(dev_t, dev)
++		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
++		__field(int, error)
++	),
++	TP_fast_assign(
++		__entry->dev = icx->idx_ni->vol->sb->s_dev;
++		__entry->ino = icx->idx_ni->mft_no;
++		if (icx->name_len)
++			memcpy(__get_dynamic_array(name), icx->name,
++			       icx->name_len * sizeof(__le16));
++		__entry->error = error;
++	),
++	TP_printk("dev %d:%d ino 0x%llx name %s error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
++		  __print_hex_str(__get_dynamic_array(name),
++				  __get_dynamic_array_len(name)),
 +		  __entry->error)
 +);
 +
-+DECLARE_EVENT_CLASS(ntfs_compress_io_class,
-+	TP_PROTO(struct ntfs_inode *ni, loff_t pos, size_t length),
-+	TP_ARGS(ni, pos, length),
++DEFINE_EVENT(ntfs_index_add_class, ntfs_index_add,
++	TP_PROTO(struct ntfs_index_context *icx, int error),
++	TP_ARGS(icx, error)
++);
++
++DEFINE_EVENT_CONDITION(ntfs_index_add_class, ntfs_index_remove,
++	TP_PROTO(struct ntfs_index_context *icx, int error),
++	TP_ARGS(icx, error),
++	TP_CONDITION(icx)
++);
++
++TRACE_EVENT(ntfs_index_split,
++	TP_PROTO(struct ntfs_index_context *icx, const struct index_block *ib),
++	TP_ARGS(icx, ib),
 +	TP_STRUCT__entry(
 +		__field(u64, ino)
-+		__field(loff_t, pos)
-+		__field(size_t, length)
++		__field(s64, vcn)
 +		__field(dev_t, dev)
-+		__field(u32, attr_type)
-+		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
++		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
 +	),
 +	TP_fast_assign(
-+		__entry->dev = ni->vol->sb->s_dev;
-+		__entry->ino = ni->mft_no;
-+		__entry->attr_type = le32_to_cpu(ni->type);
-+		if (ni->name_len)
-+			memcpy(__get_dynamic_array(name), ni->name,
-+			       ni->name_len * sizeof(__le16));
-+		__entry->pos = pos;
-+		__entry->length = length;
++		__entry->dev = icx->idx_ni->vol->sb->s_dev;
++		__entry->ino = icx->idx_ni->mft_no;
++		if (icx->name_len)
++			memcpy(__get_dynamic_array(name), icx->name,
++			       icx->name_len * sizeof(__le16));
++		__entry->vcn = le64_to_cpu(ib->index_block_vcn);
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s pos %lld length %zu",
++	TP_printk("dev %d:%d ino 0x%llx name %s vcn %lld",
 +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __entry->attr_type,
 +		  __print_hex_str(__get_dynamic_array(name),
 +				  __get_dynamic_array_len(name)),
-+		  __entry->pos, __entry->length)
++		  __entry->vcn)
 +);
 +
-+DEFINE_EVENT(ntfs_compress_io_class, ntfs_compress_read_enter,
-+	TP_PROTO(struct ntfs_inode *ni, loff_t pos, size_t length),
-+	TP_ARGS(ni, pos, length)
-+);
-+
-+DEFINE_EVENT(ntfs_compress_io_class, ntfs_compress_write_enter,
-+	TP_PROTO(struct ntfs_inode *ni, loff_t pos, size_t length),
-+	TP_ARGS(ni, pos, length)
-+);
-+
-+TRACE_EVENT(ntfs_compress_write_block,
-+	TP_PROTO(struct ntfs_inode *ni, loff_t pos, u32 uncompressed_size,
-+		 u32 stored_size, int error),
-+	TP_ARGS(ni, pos, uncompressed_size, stored_size, error),
++TRACE_EVENT(ntfs_index_reparent,
++	TP_PROTO(struct ntfs_index_context *icx),
++	TP_ARGS(icx),
 +	TP_STRUCT__entry(
 +		__field(u64, ino)
-+		__field(loff_t, pos)
 +		__field(dev_t, dev)
-+		__field(u32, attr_type)
-+		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
-+		__field(u32, uncompressed_size)
-+		__field(u32, stored_size)
-+		__field(int, error)
++		__dynamic_array(u8, name, icx->name_len * sizeof(__le16))
 +	),
 +	TP_fast_assign(
-+		__entry->dev = ni->vol->sb->s_dev;
-+		__entry->ino = ni->mft_no;
-+		__entry->attr_type = le32_to_cpu(ni->type);
-+		if (ni->name_len)
-+			memcpy(__get_dynamic_array(name), ni->name,
-+			       ni->name_len * sizeof(__le16));
-+		__entry->pos = pos & ~((loff_t)uncompressed_size - 1);
-+		__entry->uncompressed_size = uncompressed_size;
-+		__entry->stored_size = stored_size;
-+		__entry->error = error;
++		__entry->dev = icx->idx_ni->vol->sb->s_dev;
++		__entry->ino = icx->idx_ni->mft_no;
++		if (icx->name_len)
++			memcpy(__get_dynamic_array(name), icx->name,
++			       icx->name_len * sizeof(__le16));
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s pos %lld uncompressed_size %u stored_size %u error %d",
++	TP_printk("dev %d:%d ino 0x%llx name %s",
 +		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __entry->attr_type,
 +		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->pos, __entry->uncompressed_size, __entry->stored_size,
-+		 __entry->error)
++				  __get_dynamic_array_len(name)))
 +);
 +
  #endif /* _NTFS_TRACE_H */
