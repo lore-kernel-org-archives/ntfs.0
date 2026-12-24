@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126034;
-	b=LH7DvH3Qw54yrFNTElF7AmUt6aPyj68Q6IumEuKjtKNdCeFRLpoSE3AevGF2GpMcyQLT
-	 Bm6UPzOW0i/gxF9aWAfm6Q4IgjI2ruS9QqCzEc2zpM4tRaUeQGSdnNzgCmEqcLydlvkgh
-	 UoL0XOxrbspr1ArREnbVQ0gPQ/I2OyxSFccncHxx5t3vWhdYeHIJsnzwjBw/YXNgmha6b
-	 fuaONjXNipWrxvCLdPBztbGT8RuGLGXzhjJhD11k4Te4JYWAtw9Qlwp4emvfh5v6/th1u
-	 5WoS7A5eGGJwBudmF4B8QxnJlnE/El0qCeZpGX30xgToRlVevOV/pWDZLquOlnWobuQ==
+	t=1798127831;
+	b=YQclZqXO/x7pJ2a9Jjx5dg4uHYvqA7vfpatnQYVoTtLyz6rx2eqQPaAox+2ffG63DjlW
+	 maZVYKZUhfwpjz8/rWRoZo4g/vgDTCquss1h1boyaX3oH6I4sUbmhaH6ipB15VDjHnrpd
+	 mMid/PhQpDUeVB7enKCfFh5+8EZPy5slUeOVmwAyNOXuf2fK/d/QAlBsGbziq5Pe6Bwlr
+	 50aI3jdY/h9gJ5rkpNTvH4Rg6sAQsKVVezV13F5e8heRtFskoA252F0sN3N4KO//++oyq
+	 zsAsM5G8PM3hdYxhr3hHapD9U6uvTlzqxjjug+sfmfYVN8LJFmgM917sWw/fQ7AlTjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127831;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0nmc5kl5BpJd4hvE0llS4N3pRDNkXjdePINWX7irFtE=;
-	b=1lBuZ6FY801TWV9b6CyKtQob9ClBxVXWuZBs+BD/ORI3K/V+FM7FTqFBe2eDBJXnDsU0
-	 RDa9Ozo1Vf/KBHYNvbTj5Y0wniL0BcieilQZBeqacQ5k2xPs37oVlC7fgzfxS70NPqQHI
-	 N7S9GfcJWWKolGHSX9xi84/kmE+A+Wsw+oMgj3R5MzYenZ2d3oJ14SPaDUT+XnZRL7FDK
-	 ipvk+QYYVnbNZt2IRAJ/nk7GvOAJFkknK8QiN3E9ErVzf0f7GJE+wq7On7cEM2I1qmZ+h
-	 Kl0ygx+Z5kye2HeE/xRp1PExVs6FUVhHLIjawrtXUgeeAamMEKGkbBzWVQRn2QFZ4tw==
+	bh=tYkADD8oHy1e9zsxjTwM3NkADCiyaGkFyCyjuyy1opY=;
+	b=lYVePWIL2ig5NouFBNc7C8g/059EpUYpL3TS+bQkDLRYiBP7ZirgXp58Z+Z6uUbFzfmQ
+	 aqFfYSks2zolCdI1/YfAEZlhwC7W6CLoiwjvW5a3/MjGiq+0bbiwhFyqtepSRAjrxMXMw
+	 dc4ZuyD8JoAb7jkulPqqzVy4iGlXcszHKcZ+DCZ6Yl7dQbvg7kTuLaICpOlzfWK84orcN
+	 DadQz+gDcjk/OkidWHa9/pUElPG6/R9JecSBR7zklrB+DNk8QwFoMKPJHyiFXKBo8XZKv
+	 QkJV+yj2hf+B8YHeWq3cOH+EVSSH2zHOdCizihr51IxnyqUNMXHVgCWMyd9VbItLvaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akOmu8pj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdOiYT1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA04606A31F
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 15:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAEC606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 15:57:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akOmu8pj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3281F000D9;
-	Thu, 24 Dec 2026 15:27:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdOiYT1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409F01F000DA;
+	Thu, 24 Dec 2026 15:57:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126034;
-	bh=0nmc5kl5BpJd4hvE0llS4N3pRDNkXjdePINWX7irFtE=;
+	s=k20260515; t=1798127831;
+	bh=tYkADD8oHy1e9zsxjTwM3NkADCiyaGkFyCyjuyy1opY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=akOmu8pjZJAtW7mRwvtJcXtVhkGvaYhLLAlioGzVKvOJVxEftaDh5KXF8HxM8hUCS
-	 L/POXdGJeVD1gob3GgzO6/MqRGqZ8K7wA7Imcofp8+pmQInuPRZHNemcYYGN9GJ6+J
-	 1bDunfo0arH0U2HFKXw/zlEXt7egnJsHpZzfpMNP+9DKFxMvmS7tsR5aM0Vh38qBjV
-	 j/LVf9JSOoxgjcoSTQ54VAwCwQDdGj+WTsKUrP3NmQK8ogJBn0WgO3k0pFLrst9uXP
-	 dzCExgO2wpoGuhxsmyXtrWwK+hUvyeKHxK+d2TBE1bX5IHobcWGH5lvvRSVZ+LiaCL
-	 3V9jej4d9GkIg==
-Message-ID: <sashiko-outbox-287470@kernel.org>
+	b=cdOiYT1DxcR0FPLiy1+CE4/XDE2K8pfUBIykb8R3OmrR1wR6jZTcecJ0sVzLiVAAo
+	 zQuuNQe703bY41VgwKlvV5Npz437m2Mp/sb9qMPAOnPCJcMaqeN4S0gSlXSvQdO1KB
+	 wCCkuK0zn19b8sIaQp/ahW9A1WQ3eBkO5W7SSkCVz9tnRnDwiwrrkN22uyJqyttWdj
+	 PNu1HzLYaeeAcsh9ai/L//VT7b6vJdrcfTH1kF5hdPCxu+arytZxxg/5bzqc2vhUgA
+	 yCS9eKnoNg+HHKzlO2zR+EHsSSgvxMYpV+Txf22UUiAm/VW47PeH3xFmjeL5sMXcC6
+	 noEOa+SCvMKVA==
+Message-ID: <sashiko-outbox-287482@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: allow negating boolean mount options
+Subject: Re: [PATCH] ntfs: enable cgroup-aware writeback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: baolin.liu@linux.dev
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261224151715.665766-1-baolin.liu@linux.dev>
-References: <20261224151715.665766-1-baolin.liu@linux.dev>
+In-Reply-To: <20261224151809.665945-1-baolin.liu@linux.dev>
+References: <20261224151809.665945-1-baolin.liu@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -59,53 +59,102 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 15:27:13 +0000
+Date: Thu, 24 Dec 2026 15:57:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: Opt_acl fails to clear SB_POSIXACL on noacl without
-  NTFS_FS_POSIX_ACL
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ntfs: global metadata inodes lack REQ_META causing lcnbmp_lock
+  stall on fsync
+- [Medium] ntfs: MFT writeback pins non-root cgwb and lacks cgroup owner
+  accounting
+- [Medium] ntfs: ntfs_start_mft_writeback() pins offline cgwb and cgroup
+  until unmount
 --
 
-commit 0ab24c98862c30948845ce7311c8b57b5aff2397
+commit 9ba9a5108c4f4f38cf525b7eca5fde3d3b7a7430
 Author: Baolin Liu <liubaolin@kylinos.cn>
 
-ntfs: allow negating boolean mount options
+ntfs: enable cgroup-aware writeback
 
-This commit switches positive boolean mount options in ntfs_parameters[]
-to fsparam_flag_no() and allows the noacl option when
-CONFIG_NTFS_FS_POSIX_ACL is disabled.
+This commit enables cgroup-aware writeback on NTFS mounts by setting
+SB_I_CGROUPWB in ntfs_fill_super().
 
 > diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index a939484a01aed..e3fba01e3bd4e 100644
+> index a939484a01aed..b2129f2e219cc 100644
 > --- a/fs/ntfs/super.c
 > +++ b/fs/ntfs/super.c
+> @@ -2805,6 +2805,7 @@ static int ntfs_fill_super(struct super_block *sb, =
+struct fs_context *fc)
+>  	sb->s_maxbytes =3D MAX_LFS_FILESIZE;
+>  	/* Ntfs measures time in 100ns intervals. */
+>  	sb->s_time_gran =3D 100;
+> +	sb->s_iflags |=3D SB_I_CGROUPWB;
+> =20
+>  	sb->s_xattr =3D ntfs_xattr_handlers;
+>  	/*
 
-[ ... ]
+[Severity: High]
+Can enabling SB_I_CGROUPWB stall the entire volume behind a throttled
+cgroup on fsync()?
 
-> @@ -244,6 +244,8 @@ static int ntfs_parse_param(struct fs_context *fc, st=
-ruct fs_parameter *param)
->  			fc->sb_flags &=3D ~SB_POSIXACL;
->  		break;
->  #else
-> +		if (!result.boolean)
-> +			break;
->  		return -EINVAL;
->  #endif
->  	case Opt_discard:
+Volume-global metadata inodes like vol->lcnbmp_ino ($Bitmap) do not set
+AS_KERNEL_FILE and use ntfs_aops -> iomap_writepages().  Once a throttled
+cgroup faults in and dirties $Bitmap folios, vol->lcnbmp_ino attaches to
+that cgroup's bdi_writeback.
+
+When an unthrottled task or root calls fsync(), ntfs_file_fsync() holds
+down_write(&vol->lcnbmp_lock) across write_inode_now(vol->lcnbmp_ino, 1).
+iomap_alloc_ioend() binds the bio to the throttled cgroup via
+wbc_init_bio() without REQ_META.
+
+Because bio_issue_as_root_blkg() requires REQ_META, __blk_throtl_bio()
+throttles the writeback while vol->lcnbmp_lock is held, stalling all
+cluster allocations, frees, and concurrent fsyncs across the mount.
+
+Keeping metadata inodes on the root writeback context (for example via
+AS_KERNEL_FILE) or setting REQ_META on metadata writeback bios would
+avoid this priority inversion.
 
 [Severity: Medium]
-Should this branch also clear SB_POSIXACL from fc->sb_flags?
+Does vol->mft_ino ($MFT) get permanently pinned to the first non-root
+cgroup that dirties an MFT record?
 
-path_mount() copies MS_POSIXACL from mount(2) into fc->sb_flags before
-ntfs_parse_param() runs, and ntfs_fill_super() never clears it when
-CONFIG_NTFS_FS_POSIX_ACL is disabled.  If mounted with MS_POSIXACL and
-noacl while CONFIG_FS_POSIX_ACL=3Dy, SB_POSIXACL remains set on sb->s_flags.
+With SB_I_CGROUPWB set, vol->mft_ino has neither AS_KERNEL_FILE nor a
+root i_wb at mount.  The first non-root cgroup that calls
+ntfs_mft_mark_dirty() -> iomap_dirty_folio() -> inode_attach_wb() binds
+vol->mft_ino->i_wb to that cgroup's bdi_writeback.
 
-ntfs_setattr() then updates the in-memory inode via setattr_copy() before
-posix_acl_chmod() fails with -EOPNOTSUPP because ntfs_set_acl is NULL,
-leaving in-memory inode metadata out of sync with disk.
+Because ntfs_mft_writepages() and ntfs_write_mft_block() never call
+wbc_account_cgroup_owner() or wbc_init_bio(), wbc_detach_inode() sees
+zero accounted bytes and never triggers inode_switch_wbs().
+
+Volume-wide $MFT dirty stats and background writeback then stay pinned to
+that cgroup while it stays online, head-of-line blocking $MFT flushes
+behind its flusher and skewing its wb->avg_write_bandwidth.
+
+This also contradicts the commit message claim that $MFT writeback
+remains attributed to the root cgroup: synchronous $MFT bios from
+ntfs_file_fsync() inherit current's blkcg, and other metadata inodes
+($Bitmap, $MFT/$BITMAP, $LogFile, $MFTMirr) use iomap_writepages().
+
+[Severity: Medium]
+Could ntfs_start_mft_writeback() pin an offline cgroup's bdi_writeback,
+mem_cgroup, and blkcg until unmount?
+
+When a task in a non-root cgroup modifies a file and calls fsync(),
+write_mft_record_nolock() -> ntfs_start_mft_writeback() calls
+inode_attach_wb(ctx->mapping->host, NULL) on vol->mft_ino without
+dirtying it or placing it on wb->b_attached or wb->b_dirty_time.
+
+Because write_mft_record_nolock() waits for writeback to complete before
+ntfs_file_fsync() calls write_inode_now(vol->mft_ino, 1),
+writeback_single_inode() returns early without calling
+inode_cgwb_move_to_attached(), leaving vol->mft_ino->i_io_list empty.
+
+When that cgroup is removed, cleanup_offline_cgwb() only scans
+wb->b_attached and wb->b_dirty_time and never detaches vol->mft_ino,
+pinning the offline cgwb, mem_cgroup, and blkcg until ntfs_put_super().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224151715.6657=
-66-1-baolin.liu@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224151809.6659=
+45-1-baolin.liu@linux.dev?part=3D1
