@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798107999;
-	b=KSZ176xO2xIQdifM2e6griNOSoBzGDJNaszUufqHQjWO0Qp9/R3+ojq15U07FO9VZK3d
-	 H4QyePI0+9yz7MWzYZc4W3L2URKKQh6VuRW3yGIlHhLhl1HCJSCqG8oFyI9vHTAezbS2r
-	 vHeSUSFunzbUrFtCD/BtsvYEg3VBm/tMZxf3EGj4EWXHXRtdzFRdmvDa2ITQbEHNLinDL
-	 9gOKd1vptp/udhqt/0tFGa9wKNc5Eo6zu2ADzIcOUwjkzmrE8RNy9SvhtJFgfQANFCEOn
-	 Dp+2qUYYYAZNoOhmk9/POG8MZz5LyERjF5mj/9M6bftDgJfWhnVwQc5+4JKGiDV/63w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107999;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=;
-	b=QXvdZOHcnXpKtAbbd2OUdOGEhe+zv6lDs1VVJM3wc9rx1M7MgD4gCk1Ffnk/fBO8gxfk
-	 knt0Zc2XUkJiTITBvH18fr/KblcWMNMrxpU83TCKBRx/a4vuy+fIeG5L8ftIGCEFFAr8g
-	 K7rA7qVGF4lxa0XUem9JV2y6EavUqQPLDUNkzdhC/xU6fxlpniOqHJfKm4H3QYV1p0vMu
-	 xlhiHg+Mydlw0XAavaAeNs8wRtfY8Rd6PBBfCgyjSEsFf0UT32Q49yvbftbiPH3QT6g1l
-	 PMYykZ0nKU95rPhdCtTgbLgu75BakVirHs//WHT7wSs2vsoIg7G1rLrhH62QQX1Lgxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=e8DdsK6z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798108274;
+	b=N3HiE24w6aRU7GfMh0xoNckkKemx0aOtyvVEoMqsPIEVZedCahT1AGi4QY0dGupBRmHz
+	 d6GykhHNc/2/xnXDushmdRvHGhCrb5h7t+XahIbJ4vbxtC1JM4StiyaYII20v7gtBsYAl
+	 4IkbGpkpMv/lMB/FxvZSZ6iCIX7dizjoyAHWXcErBOSkuJEnhXiT+RFYXBXwEi7ZobTdd
+	 anPJSYQJmaErhMTPD2lzZaS0nYOeW0FBoN2zT4N3q054Kv63odcN0l+FavWND/QEFQSP/
+	 DYYvidxz5sMfzJIg3hm65f8TISBeiwQ56Vyr5OZVkReaVWjDGj0lOIyfeuFCtgHbDBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108274;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dZpjUc2tAGkel702rB6g50vYR6h8Y6r2DrLPWVuaaf0=;
+	b=pI9d6Ff4iWf3eaELsY5l6ZQe9sFRiaJ0qwerCMXYuTGeo8B7dBX2ThIkSvQCHrZNs4h0
+	 hKtigDK6QTCLnH1Sm2Zpo7oRxo2XYnnVAR9P4OSqE9vBj2TWWjIDj26cmUZecf3kaPIve
+	 9YXrKXjJuMVFO2gOe7PiPGgLHM4SA6QFULomhCvE+MlcMlyHzFuD8kdMfTu4L107OczTI
+	 9R1rho5kOHmkkOZVTgKcZ7XZoc/ZVysvZVjRQ5B2UsUHBJoudJ/bTSjMf3LLKN1Du2oET
+	 ThbhvcpPZ9cdB6Ws3BlLsCGiCYdoi/c4879AGFGlNNSEC6BYBeFRJ9AUv2kmcrVGIEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0xUAief;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BBC606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 10:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BBC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85669606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 10:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=e8DdsK6z
-ARC-Seal: i=1; a=rsa-sha256; t=1798107989; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=KRyzloLu03NdGJuQGkYKbQwjYXWgjoSmZoSLHaXtTe9szzudQNLWB7OJwExkLFzsNImsdpzsTgqUJ9y9ZiRz55Pk029JpmVYyyX7UZ0U10/T6CkWgplyKeRJG8tZrg3rJtSb4u2vPgWi9wnaC/DrXanowihTWLHk9PLCNE72MqU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798107989; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=; 
-	b=iaIsPDsb4iah6zOeYLuogyUwwLoxJA+0+hpF7rl97mQsWcY3F9CGkcPgAVPuF7VJR6BDljTcahZLUDroAx3uzgxWnI9v+hS8RyrJsu3SQTtkZyfPxtRhRxY1iFL+sBcnLkVwdIiLJ26IZIYTysrKZYy+nkGeAGoYo16TQ0czsRA=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=e8DdsK6z5luFAeZOjyGDG24Nfg3BZTeH6dXICugc6J3Zh42v/b/ayZnsYiIF7k4QEMFnqR36ikuXqmxbvmQCdHvwR9Jemlf7LLDonceFuelo8p0jrV7FyRbofz7ex8sB83rylLs2rOCU0SCdj8Ql9fbjiuYMn+n6Bgc4QB8sCmM=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798107988874811.2175283978828;
-	Thu, 24 Dec 2026 11:26:28 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first mount
-Date: Thu, 24 Dec 2026 10:26:28 +0000
-Message-ID: <20261224102628.1988111-1-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0xUAief
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A74C1F000D9;
+	Thu, 24 Dec 2026 10:31:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108274;
+	bh=dZpjUc2tAGkel702rB6g50vYR6h8Y6r2DrLPWVuaaf0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l0xUAieftfsMC1kTWzpV21Af/Xv9RZqi33vTexYInHLrByCG3N8Ye0Heq13vAVJuD
+	 NhPDXzSjLh+OLMxMc1pRYKypdEBD+6gMCuRFftYJukG/k6AVRmrILTgF8dQ8GyHR/C
+	 +3PYbGd63yNDzdbB1R2vIh8pbuQyBslhvW4j2jk7jFmmC48rJYqEZ5swgJ+SPVyeeP
+	 Oh0p4W9lO7XVhkcgpm4JQTcnY0VxgCQYG401iV0MFoBn3wJdOXTvq636jAI5i1i+sh
+	 W/+3quamlqcvuX5AUOi/K4xwr7ey9LR2NnJOgxAdFeRMKmZc9r7oxAnjpZ2nFiY/1E
+	 mmEtuEVUKotcg==
+Message-ID: <sashiko-outbox-287194@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first
+ mount
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luciano Nery" <luciano@lucianonery.dev>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261224102628.1988111-1-luciano@lucianonery.dev>
+References: <20261224102628.1988111-1-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -67,60 +60,35 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Thu, 24 Dec 2026 10:31:13 +0000
 
-Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
+> Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
+>=20
+>   # mount -t ntfs -o mft_zone_multiplier=3D2 /dev/loop0 /mnt
+>   ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
+>=20
+> ntfs_init_fs_context() sets the multiplier to its default of 1 before
+> the options are parsed, so the check that is meant to refuse a change on
+> remount sees a nonzero value on the first mount too, and only accepts 1.
+>=20
+> Do the check only when reconfiguring, and compare with the value the
+> mounted volume uses.
+>=20
+> The bug was found with the help of an AI coding assistant, which also
+> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+> Opus 5.6 subagents.
+>=20
+> Tested in QEMU on an image made with mkntfs. With this change the values
+> 1 to 4 can be mounted and show up in /proc/mounts, changing the value on
+> remount is still refused, and remounting with the same value or without
+> the option works.
+>=20
+> Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 
-  # mount -t ntfs -o mft_zone_multiplier=2 /dev/loop0 /mnt
-  ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
+Sashiko has reviewed this patch and found no issues.
 
-ntfs_init_fs_context() sets the multiplier to its default of 1 before
-the options are parsed, so the check that is meant to refuse a change on
-remount sees a nonzero value on the first mount too, and only accepts 1.
-
-Do the check only when reconfiguring, and compare with the value the
-mounted volume uses.
-
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Opus 5.6 subagents.
-
-Tested in QEMU on an image made with mkntfs. With this change the values
-1 to 4 can be mounted and show up in /proc/mounts, changing the value on
-remount is still refused, and remounting with the same value or without
-the option works.
-
-Fixes: 6251f0b0de7d ("ntfs: update super block operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
-pls dont judge me for the AI, I already got another model, but I didn't
-want to throw away the limits we got for Christmas and already had
-
- fs/ntfs/super.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-index a939484a01ae..1a172be72ae1 100644
---- a/fs/ntfs/super.c
-+++ b/fs/ntfs/super.c
-@@ -178,9 +178,11 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		}
- 		break;
- 	case Opt_mft_zone_multiplier:
--		if (vol->mft_zone_multiplier && vol->mft_zone_multiplier !=
-+		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
-+		    NTFS_SB(fc->root->d_sb)->mft_zone_multiplier !=
- 				result.int_32) {
--			ntfs_error(vol->sb, "Cannot change mft_zone_multiplier on remount.");
-+			ntfs_warning(fc->root->d_sb,
-+				     "Cannot change mft_zone_multiplier on remount.");
- 			return -EINVAL;
- 		}
- 		if (result.int_32 < 1 || result.int_32 > 4) {
-
-base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
--- 
-2.47.3
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224102628.1988=
+111-1-luciano@lucianonery.dev?part=3D1
