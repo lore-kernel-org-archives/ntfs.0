@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109201;
-	b=gaf8AudusuQeByIUbHQfWkdz9gNcm5gJRY+TkT4g83/0m2fE7kST5gvXVrkiM7mcFnfF
-	 frYrJFrN2xoPr61xCgTGJYbb0R3SyWVOIqNz4NFIq7+qmbBV1JQaqPtZrJNCH4LJt5VFM
-	 kSoOfM/TbdVqz6wgBOCXPF/S2v+/B+UIUa/KOJvriR+W4Ffg2jzVlqbeANMGBWqxNATbZ
-	 ihV+MIA3Fuz6vq1wjaqtrKtJEoRv2f6MwPdEgtwk2XcAuhwYID4MfIVeDDznK5nFnh0fx
-	 bMCAWEODAzC4V+vnRF1OBXkjehfyzLwMFNZjDs0X77PCphEFjwUKeVrTuLyAjuEyDSw==
+	t=1798116982;
+	b=ZD9gaYe7EWbpXv127P+FDzbbJPGjIb117f8g0iaxjcDo1th7iF/BRV84EUpddX/AQ8OL
+	 BVZNrBzcTEnDDcT2+ISozsbppLo4yeYZ0om1Xerrdxlowr8tErBO5zwp+SrDHIlmVViDu
+	 kc922dg/Djb32QO+jejMT5ipRGwcB+YkKt2C4hWd1cF2v5dAVdNmLX2yHb/pKUIZOrBJ5
+	 ULzHQh/fLKUCZTQJGQ8lJTVMBhRPH71v6+Jdp7IT7QxEVPyBmmv7y7rvz7vi3PaAsMTLp
+	 EweJZoGUR4fs7pdCxHFYnYIXB7zEyVH7kPZlTimNQ4xdZOcS3FGgrXLPurMYLt0yKnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109201;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SU8+DSBTGA2F2hFVvFRzlUNNtzsE31z0QwCyT3Ls/SA=;
-	b=vOX0x8uh0cAkACDV5c06lUOykUhP5INqhzoo+RoXiPlP5vpLQUckqcyQaeGezRpn/a4d
-	 T4MqVSoGXNpzA5M+h4TzRr4HkZ7BbhI/EnIuRd2Tj1h9uKufy6JKY0udFatw/OQCnQvti
-	 ZFhaSpByAju+I6pNN1habsDJDO8w2F8/VbAQ2ZAWvHRD57A7WOal9nusulpesoBOFChgf
-	 s03ig1rgcXEZNIpI52ExpgdSlII7F3NW6La+ysh1cpbv/F0kSiGbongeAVkoiD0kb81IL
-	 vjV9HY0aCBuPt72Ahcf4x07h4ZDH6L71w2vl2I2Co76ToAhqxWhp0GKE1IJrqXf8yBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116982;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SVCSeV8NGkJMvexEmJyq7g7PdRnqWgHFopRems6f/U4=;
+	b=iiZkfWBjyEEkdIFUuERxuYyA80rDPoW6C9e/RjI6Yo6tnKE+STrrjyf05YkSzY+aJyMW
+	 CVw1hGs3OOHqcnCdmFfBkZ6MAh7nRbVYCXRktXX3+GualIt0i3sFJbdpw7Fin/J2++zUH
+	 ps+WVirEDvYLI5qJVKdTfPZUxPvtfFJHPAB7SGkmIv9NHHcEJAOxEcGTDRZjSDEfGHKoL
+	 IkcFI5Hr0sjuwM+qpfQwAed7liRHc+oa95SFUaZYLTYIFXIHNWiyHHNkB8QuD4838lLnF
+	 sfRd1OAwsjN+dudiwUc+3WNsmpGMUpqgpQLUYaEosWqLTlzVRsJOK1BL7ZsIvsR9QpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAMLbU+K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTzMse+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC2A606A320
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 10:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C0B606A321
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 12:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAMLbU+K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC3F71F000DA;
-	Thu, 24 Dec 2026 10:46:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTzMse+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7143B1F000DC
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 12:56:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109201;
-	bh=SU8+DSBTGA2F2hFVvFRzlUNNtzsE31z0QwCyT3Ls/SA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=OAMLbU+KK1esmOCS6uirJ10zMCQZ8qmcXiXVdCu5FAmSN83E4gQb7QSadD8Ze+Uls
-	 zxeX1fQHn91EjEsAuANFCZaptyHU23UEhY2KrCIajSCwnS/9FjW30ioYI5XTLi4mUu
-	 1h83/Dz7wpHff/2O6esva36VikQB7dDrlmOxxtL+1ohAxMN0FaSlwZkTv7h/1UzYBN
-	 LPKZHfoxviSHnWCNDl9SJK+pIjkdkUuYkl8+Ui9KvKQAA7n/f29GL47JhwJJK2Bno5
-	 9/q0nqWnibeEN97ty+cgT/146PUGqgOV12n7cFxR8m/NfCDW0xxujXPzS60I3Mx8B3
-	 TKQmxU+KwrQ+A==
-Message-ID: <sashiko-outbox-287206@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ntfs: validate index entry node flags and VCN bounds
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, ntfs@lists.linux.dev
-In-Reply-To: <20261224103337.68840-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224103337.68840-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798116982;
+	bh=SVCSeV8NGkJMvexEmJyq7g7PdRnqWgHFopRems6f/U4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FZTzMse+7tk6V9n8X3svBOHYC/Cls5T2xTnyzBqzUlMD7K1xb3xjgqM0W45OxnFqg
+	 n/XvpqOfyQVr95b8OA0oqcAEBVSRub1eIUXx4PbIXsdjYMY+t+Ixa371dhtw9NQuOa
+	 kznQhuXbfPS7a4E83fO5R27E1sSWynWU3EVt1s0KuDr7NxtZvIt8m1evnaT7vV/DXJ
+	 jVc78bZBJtoemhOIm/7BYtpMQ9SHrurQJ2qxL26u3upPgq4f0sRZAFWbQ2M2ax0vuc
+	 AyVyWSDCYf086wt8gY3mn22omaqDHeJd21dvH+ocxwKUsGSKCww8gV88GyeOrGuDRO
+	 ifNUIwBRJKzRw==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56bf0629c1so500898166b.1
+        for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 04:56:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHmFVFx9yYdm+KRnstmJlIRtoOYAxS39MDIdhTUwlHOaOZl2VXbJl1csSMYt1x17pQGT/LO@lists.linux.dev
+X-Gm-Message-State: AB4q+uE4GYID+SvqoHPetmGYCoAqhu6sVGQreHfVLmkp2pW/OaSfe5tp
+	ZZctW3POuO9/pU3WVKVpq3N7ObEggOx3VvyutclILeqR4PaoKT3HOrI++iVzmAurmzQKyM7iuUB
+	P38FWHf3+txHAdx0Z3Wn2wd5i1+ujmjk=
+X-Received: by 2002:a17:907:6c17:b0:c55:7331:add1 with SMTP id
+ a640c23a62f3a-c59e139e0f0mr680192166b.28.1798116981110; Thu, 24 Dec 2026
+ 04:56:21 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -58,41 +59,36 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 10:46:40 +0000
+References: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+In-Reply-To: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 24 Dec 2026 21:56:06 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-uQZ9hCJqV_qvNXpoaa9cOfr2TRANngEwSs5WVSPybyQ@mail.gmail.com>
+X-Gm-Features: Aa3M54odzMrF5U1xfF5fAxhIr_HxmFbi2cfp7_uGDkcD1J6AIer7AsDiyQK6tbc
+Message-ID: <CAKYAXd-uQZ9hCJqV_qvNXpoaa9cOfr2TRANngEwSs5WVSPybyQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: check attribute header length before reading length
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> ntfs_index_entries_inconsistent() does not verify that each entry's
-> INDEX_ENTRY_NODE flag matches the index header's INDEX_NODE flag.  A
-> malformed internal (INDEX_NODE / LARGE_INDEX) index root or index block
-> can therefore contain a separator or INDEX_ENTRY_END entry without
-> INDEX_ENTRY_NODE, and a leaf block can contain entries with
-> INDEX_ENTRY_NODE set.  Paths that assume every entry in an internal
-> block carries a child VCN (such as ntfs_ib_cut_tail(),
-> ntfs_ih_reparent_end(), and ntfs_index_rm_node()) then read or
-> overwrite the trailing 8 bytes of such entries (which may belong to
-> the key or entry header) as a VCN.
->=20
-> In addition, ntfs_index_entry_inconsistent() checks key and view-index
-> data bounds against the full ie->length without accounting for the
-> trailing 8-byte VCN when INDEX_ENTRY_NODE is set.  A separator entry
-> whose key or data extends into its trailing VCN can have its payload
-> corrupted or interpreted as a VCN, and ntfs_ie_dup_novcn() in
-> ntfs_ih_takeout() strips sizeof(s64) from the entry length, leaving
-> key_length or data_length exceeding the allocated entry buffer.
->=20
-> Enforce that every entry's INDEX_ENTRY_NODE flag matches the index
-> header's NODE_MASK in ntfs_index_entries_inconsistent() before VCN
-> validation and the ntfs_ie_end() break, matching fs/ntfs3's
-> index_hdr_check().  Also reserve sizeof(s64) for the trailing VCN in
-> ntfs_index_entry_inconsistent() when INDEX_ENTRY_NODE is set so keys
-> and view-index data cannot overlap the child VCN.
->=20
-> Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
-> Suggested-by: Baolin Liu <liubaolin@kylinos.cn>
->=20
+On Thu, Dec 24, 2026 at 2:59=E2=80=AFAM Ruofan Zhu <zhuzhuzhuzai@gmail.com>=
+ wrote:
+>
+> The do_next_attr_loop label in ntfs_external_attr_find() only verifies
+> that four bytes remain before reading a->type, then unconditionally
+> reads a->length at offset 4.  A malformed attribute record with only
+> four bytes left before bytes_in_use reaches past the end of the
+> resident MFT record and triggers a slab-out-of-bounds read in
+> ntfs_external_attr_find().
+>
+> Require the full fixed attribute header (type and length) before reading
+> a->length, while keeping the existing early AT_END handling.
+>
+> Fixes: a198a0c4b898 ("ntfs: add bound checking to ntfs_external_attr_find=
+")
+>
 > Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224103337.6884=
-0-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+Applied it to #ntfs-next.
+Thanks!
