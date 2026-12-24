@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130543;
-	b=luD6Os7jFLZROEt8MMbhhE+IvghBycCLYmRQ/g90D5Ji1jUXh0E5tTFqG7k/dYxLqcV0
-	 3VAUzIkga2pDnvljKjlLk2kHoINm0lxKKL7aZhpfk/Tj4nEHOje/Aaxt7ROCtnQ/YELFd
-	 OCrhkTRv1iU7PEmPvApbUczLITrqSOYKxuUhAh9TgEuiOlhaYKVxcVEOjRd73jlRuIArE
-	 y9MnMK5pTohDEpI+oqigg13T4OLvnbIOUJB0qAUXYkJlxvWjI1gZ0ssyI7BpBNYkjMSoh
-	 TT69YHQkuMYgOoIkxvWAsgfub/NjTljiAzAWYorfnUHQ1BXkPgSZS/1gKsngUCQ9Vww==
+	t=1798130550;
+	b=M08TCBAbgZTN4LtZzUvQUKsKTUneRfKR5vvyuhXwhIw/bcCm7WCJi3rGvJuemG9+ZPZz
+	 A0Zurh7GArmd92w9gAFUgvWmEIokNSBodl2Y8Yw3u3wOH6cDQVpI+Yyb1W8rDwnKS9V4j
+	 xi5Cs3kSMKbbxEmJHCn8rMaret9KjUs7zdrk5ApSpchERc7F2Gy4ipPiVKEe6Qdzho33k
+	 m9GsQ286am3PEFKuHngtLjOpdCWR1HmKqTaZqOV1LMDGB2OEyzYegrrm+iZwPbL59Mrqg
+	 OcHaFCFwbzA66kRYINzst+XZX6Ufl1nvzbBybKoAHdKKvSYFDc5yAQhVdkXFiIYvuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130550;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Cun0kPKnLVljEXDJREkvZpQHJGk9jo/sh96zPe0ASpg=;
-	b=g414mdHe7djMohIn1wLifoYd3xR4wH6ttQp/AsUMwejd3J1Gf0/+zaAnazpKMq+FZ+fG
-	 Wwci2s4V/CsArFMrQBLacoxb2Y36Ulu6uAehxM0+ydf8pYP5o08X2DkMXuONQDbqiLp59
-	 DkZNZkOVcsGIaPz6/sV7h/uZVs1O44nsTZPwz5qRCWzAkW6JmL9AI8zxPsraOTPVfF68r
-	 JWUJzhgO5A2cdhl0aAA1S2jm6kGiB4F/hYjlfydtq4miRF2Xk+HlhghU/kgRa9ikphuzJ
-	 aBa8ZtsBHRgmcwfCyaH5cGbyQyPmqGPh1/y+Flr33d0AMkFrd0bGAd6v3Dme5TS923g==
+	bh=NX9n4cySTkU1QMp8PDBklmvWgvxCa4CniF2FV3bX4dw=;
+	b=Qr7e2Hi95/JVRUBPeLhr4oqrLApRLIhqor2FDEik0gDYHgEMcY1jceiP9VhR0JQcIauH
+	 AkhTXI3uHCGMg8lDMu7+8usZNN74oNg/NJePjy+p39i0KwS9ZHFoNAbBc+B4wO5MOAllH
+	 3XjvuJ01LZsfW2GlopU1SLPEsrQBoI5/njSmDwidqDtIt/l8jMjy4F6YQZRrDwVqIME9b
+	 wTnOvi3HejQFduMqJziJCSC0JWaIlYugACVzP0nRpH1/+nG/fqHoHM9AM7bXImtWtv+8n
+	 XvmbVK15WRceoxvQtVrAqBbeZFzwijtGeUZsSxSoHURd+11GlWVrpWbuKjQM0WymnfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="NZ6auI/v";
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from out-41.mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iPE0KKW2;
+	arc=none smtp.remote-ip=91.218.175.45
+Received: from out-45.mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C55606A31F
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C55606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC0A606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC0A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NZ6auI/v
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iPE0KKW2
 X-Envelope-To: ntfs@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=SCvb3ecjR2awIZukB18Dk9E6a79BabHJKMkjmN7dx9E=;
+DKIM-Signature: a=rsa-sha256; bh=r4tvQQShQo0bK2HtXDWcnGkpzqw2B417YIszpjVr3Cc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798130540; v=1; x=1798735340;
- b=NZ6auI/vbn+be8Q/28UviJwB7v5K7Kosv5zmZq197eC7oGZs4Xzr1TkO8SUUmOVRcvPdZxAl
- APyRqJ4YD32fNLvRzvOUT8pBKW99kDMEs8dxotkTNfauw0PNUQqsM3Jdbj9GnJzsRV6jL6NMsVZ
- OJ8bB+up8f4F5ZoPY1bpTZew=
+ t=1798130547; v=1; x=1798735347;
+ b=iPE0KKW2uil+B4DcslZuScKxD68BeDOUNloM3Z1ADHGyBSKGGTuMmoEbsWAmh0fIGNyQktgx
+ TN1EMCjJAbsTaJMgXbjOo5fWTu9h6zd1M4vFIc1YQ7F2oSEtjxhGgHtmAwNQ0RqHvZ/qE3RlC5a
+ NBWTnwa+PuYE7ZU3KhYajuJY=
 X-Envelope-To: ntfs@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id bae176442ac10b05;
-	Thu, 24 Dec 2026 16:42:20 +0000
-X-Mizu-Trace-ID: bae176442ac10b05
+Received: by smtp.migadu.com with ESMTPS id 14b2238c5be4374f;
+	Thu, 24 Dec 2026 16:42:27 +0000
+X-Mizu-Trace-ID: 14b2238c5be4374f
 X-Migadu-Flow: FLOW_OUT
 From: baolin.liu@linux.dev
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
 Cc: ntfs@lists.linux.dev,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v5 09/10] ntfs: invalidate the page cache before fallocate changes the extents
-Date: Fri, 25 Dec 2026 00:39:55 +0800
-Message-ID: <20261224163956.715504-10-baolin.liu@linux.dev>
+Subject: [PATCH v5 10/10] ntfs: enable large folios for ordinary files
+Date: Fri, 25 Dec 2026 00:39:56 +0800
+Message-ID: <20261224163956.715504-11-baolin.liu@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224163956.715504-1-baolin.liu@linux.dev>
 References: <20261224163956.715504-1-baolin.liu@linux.dev>
@@ -71,161 +71,181 @@ Content-Transfer-Encoding: 8bit
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-Punch hole, collapse range and insert range write the file back and
-call truncate_pagecache() from the start offset before they change the
-extents.  The inode lock and the invalidate lock stop new buffered
-writes and faults, but the holder of a GUP write pin, for example an
-O_DIRECT read into a shared writable mapping, takes neither of them and
-can dirty a folio again after the writeback.
+Enable large page-cache folios for ordinary, unnamed regular-file data
+streams. The iomap read, readahead, buffered-write and writeback paths
+already support them. Keep the minimum order at zero for base-page
+fallback.
 
-With order-0 folios such a folio is dropped, because the start offset is
-always page-aligned.  A large folio can straddle it.  truncate_pagecache()
-cannot split a pinned folio, so it zeroes the folio from the offset on,
-keeps it dirty and reports nothing.  The extents are changed anyway, and
-writeback then writes the zeroed folio over intact or shifted data.
+At inode initialization, exclude metadata, the files below $Extend,
+SYSTEM-marked files, directories, named/internal streams, MST-protected
+data, encrypted files, and files already using native or WOF compression.
+Newly created files, O_TMPFILE files and resident files that grow
+nonresident use the same initialization path. The preceding compression
+changes handle empty files that change compression state without changing
+their folio policy.
 
-Invalidate the range instead, as xfs does since commit a38c5aadc06a
-("xfs: don't change the block map under a dirty folio").  Invalidation
-removes whole folios without changing their data and returns -EBUSY
-when a dirty folio has to stay, so fallocate fails before anything on
-disk changes.  ntfs_punch_hole() invalidates only up to the end of the
-hole, and a resident attribute, whose folio a store through a shared
-mapping leaves dirty for good, keeps truncate_pagecache().  Collapse and
-insert range invalidate to the end of the file and fail with -EOPNOTSUPP
-on a resident attribute, which has no extents to shift.
+Document the CONFIG_TRANSPARENT_HUGEPAGE dependency and retained-VMA
+restrictions. No mount option or on-disk format change is needed.
+
+ntfs_iomap_put_folio_non_resident() now zeroes only up to the last sector
+of the write, not to the end of the folio: a buffered write reads only
+those from the device, and ->read_folio() zeroes the rest past the
+initialized size.  Zeroing to the end of a 2 MiB folio cost that per
+small write.
 
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/file.c | 81 ++++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 75 insertions(+), 6 deletions(-)
+ Documentation/filesystems/ntfs.rst | 19 ++++++++++
+ fs/ntfs/inode.c                    | 10 ++++++
+ fs/ntfs/iomap.c                    | 57 +++++++++++++-----------------
+ 3 files changed, 53 insertions(+), 33 deletions(-)
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index e1b077d320..6993fa1e3f 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1532,6 +1532,25 @@ static int ntfs_allocate_range(struct ntfs_inode *ni, int mode, loff_t offset,
- 	return err;
+diff --git a/Documentation/filesystems/ntfs.rst b/Documentation/filesystems/ntfs.rst
+index fd324f59ee..d5cc9917a9 100644
+--- a/Documentation/filesystems/ntfs.rst
++++ b/Documentation/filesystems/ntfs.rst
+@@ -12,6 +12,7 @@ The Linux NTFS filesystem driver
+    - Linux file attributes
+    - Temporary files
+    - Space accounting
++   - Large folios
+    - Supported mount options
+ 
+ 
+@@ -98,6 +99,24 @@ an allocation policy, not an on-disk allocation; it is independent of the
+ placement preference controlled by ``mft_zone_multiplier``.
+ 
+ 
++Large folios
++============
++
++With ``CONFIG_TRANSPARENT_HUGEPAGE`` enabled, ordinary regular files support
++large page-cache folios through iomap. This includes newly created files,
++``O_TMPFILE`` files and resident files that grow into non-resident data.
++The minimum folio order remains zero; allocation may fall back to base pages.
++No mount option or on-disk format change is needed.
++
++System metadata, directories, named streams, encrypted files and files loaded
++with native or WOF compression retain their existing folio policy. Empty files
++can still switch native compression on or off through ``system.ntfs_attrib``
++or ``system.ntfs_attrib_be``. The mapping keeps its original folio order limits;
++the native compression paths also handle large folios encountered after a
++switch. Shared writable mappings created before enabling compression cannot
++write compressed data; such writes fault with ``SIGBUS``.
++
++
+ Supported mount options
+ =======================
+ 
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 412dee10a5..37b9984c6a 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -685,6 +685,8 @@ static struct lock_class_key ntfs_dir_inval_lock_key;
+ 
+ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
+ {
++	struct ntfs_inode *ni = NTFS_I(inode);
++
+ 	if (S_ISDIR(mode)) {
+ 		if (!NInoAttr(NTFS_I(inode))) {
+ 			inode->i_op = &ntfs_dir_inode_ops;
+@@ -709,6 +711,14 @@ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
+ 		else
+ 			inode->i_mapping->a_ops = &ntfs_aops;
+ 	}
++
++	/* Enable large folios only for ordinary, uncompressed data streams. */
++	if (S_ISREG(mode) && ni->type == AT_DATA && !ni->name_len &&
++	    !NInoAttr(ni) && ni->mft_no >= FILE_first_user &&
++	    !NInoExtendSys(ni) && !(ni->flags & FILE_ATTR_SYSTEM) &&
++	    !NInoMstProtected(ni) && !NInoCompressed(ni) &&
++	    !NInoWofCompressed(ni) && !NInoEncrypted(ni))
++		mapping_set_large_folios(inode->i_mapping);
  }
  
+ static bool ntfs_non_resident_sizes_inconsistent(struct inode *vi,
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 1661494e6d..c76f956b27 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -12,52 +12,43 @@
+ #include "ntfs.h"
+ #include "iomap.h"
+ 
 +/*
-+ * Drop the page cache over [@offset, @end) before the extents of @vi change;
-+ * @end is LLONG_MAX for the rest of the file.  The caller holds the inode
-+ * lock and the invalidate lock and has written the range back, but a GUP pin
-+ * holder can dirty a folio again with neither of them.  truncate_pagecache()
-+ * keeps a dirty large folio that straddles @offset, zeroed from @offset on,
-+ * and reports nothing; writeback would then write it over the changed
-+ * extents.  Invalidation removes whole folios, changes no data and fails
-+ * with -EBUSY when a dirty folio has to stay.
++ * Zero what the copy may have brought in from the device past the
++ * initialized size.  iomap_write_begin() reads the sectors of the write,
++ * from round_down(@pos) to @end_up, into a folio that is not uptodate,
++ * through a completion that, unlike ntfs_iomap_read_end_io(), leaves the
++ * tail of the sector holding the initialized size as it is on disk.
++ * Nothing else of the folio was read for this write: what lies there was
++ * either brought in by ->read_folio(), which zeroes past the initialized
++ * size, or is not uptodate yet.  The zeroing therefore ends with @end_up;
++ * with large folios, zeroing to the end of the folio would be many times
++ * the size of a small write.
 + */
-+static int ntfs_invalidate_pagecache(struct inode *vi, loff_t offset,
-+				     loff_t end)
-+{
-+	pgoff_t last = end == LLONG_MAX ? (pgoff_t)-1 : (end - 1) >> PAGE_SHIFT;
-+
-+	return invalidate_inode_pages2_range(vi->i_mapping, offset >> PAGE_SHIFT,
-+					     last);
-+}
-+
- static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 		loff_t len)
+ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
+ 					      unsigned int len, struct folio *folio)
  {
-@@ -1558,10 +1577,32 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 	else
- 		end_offset = offset + len;
+ 	struct ntfs_inode *ni = NTFS_I(inode);
+ 	unsigned long sector_size = 1UL << inode->i_blkbits;
++	loff_t fpos = folio_pos(folio);
+ 	loff_t start_down, end_up, init;
++	size_t zero_end;
  
--	err = filemap_write_and_wait_range(vi->i_mapping, offset_down, LLONG_MAX);
--	if (err)
--		goto out;
--	truncate_pagecache(vi, offset_down);
-+	if (NInoNonResident(ni)) {
-+		/*
-+		 * Only the extents up to @end_offset change.  Leave the
-+		 * folios past them alone: a GUP pin holder may have dirtied
-+		 * one of them again, and failing with -EBUSY on its account
-+		 * would be spurious.
-+		 */
-+		loff_t end = round_up(end_offset, PAGE_SIZE);
-+
-+		err = filemap_write_and_wait_range(vi->i_mapping,
-+						   offset_down, end - 1);
-+		if (err)
-+			goto out;
-+		err = ntfs_invalidate_pagecache(vi, offset_down, end);
-+		if (err)
-+			goto out;
-+	} else {
-+		/*
-+		 * No extent changes: iomap_zero_range() below writes the hole
-+		 * through the page cache and the MFT record.  A folio dirtied
-+		 * by a store through a mapping would stay dirty, as writeback
-+		 * does not write resident attributes, so invalidation could
-+		 * never succeed.  Drop the page cache instead.
-+		 */
-+		truncate_pagecache(vi, offset_down);
-+	}
+ 	start_down = round_down(pos, sector_size);
+ 	end_up = (pos + len - 1) | (sector_size - 1);
+ 	init = ni->initialized_size;
++	zero_end = min_t(loff_t, folio_size(folio), end_up + 1 - fpos);
  
- 	start_vcn = ntfs_bytes_to_cluster(vol, offset);
- 	end_vcn = ntfs_bytes_to_cluster(vol, end_offset - 1) + 1;
-@@ -1620,6 +1661,12 @@ static int ntfs_collapse_range(struct ntfs_inode *ni, loff_t offset, loff_t len)
- 	loff_t offset_down = round_down(offset,
- 			max_t(unsigned long, vol->cluster_size, PAGE_SIZE));
- 
-+	/* Only a non-resident attribute has extents to collapse. */
-+	if (!NInoNonResident(ni)) {
-+		err = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	if ((offset & vol->cluster_size_mask) ||
- 	    (len & vol->cluster_size_mask) ||
- 	    offset >= ni->allocated_size) {
-@@ -1642,7 +1689,15 @@ static int ntfs_collapse_range(struct ntfs_inode *ni, loff_t offset, loff_t len)
- 	if (err)
- 		goto out;
- 
--	truncate_pagecache(vi, offset_down);
-+	/*
-+	 * Everything from @offset_down on moves, so invalidate to the end of
-+	 * the file rather than to the old end of file: with clusters
-+	 * preallocated past it, @offset_down can lie beyond that, and a
-+	 * folio that straddles it would be skipped.
-+	 */
-+	err = ntfs_invalidate_pagecache(vi, offset_down, LLONG_MAX);
-+	if (err)
-+		goto out;
- 
- 	mutex_lock_nested(&mrec_ni->mrec_lock, NTFS_INODE_MUTEX_NORMAL);
- 	err = ntfs_non_resident_attr_collapse_range(ni, start_vcn,
-@@ -1672,6 +1727,12 @@ static int ntfs_insert_range(struct ntfs_inode *ni, loff_t offset, loff_t len)
- 		goto out;
- 	}
- 
-+	/* Only a non-resident attribute has extents to shift. */
-+	if (!NInoNonResident(ni)) {
-+		err = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	if ((offset & vol->cluster_size_mask) ||
- 	    (len & vol->cluster_size_mask) ||
- 	     offset >= ni->allocated_size) {
-@@ -1699,7 +1760,15 @@ static int ntfs_insert_range(struct ntfs_inode *ni, loff_t offset, loff_t len)
- 	if (err)
- 		goto out;
- 
--	truncate_pagecache(vi, offset_down);
-+	/*
-+	 * Everything from @offset_down on moves and the file grows, so
-+	 * invalidate to the end of the file rather than to the old end of
-+	 * file: with clusters preallocated past it, @offset_down can lie
-+	 * beyond that, and a folio that straddles it would be skipped.
-+	 */
-+	err = ntfs_invalidate_pagecache(vi, offset_down, LLONG_MAX);
-+	if (err)
-+		goto out;
- 
- 	mutex_lock_nested(&mrec_ni->mrec_lock, NTFS_INODE_MUTEX_NORMAL);
- 	err = ntfs_non_resident_attr_insert_range(ni, start_vcn,
+ 	if (init >= start_down && init <= end_up) {
+-		if (init < pos) {
+-			loff_t offset = offset_in_folio(folio, pos + len);
+-
+-			if (offset == 0)
+-				offset = folio_size(folio);
+-			folio_zero_segments(folio,
+-					    offset_in_folio(folio, init),
+-					    offset_in_folio(folio, pos),
+-					    offset,
+-					    folio_size(folio));
+-
+-		} else  {
+-			loff_t offset = max_t(loff_t, pos + len, init);
+-
+-			offset = offset_in_folio(folio, offset);
+-			if (offset == 0)
+-				offset = folio_size(folio);
++		if (init < pos)
++			folio_zero_segments(folio, init - fpos, pos - fpos,
++					    pos + len - fpos, zero_end);
++		else
+ 			folio_zero_segment(folio,
+-					   offset,
+-					   folio_size(folio));
+-		}
+-	} else if (init <= pos) {
+-		loff_t offset = 0, offset2 = offset_in_folio(folio, pos + len);
+-
+-		if ((init >> folio_shift(folio)) == (pos >> folio_shift(folio)))
+-			offset = offset_in_folio(folio, init);
+-		if (offset2 == 0)
+-			offset2 = folio_size(folio);
+-		folio_zero_segments(folio,
+-				    offset,
+-				    offset_in_folio(folio, pos),
+-				    offset2,
+-				    folio_size(folio));
+-	}
++					max_t(loff_t, pos + len, init) - fpos,
++					zero_end);
++	} else if (init <= pos)
++		folio_zero_segments(folio, start_down - fpos, pos - fpos,
++				    pos + len - fpos, zero_end);
+ 	folio_unlock(folio);
+ 	folio_put(folio);
+ }
 -- 
 2.53.0
 
