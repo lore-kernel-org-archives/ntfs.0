@@ -1,50 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106921;
-	b=w0z5d/Xg6l5wMYHpBaWqE22bE5xKSn2ck7POwpwAm9LmYM/NxL3sGJJNywmpFsK5rNVU
-	 WFpN3cmgLs4wUgdCXgy3nUB1oLPcKwO8crwXoUgsDUWAHem0TgYO9Nm3D+jZKSj70C+UO
-	 4EQBUfvuYz956BGIzK2krfEVKmY+7RlFuW/MOtX493v3K9vcIo5L+S+6R1jUWRbrnSJ6r
-	 YzRAXNX/62Yc1RrDzTrWcpTC3KtTWLe0CeGutgtTRQyiJuZkApkIELIwckvjbpPyNsgFl
-	 4Dvazoja/be0kTIsGGO4iC+DY+hzdusrgJKWOhHT6ctbHPB4eisTCU1zUH/MJoTtq7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106921;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=7e2eGreItRepx5U042SpN8+FRQnhUwOBurDhZ0MAGtE=;
-	b=TLGNbjUMSRzKAHpdnwCjYT6lymKcksm5xQfoubGdpJfEdjYeFbZOUpDRe0S/qnh8Wnxu
-	 AmD0Eev7F3gZZHU/b6itvBhj/4Fe3DCKZNWnJWKR/OlqjL1iKlwZnZQg6kevGt0ZlBqGm
-	 Ur2moRW0BhV27iCzF7sGteU6w3kZwoj/kR8XM55WvZKlOkdWoowpV6V2MWjX6Vf7Z9cVG
-	 4PKA2LMVi8Ssf9RXIOwFEogBwsuk52bnpMz8bXtkpG3sXYqJ08GjWa+1qjnvAB6JebNFV
-	 +LesE/AmGHKd/kQEpWJljLy63iQ2DO36P8PxbIIQTTkV3TizKBPXY4rPSk/fGa7/bOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FELDvNez;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798107999;
+	b=KSZ176xO2xIQdifM2e6griNOSoBzGDJNaszUufqHQjWO0Qp9/R3+ojq15U07FO9VZK3d
+	 H4QyePI0+9yz7MWzYZc4W3L2URKKQh6VuRW3yGIlHhLhl1HCJSCqG8oFyI9vHTAezbS2r
+	 vHeSUSFunzbUrFtCD/BtsvYEg3VBm/tMZxf3EGj4EWXHXRtdzFRdmvDa2ITQbEHNLinDL
+	 9gOKd1vptp/udhqt/0tFGa9wKNc5Eo6zu2ADzIcOUwjkzmrE8RNy9SvhtJFgfQANFCEOn
+	 Dp+2qUYYYAZNoOhmk9/POG8MZz5LyERjF5mj/9M6bftDgJfWhnVwQc5+4JKGiDV/63w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107999;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=;
+	b=QXvdZOHcnXpKtAbbd2OUdOGEhe+zv6lDs1VVJM3wc9rx1M7MgD4gCk1Ffnk/fBO8gxfk
+	 knt0Zc2XUkJiTITBvH18fr/KblcWMNMrxpU83TCKBRx/a4vuy+fIeG5L8ftIGCEFFAr8g
+	 K7rA7qVGF4lxa0XUem9JV2y6EavUqQPLDUNkzdhC/xU6fxlpniOqHJfKm4H3QYV1p0vMu
+	 xlhiHg+Mydlw0XAavaAeNs8wRtfY8Rd6PBBfCgyjSEsFf0UT32Q49yvbftbiPH3QT6g1l
+	 PMYykZ0nKU95rPhdCtTgbLgu75BakVirHs//WHT7wSs2vsoIg7G1rLrhH62QQX1Lgxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=e8DdsK6z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A99606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 10:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A99606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BBC606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 10:26:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BBC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FELDvNez
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=7e2eGreItRepx5U042SpN8+FRQnhUwOBurDhZ0MAGtE=;
-	b=FELDvNezYd+/jmMYWa54twL9NqVEo13moYXdVRBm4uv4cskvBrSjIRxCKnh4eh
-	ywpEUhMG/Dgc5K9zbr+RnvhMc+f6/PAvgahthw81Lg8LJvLsa5oDXC0MkiGfHras
-	lTbN6M6xg3mJUW77bfT0lcvAQDQlCCGTMEwjztykkMSPY=
-Received: from [IPV6:2409:8950:7a7:782:9437:502e:b44c:ad9a] (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3v1Ab7yxrs0JxSA--.36190S2;
-	Thu, 24 Dec 2026 18:08:28 +0800 (CST)
-Message-ID: <086d5c79-3d5f-4558-b25c-9899d7ff77e9@163.com>
-Date: Thu, 24 Dec 2026 18:08:27 +0800
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=e8DdsK6z
+ARC-Seal: i=1; a=rsa-sha256; t=1798107989; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=KRyzloLu03NdGJuQGkYKbQwjYXWgjoSmZoSLHaXtTe9szzudQNLWB7OJwExkLFzsNImsdpzsTgqUJ9y9ZiRz55Pk029JpmVYyyX7UZ0U10/T6CkWgplyKeRJG8tZrg3rJtSb4u2vPgWi9wnaC/DrXanowihTWLHk9PLCNE72MqU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798107989; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=; 
+	b=iaIsPDsb4iah6zOeYLuogyUwwLoxJA+0+hpF7rl97mQsWcY3F9CGkcPgAVPuF7VJR6BDljTcahZLUDroAx3uzgxWnI9v+hS8RyrJsu3SQTtkZyfPxtRhRxY1iFL+sBcnLkVwdIiLJ26IZIYTysrKZYy+nkGeAGoYo16TQ0czsRA=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=e8DdsK6z5luFAeZOjyGDG24Nfg3BZTeH6dXICugc6J3Zh42v/b/ayZnsYiIF7k4QEMFnqR36ikuXqmxbvmQCdHvwR9Jemlf7LLDonceFuelo8p0jrV7FyRbofz7ex8sB83rylLs2rOCU0SCdj8Ql9fbjiuYMn+n6Bgc4QB8sCmM=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=otX4sxUSfI25vkR2N/VaRlBt3XBbCQtLDODDfi0ybtQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798107988874811.2175283978828;
+	Thu, 24 Dec 2026 11:26:28 +0100 (CET)
+From: Luciano Nery <luciano@lucianonery.dev>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first mount
+Date: Thu, 24 Dec 2026 10:26:28 +0000
+Message-ID: <20261224102628.1988111-1-luciano@lucianonery.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,155 +67,60 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ntfs: validate index END entries and node VCNs
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223175905.94064-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261223175905.94064-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v1Ab7yxrs0JxSA--.36190S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWDWryxWFyfCF47Zw4rGrg_yoWruF1Dpa
-	y7Jr9akayUtr1a9rn3tayDtF1rCw4rKrZrK3yUG3Wftas7tF1IyFy0vw1YgryftrWfC34U
-	tF45KrZ8uayUZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRSAprUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hzos2ss7xzkYwAA3e
+X-ZohoMailClient: External
 
+Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
 
+  # mount -t ntfs -o mft_zone_multiplier=2 /dev/loop0 /mnt
+  ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
 
-在 2026/12/24 01:59, Ruofan Zhu 写道:
-> Malformed index entries can have the INDEX_ENTRY_END flag without
-> INDEX_ENTRY_NODE, or lack a valid child VCN.  Index validation breaks
-> out as soon as it sees an END entry, and the removal and reparent paths
-> then read or write a VCN through such entries, which can read or
-> overwrite adjacent index record bytes.
-> 
-> Require END entries in internal index blocks to carry a child pointer,
-> and validate the node flag and VCN before using an entry as a node in
-> ntfs_ih_reparent_end() and ntfs_index_rm_node().
-> 
-> Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
-> 
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-> ---
->   fs/ntfs/index.c | 36 +++++++++++++++++++++++++++++++++++-
->   1 file changed, 35 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-> index f80cd42..98916dd 100644
-> --- a/fs/ntfs/index.c
-> +++ b/fs/ntfs/index.c
-> @@ -303,6 +303,21 @@ static int ntfs_index_entry_vcn_inconsistent(const struct ntfs_volume *vol,
->   	return 0;
->   }
->   
-> +static int ntfs_ie_vcn_check(struct ntfs_index_context *icx,
-> +			     struct index_entry *ie)
-> +{
-> +	if (!(ie->flags & INDEX_ENTRY_NODE)) {
-> +		ntfs_error(icx->idx_ni->vol->sb,
-> +			   "Index entry has no node flag in inode %llu.",
-> +			   (unsigned long long)icx->idx_ni->mft_no);
-> +		return -EIO;
-> +	}
-> +
-> +	return ntfs_index_entry_vcn_inconsistent(icx->idx_ni->vol, ie,
-> +						icx->vcn_size_bits,
-> +						icx->idx_ni->mft_no);
-> +}
-> +
->   static struct index_entry *ntfs_ie_get_first(struct index_header *ih)
->   {
->   	return (struct index_entry *)((u8 *)ih + le32_to_cpu(ih->entries_offset));
-> @@ -404,8 +419,16 @@ int ntfs_index_entries_inconsistent(const struct ntfs_volume *vol,
->   						      vcn_size_bits, inum))
->   			return -EIO;
->   
-> -		if (ntfs_ie_end(ie))
-> +		if (ntfs_ie_end(ie)) {
-> +			if ((ih->flags & NODE_MASK) == INDEX_NODE &&
-> +			    !(ie->flags & INDEX_ENTRY_NODE)) {
-> +				ntfs_error(vol->sb,
-> +					   "Index end entry without node flag in inode %llu.",
-> +					   (unsigned long long)inum);
-> +				return -EIO;
-> +			}
->   			break;
-> +		}
+ntfs_init_fs_context() sets the multiplier to its default of 1 before
+the options are parsed, so the check that is meant to refuse a change on
+remount sees a nonzero value on the first mount too, and only accepts 1.
 
-Hi Ruofan,
-    Thanks for the patch.
-This runs when a block is read, so the removal and reparent paths no longer
-see an END entry of this kind. The same shape in a separator entry is not
-covered: an INDEX_NODE block with a separator that lacks INDEX_ENTRY_NODE
-still passes, and the paths that need a VCN take the last eight bytes of the
-entry, which for such an entry is part of its key; ntfs_ib_cut_tail() does
-this without any check. Checking the node flag against the header for every
-entry in this loop would cover that too:
+Do the check only when reconfiguring, and compare with the value the
+mounted volume uses.
 
-	if (!!(ie->flags & INDEX_ENTRY_NODE) !=
-	    ((ih->flags & NODE_MASK) == INDEX_NODE)) {
-		ntfs_error(vol->sb,
-			   "Index entry node flag does not match the index header in inode 
-%llu.",
-			   (unsigned long long)inum);
-		return -EIO;
-	}
+The bug was found with the help of an AI coding assistant, which also
+helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+Opus 5.6 subagents.
 
-fs/ntfs3/index.c does the same in index_hdr_check(). With this in place
-ntfs_ie_vcn_check() and the three places that call it could go, because
-ntfs_index_rm() only calls ntfs_index_rm_node() for an entry that has the
-node flag, and every entry the removal paths use has passed this test
-when the block was read.
+Tested in QEMU on an image made with mkntfs. With this change the values
+1 to 4 can be mounted and show up in /proc/mounts, changing the value on
+remount is still refused, and remounting with the same value or without
+the option works.
 
-    I ran this on top of your patch with KASAN kernels: a 1000-file 
-directory
-(create, rename, delete all) behaves the same, and a block with a separator
-that lacks the node flag is now rejected when it is read, instead of only
-when the entry in front of it is deleted.
+Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+---
+pls dont judge me for the AI, I already got another model, but I didn't
+want to throw away the limits we got for Christmas and already had
 
-    What do you think? Looking forward to your opinion.
+ fs/ntfs/super.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Thanks,
-Baolin.
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index a939484a01ae..1a172be72ae1 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -178,9 +178,11 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		}
+ 		break;
+ 	case Opt_mft_zone_multiplier:
+-		if (vol->mft_zone_multiplier && vol->mft_zone_multiplier !=
++		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
++		    NTFS_SB(fc->root->d_sb)->mft_zone_multiplier !=
+ 				result.int_32) {
+-			ntfs_error(vol->sb, "Cannot change mft_zone_multiplier on remount.");
++			ntfs_warning(fc->root->d_sb,
++				     "Cannot change mft_zone_multiplier on remount.");
+ 			return -EINVAL;
+ 		}
+ 		if (result.int_32 < 1 || result.int_32 > 4) {
 
->   
->   		if (!ie->key_length)
->   			return -EIO;
-> @@ -1965,6 +1988,8 @@ static int ntfs_ih_reparent_end(struct ntfs_index_context *icx, struct index_hea
->   	ie_prev = ntfs_ie_prev(ih, ie);
->   	if (!ie_prev)
->   		return -EIO;
-> +	if (ntfs_ie_vcn_check(icx, ie) || ntfs_ie_vcn_check(icx, ie_prev))
-> +		return -EIO;
->   	ntfs_ie_set_vcn(ie, ntfs_ie_get_vcn(ie_prev));
->   
->   	return ntfs_ih_takeout(icx, ih, ie_prev, ib);
-> @@ -2035,6 +2060,11 @@ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
->   
->   	ntfs_debug("Entering\n");
->   
-> +	if (ntfs_ie_vcn_check(icx, entry)) {
-> +		ret = -EIO;
-> +		goto out;
-> +	}
-> +
->   	if (!icx->ia_ni) {
->   		icx->ia_ni = ntfs_ia_open(icx, icx->idx_ni);
->   		if (!icx->ia_ni)
-> @@ -2049,6 +2079,10 @@ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
->   	entry_pos = icx->parent_pos[icx->pindex]++;
->   	pindex = icx->pindex;
->   descend:
-> +	if (ntfs_ie_vcn_check(icx, ie_succ)) {
-> +		ret = -EIO;
-> +		goto out;
-> +	}
->   	vcn = ntfs_ie_get_vcn(ie_succ);
->   	ret = ntfs_ib_read(icx, vcn, ib);
->   	if (ret)
+base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
+-- 
+2.47.3
 
