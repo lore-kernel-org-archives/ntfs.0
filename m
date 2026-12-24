@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131579;
-	b=2xUQJmEWZSyyCbUGwvuN8pqxG9ZSpKdmBLC3wCEC/DfZasW0Tp6jAWcDcP7S3Pla3jta
-	 7MUqw4wVLeWrb7cDEUbB9kb6koOC7rFkZotGJCXiLBHgsFd/onT4orFBeJCAhgT+1znWM
-	 HlTcFctW/QRNA6zIguDnDHjR07YCFaorcL8qiQXCAjfsz+5fulxau6ClaOMr8low9/BEI
-	 wwERkRlkcZXPUIRNThPoU0Bv33XiXxjMDfeYYM+i/iRa46BfVsGM6ajZOivmnMU1giZNW
-	 8wrIVEvxk3xqYTJcDIJLuglU6V4eAWZoydxtFWzaj6Qvs9RF0ErNJf+B51zJ+lUpDsQ==
+	t=1798132097;
+	b=mqYcKCvCrgtvPb0JCf71jd+iKDlok3ykItB1epUPjMm1AG+GZX1a/v7pr0DZThwGJ0J5
+	 p4fDkY+xY/WxlN4qcwAqA/PE5kQVjlX2RETfYy4gDWyh2U5MaaTHVSHgTfNEk7L4W7k9M
+	 h1lkGZgxVBf/6sczdN944AwNQ4NLbgFB5gwoQ4j8uOntTniktrK5sK68rwhX9+RX3fml9
+	 BZPYi/5WvCuP96Odnm1AgNqGT89BB5xj/sIlL26FyKTBD0y37UeQNfA6vH6wIum82Aiyg
+	 BppEsTV5ty5habogQ44iqQPMSW+L3w7ySZHh3vrTInMsgfmDOBkpcrK6fUmQS3Bv2nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132097;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dyzbMX8RSiuK7krdbLbbCahiX89kxgw+QqzfWV6OUHQ=;
-	b=yDTTdMqcqY/+8CxEoel4ihDb39vLF/pM4OfN+teqB7gFHotuarHRAcaKqQpLEtjrbCf6
-	 1sSGUM6S3pV62r1PL7kqaLCy5JktcSvyGymg7ryY6HMPKIUkkfMAtAxVhk9aIyjqC6TM1
-	 JbhtpsfyCy4yjWV8GJ4cICONDCwzf1j9I9T4RC7BOpMSv442JH0w+V9phE8DyNSDjAVeF
-	 MSEYbaHipXo28q8EQrSQNe5Lt82paAsc7tDbAdp014+VJ/cJOiuywey7wOGip09N1X8vD
-	 FXpNAAWu8FMRQci5o5U2eFAVl6VWRwGvxvavDTraFAdct9d2uANyfm73QQ3rZntKXow==
+	bh=3QwE00NxvuA0jAbDfmnmXQ3O17opRvUEywVcmGqj3Uo=;
+	b=TtbWdc8maRhLt1hyoLFxEkWZJvntv559Af4gPJB6Urk/Cm2+VS647riFHF+LtYgKMeog
+	 azUMcfyFPieviATHVHfybBVVxjCcpnqhNEpdNIZU7fH4YfNt2WN52hYryy+JqWorbJOVI
+	 t7ARzrBgZqxj1J1Q7WJhblgXSZWz9pl7bUL8beTDrdHJxHWxC1yllVh0Hp6wjFIWZ9s23
+	 yh7cf/6yjb7JMp0Mu6Xgn7tnmU4rDEMuwV/ApUjd2+5Ddskr7j9JCGwgImy76HXDYv5Fc
+	 ZQKzT9KOl4jDUY+fVHjOUSyP10RI4GeTdhSGcPObHxaOA9dB5Yx2EvBv2jiYVPiLcTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsQrX1Fu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7XuAQc3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC838606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F933606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 17:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsQrX1Fu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74F2D1F000DC;
-	Thu, 24 Dec 2026 16:59:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7XuAQc3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9381F000D9;
+	Thu, 24 Dec 2026 17:08:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798131578;
-	bh=dyzbMX8RSiuK7krdbLbbCahiX89kxgw+QqzfWV6OUHQ=;
+	s=k20260515; t=1798132097;
+	bh=3QwE00NxvuA0jAbDfmnmXQ3O17opRvUEywVcmGqj3Uo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XsQrX1Fui0MUzdvZdbnbthav4mF5KEXx07ntBdjmuqA/p3dfOVi5iba00HKkkJ+sM
-	 kAtKUF1gPnMvjrG6alIvNyAqS2r6LxM/T08Vof2J/IYKtWwj23futb3WQj2X0qAaNM
-	 fQzbg/B1DeEl5ulfKKO2/zbpfF5kRMiIYI1aWLk1OxLhqKliHg0ZlRrgl7ANs5I66F
-	 qP/GTWlki2Shn/valupyiYrjlSG7mF8MelLkznJ/C/PaN76e1oPAPUUcc0S1q/p4d2
-	 c17s8S4WVKPpvyPGIp5jYhp7BwWqBidoUloiEfkQybJWyQf8RUpVDFcZPi2suPtUdL
-	 HsFJcANZ8srQQ==
-Message-ID: <sashiko-outbox-287543@kernel.org>
+	b=b7XuAQc3KnNS8TiugkVlOBBNnwwysenY6NcbFsn0TTpbXqiRJrwF5Vdg0vlhc6nSK
+	 5ys7YPedtMbXpxFFBaDrrtqf/2ixBcbdPatliFJQUJmFrNh8//x35VAsVjeLMg2D5Q
+	 Ia63OapN1tT7MhSLXOv0D3eYT0IdfLQhUBx3AOeZ3Ml6gSLCGu6B85jCBvyNXQwE5r
+	 s8urick0DOaEV0ExiPTgLIHw8R98bdcPtx0ZZQIZ1TrzJUDhL6WOdtjdeA3ZZgr1c9
+	 Xzq7U78bKgxE7fWaOIlHfFYWeBiD3v7mgqlYLsHCbCS+yUOqqsoW279baVnqd2f+ph
+	 rNMS4z40idthA==
+Message-ID: <sashiko-outbox-287551@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 07/10] ntfs: complete compressed reads at folio
- granularity
+Subject: Re: [PATCH v5 09/10] ntfs: invalidate the page cache before
+ fallocate changes the extents
 Reply-To: sashiko-reviews@lists.linux.dev
 To: baolin.liu@linux.dev
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261224163956.715504-8-baolin.liu@linux.dev>
+In-Reply-To: <20261224163956.715504-10-baolin.liu@linux.dev>
 References: <20261224163956.715504-1-baolin.liu@linux.dev>
- <20261224163956.715504-8-baolin.liu@linux.dev>
+ <20261224163956.715504-10-baolin.liu@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,87 +61,105 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 16:59:38 +0000
+Date: Thu, 24 Dec 2026 17:08:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ntfs: redundant dcache flushes and zeroing in
-  ntfs_read_compressed_block()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ntfs: early residency check returns -EOPNOTSUPP instead of
+  -EINVAL
+- [Medium] ntfs: signed 64-bit overflow in ntfs_punch_hole()
+  round_up(end_offset, PAGE_SIZE)
 --
 
-commit a32fc644e42751c978d1d173c09917bd913af61f
+commit fcf2e6ee3a225f000421e9888ce5ceba3f6b880f
 Author: Baolin Liu <liubaolin@kylinos.cn>
 
-ntfs: complete compressed reads at folio granularity
+ntfs: invalidate the page cache before fallocate changes the extents
 
-This commit updates ntfs_read_compressed_block() and ntfs_decompress() to
-read all compression units overlapping a target folio before marking it
-uptodate and unlocking it, while completing neighbouring base pages
-independently.
+This commit switches ntfs_punch_hole(), ntfs_collapse_range(), and
+ntfs_insert_range() from truncate_pagecache() to
+invalidate_inode_pages2_range() on non-resident attributes, and returns
+-EOPNOTSUPP for resident attributes in collapse and insert range.
 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index 4e0641166054e..8eaa9542f24c1 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
-> @@ -124,6 +124,24 @@ static inline void handle_bounds_compressed_page(str=
-uct page *page,
->  	}
->  }
-> =20
-> +/* Complete neighbouring base pages, but keep the target folio locked. */
-> +static void ntfs_end_compressed_page(struct page **pages, unsigned int i=
-ndex,
-> +				     struct folio *target, unsigned int *nr_completed,
-> +				     loff_t i_size, s64 initialized_size)
-> +{
-> +	struct page *page =3D pages[index];
-> +
-> +	handle_bounds_compressed_page(page, i_size, initialized_size);
-> +	if (page_folio(page) =3D=3D target) {
-> +		(*nr_completed)++;
-> +	} else {
-> +		SetPageUptodate(page);
-> +		unlock_page(page);
-> +		put_page(page);
-> +	}
-> +	pages[index] =3D NULL;
-> +}
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index e1b077d320f9f..6993fa1e3f4c4 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
 
 [ ... ]
 
-> +	if (nr_completed =3D=3D nr_target_pages) {
-> +		loff_t end =3D min_t(loff_t, i_size, initialized_size);
-> +		size_t valid =3D clamp_t(loff_t, end - folio_pos(folio),
-> +				       0, folio_size(folio));
+> @@ -1558,10 +1577,32 @@ static int ntfs_punch_hole(struct ntfs_inode *ni,=
+ int mode, loff_t offset,
+>  	else
+>  		end_offset =3D offset + len;
 > =20
-> -	ntfs_debug("Failed. Returning error code %s.", err =3D=3D -EOVERFLOW ?
-> -			"EOVERFLOW" : (!err ? "EIO" : "unknown error"));
-> -	return err < 0 ? err : -EIO;
-> +		folio_zero_segment(folio, valid, folio_size(folio));
-> +		flush_dcache_folio(folio);
-> +		folio_mark_uptodate(folio);
-> +		err =3D 0;
+> -	err =3D filemap_write_and_wait_range(vi->i_mapping, offset_down, LLONG_=
+MAX);
+> -	if (err)
+> -		goto out;
+> -	truncate_pagecache(vi, offset_down);
+> +	if (NInoNonResident(ni)) {
+> +		/*
+> +		 * Only the extents up to @end_offset change.  Leave the
+> +		 * folios past them alone: a GUP pin holder may have dirtied
+> +		 * one of them again, and failing with -EBUSY on its account
+> +		 * would be spurious.
+> +		 */
+> +		loff_t end =3D round_up(end_offset, PAGE_SIZE);
+> +
+> +		err =3D filemap_write_and_wait_range(vi->i_mapping,
+> +						   offset_down, end - 1);
+> +		if (err)
+> +			goto out;
+> +		err =3D ntfs_invalidate_pagecache(vi, offset_down, end);
+> +		if (err)
+> +			goto out;
 
 [Severity: Medium]
-Does this flush the dcache and zero the uninitialized tail redundantly for
-the target folio?
+Can round_up(end_offset, PAGE_SIZE) overflow signed loff_t when
+vol->cluster_size < PAGE_SIZE?
 
-ntfs_end_compressed_page() runs handle_bounds_compressed_page() on every
-target subpage, zeroing past initialized_size and calling
-flush_dcache_page().  The completion path then calls folio_zero_segment()
-and flush_dcache_folio() on the whole folio.
+With sb->s_maxbytes set to MAX_LFS_FILESIZE, a sparse file can extend
+past LLONG_MAX - PAGE_SIZE + 1 (e.g., 512-byte clusters on 4 KiB pages).
+Punching a hole to ni->data_size overflows end to LLONG_MIN, causing
+signed underflow in end - 1 here and in ntfs_invalidate_pagecache().
 
-On !CONFIG_HIGHMEM, folio_zero_segment() unconditionally calls
-flush_dcache_page() for every subpage even when valid =3D=3D folio_size(fol=
-io).
-On sparc64 and parisc, each flush_dcache_page() on a mapped folio flushes
-all N pages via flush_dcache_folio(), causing O(N^2) page flushes.
+On kernels built with CONFIG_UBSAN_SIGNED_WRAP this triggers overflow
+warnings or traps.  Computing the inclusive end directly or clamping end
+at LLONG_MAX avoids the overflow.
 
-When initialized_size < i_size overlaps the folio, the uninitialized tail
-is also zeroed twice.  Moving handle_bounds_compressed_page() into the
-non-target branch of ntfs_end_compressed_page() and guarding
-folio_zero_segment() with valid < folio_size(folio) avoids both.
+[ ... ]
+
+> @@ -1620,6 +1661,12 @@ static int ntfs_collapse_range(struct ntfs_inode *=
+ni, loff_t offset, loff_t len)
+>  	loff_t offset_down =3D round_down(offset,
+>  			max_t(unsigned long, vol->cluster_size, PAGE_SIZE));
+> =20
+> +	/* Only a non-resident attribute has extents to collapse. */
+> +	if (!NInoNonResident(ni)) {
+> +		err =3D -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+>  	if ((offset & vol->cluster_size_mask) ||
+>  	    (len & vol->cluster_size_mask) ||
+>  	    offset >=3D ni->allocated_size) {
+
+[Severity: Medium]
+Does checking !NInoNonResident(ni) before the alignment and range checks
+change the error returned on empty and small resident files from -EINVAL
+to -EOPNOTSUPP?
+
+Newly created 0-byte files and small files fitting in the MFT record
+start with a resident AT_DATA attribute.  Returning -EOPNOTSUPP ahead of
+validation in ntfs_collapse_range() and ntfs_insert_range() can break
+userspace and test suites like xfstests that probe mode support.
+
+In ntfs_insert_range(), this also rejects valid calls on small non-empty
+resident files instead of converting the attribute to non-resident.
+Moving the residency check after the alignment and range validation
+avoids the -EINVAL regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224163956.7155=
-04-1-baolin.liu@linux.dev?part=3D7
+04-1-baolin.liu@linux.dev?part=3D9
