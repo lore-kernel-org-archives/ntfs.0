@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131306;
-	b=ZsMGCBJbvoAOTzKygLERMROLQPKrciVgXvmwuV3FqMPqVEVj0ilc1xMsvvIjzHhpFO17
-	 0uepIyN3BiUm1DdvWSKDHuFnWMOj6/0oWYMrIUhYnsbgG6Rs2ojgupFSkZOgoy8j1mP05
-	 8xwrPeVmQbTkvuPSQ+e1xUVGsRBslnfrRCqV/9Hz+WqZb/aHTwGzzc32ZUuPHlyhJvrMG
-	 EXWXrL5LR+ujgoqRG6pCdloEBNB6rXXiTSxvjR7L27nmARStAHiIr7739gppWY6tJ4//0
-	 hB+Ew6eTtquKgHhM/NMirG16/bhkwZJJqgsoHWxvVwrtgZeqzmgqVVd8rVfu4sSynGw==
+	t=1798131387;
+	b=FoN3OBjse4QAsDP+KsZIEDppwevV+w6oyPX7wJYAVJHfare/dv3aHQ5788aJjuBwUw7c
+	 11Lmggx1jXnlmXn6+Rmfimyu8XUoLYx59kDKJ33JjttlG+maU8kmNhRk0bIKvjPMkfgl4
+	 JDMJTN68SKDs39HxgV5h0HduJOHuZ48T7iPWq4MH77C2b+A21Sw6Lzmp8XljszL6C4yNo
+	 898WQQjVljH0eBvwZs8EzTyixS902bNMssS8oaHmUTuTyMj3jZW1t9bJp+cI4arfgyhqT
+	 elqi9RpDgqm7TAXPYahUYPGxHQlg6kVcAs8u4FDCFyiJhEb5D0LAbRXFGrnVcdYtqjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131306;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ZPDAKESuKMgvl7MWleJBy1CQKVv4mWnkVmGGBhwm2MA=;
-	b=ObD617Aekq7d+u7IcL3dDxKykWb3+peBxltPO1k2y+rCia/9sMpRmokAk7TbR6c8NChL
-	 411aO67dmud6SE38sy8DHMLv5Kl/TanVtOCFC+NyOnbSiEYKc89VM/6soZYUyBJI26Doy
-	 8LeQ+JWLQcTHeZVo0jbxqhGEJPMr/UCnJw2VqYN9+aAKHAYcIZIWO4COxkm8A3rnfDj7z
-	 Ygqo09bfkCxkgqxSmAQxvv8wrjqPmWVv13ongFI2uXo3SryjbmWNCxLqhD4Qbp/p5G2ru
-	 SbSdSZ9nRYCet9C3UL9veRz+ac8Gl2R6pynZ0Vvmef2YvF3zOiVk/Qo8I4oTAqZdiww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131387;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5CWp9T7e1+edXQBhOXqDTqfQHyls2LTFrgKKiAMyL10=;
+	b=OhOqDNR6gik+QTGTE3w54DCU8876MlmIVk6VwTRJsBRsOC4O1/Cooj95sBPhLqYZ56a4
+	 RXsPVgbffOhoa0KaVGRUneCBcE6HG/Gbe1A2eOyMJuifakTBnqHalg/mK7ymr0KbthjcE
+	 1eWq1JhfW8tG3ZwfOg7w6vfypwyD16PS6d9vPulIquP+NmDgZ615dGBBXIA4c8/cIPeYK
+	 ImeSZKfgY8MmgAdTWj/2oLUL+bgeQx92fHPs1Wu4wBN3BR8i5RqmSuKf1JmqH8JOFKM82
+	 1zoOVXU1oZ5Rni813sBeFhFkPygXHOQxLjdoHa2hFjSw7j5y7vu5MOxYRKUsbeoRHDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L4TDJ1YI;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXPgVQEa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA191606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:55:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA191606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7866606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L4TDJ1YI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZP
-	DAKESuKMgvl7MWleJBy1CQKVv4mWnkVmGGBhwm2MA=; b=L4TDJ1YIuu1H4xP7p/
-	+6heCUwrkDRVDyHZ2bf5e/hp2OlMT9qal76Np2UOztvHJ0lhrA6WlhlzdTQ9fWTO
-	XJXUnTTSINILrdALmWig1vC+bn97+YM9s8GZ8PzJmOGFeBFzVDFR5i3GLqi+xpvS
-	q64GUcdWZPZTtHtys2N8GmEd4=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3P+FcTi1ry94iRA--.21675S2;
-	Fri, 25 Dec 2026 00:54:52 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>,
-	liubaolin <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev
-Subject: [PATCH v2] ntfs: strip base set-ID bits from named streams
-Date: Fri, 25 Dec 2026 00:54:51 +0800
-Message-ID: <20261224165451.2659182-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <ee044861-0438-4532-87f5-388d1875ac60@163.com>
-References: <20261218142114.154851-1-foresthhys@163.com> <sashiko-outbox-277941@kernel.org> <ee044861-0438-4532-87f5-388d1875ac60@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXPgVQEa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEA61F000DA;
+	Thu, 24 Dec 2026 16:56:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798131387;
+	bh=5CWp9T7e1+edXQBhOXqDTqfQHyls2LTFrgKKiAMyL10=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GXPgVQEa3j4+FDYbzHMu/ynbqowjUD4/8f/JXVq9HJCyMX5/6ekOGYT45iObkLo+v
+	 m1YHwFh5eAVJ2/XWgV68Ab+pwb1AVF8BJVAiCM9oWaa+nWdAp+mvEcFlYDSrVx9KfQ
+	 GkDqYVr925B1jhV/zwCRzCpnvsfLFkPZCMbUm+UIJUgXtogutzv5cqMy2oZhWzokr/
+	 aie2qA/2yNCaB+1Ztu3T/ggngNuuWxfeqokZj/193PvmqEw/6+R1MEhIFTX4DVrVcp
+	 06fFqqlyfL3DCDTzyHm8Nh8lTQWKvU1y/mUP3uQVePCsM06L97K7MNhV05W0gjKr2E
+	 hfX4fTDtPushg==
+Message-ID: <sashiko-outbox-287536@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 05/10] ntfs: keep space for MFT growth during delayed
+ allocation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: baolin.liu@linux.dev
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261224163956.715504-6-baolin.liu@linux.dev>
+References: <20261224163956.715504-1-baolin.liu@linux.dev>
+ <20261224163956.715504-6-baolin.liu@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -63,147 +61,232 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P+FcTi1ry94iRA--.21675S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtFy7ZryUArWfJr4DJr4ktFb_yoW7CFW7pr
-	Z7GFs3KrsayFyxGa1kt340g3Wv9F1xA3y7KrsFga4xAanYqF1SgayS9r1fJFW8trWUWFy0
-	qa1UW3y7ur4UXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jLjjgUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8R3Q12stTl0uKwAA37
+Date: Thu, 24 Dec 2026 16:56:27 +0000
 
-ntfs: strip base set-ID bits from named streams
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] ntfs: ntfs_attr_map_cluster() hardcodes is_dealloc=3Dtrue
+  bypassing reserve
+- [High] ntfs: ntfs_write_cb() hardcodes is_dealloc=3Dtrue bypassing
+  metadata reserve
+- [Medium] ntfs: zero-length guard in ntfs_resident_attr_resize()
+  bypassed or truncates
+- [Medium] ntfs: fallocate() on sparse holes bypasses metadata reserve
+  check
+- [Medium] ntfs: unlocked TOCTOU space check in ntfs_allocate_range()
+  bypasses reserve
+- [Medium] ntfs: pre-lock free_clusters read in ntfs_cluster_alloc()
+  bypasses reserve
+--
 
-A named stream inode is synthesized from its base inode by replacing
-S_IFMT but retaining the rest of the mode.  Directory set-ID bits
-therefore become active set-user-ID or set-group-ID bits on the
-regular stream inode, and a set-ID regular file exposes the same bits
-through its hidden streams.  Executing such a stream can assume the
-base owner's or group's credentials.
+commit 4d7e759bd331505759e2ed25829e995478f43061
+Author: Baolin Liu <liubaolin@kylinos.cn>
 
-Derive stream modes without SUID or SGID.  When chmod or chown is
-performed through a stream, ignore ATTR_KILL_SUID and ATTR_KILL_SGID
-and merge only the permission bits into the base inode while preserving
-its set-ID bits under the base inode lock.  Stream metadata operations
-can then neither clear nor inject base set-ID bits.
+ntfs: keep space for MFT growth during delayed allocation
 
-Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
-Signed-off-by: Forest Huang <foresthhys@163.com>
+This commit reserves up to 2% of the volume (capped at 4096 clusters) for
+MFT extent record and attribute list growth during delayed allocation,
+excluding it from file data allocations, new-file MFT growth, and statfs
+f_bavail.
 
----
+[ ... ]
 
-Changes in v2:
-- Strip SUID and SGID from stream modes for every base inode type, so
-  regular-file bases cannot leak set-ID bits through hidden streams.
-- Ignore ATTR_KILL_SUID and ATTR_KILL_SGID on stream setattr, and merge
-  only permission bits into the base inode while preserving its set-ID
-  bits under the base inode lock.
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 25c5ee9973e4f..513988a1ae244 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-- Kernel: Linux 7.4.0-rc7, x86-64, out-of-tree build.
-- Compiler: GCC 14.2.0.
+[ ... ]
 
-Testing:
-- Unpatched: directory and regular-file streams exposed set-ID bits,
-  and stream execution escalated to euid 0 or egid 1001; chmod/chown
-  through streams cleared or injected set-ID bits on the base inode.
-- Patched: streams exposed no set-ID bits and stream execution retained
-  the caller's IDs; chmod/chown through streams preserved the base
-  inode's set-ID bits.  The v1 patch failed the review regression
-  checks; v2 passed all of them.
+> @@ -5103,9 +5111,33 @@ static int ntfs_resident_attr_resize(struct ntfs_i=
+node *attr_ni, const s64 newsi
+>  	}
+>  	/* There is not enough space in the mft record to perform the resize. */
+> =20
+> +	/*
+> +	 * A zero-length value needs no cluster to be made non-resident, so
+> +	 * the conversion below cannot fail for lack of one.  A new size small
+> +	 * enough to stay resident can then end up in a new extent record
+> +	 * whenever the base record has no room for the non-resident header,
+> +	 * and growing the MFT for that record comes out of the metadata
+> +	 * reserve, which belongs to the writes that were acknowledged before
+> +	 * the space ran out.  Fail here when such a new size has no clusters
+> +	 * of its own, as the conversion does for any other value.
+> +	 */
+> +	if (newsize < vol->mft_record_size &&
+> +	    !le32_to_cpu(ctx->attr->data.resident.value_length) &&
+> +	    !ntfs_attr_can_be_non_resident(vol, attr_ni->type) &&
+> +	    attr_ni->type !=3D AT_ATTRIBUTE_LIST) {
+> +		s64 clusters =3D ntfs_bytes_to_cluster(vol, newsize);
+> +
+> +		if (ntfs_available_clusters_count(vol, clusters) !=3D clusters) {
+> +			err =3D -ENOSPC;
+> +			goto put_err_out;
+> +		}
+> +	}
 
-Original-bug reproducer and logs:
-https://gist.github.com/ForestHYS/5e9e79bc05445afabd6919b9cb723367
+[Severity: Medium]
+Can a zero-length resident attribute still bypass this guard and grow the M=
+FT
+out of vol->mft_reserved_clusters when newsize >=3D vol->mft_record_size?
 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 6a9f488e2..5249b6145 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -1398,10 +1398,11 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
- 	vi->i_generation = ni->seq_no = base_ni->seq_no;
- 
- 	/* Named data streams are regular files throughout initialization. */
--	vi->i_mode = base_vi->i_mode & ~S_IFMT;
- 	if (ni->type == AT_DATA && ni->name_len) {
--		vi->i_mode |= S_IFREG;
-+		vi->i_mode = ntfs_stream_mode_from_base(base_vi->i_mode);
- 		vi->i_flags = base_vi->i_flags;
-+	} else {
-+		vi->i_mode = base_vi->i_mode & ~S_IFMT;
- 	}
- 
- 	m = map_mft_record(base_ni);
-diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-index 70c589207..c3752d199 100644
---- a/fs/ntfs/named_stream.c
-+++ b/fs/ntfs/named_stream.c
-@@ -74,7 +74,7 @@ void ntfs_stream_inode_refresh(struct inode *vi)
- 	base_vi = VFS_I(ni->ext.base_ntfs_ino);
- 	vi->i_uid = base_vi->i_uid;
- 	vi->i_gid = base_vi->i_gid;
--	vi->i_mode = (base_vi->i_mode & ~S_IFMT) | S_IFREG;
-+	vi->i_mode = ntfs_stream_mode_from_base(base_vi->i_mode);
- 	vi->i_flags = base_vi->i_flags;
- 	inode_set_mtime_to_ts(vi, inode_get_mtime(base_vi));
- 	inode_set_ctime_to_ts(vi, inode_get_ctime(base_vi));
-@@ -830,7 +830,7 @@ static int ntfs_stream_getattr(const struct mnt_idmap *idmap,
- 		stat->attributes |= STATX_ATTR_APPEND;
- 	stat->attributes_mask |= STATX_ATTR_COMPRESSED | STATX_ATTR_ENCRYPTED |
- 			STATX_ATTR_IMMUTABLE | STATX_ATTR_APPEND;
--	stat->mode = (stat->mode & ~S_IFMT) | S_IFREG;
-+	stat->mode = ntfs_stream_mode_from_base(base_vi->i_mode);
- 
- 	if (request_mask & STATX_DIOALIGN) {
- 		unsigned int align =
-@@ -859,13 +859,8 @@ static int ntfs_stream_setattr_common(const struct mnt_idmap *idmap,
- 	struct iattr base_attr = *attr;
- 	int err;
- 
--	base_attr.ia_valid &= ~ATTR_FILE;
-+	base_attr.ia_valid &= ~(ATTR_FILE | ATTR_KILL_SUID | ATTR_KILL_SGID);
- 	base_attr.ia_file = NULL;
--	if (base_attr.ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID))
--		base_attr.ia_valid &= ~ATTR_MODE;
--	else if (base_attr.ia_valid & ATTR_MODE)
--		base_attr.ia_mode = (base_attr.ia_mode & ~S_IFMT) |
--				(base_vi->i_mode & S_IFMT);
- 
- 	if (attr->ia_valid & ATTR_SIZE) {
- 		err = inode_permission(idmap, base_vi, MAY_WRITE);
-@@ -896,6 +891,12 @@ static int ntfs_stream_setattr_common(const struct mnt_idmap *idmap,
- 			inode_unlock(base_vi);
- 			goto out;
- 		}
-+		if (base_attr.ia_valid & ATTR_MODE)
-+			base_attr.ia_mode =
-+				(base_attr.ia_mode &
-+				 ~(S_IFMT | S_ISUID | S_ISGID)) |
-+				(base_vi->i_mode &
-+				 (S_IFMT | S_ISUID | S_ISGID));
- 		if (base_attr.ia_valid)
- 			err = notify_change(idmap, base_dentry, &base_attr,
- 					NULL);
-diff --git a/fs/ntfs/stream.h b/fs/ntfs/stream.h
-index 76b6c9cca..31f0755fa 100644
---- a/fs/ntfs/stream.h
-+++ b/fs/ntfs/stream.h
-@@ -14,6 +14,18 @@ struct ntfs_stream_path {
- 	unsigned int stream_len;
- };
- 
-+/*
-+ * Compute the VFS mode of a named-stream inode from its base inode mode.
-+ *
-+ * Named streams are regular files, but never carry the set-ID bits of their
-+ * base inode. Set-ID bits are meaningful on the base only and must not become
-+ * active regular-file privilege bits on a stream.
-+ */
-+static inline umode_t ntfs_stream_mode_from_base(umode_t base_mode)
-+{
-+	return (base_mode & ~(S_IFMT | S_ISUID | S_ISGID)) | S_IFREG;
-+}
-+
- int ntfs_check_bad_windows_name(struct ntfs_volume *vol,
- 		const __le16 *name, unsigned int name_len);
- int ntfs_check_stream_name(const __le16 *name, unsigned int name_len);
+When a 0-byte resident attribute in a full base MFT record is resized to
+newsize >=3D vol->mft_record_size on a full volume, this check is skipped.
+__ntfs_attr_make_non_resident() then skips ntfs_cluster_alloc() because
+data_size is 0, fails in ntfs_attr_record_resize() with -ENOSPC while leavi=
+ng
+volume_full false, and execution falls through to ntfs_mft_record_alloc()
+with base_ni !=3D NULL, which draws from the metadata reserve.
 
+In addition, ntfs_bytes_to_cluster(vol, newsize) truncates downward instead
+of rounding up.  On volumes with vol->cluster_size < vol->mft_record_size,
+a non-cluster-aligned newsize undercounts clusters by one and allows the sa=
+me
+fallthrough when only that truncated count remains.  Dropping the
+newsize < vol->mft_record_size restriction and rounding up to whole clusters
+(for example with DIV_ROUND_UP_ULL(newsize, vol->cluster_size)) would cover
+both cases.
+
+[ ... ]
+
+> @@ -5594,8 +5638,8 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s6=
+4 vcn_start, s64 *lcn_start,
+>  		}
+>  	}
+> =20
+> -	rlc =3D ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from, DATA_ZON=
+E,
+> -			false, true, true);
+> +	rlc =3D ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from,
+> +				 ntfs_attr_alloc_zone(ni), false, true, true);
+>  	if (IS_ERR(rlc)) {
+>  		err =3D PTR_ERR(rlc);
+>  		goto out;
+
+[Severity: High]
+Does passing is_dealloc as hardcoded true here allow LCN_HOLE allocations to
+bypass vol->mft_reserved_clusters and drain other files' delayed-allocation
+reservations?
+
+Non-delalloc write paths such as O_DIRECT writes call ntfs_attr_map_cluster=
+()
+with skip_holes =3D false on LCN_HOLE runs that hold no dirty_clusters
+reservation.  Because is_dealloc is true, ntfs_cluster_alloc() skips both t=
+he
+vol->dirty_clusters and vol->mft_reserved_clusters checks, and on success
+calls ntfs_release_dirty_clusters(vol, rl->length), draining reservations f=
+or
+already-acknowledged buffered writes so later writeback can fail with -ENOS=
+PC.
+Passing lcn =3D=3D LCN_DELALLOC for is_dealloc would restrict the bypass to
+genuine delayed-allocation conversions.
+
+[ ... ]
+
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 0e168ed348be4..b40eccd1aef13 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1508,7 +1508,8 @@ static int ntfs_allocate_range(struct ntfs_inode *n=
+i, int mode, loff_t offset,
+>  		need_space =3D end_vcn - start_vcn;
+>  	if (need_space > 0 &&
+>  	    need_space > (atomic64_read(&vol->free_clusters) -
+> -			  atomic64_read(&vol->dirty_clusters))) {
+> +			  atomic64_read(&vol->dirty_clusters) -
+> +			  vol->mft_reserved_clusters)) {
+>  		err =3D -ENOSPC;
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Can fallocate(2) on sparse holes below ni->allocated_size skip this reserve
+check altogether?
+
+need_space is computed only relative to ni->allocated_size, so when a range
+covers LCN_HOLE runs below allocated_size (for example after ftruncate(2) or
+FALLOC_FL_PUNCH_HOLE), need_space is <=3D 0 and this check does not run.
+ntfs_attr_fallocate() then allocates those holes through
+ntfs_attr_map_cluster(), which passes is_dealloc =3D true and consumes clus=
+ters
+from vol->mft_reserved_clusters and vol->dirty_clusters.
+
+[Severity: Medium]
+Is this space check racy without holding vol->lcnbmp_lock or reserving
+clusters?
+
+ntfs_fallocate() only holds per-inode locks, so two concurrent fallocate(2)
+calls on different files (or fallocate(2) racing with writeback) can both
+pass this unlocked check and then allocate into vol->mft_reserved_clusters
+because ntfs_attr_map_cluster() bypasses the locked check in
+ntfs_cluster_alloc().
+
+> diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+> index fb2dc765779ff..1e58c13186b0c 100644
+> --- a/fs/ntfs/lcnalloc.c
+> +++ b/fs/ntfs/lcnalloc.c
+
+[ ... ]
+
+> @@ -223,8 +228,11 @@ struct runlist_element *ntfs_cluster_alloc(struct nt=
+fs_volume *vol, const s64 st
+> =20
+>  	/* Take the lcnbmp lock for writing. */
+>  	down_write(&vol->lcnbmp_lock);
+> -	if (is_dealloc =3D=3D false)
+> +	if (!is_dealloc) {
+>  		free_clusters -=3D atomic64_read(&vol->dirty_clusters);
+> +		if (zone =3D=3D DATA_ZONE || noreserve)
+> +			free_clusters -=3D vol->mft_reserved_clusters;
+> +	}
+> =20
+>  	if (free_clusters < count) {
+>  		err =3D -ENOSPC;
+
+[Severity: High]
+With vol->mft_reserved_clusters enforced only when !is_dealloc, does
+ntfs_write_cb() bypass the metadata reserve on compressed file writes?
+
+fs/ntfs/compress.c:ntfs_write_cb() {
+    ...
+	rlc =3D ntfs_cluster_alloc(vol, new_vcn, new_length, -1, DATA_ZONE,
+			false, true, true);
+    ...
+}
+
+ntfs_file_write_iter() dispatches non-resident compressed writes directly to
+ntfs_compress_write() -> ntfs_write_cb() without holding a delayed-allocati=
+on
+reservation.  Because is_dealloc is hardcoded to true, compressed writes can
+consume vol->mft_reserved_clusters and also decrement vol->dirty_clusters v=
+ia
+ntfs_release_dirty_clusters(), causing other files' acknowledged buffered
+writes to fail with -ENOSPC during writeback.  Passing false for is_dealloc
+in ntfs_write_cb() would enforce both checks.
+
+[Severity: Medium]
+Does reading vol->free_clusters before down_write(&vol->lcnbmp_lock) allow
+concurrent callers to bypass vol->mft_reserved_clusters?
+
+CPU0                                  CPU1
+ntfs_cluster_alloc(..., DATA_ZONE)    ntfs_cluster_alloc(..., DATA_ZONE)
+  free =3D read(vol->free_clusters)
+                                        free =3D read(vol->free_clusters)
+  down_write(&vol->lcnbmp_lock)
+  free -=3D vol->mft_reserved_clusters
+  /* allocates; free_clusters now
+   * equals mft_reserved_clusters */
+  up_write(&vol->lcnbmp_lock)
+                                        down_write(&vol->lcnbmp_lock)
+                                        free -=3D vol->mft_reserved_clusters
+                                        /* allocates into reserve */ <--
+
+Because free_clusters is sampled before acquiring vol->lcnbmp_lock, CPU1
+applies the reserve subtraction to a stale count and allocates directly from
+vol->mft_reserved_clusters.  Reading vol->free_clusters after
+down_write(&vol->lcnbmp_lock), as ntfs_mft_bitmap_extend_allocation_nolock()
+already does, would close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224163956.7155=
+04-1-baolin.liu@linux.dev?part=3D5
