@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102612;
-	b=SqbpnCMx5nP6sS3NtQdey8cMoggnoiIuO7K3Nxt/aG4LYRU3sPSSF0MXNWMwaQ2Xcfxg
-	 Cv9bFmqFcB4U+GkRqFKP1iMRTMk6WtSf8ED71Zk2uMNcb3uDyoCGfETEkGw5DrfXJT5ss
-	 Eum2mN/8dVCIpkJBCsEqH5qoAFWpIdd5VJbfbTFeY98WvqnFpcQF+f3NB6Ub0LYA0eCny
-	 ksXifwoKJadNN2Jwk3FgFd/a9pCMeKaY0xEa+MkNxnqq6f46799UDZWeI6UNJHe0saEQc
-	 gRR6utwh4XJehs++KQQCSct8NtGMurbBcuWI0OcAqOMhrdCZrx2zhFdiHH36IYt0JRA==
+	t=1798106921;
+	b=w0z5d/Xg6l5wMYHpBaWqE22bE5xKSn2ck7POwpwAm9LmYM/NxL3sGJJNywmpFsK5rNVU
+	 WFpN3cmgLs4wUgdCXgy3nUB1oLPcKwO8crwXoUgsDUWAHem0TgYO9Nm3D+jZKSj70C+UO
+	 4EQBUfvuYz956BGIzK2krfEVKmY+7RlFuW/MOtX493v3K9vcIo5L+S+6R1jUWRbrnSJ6r
+	 YzRAXNX/62Yc1RrDzTrWcpTC3KtTWLe0CeGutgtTRQyiJuZkApkIELIwckvjbpPyNsgFl
+	 4Dvazoja/be0kTIsGGO4iC+DY+hzdusrgJKWOhHT6ctbHPB4eisTCU1zUH/MJoTtq7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106921;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=I3AjH84q+pQ90g+HA3cMB0DRJ+Tb7qyR7uJibryk8Ew=;
-	b=xa++9BDFkjMVm0UgSPJQ1Rc2mNWc9MhR9o82x1mdLxrM430zJRGxOM0IELdULdB2xf+F
-	 W4XS42EjvSPtF5rn8an3JR2pyC2hAFsHfHMV6n+5O2Dlzu9ftxCJZhDAzbDkFeor3QHNF
-	 QnICQqb3vbh1uj5uHaqkxguZ/UqvHziyn4a8/M2sK+n9rOahf9bz04fOzILa5UwHah3yn
-	 WzhRo7MuDQiu6N9yj4md6B/fu0sxe/DFWKlhaJh66v9L1jpKXe5k6CQC7ajuDVl7yEuhM
-	 eHgiN40WDhO0ieZo2Im2QeVUxcnVN1b/H6NL4yqt3G3eWxwkop/F0cU7sjOXACbYS6w==
+	bh=7e2eGreItRepx5U042SpN8+FRQnhUwOBurDhZ0MAGtE=;
+	b=TLGNbjUMSRzKAHpdnwCjYT6lymKcksm5xQfoubGdpJfEdjYeFbZOUpDRe0S/qnh8Wnxu
+	 AmD0Eev7F3gZZHU/b6itvBhj/4Fe3DCKZNWnJWKR/OlqjL1iKlwZnZQg6kevGt0ZlBqGm
+	 Ur2moRW0BhV27iCzF7sGteU6w3kZwoj/kR8XM55WvZKlOkdWoowpV6V2MWjX6Vf7Z9cVG
+	 4PKA2LMVi8Ssf9RXIOwFEogBwsuk52bnpMz8bXtkpG3sXYqJ08GjWa+1qjnvAB6JebNFV
+	 +LesE/AmGHKd/kQEpWJljLy63iQ2DO36P8PxbIIQTTkV3TizKBPXY4rPSk/fGa7/bOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U8Fspu0p;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FELDvNez;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0ED606A31A
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 08:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0ED606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A99606A31A
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 10:08:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A99606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U8Fspu0p
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FELDvNez
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=I3AjH84q+pQ90g+HA3cMB0DRJ+Tb7qyR7uJibryk8Ew=;
-	b=U8Fspu0ppaOu3K1lQa6NkS3QfKLxOx8ppM7jqeGjJtG8B4uBR1ooac0FgRhEAU
-	XCLoiKTBSu6UqtVsKB4EGGg6gggWAI7yCtXkpABNmSBdrKchLXHn+m/wyEmRP/My
-	w3RspRZc43SfKmPBgurNrX88cMYq3u8njmnKgCJP+tcNo=
-Received: from [IPV6:2409:8950:7a7:782:c2c6:aa3d:dd8f:a2db] (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBnRRFF3ixrsx7mQw--.2562S2;
-	Thu, 24 Dec 2026 16:56:37 +0800 (CST)
-Message-ID: <7012c5ee-df6e-462b-a6a4-fec1f03a16cf@163.com>
-Date: Thu, 24 Dec 2026 16:56:37 +0800
+	Content-Type; bh=7e2eGreItRepx5U042SpN8+FRQnhUwOBurDhZ0MAGtE=;
+	b=FELDvNezYd+/jmMYWa54twL9NqVEo13moYXdVRBm4uv4cskvBrSjIRxCKnh4eh
+	ywpEUhMG/Dgc5K9zbr+RnvhMc+f6/PAvgahthw81Lg8LJvLsa5oDXC0MkiGfHras
+	lTbN6M6xg3mJUW77bfT0lcvAQDQlCCGTMEwjztykkMSPY=
+Received: from [IPV6:2409:8950:7a7:782:9437:502e:b44c:ad9a] (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3v1Ab7yxrs0JxSA--.36190S2;
+	Thu, 24 Dec 2026 18:08:28 +0800 (CST)
+Message-ID: <086d5c79-3d5f-4558-b25c-9899d7ff77e9@163.com>
+Date: Thu, 24 Dec 2026 18:08:27 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -55,71 +55,154 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ntfs: check attribute header length before reading
- length
+Subject: Re: [PATCH v2] ntfs: validate index END entries and node VCNs
 To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>,
  Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
 Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261223175905.94064-1-zhuruofan.zrf@alibaba-inc.com>
 Content-Language: en-US
 From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+In-Reply-To: <20261223175905.94064-1-zhuruofan.zrf@alibaba-inc.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnRRFF3ixrsx7mQw--.2562S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tryxCF1kZr4fCF15Jw1fZwb_yoW8Cw1kpF
-	9Ika47ta1jyw12krsFkF4UJ340q348CF1jgrZ5ur1rCF95ta4ftry0g340qwnayryrKr1r
-	tr1Uta4xAay7uaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UxpnLUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QWueWss3kUX8AAA3A
+X-CM-TRANSID:_____wD3v1Ab7yxrs0JxSA--.36190S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWDWryxWFyfCF47Zw4rGrg_yoWruF1Dpa
+	y7Jr9akayUtr1a9rn3tayDtF1rCw4rKrZrK3yUG3Wftas7tF1IyFy0vw1YgryftrWfC34U
+	tF45KrZ8uayUZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRSAprUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hzos2ss7xzkYwAA3e
 
 
 
-在 2026/12/24 01:58, Ruofan Zhu 写道:
-> The do_next_attr_loop label in ntfs_external_attr_find() only verifies
-> that four bytes remain before reading a->type, then unconditionally
-> reads a->length at offset 4.  A malformed attribute record with only
-> four bytes left before bytes_in_use reaches past the end of the
-> resident MFT record and triggers a slab-out-of-bounds read in
-> ntfs_external_attr_find().
+在 2026/12/24 01:59, Ruofan Zhu 写道:
+> Malformed index entries can have the INDEX_ENTRY_END flag without
+> INDEX_ENTRY_NODE, or lack a valid child VCN.  Index validation breaks
+> out as soon as it sees an END entry, and the removal and reparent paths
+> then read or write a VCN through such entries, which can read or
+> overwrite adjacent index record bytes.
 > 
-> Require the full fixed attribute header (type and length) before reading
-> a->length, while keeping the existing early AT_END handling.
+> Require END entries in internal index blocks to carry a child pointer,
+> and validate the node flag and VCN before using an entry as a node in
+> ntfs_ih_reparent_end() and ntfs_index_rm_node().
 > 
-> Fixes: a198a0c4b898 ("ntfs: add bound checking to ntfs_external_attr_find")
+> Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
 > 
 > Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 > ---
->   fs/ntfs/attrib.c | 3 +++
->   1 file changed, 3 insertions(+)
+>   fs/ntfs/index.c | 36 +++++++++++++++++++++++++++++++++++-
+>   1 file changed, 35 insertions(+), 1 deletion(-)
 > 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 6ab27cc..97840cc 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -1469,6 +1469,9 @@ do_next_attr_loop:
->   		if (mft_free_len >= sizeof(a->type) && a->type == AT_END)
->   			continue;
+> diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
+> index f80cd42..98916dd 100644
+> --- a/fs/ntfs/index.c
+> +++ b/fs/ntfs/index.c
+> @@ -303,6 +303,21 @@ static int ntfs_index_entry_vcn_inconsistent(const struct ntfs_volume *vol,
+>   	return 0;
+>   }
 >   
-> +		if (mft_free_len < sizeof(a->type) + sizeof(a->length))
-> +			break;
+> +static int ntfs_ie_vcn_check(struct ntfs_index_context *icx,
+> +			     struct index_entry *ie)
+> +{
+> +	if (!(ie->flags & INDEX_ENTRY_NODE)) {
+> +		ntfs_error(icx->idx_ni->vol->sb,
+> +			   "Index entry has no node flag in inode %llu.",
+> +			   (unsigned long long)icx->idx_ni->mft_no);
+> +		return -EIO;
+> +	}
 > +
->   		attr_len = le32_to_cpu(a->length);
->   		if (!attr_len ||
->   		    attr_len < offsetof(struct attr_record, data.resident.reserved) +
+> +	return ntfs_index_entry_vcn_inconsistent(icx->idx_ni->vol, ie,
+> +						icx->vcn_size_bits,
+> +						icx->idx_ni->mft_no);
+> +}
+> +
+>   static struct index_entry *ntfs_ie_get_first(struct index_header *ih)
+>   {
+>   	return (struct index_entry *)((u8 *)ih + le32_to_cpu(ih->entries_offset));
+> @@ -404,8 +419,16 @@ int ntfs_index_entries_inconsistent(const struct ntfs_volume *vol,
+>   						      vcn_size_bits, inum))
+>   			return -EIO;
+>   
+> -		if (ntfs_ie_end(ie))
+> +		if (ntfs_ie_end(ie)) {
+> +			if ((ih->flags & NODE_MASK) == INDEX_NODE &&
+> +			    !(ie->flags & INDEX_ENTRY_NODE)) {
+> +				ntfs_error(vol->sb,
+> +					   "Index end entry without node flag in inode %llu.",
+> +					   (unsigned long long)inum);
+> +				return -EIO;
+> +			}
+>   			break;
+> +		}
 
 Hi Ruofan,
     Thanks for the patch.
-    I reproduced this on the current code with a KASAN kernel: an
-attribute-list record whose last attribute declares a few bytes more
-than it has leaves 4 to 7 bytes before bytes_in_use, and stat on the
-file reports a 4-byte slab-out-of-bounds read in ntfs_attr_lookup().
-With the patch the lookup stops before a->length is read and fails with
-the same -EIO as before. A well-formed record with an attribute list, a
-500-file directory and symlinks on an mkfs.ntfs volume behave as before,
-also under KASAN.
-    Looks good to me, thanks.
+This runs when a block is read, so the removal and reparent paths no longer
+see an END entry of this kind. The same shape in a separator entry is not
+covered: an INDEX_NODE block with a separator that lacks INDEX_ENTRY_NODE
+still passes, and the paths that need a VCN take the last eight bytes of the
+entry, which for such an entry is part of its key; ntfs_ib_cut_tail() does
+this without any check. Checking the node flag against the header for every
+entry in this loop would cover that too:
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+	if (!!(ie->flags & INDEX_ENTRY_NODE) !=
+	    ((ih->flags & NODE_MASK) == INDEX_NODE)) {
+		ntfs_error(vol->sb,
+			   "Index entry node flag does not match the index header in inode 
+%llu.",
+			   (unsigned long long)inum);
+		return -EIO;
+	}
+
+fs/ntfs3/index.c does the same in index_hdr_check(). With this in place
+ntfs_ie_vcn_check() and the three places that call it could go, because
+ntfs_index_rm() only calls ntfs_index_rm_node() for an entry that has the
+node flag, and every entry the removal paths use has passed this test
+when the block was read.
+
+    I ran this on top of your patch with KASAN kernels: a 1000-file 
+directory
+(create, rename, delete all) behaves the same, and a block with a separator
+that lacks the node flag is now rejected when it is read, instead of only
+when the entry in front of it is deleted.
+
+    What do you think? Looking forward to your opinion.
+
+Thanks,
+Baolin.
+
+>   
+>   		if (!ie->key_length)
+>   			return -EIO;
+> @@ -1965,6 +1988,8 @@ static int ntfs_ih_reparent_end(struct ntfs_index_context *icx, struct index_hea
+>   	ie_prev = ntfs_ie_prev(ih, ie);
+>   	if (!ie_prev)
+>   		return -EIO;
+> +	if (ntfs_ie_vcn_check(icx, ie) || ntfs_ie_vcn_check(icx, ie_prev))
+> +		return -EIO;
+>   	ntfs_ie_set_vcn(ie, ntfs_ie_get_vcn(ie_prev));
+>   
+>   	return ntfs_ih_takeout(icx, ih, ie_prev, ib);
+> @@ -2035,6 +2060,11 @@ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
+>   
+>   	ntfs_debug("Entering\n");
+>   
+> +	if (ntfs_ie_vcn_check(icx, entry)) {
+> +		ret = -EIO;
+> +		goto out;
+> +	}
+> +
+>   	if (!icx->ia_ni) {
+>   		icx->ia_ni = ntfs_ia_open(icx, icx->idx_ni);
+>   		if (!icx->ia_ni)
+> @@ -2049,6 +2079,10 @@ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
+>   	entry_pos = icx->parent_pos[icx->pindex]++;
+>   	pindex = icx->pindex;
+>   descend:
+> +	if (ntfs_ie_vcn_check(icx, ie_succ)) {
+> +		ret = -EIO;
+> +		goto out;
+> +	}
+>   	vcn = ntfs_ie_get_vcn(ie_succ);
+>   	ret = ntfs_ib_read(icx, vcn, ib);
+>   	if (ret)
 
