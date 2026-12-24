@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127967;
-	b=Kgb8Cno2CbA7bvV8tI3bv0LJ2ikEFd4TIOws0gic7sqIZVpYEsN8UOonWlutCcHejKBh
-	 lplDdgDnNB6TIMAIe6Hc3fgwkNUJBTj1cSjEzKlFqunOTeKAndH390TZXGLLoJJfgv0Hm
-	 EIxQCdOqMv7VBbxzuJ69XAzSD+ftcQ6S2B4Y6i8+K02q0zw2DoGBwE5nkzCeZSmb/cNQ5
-	 UlK+Jv/9id322nQpoce2ct/0naXP6lQxOerr/h1v8yF9K/XiGh5a+6a5dEhAQ47NwPmFO
-	 w8suD+zPsrhDpiqKHUE9pwA8OjeJC4rXhlt18N4j1iDNUddM3KwZ/+9cKPQYzq6Oh8Q==
+	t=1798128025;
+	b=ivClvKJVlaLbohKwk+7K6GTgrpMi563ALpcq8/CVBkTzQoR46ssI1GfBzXf7PypuZfCR
+	 0it3s49h8LrswiuTB8JSyGzlgVejMUeZpbUEK1bpO5H2kYhoEh9e9tu2eKNkfJ8XjLy44
+	 rF9z2emLcxdHxhIHJYF21uv3fVGBnKv6sDhIQxd0u5IT8yi3Xly7rU0E6jAPm2ClbY0Ap
+	 tAKhZzArVcvkr6hrHZX/xadlpl1HeORVPS0G8rk23Tg+HZLx+zb7Nwbx3oQ1gWQorvstR
+	 mGCrmUn1Hvf1yDgORnos+x9SchAwcLhUbGD8ea+tu5iEXELSzueKE/+6omOE/HVDQOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128025;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Qowqo3/+5dLGpvjRBdEaFLm00EVdRTtwRuwZhomWTyA=;
-	b=3VGgPda1ErbdScscc45+ndTcewBt6y5lxdlnyPZtaUvrdfvHfrsC4o+8/g3lbMfZP2tR
-	 nSRvA4nQH3DKVeO7MSC4Xj+QbzujXKp/cNYiLNdOkdlDoUxyfSCZh4oq1O81zmDGgyGr1
-	 Z3hQT8eW1PrgNl9LdCacW/Lx3YQGZbxNqqzMZegqQc6PfpddR3JGCanwYbGaRVYv0LpSN
-	 YRXwHo0qVW3Kz0r159RHipgNCzbtXQL8X3pc0H2d/NL5t2lJlDd+7mhDLBF8jxkWSNTkS
-	 WNpq7e5dH5VHF3OPNmW6Z8SegOGYexOa/D0co7DCIFlJrpm393om6+c7NOBZgK0xoSw==
+	bh=tTivy3XPhppMRiT5Ssxgl1Qf6wk0SOSDfOJyCWTydZk=;
+	b=GeIJGQbQivGSOLxl5kPtPMvIj/vq3ObmufmHbLEGJdGWhGJ1T3+LRN8oll82N1C07N7C
+	 V9YmoFT9ZBcrK9QMwUJ1Ty4bDltLvM+0f7iKp4aIBlMOfE5OuEVRU/0H8VcSA8KnYQ0Uu
+	 S225b2OorxdAIeFX9Li55qdrmWk+Df68M/DtNPsfIit5s+UNuIEXYb6Jlr/ncFq9FtD0W
+	 ajO2Iwe5pexUkI5S9FsI4SPpWYRTR7j9sDnginF5Mxkn9HIZ0vGFWVIHnt18Bi1qKqDXM
+	 cJOFtywq4Isax65fFxBqLyIFabRLYcmFFxy3aRQZjDhh5ZVVaVIKY/fV+9Ja4HOl5Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3uRtH7I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNy1Kzni;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565AD606A321
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 15:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA02606A31F
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 16:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3uRtH7I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108841F000DC;
-	Thu, 24 Dec 2026 15:59:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNy1Kzni
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AB81F000D9;
+	Thu, 24 Dec 2026 16:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798127967;
-	bh=Qowqo3/+5dLGpvjRBdEaFLm00EVdRTtwRuwZhomWTyA=;
+	s=k20260515; t=1798128024;
+	bh=tTivy3XPhppMRiT5Ssxgl1Qf6wk0SOSDfOJyCWTydZk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N3uRtH7IWBYzbveNHQ5z450Y2gabcG90Q8NmWBe12FstoKl2xdlmKVDyb1rx6KCJf
-	 e+oIA7JtQXA4XlwDU9otSJ6f/SI1trmwmdJxQlQZ8bJtz1SiIhpMccoUg878+vMz2x
-	 b5EQqvtZ3xIQTsyYBanmzowjABXF3CkZemzsg3C1tgLbdvNwdA6hIiBOV4SHIbnJR7
-	 GNW/pq5RGR3P9nNChz+WgA3yvYh+QjXsZywCr2HHaGHsuiQdhMF2z/sVwEwMoI2C5S
-	 zNCh27aFQoYV18ylFSTxp/JWx/rpd2B++i+Ki4NVHfX4mvRtFQqL4SYnAJjWEurAoy
-	 OStCpxSqkVN6g==
-Message-ID: <sashiko-outbox-287485@kernel.org>
+	b=mNy1KzniEf4U4w32v8xFMbnvnoxw4GL9VQ+YUqYBYVmTg9kcUpv8xWykn/AgTQGO/
+	 rV0ujKlowPLgejnXwMV0HuUbBDBvlxLsNMAByAV1J5oQZp5jgZCgIRCcqQ5lKCP2yE
+	 IisixRuHRR236LwwH+CxzYlMytsTsaNZj2keErwToP/AvlduSOjnaad1kT3G6/3mPM
+	 MKxYPTvIRP0U9QTa31EnGp+lkJiGxMMf3Bh86ZMbNTf8kXDCe5PpM/U8EXeE+S0HZl
+	 a4v4xr2C2Zn3W3YVNtvQakFPcOvStmMsBtDemfWaq09hwE1eYa9ZzSpm2+sBD3xI6x
+	 htyFqXUh7sNnA==
+Message-ID: <sashiko-outbox-287487@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: flush directory index allocation in
- ntfs_dir_fsync()
+Subject: Re: [PATCH] ntfs: report physical address of resident extents in
+ fiemap
 Reply-To: sashiko-reviews@lists.linux.dev
 To: baolin.liu@linux.dev
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261224151735.665840-1-baolin.liu@linux.dev>
-References: <20261224151735.665840-1-baolin.liu@linux.dev>
+In-Reply-To: <20261224151752.665884-1-baolin.liu@linux.dev>
+References: <20261224151752.665884-1-baolin.liu@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -60,85 +60,104 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 15:59:26 +0000
+Date: Thu, 24 Dec 2026 16:00:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ntfs: write_inode_now() in ntfs_dir_fsync() drops prior
-  writeback errors
-- [Low] ntfs: ntfs_dir_fsync() duplicates ntfs_attr_ilookup() with
-  ilookup5()
+- [Medium] ntfs: resident fiemap omits FIEMAP_EXTENT_ENCODED for
+  MST-fixed MFT data
+- [Medium] ntfs: fiemap reports contiguous physical extent across
+  fragmented MFT clusters
+- [Medium] ntfs: global MFT runlist lock and linear scan on SEEK_HOLE
+  and SEEK_DATA
+- [Low] ntfs: ntfs_read_iomap_begin_resident() ignores negative LCN
+  lookup errors
 --
 
-commit 7873835ff94c104cc2b9c316258112a0adf86aba
+commit 66987256d44e4cfae487b884e14f934b1074cce0
 Author: Baolin Liu <liubaolin@kylinos.cn>
 
-ntfs: flush directory index allocation in ntfs_dir_fsync()
+ntfs: report physical address of resident extents in fiemap
 
-This commit flushes the directory's index allocation attribute inode
-synchronously in ntfs_dir_fsync(), switches the bitmap attribute inode
-writeback to synchronous mode, and propagates writeback errors.
+This commit updates ntfs_read_iomap_begin_resident() to compute the
+on-disk byte offset of resident attribute data from the $MFT runlist
+when IOMAP_REPORT is set, and sets iomap->addr to IOMAP_NULL_ADDR
+otherwise.
 
-> diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-> index 3cf5274ed3402..7122c5ca3ae59 100644
-> --- a/fs/ntfs/dir.c
-> +++ b/fs/ntfs/dir.c
-
-[ ... ]
-
-> @@ -1189,19 +1189,35 @@ static int ntfs_dir_fsync(struct file *filp, loff=
-_t start, loff_t end,
->  		return err;
->  	inode_lock(vi);
-> =20
-> -	/* If the bitmap attribute inode is in memory sync it, too. */
-> +	/* If the index allocation attribute inode is in memory sync it, too. */
->  	na.mft_no =3D vi->i_ino;
-> -	na.type =3D AT_BITMAP;
-> +	na.type =3D AT_INDEX_ALLOCATION;
->  	na.name =3D I30;
->  	na.name_len =3D 4;
-> +	ia_vi =3D ilookup5(vi->i_sb, vi->i_ino, ntfs_test_inode, &na);
-
-[Severity: Low]
-Could this and the AT_BITMAP lookup below use ntfs_attr_ilookup() from
-fs/ntfs/inode.c instead of open-coding struct ntfs_attr and ilookup5()?
-That would avoid duplicating the lookup and allow dropping the local na
-variable.
-
-> +	if (ia_vi) {
-> +		err =3D write_inode_now(ia_vi, 1);
-> +		iput(ia_vi);
-> +		if (err && !ret)
-> +			ret =3D err;
-> +	}
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 5a1a51e1c795a..443aed3d8b636 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -132,6 +132,25 @@ static int ntfs_read_iomap_begin_resident(struct ino=
+de *inode, loff_t offset, lo
+>  	iomap->inline_data =3D kattr;
+>  	iomap->offset =3D 0;
+>  	iomap->length =3D attr_len;
+> +	iomap->addr =3D IOMAP_NULL_ADDR;
+> +	if (flags & IOMAP_REPORT) {
+> +		struct ntfs_volume *vol =3D base_ni->vol;
+> +		struct ntfs_inode *mft_ni =3D NTFS_I(vol->mft_ino);
+> +		u64 file_ofs =3D ((u64)ctx->ntfs_ino->mft_no <<
+> +				vol->mft_record_size_bits) +
+> +			       ((u8 *)kattr - (u8 *)ctx->mrec);
+> +		s64 vcn =3D ntfs_bytes_to_cluster(vol, file_ofs);
+> +		s64 lcn;
 > +
-> +	/* If the bitmap attribute inode is in memory sync it, too. */
-> +	na.type =3D AT_BITMAP;
->  	bmp_vi =3D ilookup5(vi->i_sb, vi->i_ino, ntfs_test_inode, &na);
->  	if (bmp_vi) {
-> -		write_inode_now(bmp_vi, !datasync);
-> +		err =3D write_inode_now(bmp_vi, 1);
->  		iput(bmp_vi);
-> +		if (err && !ret)
-> +			ret =3D err;
->  	}
+> +		down_read(&mft_ni->runlist.lock);
+> +		lcn =3D ntfs_attr_vcn_to_lcn_nolock(mft_ni, vcn, false);
+> +		up_read(&mft_ni->runlist.lock);
 
 [Severity: Medium]
-Can write_inode_now() on ia_vi and bmp_vi drop prior writeback errors?
+Does this need to take mft_ni->runlist.lock and walk the $MFT runlist on
+SEEK_HOLE and SEEK_DATA?
 
-If background writeback of dirty ia_vi or bmp_vi folios fails before
-fsync() runs, iomap_finish_ioend_buffered_write() records the error on
-i_mapping and clears writeback state.
+ntfs_file_llseek() calls iomap_seek_hole() and iomap_seek_data() via
+ntfs_seek_iomap_begin(), which sets IOMAP_REPORT even though seek ignores
+iomap->addr.  Every seek on a resident file now contends on the global
+mft_ni->runlist.lock and linearly scans $MFT in ntfs_rl_vcn_to_lcn().
 
-Once I_DIRTY_ALL and PAGECACHE_TAG_WRITEBACK are clear, write_inode_now()
--> writeback_single_inode() returns 0 early without calling
-filemap_check_errors(), so ntfs_dir_fsync() reports success.
+Since ntfs_seek_iomap_begin() is already a separate entry point from
+ntfs_read_iomap_begin(), skipping the $MFT lookup for seek callers would
+avoid this regression.
 
-Using filemap_write_and_wait() on ia_vi->i_mapping and bmp_vi->i_mapping,
-as ntfs_file_fsync() does, would both flush dirty folios and check
-mapping errors.
+> +		if (lcn >=3D 0) {
+
+[Severity: Low]
+Should negative LCN errors from ntfs_attr_vcn_to_lcn_nolock() be
+propagated here?
+
+When the lookup fails (for example LCN_ENOMEM or LCN_EIO), err stays 0
+and iomap->addr stays IOMAP_NULL_ADDR.  iomap_to_fiemap() then turns
+IOMAP_NULL_ADDR on an IOMAP_INLINE extent into fe_physical =3D 0 without
+FIEMAP_EXTENT_UNKNOWN, silently reporting the boot sector on error.
+
+> +			iomap->bdev =3D inode->i_sb->s_bdev;
+> +			iomap->addr =3D ntfs_cluster_to_bytes(vol, lcn) +
+> +				      ntfs_bytes_to_cluster_off(vol, file_ofs);
+> +		}
+> +	}
+
+[Severity: Medium]
+Can fiemap expose raw MFT bytes here without FIEMAP_EXTENT_ENCODED?
+
+pre_write_mst_fixup() replaces the last 2 bytes of each 512-byte sector
+in an MFT record on disk with the update sequence number.  Any resident
+attribute crossing a sector tail (such as a 512-byte file in a 1024-byte
+MFT record) therefore does not have plain file data on disk at fe_physical.
+
+iomap_to_fiemap() never sets FIEMAP_EXTENT_ENCODED for IOMAP_INLINE
+extents, so offline readers following Documentation/filesystems/fiemap.rst
+and reading the unmounted block device directly will get corrupted bytes.
+
+[Severity: Medium]
+What happens when cluster_size < mft_record_size and the MFT record spans
+non-contiguous clusters in $MFT?
+
+ntfs_validate_mft_io_geometry() allows 512-byte clusters with 1024-byte
+MFT records, and ntfs_get_block_mft_record() handles records split across
+two $MFT runs.  Because only the starting vcn is mapped while iomap->length
+stays attr_len, a crossing attribute is reported running into lcn + 1.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224151735.6658=
-40-1-baolin.liu@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224151752.6658=
+84-1-baolin.liu@linux.dev?part=3D1
