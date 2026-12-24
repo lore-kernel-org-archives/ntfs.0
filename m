@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095715;
-	b=d2RgSiNQNfBrJLxf22Kyc99OE2Xysatxdzsu8Wg8ikUU2Wtxh8+Hrha/HwU0uGlVmgfn
-	 GzlZqplY0gyE3gOoVNG7Q71P/Z0U6/H29nFMv+zAkzmZX6olWmdFoF9FikEcdEgeEttmT
-	 P6hNygqH7k4WiQR1QjeW/IFq9vBARmjcoKYnGB2y5TDvfPNOP0OY6bQW9Ei8hU879R1rH
-	 sw+b0uL5lxzFShoTomNZuj6xDt/hFKyeNnYL7wjlOrf4KEHUI9yrmK1PqQz+vAKzFGCtH
-	 iHzHcN7GoVBtOJIc3dxLhzbEaGRV+McRe/JG7K7guU6aZH/x4UehfeCn4LdUEaoaPEw==
+	t=1798095716;
+	b=Lf+7tT+kU4KH035BoGGdXeN4C0eJnUfkaHG40OB0kljzZWi0dDTE3rVI5Nx8gitpxDmC
+	 9tApXo6PK1t6nhk1Gdf5uAG08XdHH5fNcdKCHZtvEsIwgu97wcljPDn2azK4qFYqrpXoK
+	 KVfWjOhUg9QECYhwJLTnysRQ6ffikL7mbpJa5B98BJ/BmrV+6u/uJAfeeQ8VYM/sMVPcK
+	 b69VBwlIthZY13752VqmpriRXECN6NwdV8tCxT1Z4jbVyaWa1vTY5BDIUb94QJGB/SLd9
+	 0/yFvfYTZhzcBGC+XlVIvio1lP2zesdr+XWr3Bv5HMaMeIgJWp++9c3/ImUbK3Au/cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095716;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=tn1zFGPQkRuFnQ8PGwa/Ud6P2LJnrGefY5mlaxGRsig=;
-	b=sSVSF5RgmYP/wJpj4kYib0ZlKx44lAUiUq0feaGv5Kb+TqyPaHy+WZBVxCROr6QWYF1w
-	 DgkKwd7mKFCPxZ9bh/5bEuebWgubE3euWYrAlUrVuH9Jjbm26rL+WkaSAXvbtScwwMv0G
-	 se6qGyxzv9/hz/jzJMDokR68crL8tMGDn8k2/AKk7WFPiZRbxAEpbIN0LlqzUrf9VOcC3
-	 XOxkYK2D1FoGabidWws/0lcoT918ZgAvlVt0qoiiA/YnyyG2L5rZY3uNk8aIE40h6049E
-	 h/moI69R5o0lSJJDNBTNRWZbSCfCJQ1LIJPFPJArPnv3mliYdcQ/VntuYqw/LIuvrfA==
+	bh=B9k/An5e1bmdeHb5YRx3ye0nStHKdtx1Soki9xBB76s=;
+	b=RbyLRkkkRE7M1cCUG8aBq1ZOnNWYMnfd9Ms9J7N9maJhFQHb1ttInQEOFizLyZ+QIJMw
+	 QayS4TSWB8bGrcRQhYwfV0UA/rCfzLBTjVKhTsEgMb/hietXmPa2Och2te7RAsws6inJg
+	 peLSUxil6nACM7wzVS1g4lR6udIlPwsJRqojsYOMZXD+OoGBeyEJjnxXQqtpS0REuTo3Q
+	 JnzS37isIEQN8NOBE1jLR7cHaQX6IRYy15ol+vbB5x5qDrK8X8DatzSeMxe4SkSrPn9jq
+	 /nWEzipjM4A4Fzi38Q61PI+0DTkuBx30J7oMDsMtzO7LV5v5mOEbivViwj0GAiTySPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JmlVcSEa;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eYpxcq5H;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04990606A320
-	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04990606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B93606A31F
+	for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 07:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B93606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JmlVcSEa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eYpxcq5H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=tn
-	1zFGPQkRuFnQ8PGwa/Ud6P2LJnrGefY5mlaxGRsig=; b=JmlVcSEaKOZTVY0TD/
-	fWlMTDkuuSmltBlE4MlfmtuQpGnGMsRW1zEhNRseHN6dMg/0buSs5pxo+uicWpdK
-	FtgZfl3gBhCsuEsWMTkZH0M9IRGS0tQVTvnZXTDn6Qi8uRtpEqkNY34IODQM/VNQ
-	bLeQv7NC0IwwKybgrOxTk7YnM=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=B9
+	k/An5e1bmdeHb5YRx3ye0nStHKdtx1Soki9xBB76s=; b=eYpxcq5HOV4PHgL4eq
+	1Z4fhCtXfUH6GoTyIoqh2xoQPr+/rA3pta6jKZI6GgqbGsdAyRj1vfPZcuMDMx9K
+	TilCPtYXVg3D+db/CcxQqbhz6zVs95Per1QQzyj2OWPslgGLw+8CQU437HUJFRUa
+	+hU/XO/WMU4/pTK8c8sXZgvLI=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3v7tNwyxrfMVwNg--.18864S8;
-	Thu, 24 Dec 2026 15:01:41 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3v7tNwyxrfMVwNg--.18864S7;
+	Thu, 24 Dec 2026 15:01:40 +0800 (CST)
 From: Dandan Wu <dand_wu@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -51,9 +51,9 @@ Cc: ntfs@lists.linux.dev,
 	dand_wu@163.com,
 	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v5 06/16] ntfs: trace directory and namespace operations
-Date: Thu, 24 Dec 2026 15:01:12 +0800
-Message-Id: <20261224070122.1439722-7-dand_wu@163.com>
+Subject: [PATCH v5 05/16] ntfs: trace MFT record allocation and I/O
+Date: Thu, 24 Dec 2026 15:01:11 +0800
+Message-Id: <20261224070122.1439722-6-dand_wu@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261224070122.1439722-1-dand_wu@163.com>
 References: <20261224070122.1439722-1-dand_wu@163.com>
@@ -67,372 +67,453 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgD3v7tNwyxrfMVwNg--.18864S8
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Kw13XF1UtFy7AFWfuFWfKrg_yoWkXFy5pF
-	srAa4fG393JrsFgwn2yan0vw1SvFyI9rWUKryUW34Iyw4Iqw1UtF47tF42vr9YyrWFkw1x
-	XF4Yywn8Cw1UXaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_Ozs_UUUUU=
-X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6RXrg2ssw1XmmwAA34
+X-CM-TRANSID:QCgvCgD3v7tNwyxrfMVwNg--.18864S7
+X-Coremail-Antispam: 1Uf129KBjvAXoW3Zw1kCr1DuFyDWr4kWr43Awb_yoW8GF4UCo
+	ZFvrZ09r4rKr18A3Wvkw1kX3Zxuas8CF4fAr45CrZrCF1vgw1DJw40yw13Kay3W3WFgw4q
+	9r17tan5XFZxJrykn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRpv3bDUUUU
+X-CM-SenderInfo: xgdqvslzx6il2tof0z/xtbC6hTrg2ssw1TAsQAA33
 
 From: Dandan Wu <wudandan@kylinos.cn>
 
-Record namespace and readdir requests with the directory MFT number
-and, where applicable, names. Include both parents and names for rename
-and the source inode for hard links.
-These events mark requests, including ones that fail inside NTFS.
+Trace MFT mapping failures, record allocation, freeing and writes. Identify
+records by device and MFT number so extent inodes can be traced too.
+Share one event class for mapping, allocation, free and write results.
+The I/O completion event records the containing folio range and error.
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Co-developed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 ---
- fs/ntfs/dir.c        |   2 +
- fs/ntfs/namei.c      |  11 ++++
- fs/ntfs/ntfs_trace.h | 145 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 158 insertions(+)
+ fs/ntfs/mft.c        |  64 ++++++++++++++++++------
+ fs/ntfs/ntfs_trace.h | 113 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 161 insertions(+), 16 deletions(-)
 
-diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-index 3cf5274ed340..3c7193987988 100644
---- a/fs/ntfs/dir.c
-+++ b/fs/ntfs/dir.c
-@@ -14,12 +14,13 @@
+diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+index 2f281b7ece52..da644e777cb3 100644
+--- a/fs/ntfs/mft.c
++++ b/fs/ntfs/mft.c
+@@ -16,12 +16,13 @@
+ #include <linux/math64.h>
+ 
+ #include "bitmap.h"
+ #include "lcnalloc.h"
  #include "mft.h"
  #include "ntfs.h"
- #include "index.h"
- #include "reparse.h"
- 
- #include <linux/filelock.h>
 +#include "ntfs_trace.h"
  
  /*
-  * The little endian Unicode string $I30 as a global constant.
-  */
- __le16 I30[5] = { cpu_to_le16('$'), cpu_to_le16('I'),
- 		cpu_to_le16('3'),	cpu_to_le16('0'), 0 };
-@@ -759,12 +760,13 @@ static int ntfs_readdir(struct file *file, struct dir_context *actor)
- 	loff_t ie_pos = 2; /* initialize it with dot and dotdot size */
- 	struct ntfs_index_ra *nir = NULL;
- 	unsigned long index;
- 	struct rb_root ra_root = RB_ROOT;
- 	struct file_ra_state *ra;
+  * ntfs_mft_record_check - Check the consistency of an MFT record
+  *
+  * Make sure its general fields are safe, then examine all its
+  * attributes and apply generic checks to them.
+@@ -211,12 +212,13 @@ struct mft_record *map_mft_record(struct ntfs_inode *ni)
+ 	if (ni->folio)
+ 		return (struct mft_record *)ni->mrec;
  
-+	trace_ntfs_readdir(ndir, actor);
- 	ntfs_debug("Entering for inode 0x%llx, fpos 0x%llx.",
- 			ndir->mft_no, actor->pos);
+ 	m = map_mft_record_folio(ni);
+ 	if (!IS_ERR(m))
+ 		return m;
++	trace_ntfs_mft_map(ni->vol, ni->mft_no, PTR_ERR(m));
  
- 	if (file->private_data) {
- 		private = file->private_data;
+ 	atomic_dec(&ni->count);
+ 	if (PTR_ERR(m) != -EINTR && PTR_ERR(m) != -ERESTARTSYS)
+ 		ntfs_error(ni->vol->sb, "Failed with error code %lu.", -PTR_ERR(m));
+ 	return m;
+ }
+@@ -475,12 +477,13 @@ static void ntfs_mft_end_io(struct bio *bio)
+ 	int err;
  
-diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
-index 8d9dc955999e..3b36c0f10b0f 100644
---- a/fs/ntfs/namei.c
-+++ b/fs/ntfs/namei.c
-@@ -14,12 +14,13 @@
- #include "time.h"
- #include "index.h"
- #include "reparse.h"
- #include "object_id.h"
- #include "ea.h"
- #include "stream.h"
-+#include "ntfs_trace.h"
+ 	if (bio->bi_status)
+ 		err = blk_status_to_errno(bio->bi_status);
+ 	else
+ 		err = ctx->error;
++	trace_ntfs_mft_write_end_io(ctx->vol, folio, err);
+ 	if (err) {
+ 		mapping_set_error(ctx->mapping, err);
+ 		NVolSetErrors(ctx->vol);
+ 		ntfs_error(ctx->vol->sb, "I/O error while writing MFT: %d",
+ 			   err);
+ 	}
+@@ -693,12 +696,13 @@ int write_mft_record_nolock(struct ntfs_inode *ni, struct mft_record *m, int syn
+ 	struct bio *parent, *child = NULL;
+ 	unsigned int nr_units;
+ 	int err = 0;
+ 	u8 *kaddr;
+ 	struct mft_record *fixup_m;
  
- static const __le16 aux_name_le[3] = {
- 	cpu_to_le16('A'), cpu_to_le16('U'), cpu_to_le16('X')
- };
++	trace_ntfs_mft_write_enter(ni, sync);
+ 	ntfs_debug("Entering for inode 0x%llx.", ni->mft_no);
  
- static const __le16 con_name_le[3] = {
-@@ -191,12 +192,13 @@ static struct dentry *ntfs_lookup(struct inode *dir_ino, struct dentry *dent,
- 	struct ntfs_name *name = NULL;
- 	u64 mref;
- 	unsigned long dent_ino;
- 	int uname_len;
- 	int stream_path_len;
+ 	WARN_ON(NInoAttr(ni));
+ 	WARN_ON(!folio_test_locked(folio));
  
-+	trace_ntfs_lookup(dir_ino, dent);
- 	ntfs_debug("Looking up %pd in directory inode 0x%llx.",
- 			dent, NTFS_I(dir_ino)->mft_no);
- 	stream_path_len = ntfs_stream_path_parse(vol, &dent->d_name,
- 			&stream_path);
- 	if (stream_path_len < 0)
- 		return ERR_PTR(stream_path_len);
-@@ -845,12 +847,13 @@ static int ntfs_create(const struct mnt_idmap *idmap, struct inode *dir,
- 	struct ntfs_volume *vol = NTFS_SB(dir->i_sb);
- 	struct ntfs_inode *ni;
- 	struct inode *stream_vi = NULL;
- 	__le16 *uname, *base_name = NULL, *stream_name = NULL;
- 	int uname_len, stream_len, path_result, err;
+ 	if (folio_test_writeback(folio))
+@@ -785,16 +789,18 @@ int write_mft_record_nolock(struct ntfs_inode *ni, struct mft_record *m, int syn
  
-+	trace_ntfs_create(dir, dentry);
- 	err = ntfs_emergency_state(vol);
- 	if (err)
+ 	if (unlikely(err)) {
+ 		/* I/O error during writing.  This is really bad! */
+ 		ntfs_error(vol->sb,
+ 			"I/O error while writing mft record 0x%llx!  Marking base inode as bad.  You should unmount the volume and run chkdsk.",
+ 			ni->mft_no);
++		trace_ntfs_mft_write_exit(vol, ni->mft_no, err);
  		return err;
+ 	}
+ done:
+ 	ntfs_debug("Done.");
++	trace_ntfs_mft_write_exit(vol, ni->mft_no, 0);
+ 	return 0;
+ put_bios_out:
+ 	if (child)
+ 		bio_put(child);
+ 	bio_put(parent);
+ unmap_err_out:
+@@ -811,12 +817,13 @@ int write_mft_record_nolock(struct ntfs_inode *ni, struct mft_record *m, int syn
+ 			"Not enough memory to write mft record. Redirtying so the write is retried later.");
+ 		mark_mft_record_dirty(ni);
+ 		if (!sync)
+ 			err = 0;
+ 	} else
+ 		NVolSetErrors(vol);
++	trace_ntfs_mft_write_exit(vol, ni->mft_no, err);
+ 	return err;
+ }
  
- 	path_result = ntfs_stream_path_names(vol, &dentry->d_name, &base_name,
- 			&uname_len, &stream_name, &stream_len);
-@@ -906,12 +909,13 @@ static int ntfs_tmpfile(const struct mnt_idmap *idmap, struct inode *dir,
+ static int ntfs_test_inode_wb(struct inode *vi, u64 ino, void *data)
  {
- 	struct ntfs_volume *vol = NTFS_SB(dir->i_sb);
- 	struct ntfs_inode *ni;
- 	struct inode *inode;
- 	int err;
+ 	struct ntfs_attr *na = data;
+@@ -2357,26 +2364,35 @@ int ntfs_mft_record_alloc(struct ntfs_volume *vol, const int mode,
+ 	__le16 seq_no, usn;
+ 	bool record_formatted = false, from_reserve = false, tail_alloc = false;
+ 	bool reserve_created = false;
+ 	bool forced_reserved_record = false;
+ 	unsigned int memalloc_flags;
  
-+	trace_ntfs_tmpfile(dir, mode);
- 	if (NVolShutdown(vol))
+-	if (base_ni && *ni)
+-		return -EINVAL;
++	trace_ntfs_mft_alloc_enter(vol, base_ni, mode, mft_data_vcn);
++	if (base_ni && *ni) {
++		err = -EINVAL;
++		goto trace_out;
++	}
+ 
+ 	/* @mode and @base_ni are mutually exclusive. */
+-	if (mode && base_ni)
+-		return -EINVAL;
++	if (mode && base_ni) {
++		err = -EINVAL;
++		goto trace_out;
++	}
+ 	if (mft_data_vcn >= 0 &&
+-	    (!base_ni || base_ni->mft_no != FILE_MFT))
+-		return -EINVAL;
++	    (!base_ni || base_ni->mft_no != FILE_MFT)) {
++		err = -EINVAL;
++		goto trace_out;
++	}
+ 	if (mft_data_vcn >= 0) {
+ 		u64 vbo;
+ 
+-		if ((u64)mft_data_vcn > (U64_MAX >> vol->cluster_size_bits))
+-			return -EOVERFLOW;
++		if ((u64)mft_data_vcn > (U64_MAX >> vol->cluster_size_bits)) {
++			err = -EOVERFLOW;
++			goto trace_out;
++		}
+ 		vbo = (u64)mft_data_vcn << vol->cluster_size_bits;
+ 		/*
+ 		 * The whole extent record must be reachable without this
+ 		 * extent, including when an MFT record spans multiple clusters.
+ 		 */
+ 		max_mft_no = vbo >> vol->mft_record_size_bits;
+@@ -2435,13 +2451,14 @@ int ntfs_mft_record_alloc(struct ntfs_volume *vol, const int mode,
+ 	if (bit != -ENOSPC) {
+ 		if (!base_ni || base_ni->mft_no != FILE_MFT) {
+ 			up_write(&vol->mftbmp_lock);
+ 			mutex_unlock(&mft_ni->mrec_lock);
+ 		}
+ 		memalloc_nofs_restore(memalloc_flags);
+-		return bit;
++		err = bit;
++		goto trace_out;
+ 	}
+ 
+ 	if (base_ni && base_ni->mft_no == FILE_MFT) {
+ 		static const u8 bootstrap_records[] = {
+ 			FILE_reserved15, FILE_reserved12, FILE_reserved13,
+ 			FILE_reserved14,
+@@ -2458,13 +2475,14 @@ int ntfs_mft_record_alloc(struct ntfs_volume *vol, const int mode,
+ 			forced_reserved_record = true;
+ 			ntfs_debug("Using reserved MFT record %lld to bootstrap metadata extension.",
+ 				   bit);
+ 			goto have_alloc_rec;
+ 		}
+ 		memalloc_nofs_restore(memalloc_flags);
+-		return bit;
++		err = bit;
++		goto trace_out;
+ 	}
+ 
+ 	/*
+ 	 * No free mft records left.  If the mft bitmap already covers more
+ 	 * than the currently used mft records, the next records are all free,
+ 	 * so we can simply allocate the first unused mft record.
+@@ -2900,12 +2918,13 @@ int ntfs_mft_record_alloc(struct ntfs_volume *vol, const int mode,
+ 			base_ni ? "extent " : "", bit);
+ 	(*ni)->mft_no = bit;
+ 	if (ni_mrec)
+ 		*ni_mrec = (*ni)->mrec;
+ 	if (!forced_reserved_record)
+ 		ntfs_dec_free_mft_records(vol, 1);
++	trace_ntfs_mft_alloc_exit(vol, bit, 0);
+ 	return 0;
+ undo_data_init:
+ 	write_lock_irqsave(&mft_ni->size_lock, flags);
+ 	mft_ni->initialized_size = old_data_initialized;
+ 	i_size_write(vol->mft_ino, old_data_size);
+ 	write_unlock_irqrestore(&mft_ni->size_lock, flags);
+@@ -2924,22 +2943,25 @@ int ntfs_mft_record_alloc(struct ntfs_volume *vol, const int mode,
+ 	if (!base_ni || base_ni->mft_no != FILE_MFT)
+ 		up_write(&vol->mftbmp_lock);
+ err_out:
+ 	if (!base_ni || base_ni->mft_no != FILE_MFT)
+ 		mutex_unlock(&mft_ni->mrec_lock);
+ 	memalloc_nofs_restore(memalloc_flags);
+-	return err;
++	goto trace_out;
+ max_err_out:
+ 	ntfs_warning(vol->sb,
+ 		"Cannot allocate mft record because the maximum number of inodes (2^32) has already been reached.");
+ 	if (!base_ni || base_ni->mft_no != FILE_MFT) {
+ 		up_write(&vol->mftbmp_lock);
+ 		mutex_unlock(&mft_ni->mrec_lock);
+ 	}
+ 	memalloc_nofs_restore(memalloc_flags);
+-	return -ENOSPC;
++	err = -ENOSPC;
++trace_out:
++	trace_ntfs_mft_alloc_exit(vol, U64_MAX, err);
++	return err;
+ }
+ 
+ /*
+  * ntfs_mft_record_free - free an mft record on an ntfs volume
+  * @vol:	volume on which to free the mft record
+  * @ni:		open ntfs inode of the mft record to free
+@@ -2962,25 +2984,31 @@ int ntfs_mft_record_free(struct ntfs_volume *vol, struct ntfs_inode *ni)
+ 	struct ntfs_inode *base_ni;
+ 	bool keep_reserved;
+ 
+ 	if (!vol || !ni)
+ 		return -EINVAL;
+ 
++	/* Cache the mft reference for later. */
++	mft_no = ni->mft_no;
++	trace_ntfs_mft_free_enter(vol, mft_no);
++
+ 	/* The freed record goes out right away, the rest of the deletion can't. */
+ 	err = ntfs_emergency_state(vol);
+-	if (err)
++	if (err) {
++		trace_ntfs_mft_free_exit(vol, mft_no, err);
+ 		return err;
++	}
+ 
+ 	ntfs_debug("Entering for inode 0x%llx.\n", (long long)ni->mft_no);
+ 
+ 	ni_mrec = map_mft_record(ni);
+-	if (IS_ERR(ni_mrec))
++	if (IS_ERR(ni_mrec)) {
++		trace_ntfs_mft_free_exit(vol, mft_no, -EIO);
  		return -EIO;
++	}
  
- 	err = ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY);
- 	if (err)
+-	/* Cache the mft reference for later. */
+-	mft_no = ni->mft_no;
+ 	if (likely(ni->nr_extents >= 0))
+ 		base_ni = ni;
+ 	else
+ 		base_ni = ni->ext.base_ntfs_ino;
+ 	keep_reserved = mft_no >= FILE_reserved12 &&
+ 			mft_no <= FILE_reserved15 &&
+@@ -3007,12 +3035,13 @@ int ntfs_mft_record_free(struct ntfs_volume *vol, struct ntfs_inode *ni)
+ 
+ 	down_read(&NTFS_I(vol->mft_ino)->runlist.lock);
+ 	err = ntfs_get_block_mft_record(NTFS_I(vol->mft_ino), ni);
+ 	up_read(&NTFS_I(vol->mft_ino)->runlist.lock);
+ 	if (err) {
+ 		unmap_mft_record(ni);
++		trace_ntfs_mft_free_exit(vol, mft_no, err);
  		return err;
-@@ -1231,12 +1235,13 @@ static int ntfs_unlink(struct inode *dir, struct dentry *dentry)
- 	struct ntfs_volume *vol = NTFS_SB(sb);
- 	int err = 0;
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	__le16 *uname = NULL;
- 	int uname_len;
+ 	}
  
-+	trace_ntfs_unlink(dir, dentry);
- 	err = ntfs_emergency_state(vol);
+ 	/*
+ 	 * Set the ntfs inode dirty and write it out.  We do not need to worry
+ 	 * about the base inode here since whatever caused the extent mft
+@@ -3022,12 +3051,13 @@ int ntfs_mft_record_free(struct ntfs_volume *vol, struct ntfs_inode *ni)
+ 	err = write_mft_record(ni, ni_mrec, 1);
  	if (err)
- 		return err;
+ 		goto sync_rollback;
  
- 	if (ntfs_stream_path_has_colon(vol, &dentry->d_name))
- 		return ntfs_unlink_named_stream(dir, dentry);
-@@ -1280,12 +1285,13 @@ static struct dentry *ntfs_mkdir(const struct mnt_idmap *idmap, struct inode *di
- 	struct ntfs_volume *vol = NTFS_SB(sb);
- 	int err = 0;
- 	struct ntfs_inode *ni;
- 	__le16 *uname;
- 	int uname_len;
+ 	if (keep_reserved) {
+ 		unmap_mft_record(ni);
++		trace_ntfs_mft_free_exit(vol, mft_no, 0);
+ 		return 0;
+ 	}
  
-+	trace_ntfs_mkdir(dir, dentry);
- 	err = ntfs_emergency_state(vol);
+ 	/* Clear the bit in the $MFT/$BITMAP corresponding to this record. */
+ 	memalloc_flags = memalloc_nofs_save();
+ 	if (base_ni->mft_no != FILE_MFT)
+@@ -3042,12 +3072,13 @@ int ntfs_mft_record_free(struct ntfs_volume *vol, struct ntfs_inode *ni)
+ 	if (base_ni->mft_no != FILE_MFT)
+ 		up_write(&vol->mftbmp_lock);
+ 	memalloc_nofs_restore(memalloc_flags);
  	if (err)
- 		return ERR_PTR(err);
+ 		goto bitmap_rollback;
+ 	unmap_mft_record(ni);
++	trace_ntfs_mft_free_exit(vol, mft_no, 0);
+ 	return 0;
  
- 	err = ntfs_stream_path_check(vol, &dentry->d_name);
- 	if (err)
-@@ -1326,12 +1332,13 @@ static int ntfs_rmdir(struct inode *dir, struct dentry *dentry)
- 	struct ntfs_volume *vol = NTFS_SB(sb);
- 	int err = 0;
- 	struct ntfs_inode *ni;
- 	__le16 *uname = NULL;
- 	int uname_len;
+ 	/* Rollback what we did... */
+ bitmap_rollback:
+ 	memalloc_flags = memalloc_nofs_save();
+ 	if (base_ni->mft_no != FILE_MFT)
+@@ -3063,12 +3094,13 @@ int ntfs_mft_record_free(struct ntfs_volume *vol, struct ntfs_inode *ni)
+ 	ni_mrec->flags |= MFT_RECORD_IN_USE;
+ 	ni_mrec->sequence_number = old_seq_no;
+ 	ni_mrec->base_mft_record = old_base_mft_record;
+ 	NInoSetDirty(ni);
+ 	write_mft_record(ni, ni_mrec, 0);
+ 	unmap_mft_record(ni);
++	trace_ntfs_mft_free_exit(vol, mft_no, err);
+ 	return err;
+ }
  
-+	trace_ntfs_rmdir(dir, dentry);
- 	err = ntfs_emergency_state(vol);
- 	if (err)
- 		return err;
- 
- 	err = ntfs_stream_path_check(vol, &dentry->d_name);
- 	if (err)
-@@ -1514,12 +1521,13 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	int old_name_len;
- 	struct ntfs_volume *vol = NTFS_SB(sb);
- 	struct ntfs_inode *old_ni, *new_ni = NULL;
- 	struct ntfs_inode *old_dir_ni = NTFS_I(old_dir), *new_dir_ni = NTFS_I(new_dir);
- 	bool new_dir_first = false;
- 
-+	trace_ntfs_rename(old_dir, old_dentry, new_dir, new_dentry, flags);
- 	err = ntfs_emergency_state(vol);
- 	if (err)
- 		return err;
- 
- 	err = ntfs_stream_path_check(vol, &old_dentry->d_name);
- 	if (err)
-@@ -1675,12 +1683,13 @@ static int ntfs_symlink(const struct mnt_idmap *idmap, struct inode *dir,
- 	int err = 0;
- 	struct ntfs_inode *ni;
- 	__le16 *usrc;
- 	int usrc_len;
- 	int symlen = strlen(symname);
- 
-+	trace_ntfs_symlink(dir, dentry);
- 	err = ntfs_emergency_state(vol);
- 	if (err)
- 		return err;
- 
- 	err = ntfs_stream_path_check(vol, &dentry->d_name);
- 	if (err)
-@@ -1725,12 +1734,13 @@ static int ntfs_mknod(const struct mnt_idmap *idmap, struct inode *dir,
- 	struct ntfs_volume *vol = NTFS_SB(sb);
- 	int err = 0;
- 	struct ntfs_inode *ni;
- 	__le16 *uname = NULL;
- 	int uname_len;
- 
-+	trace_ntfs_mknod(dir, dentry);
- 	err = ntfs_emergency_state(vol);
- 	if (err)
- 		return err;
- 
- 	err = ntfs_stream_path_check(vol, &dentry->d_name);
- 	if (err)
-@@ -1783,12 +1793,13 @@ static int ntfs_link(struct dentry *old_dentry, struct inode *dir,
- 	__le16 *uname = NULL;
- 	int uname_len;
- 	int err;
- 	struct ntfs_inode *ni = NTFS_I(vi), *dir_ni = NTFS_I(dir);
- 	struct timespec64 ctime;
- 
-+	trace_ntfs_link(ni, dir, dentry);
- 	err = ntfs_emergency_state(vol);
- 	if (err)
- 		return err;
- 
- 	if (NInoAttr(ni))
- 		return -EOPNOTSUPP;
+ static bool ntfs_add_mft_io_unit(struct bio *bio, struct folio *folio,
+ 				 const struct ntfs_mft_io_unit *unit)
+ {
 diff --git a/fs/ntfs/ntfs_trace.h b/fs/ntfs/ntfs_trace.h
-index fb4fbb73d59a..4cc91e749a8c 100644
+index 795233122cb5..fb4fbb73d59a 100644
 --- a/fs/ntfs/ntfs_trace.h
 +++ b/fs/ntfs/ntfs_trace.h
-@@ -511,12 +511,157 @@ TRACE_EVENT(ntfs_mft_write_end_io,
- 	),
- 	TP_printk("dev %d:%d pos %lld length %zu error %d",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev),
- 		  __entry->pos, __entry->length, __entry->error)
+@@ -398,12 +398,125 @@ TRACE_EVENT(ntfs_write_inode_enter,
+ 		  __entry->attr_type,
+ 		  __print_hex_str(__get_dynamic_array(name),
+ 				  __get_dynamic_array_len(name)),
+ 		  __entry->sync)
  );
  
-+DECLARE_EVENT_CLASS(ntfs_lookup_class,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry),
++DECLARE_EVENT_CLASS(ntfs_mft_error_class,
++	TP_PROTO(struct ntfs_volume *vol, u64 mft_no, int error),
++	TP_ARGS(vol, mft_no, error),
 +	TP_STRUCT__entry(
-+		__field(u64, parent)
++		__field(u64, mft_no)
 +		__field(dev_t, dev)
-+		__string(name, dentry->d_name.name)
++		__field(int, error)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = dir->i_sb->s_dev;
-+		__entry->parent = NTFS_I(dir)->mft_no;
-+		__assign_str(name);
++		__entry->dev = vol->sb->s_dev;
++		__entry->mft_no = mft_no;
++		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d parent 0x%llx name %s",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->parent,
-+		  __get_str(name))
++	TP_printk("dev %d:%d mft_no 0x%llx error %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->mft_no, __entry->error)
 +);
 +
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_lookup,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
++DEFINE_EVENT(ntfs_mft_error_class, ntfs_mft_map,
++	TP_PROTO(struct ntfs_volume *vol, u64 mft_no, int error),
++	TP_ARGS(vol, mft_no, error)
 +);
 +
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_create,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
-+);
-+
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_mkdir,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
-+);
-+
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_unlink,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
-+);
-+
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_rmdir,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
-+);
-+
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_symlink,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
-+);
-+
-+DEFINE_EVENT(ntfs_lookup_class, ntfs_mknod,
-+	TP_PROTO(struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(dir, dentry)
-+);
-+
-+TRACE_EVENT(ntfs_link,
-+	TP_PROTO(struct ntfs_inode *ni, struct inode *dir, const struct dentry *dentry),
-+	TP_ARGS(ni, dir, dentry),
++TRACE_EVENT(ntfs_mft_free_enter,
++	TP_PROTO(struct ntfs_volume *vol, u64 mft_no),
++	TP_ARGS(vol, mft_no),
 +	TP_STRUCT__entry(
-+		__field(u64, parent)
-+		__field(u64, ino)
++		__field(u64, mft_no)
 +		__field(dev_t, dev)
-+		__string(name, dentry->d_name.name)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = dir->i_sb->s_dev;
-+		__entry->parent = NTFS_I(dir)->mft_no;
-+		__entry->ino = ni->mft_no;
-+		__assign_str(name);
++		__entry->dev = vol->sb->s_dev;
++		__entry->mft_no = mft_no;
 +	),
-+	TP_printk("dev %d:%d parent 0x%llx ino 0x%llx name %s",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->parent,
-+		  __entry->ino, __get_str(name))
++	TP_printk("dev %d:%d mft_no 0x%llx",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->mft_no)
 +);
 +
-+TRACE_EVENT(ntfs_rename,
-+	TP_PROTO(struct inode *old_dir, const struct dentry *old_dentry,
-+		 struct inode *new_dir, const struct dentry *new_dentry,
-+		 unsigned int flags),
-+	TP_ARGS(old_dir, old_dentry, new_dir, new_dentry, flags),
++DEFINE_EVENT(ntfs_mft_error_class, ntfs_mft_free_exit,
++	TP_PROTO(struct ntfs_volume *vol, u64 mft_no, int error),
++	TP_ARGS(vol, mft_no, error)
++);
++
++TRACE_EVENT(ntfs_mft_alloc_enter,
++	TP_PROTO(struct ntfs_volume *vol, const struct ntfs_inode *base_ni,
++		 int mode, s64 mft_data_vcn),
++	TP_ARGS(vol, base_ni, mode, mft_data_vcn),
 +	TP_STRUCT__entry(
-+		__field(u64, old_parent)
-+		__field(u64, new_parent)
++		__field(u64, base_mft_no)
++		__field(s64, mft_data_vcn)
 +		__field(dev_t, dev)
-+		__string(old_name, old_dentry->d_name.name)
-+		__string(new_name, new_dentry->d_name.name)
-+		__field(unsigned int, flags)
++		__field(int, mode)
 +	),
 +	TP_fast_assign(
-+		__entry->dev = old_dir->i_sb->s_dev;
-+		__entry->old_parent = NTFS_I(old_dir)->mft_no;
-+		__entry->new_parent = NTFS_I(new_dir)->mft_no;
-+		__assign_str(old_name);
-+		__assign_str(new_name);
-+		__entry->flags = flags;
++		__entry->dev = vol->sb->s_dev;
++		__entry->base_mft_no = base_ni ? base_ni->mft_no : U64_MAX;
++		__entry->mode = mode;
++		__entry->mft_data_vcn = mft_data_vcn;
 +	),
-+	TP_printk("dev %d:%d old_parent 0x%llx old_name %s new_parent 0x%llx new_name %s flags 0x%x",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->old_parent,
-+		  __get_str(old_name), __entry->new_parent, __get_str(new_name),
-+		  __entry->flags)
++	TP_printk("dev %d:%d base_mft_no 0x%llx mode 0%o mft_data_vcn %lld",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->base_mft_no, __entry->mode, __entry->mft_data_vcn)
 +);
 +
-+TRACE_EVENT(ntfs_readdir,
-+	TP_PROTO(struct ntfs_inode *ni, const struct dir_context *ctx),
-+	TP_ARGS(ni, ctx),
++DEFINE_EVENT(ntfs_mft_error_class, ntfs_mft_alloc_exit,
++	TP_PROTO(struct ntfs_volume *vol, u64 mft_no, int error),
++	TP_ARGS(vol, mft_no, error)
++);
++
++TRACE_EVENT(ntfs_mft_write_enter,
++	TP_PROTO(struct ntfs_inode *ni, int sync),
++	TP_ARGS(ni, sync),
 +	TP_STRUCT__entry(
-+		__field(u64, ino)
-+		__field(loff_t, pos)
++		__field(u64, mft_no)
 +		__field(dev_t, dev)
-+		__field(u32, attr_type)
-+		__dynamic_array(u8, name, ni->name_len * sizeof(__le16))
++		__field(int, sync)
 +	),
 +	TP_fast_assign(
 +		__entry->dev = ni->vol->sb->s_dev;
-+		__entry->ino = ni->mft_no;
-+		__entry->attr_type = le32_to_cpu(ni->type);
-+		if (ni->name_len)
-+			memcpy(__get_dynamic_array(name), ni->name,
-+			       ni->name_len * sizeof(__le16));
-+		__entry->pos = ctx->pos;
++		__entry->mft_no = ni->mft_no;
++		__entry->sync = sync;
 +	),
-+	TP_printk("dev %d:%d ino 0x%llx attr_type 0x%x name %s pos %lld",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->ino,
-+		  __entry->attr_type,
-+		  __print_hex_str(__get_dynamic_array(name),
-+				  __get_dynamic_array_len(name)),
-+		  __entry->pos)
++	TP_printk("dev %d:%d mft_no 0x%llx sync %d",
++		  MAJOR(__entry->dev), MINOR(__entry->dev),
++		  __entry->mft_no, __entry->sync)
 +);
 +
-+TRACE_EVENT(ntfs_tmpfile,
-+	TP_PROTO(struct inode *dir, umode_t mode),
-+	TP_ARGS(dir, mode),
++DEFINE_EVENT(ntfs_mft_error_class, ntfs_mft_write_exit,
++	TP_PROTO(struct ntfs_volume *vol, u64 mft_no, int error),
++	TP_ARGS(vol, mft_no, error)
++);
++
++TRACE_EVENT(ntfs_mft_write_end_io,
++	TP_PROTO(struct ntfs_volume *vol, struct folio *folio, int error),
++	TP_ARGS(vol, folio, error),
 +	TP_STRUCT__entry(
-+		__field(u64, parent)
++		__field(loff_t, pos)
++		__field(size_t, length)
 +		__field(dev_t, dev)
-+		__field(umode_t, mode)
++		__field(int, error)
 +	),
 +	TP_fast_assign(
-+		__entry->parent = NTFS_I(dir)->mft_no;
-+		__entry->dev = dir->i_sb->s_dev;
-+		__entry->mode = mode;
++		__entry->dev = vol->sb->s_dev;
++		__entry->pos = folio_pos(folio);
++		__entry->length = folio_size(folio);
++		__entry->error = error;
 +	),
-+	TP_printk("dev %d:%d parent 0x%llx mode 0%o",
++	TP_printk("dev %d:%d pos %lld length %zu error %d",
 +		  MAJOR(__entry->dev), MINOR(__entry->dev),
-+		  __entry->parent, __entry->mode)
++		  __entry->pos, __entry->length, __entry->error)
 +);
 +
  #endif /* _NTFS_TRACE_H */
