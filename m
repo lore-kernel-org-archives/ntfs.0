@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186447;
-	b=q8iXBojWuJDjwv18cFwO9UX6EpSWIzJnaRbEtd8EsujaLXH6MAi3454AXWWnGtHMxGEh
-	 DVCcbbXWkOTnEMNDGdW9nkt0dujIjm3yQlE9OLYOkAnuDw17uizRdBchj0j7gV+EPvU+t
-	 p4kWwdrevd8zy4MG/vIhmTTOTOFfZUoKAJahDrAbiHJV19qPwNiL2G0hWKg4VO5q/m8eP
-	 LofzFKS9wgvBERX0D2N5UrhRHonTopzDaTJyMBsHO8zdUzAWoxHmRcdlRlK0CJXk+UJrf
-	 nyUECc6TqU4lgCQYwJub/F8LmEMSRTeczmaf4sv8PNBq6M7JB/O4GDgLCqXYnjkZqqQ==
+	t=1798187045;
+	b=0Wdn6SV2t80Bb1TtXwLDGQhVOPKwHAtMLod+cy5kKTR9yDCuuTMaSu1gfau1wDKczRQi
+	 CkEXD/xF/8TspmX8vSttboKGlyX6ZzOJMv2/VckmKaQw+ljgx2uG9DtIpERBrD3YnvAHC
+	 8uq2FQXBF4RfLl57FyvSP1EJgkVMT1xEgIzK/orL3053AjsSzlVyXadFroE/dKptFMJer
+	 jkXwohWTqgXP/c7nXNVIfEOb62Bku48UfRuXS/p9vshBpvGkd+KoL8Dmnr7wMMtoRoymp
+	 0scjkLPGaozdJnBszIXslTvOv5paFI1PytuGgXvrmn0lLkKHcGRdIgGH0iwHoOxjlsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187045;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=qrTW0NR54bdJeyQYnYNY1mapg1zZj7on37RB/SnghXU=;
-	b=P57QLmFkewREu973FOhJ3bkFde+z2yBU6X+V95rhKgFCA6hGzZ6Ef8h/gOgKJs3qdeLq
-	 uHL/mPoOkHZ89t1414zTmjY4mQJiOofe9TX0D6EpIqciuQCETkpy3glvYjUwg9T1BCQA+
-	 GlcqTomcLMkVC4MigMhgiTFfwfwp5Aa3n6FwAAcrEJb+o/WHv1VnlHJDJvEYviA7htyjg
-	 ea+T2DmG5xSOmAdtgc/gO/5IBTHh3yKdrdoPdi4Wdlr4QLNZc8ayN2eGyfJLYaa5pzAGZ
-	 PvX+IU1pFcjXHo6n9BZGw0nkmwchzHO7XewUxnyGtFXuxGVahADe5xhPhgkxz8mK+tA==
+	bh=2gOoKCjHYaIPep3hw0NLxnmQX00JFIXbtp//gWiMWQI=;
+	b=dQwGIHW0Rd0vmzyvZfxGyxdMHbYpa5FUJdJydtl7XzUQTRgeLk1LZYAW39PcAto8GS6C
+	 XvRg4yd3iXm8/DlMBcbBEOd9skU7iBq7AGR8LNGNLNKLTC6JSKAVT67AOkD56o7rQYQhr
+	 BXO4zrPeHX+pBRRWVqfQxXKGzXKrN1ADgzeVGukSGtvU1UzlcDv6hGVN5G2PcDNAbv2os
+	 auhnQ7dgzXzsSeRJfu9OdD7+egNeN3cgngwRFSSE1CPIEGQs0x+LgPwUjISXd9Doi+SdO
+	 SGhZACOGB+i92XuEsYBgcuKDwx1ypryMfRxjfHLICm1iE2yI4V/bwjZfk5T9eNOCXsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jpIfJlkE;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nfWfolG9;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F44606A31A
-	for <ntfs@lists.linux.dev>; Fri, 25 Dec 2026 08:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F44606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CDF606A31A
+	for <ntfs@lists.linux.dev>; Fri, 25 Dec 2026 08:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87CDF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jpIfJlkE
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nfWfolG9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=qrTW0NR54bdJeyQYnYNY1mapg1zZj7on37RB/SnghXU=;
-	b=jpIfJlkER/8TyIsppg43b04DpgH/GOJF3UfKcMLklqLBWa8qdXiEcvCKSMJBWF
-	RSFJY5wU9vJvwUGedepBM4Ox5HV4nGB2p8kHGWZBS7OWXrhVlBa0TqHpAVAhB63H
-	sGNHXRSmEaZ777xrtrR2g6CjHB+DceE/OBthG9SjQ2SF4=
+	Content-Type; bh=2gOoKCjHYaIPep3hw0NLxnmQX00JFIXbtp//gWiMWQI=;
+	b=nfWfolG94EsbWA/bUQvhOY5wwgAbNnEvLNfg/qQvGYb3lwkUxsMK2BG55CUu/K
+	MrkZJ+MlfUStVXnpqtOl8C7bt+9MtKiEKl4w28cVEIFmebBocFTVkrhaUa7TqWaK
+	27fM3aVAvJ2uU2Noq3H2iX2rc2b7gpxC2LySQI0FXbn74=
 Received: from [IPV6:2409:8950:6ed:703:72fe:cbf9:848d:f482] (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD31ym_JS5rY1bHQw--.16478S2;
-	Fri, 25 Dec 2026 16:13:51 +0800 (CST)
-Message-ID: <f49ed2b3-c38f-48ea-a14b-71838ca24c13@163.com>
-Date: Fri, 25 Dec 2026 16:13:51 +0800
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3P4AIKC5rZ+VKRg--.30420S2;
+	Fri, 25 Dec 2026 16:23:37 +0800 (CST)
+Message-ID: <2ca478ff-a2bc-418a-bb37-71889c30503f@163.com>
+Date: Fri, 25 Dec 2026 16:23:36 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -66,12 +66,12 @@ From: liubaolin <liubaolin12138@163.com>
 In-Reply-To: <20261223100126.2087574-1-zenghongling@kylinos.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD31ym_JS5rY1bHQw--.16478S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF4rtrWkKw1xKryDXw17GFg_yoW8KF47pa
-	97KFW5Gr4Dtwn2vrn2kw1FqF4ru3sYgw15Jw1UK347Ars5uw17try8K3WF9r4Dur95JrWj
-	va1Y9a4UuFyqv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UTUDXUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gDfqmsuJcC0lAAA3f
+X-CM-TRANSID:_____wD3P4AIKC5rZ+VKRg--.30420S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw18Aw4kJw47Jw1rWrWUCFg_yoW5Xw1DpF
+	ZrKF45Kr4qyrs2yrnF9w1IqF1ru3yrK345Jw1jqrW2yrnYgr17tFW8K3WF9r4DCrWkXrWj
+	qw4Y9a4UuFyqv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U-FxUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6glyPWsuKAkaCwAA3Z
 
 
 
@@ -95,6 +95,26 @@ X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gDfqmsuJcC0lAAA3f
 > times, remapped 1868 writeback ranges that a release had invalidated,
 > and retried 3073 metadata reads that crossed a release, none of them
 > reaching the retry bound. No data was lost on re-read after dropping the
+
+Hi Hongling,
+    Thanks for the series.
+    I would like to understand these two numbers a bit better. The count
+  is volume-wide, so a release anywhere on the volume during a read or a
+writeback pass leads to a remap or a retry, also when that release has
+nothing to do with the folio at hand. So the 1868 remaps and 3073
+retries include those cases as well. The shrink path I looked at also
+truncates the page cache before it frees the clusters, and that waits
+for writeback and for reads in flight.
+    Which path frees the clusters of a folio that is still cached or
+under writeback?
+    If there is one, would it be an option to truncate the page
+cache there before freeing, as the shrink path does?
+
+    What do you think? Looking forward to your opinion.
+
+Thanks,
+Baolin.
+
 > page cache and there were no lockdep or BUG reports. Each patch applies
 > and builds on its own on the current ntfs-next tip, and both were
 > compile-tested on x86_64 and um with W=1.
@@ -116,15 +136,4 @@ X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gDfqmsuJcC0lAAA3f
 > 
 > 
 > base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
-
-Hi Hongling,
-    Thanks for the series.
-    The diffstat looks like it is from an earlier version: it lists 5
-files with +28 -1, while the patches touch 7 files with +75 -17 (aops.c
-alone is +61 -16, and bdev-io.c and ntfs.h are not listed).
-    Could you update it in the next version?
-    What do you think? Looking forward to your opinion.
-
-Thanks,
-Baolin.
 
