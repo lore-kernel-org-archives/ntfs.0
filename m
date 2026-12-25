@@ -1,50 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163172;
-	b=UDPOWJuIMHMe3A7iCMR9Ly4cKYXUSAypNxqAgLP57o1eRmve49JPu1cWi+5nqOSAi3UZ
-	 mC8ZLwq9fkVsoVfocfLED3xzuGv6iP0Tx3HevUnUlMU0Kd7MW2ooaN0lRJDV21dzk+oFP
-	 Esg+Z+0rO6AKsqv715mn9w3Qtz4vkqTSlOOyAZJpdDMFq8WzVpfOnF8a9VvxaKeeXkznw
-	 zLgELe4q+oBpLOSyXUUHTWRQc3oBsYwaR3ZAIzi8Fy0EasozIQHWPzmNnyp+W+IEcuVhN
-	 KlrbInRIQV5RcZCASPrWsMuyDsY49FlFGYMO1swysnAor1hBTYFLp1rJ4PYKaL8z+/A==
+	t=1798163820;
+	b=00nchH6dvuxV/utOnXkz1e+tqkY5MiRkpcYcdkzfR2TnB5N40ZD2HJ5g+KE+Lv7Y6T88
+	 cT+zHSNRNHz93ntaD5/9s5D0yilPIWSzIp7YOqp2COuw2gU17QcQ4NR2NBfUERKdmPmWd
+	 WvTYexrTklqsor3kGZ03jrV8jWodXxQ8WKkIW3IRNliUHp69EaQKaAFF37jZoH7nTCPl1
+	 jPNX8XYDZLJyq9j06aPqir83HaY/SGPeeaLkp7Ne9lnKGNbDFD4WuIRpERL2Iag27llKH
+	 rGEfGFBcZ1+/Vw5IzHbhDOniAC28xTIhviZiw63Er2FPLsR+KejOIXXSrxHCkokVXlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163172;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=nGwWOh79NIo/g43yPmhdu00gmgvSVTb5TXLGodsi8z4=;
-	b=ReZU9yz/RBKcZTG4LTwZAwzjGfOetHseFUYSjDLm6NAnSvFf5Ec0tYkUqrQDhMpTtesP
-	 KaSaCQO6TZlTCpfufJV67FYH9c+BpJT6kJcI3QRlI4g1BVdxD2lqcp/9hUHQrBXFAw9mA
-	 BFRpNc2Rj4TbR/wy8ctnQExpeffp8UZwBDLTXJLOlnG09qqvuZRBmMh+L2kTYb3f2e18j
-	 6sNRYL8vMcMnEvrNZWus8UaQK3NfUSublcXTl1R5Sg3M6jalx5N5NTKTZnytvn2RAFEGu
-	 BlqsdCkjeq5oSo1kccA1Kxhtbj5H1oCaIoF4lYxn3ZY8JOvpvwUUUvicwCxSodq7Pzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798163820;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6VXsQQjPt7RI9E3b7QG5aGcNJ6s3AsLxidHlLgxvewg=;
+	b=dGIf7mK2S7oItcqCf08u0RQoh3UaFNEHhq1EIgR9h05VBoTgSCeaXkXaEm1KiQXjwEek
+	 jDXjH75MfbZUYbWdHcjVhwsFS83aXegSMD+mW0vJg0CoSV6nOBQwDxJL2HbHbD3r4C4MY
+	 9KehyDg9x9dWxJ1HKByKycIRX/hrbgQQHAXu1cInBhxYrDuj1KbBBvUJqwiaNtPhKtBn5
+	 7aO+3KaW/zSnGeBvRZ2mM1Xl8BtzGMzmk6+//f1DbGbcGaRNAFIWyceEsnsIoWhfrlpQM
+	 zCd0zZShxKD2gIcIAwD/vvgLijQ1R8qw+U3RtwmbTv2PaSXd3mpCgkZFBHS+eO7smbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Hws673Z3;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhXsU4O5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7617606A31A
-	for <ntfs@lists.linux.dev>; Fri, 25 Dec 2026 01:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7617606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50E0606A31A
+	for <ntfs@lists.linux.dev>; Fri, 25 Dec 2026 01:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Hws673Z3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=nGwWOh79NIo/g43yPmhdu00gmgvSVTb5TXLGodsi8z4=;
-	b=Hws673Z3MwEz5o/DT77X9V9m1IuohsDiBkzl2eyYFjXJgc5P6dM6ExTRrADV+7
-	+U1NbW2xtZdnnIaZYXkvJDVaWysoo5TH9iuRPa0hR2PZEjmCmyDp5e597Kj4g8OU
-	0fUgz1vi2O/DIxvtWR3IXQS+Xa+FFCE+rI1RME6KbKW88=
-Received: from [IPV6:2409:8950:6ed:703:72fe:cbf9:848d:f482] (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wC3LaHdyi1rvBpgQw--.63948S2;
-	Fri, 25 Dec 2026 09:46:06 +0800 (CST)
-Message-ID: <35a40bb9-05ec-4747-a77e-e5c7f9fd49c3@163.com>
-Date: Fri, 25 Dec 2026 09:46:05 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhXsU4O5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6086E1F008B0
+	for <ntfs@lists.linux.dev>; Fri, 25 Dec 2026 01:57:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798163820;
+	bh=6VXsQQjPt7RI9E3b7QG5aGcNJ6s3AsLxidHlLgxvewg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WhXsU4O5F7wgViTra0Zg1ApXZkoHyrJLhZYQ1jKvYb/h+upBOrHq4X90ypUqtdifI
+	 CwYfvUFdkc08/zQVrB/FCm0vj84eifoGWgCZR9ywOops42l5kLSCA++MtPJCO85oq7
+	 o5KxEaJKKVeWaatSNP47bGXtd6N3xN6V85+7ORcpnDu+O0XIyi1ew0O52PTxtw3sRD
+	 Epp5O3b7uFXMwgnlkHmjJSHEG87g31XIFTfwfhKGlKwSaIdXoRqM9R/ktMBxLptYNz
+	 mYFsnYc4Bgd6Ui+6J6zYVWZ1/Eou2pfG4NCcoGAkjoq1LnZpk6AVYZiUuJO7UbLv4N
+	 nKapTF38CcP7g==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56c8410f28so619990066b.0
+        for <ntfs@lists.linux.dev>; Thu, 24 Dec 2026 17:57:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGdpvGle/YwJhyWve+tCO7v0ZYHC1SUM+InsHubBlwXoUnRXh0SoOI7HIgDCHW7YdO95TD1@lists.linux.dev
+X-Gm-Message-State: AB4q+uEB2rDvEntky90F2IW9valEobHiwtKv8rZlIpzIcMqWFZeGXN7u
+	em+aH4TuP3Hx7YHpp1HLYU5yS6wPI6XQ7vWSd1ruRMlXRfItpCdSs52Jz+msCeNZWUWMReteJTc
+	+b/kDpD9us0j+iC/yORoX+WfQOshBGm0=
+X-Received: by 2002:a17:907:3d52:b0:c55:1e95:d68 with SMTP id
+ a640c23a62f3a-c59ea827582mr711599266b.23.1798163818834; Thu, 24 Dec 2026
+ 17:56:58 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,123 +59,57 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] fs/ntfs: fix invalid name_offset when an attribute
- becomes sparse
-To: Zhu Tianhao <zhutianhao75@hotmail.com>, ntfs@lists.linux.dev
-References: <SY0P300MB03126F449BD4183EE99C4944DE26A@SY0P300MB0312.AUSP300.PROD.OUTLOOK.COM>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <SY0P300MB03126F449BD4183EE99C4944DE26A@SY0P300MB0312.AUSP300.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3LaHdyi1rvBpgQw--.63948S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWDZrWxJrWxXrWDCrWUCFg_yoW7JFyxp3
-	9rGryakwn3Xr17X39Fqr47Xa4ruwn5Cw1UXryDK3W3CrWa9a4xJFWFkFyY9w12yrykXw17
-	tF4Ygw17Wry3ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR3xhAUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R4Q2mstyt5MsAAA3T
+References: <20261223130936.350622-1-holyting07@gmail.com>
+In-Reply-To: <20261223130936.350622-1-holyting07@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 25 Dec 2026 10:56:45 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8R5YvWdh63=uS9_t09hDKqNQA_vQ5YwHC187bvkriXvw@mail.gmail.com>
+X-Gm-Features: Aa3M54o12UWz7dOoipQBJks_J5J1ryb0U05iNrqsAqxBdJKZfit7TgZgHF_dV4Q
+Message-ID: <CAKYAXd8R5YvWdh63=uS9_t09hDKqNQA_vQ5YwHC187bvkriXvw@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: remove the extents when collapse range frees all clusters
+To: Kyungjae Lee <holyting07@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, liubaolin@kylinos.cn, 
+	ntfs@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-在 2026/12/24 22:53, Zhu Tianhao 写道:
-> ntfs_attr_update_meta() converts an attribute between plain and sparse
-> layout by shifting name_offset and mapping_pairs_offset by 8 bytes (the
-> size of compressed_size).  The shift is relative: it assumes name_offset
-> already equals the size of the non-resident header, as written by
-> ntfs_non_resident_attr_record_add() (0x40 plain / 0x48 sparse).
-> 
-> That assumption does not hold for attributes created by Windows, which
-> writes name_offset = 0 for unnamed non-resident attributes.  An unnamed
-> attribute has name_length == 0, so the memmove() is a no-op, but the
-> unconditional name_offset += 8 still runs and writes 0x8 -- an offset
-> that points inside the non-resident header.  mapping_pairs_offset is
-> correctly moved from 0x40 to 0x48, so the Linux driver reads the runlist
-> fine and reports no error, while Windows chkdsk rejects the attribute:
-> 
->    Attribute name of type 0x80 and instance tag 0x3 has a conflict in its
->    mapping pairs. The attribute name offset is 0x8, length is 0x0, and the
->    mapping pairs offset is 0x48.
-> 
-> chkdsk then deletes the $DATA attribute, clears the stale sparse flag in
-> $STANDARD_INFORMATION and inserts an empty $DATA attribute, which makes
-> the file size collapse to zero even though all data clusters are intact.
-> 
-> Note that ntfs_non_resident_attr_value_is_valid() (a83e82b0ec3a, "ntfs:
-> validate non-resident attribute offsets") deliberately validates
-> name_offset only when name_length is non-zero, because name_offset = 0 is
-> valid for an unnamed attribute.  ntfs_attr_update_meta() contradicts that
-> convention by shifting name_offset unconditionally; the reverse direction
-> already avoids the underflow with "if (name_offset >= 8)".
-> 
-> Reproducer:
->    1. In Windows, create a plain (non-sparse) file on the volume; Windows
->       writes name_offset = 0 for the unnamed $DATA attribute.
->    2. Boot Linux and punch a hole in the file with
->       `fallocate -p -o 0 -l 32M <file>` so its runlist becomes sparse.
->    3. Reboot to Windows and run chkdsk (scan only).
->    Dump of the $DATA attribute shows name_offset = 0x8, mp_ofs = 0x48
->    and flags = ATTR_IS_SPARSE, while the runlist remains self-consistent.
-> 
-> Keep the existing name_offset when it is 0 (Windows layout) and only
-> shift it for the layouts where it actually points to a name or to the
-> end of the header.  The memmove() of the name needs no change: with
-> name_length == 0 it already copies zero bytes.
-> mapping_pairs_offset still has to move by exactly 8 bytes, since the
-> compressed_size field appears at 0x40 and the runlist must start at
-> 0x48; this keeps the "length - mapping_pairs_offset == 8" space check and
-> ntfs_attr_record_move_away(ctx, 8) valid, so no space-budget changes are
-> needed.
-> 
+On Wed, Dec 23, 2026 at 10:09=E2=80=AFPM Kyungjae Lee <holyting07@gmail.com=
+> wrote:
+>
+> When FALLOC_FL_COLLAPSE_RANGE removes every cluster of a non-resident
+> attribute, ntfs_non_resident_attr_collapse_range() skips the mapping
+> pairs update because allocated_size is 0, makes the first extent
+> resident with ntfs_attr_make_resident() and frees the collapsed
+> clusters. ntfs_attr_make_resident() converts only that record. If the
+> attribute has more than one extent, the other extent records and their
+> attribute list entries stay, with mapping pairs that still describe
+> the freed clusters. Once those clusters are allocated again, two
+> records claim them, and deleting the file frees them while they are
+> in use.
+>
+> Write the mapping pairs also when no clusters are left, as
+> ntfs_non_resident_attr_shrink() does before it makes an attribute
+> truncated to zero resident. This removes the extent records that are
+> no longer needed.
+>
+> The mapping pairs update stores allocated_size first. If it fails after
+> that, data_size and initialized_size on disk are still the old ones and
+> above allocated_size, and the inode does not load after the next mount.
+> A collapse of part of a file already has this problem. Store the two
+> sizes before the update, as ntfs_non_resident_attr_shrink() does.
+>
+> Once the update has succeeded, no record maps the collapsed clusters.
+> Making the attribute resident is optional then, so do not skip freeing
+> the clusters if the lookup for it fails.
+>
+> The problem was found with an AI assistant using a stress test, and
+> the fix and this changelog were written with the same assistant.
+> Tested under QEMU on x86_64 with KASAN and lockdep.
+>
 > Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 > Cc: stable@vger.kernel.org
-> Assisted-by: WorkBuddy:Hunyuan Hy
-> Signed-off-by: Zhu Tianhao <zhutianhao75@hotmail.com>
-> ---
-> Changes in v2 (Sashiko AI review):
-> - [Low] a83e82b0ec3a modified ntfs_non_resident_attr_value_is_valid();
->    there is no ntfs_attr_record_is_valid() in fs/ntfs/.  Fix the name.
-> - [High] Keep the relative 8-byte shift instead of recomputing and
->    8-byte-aligning mapping_pairs_offset, so the growth stays exactly 8
->    and the existing space check / move_away(8) remain correct.
-> - Leave both memmove() calls untouched; a zero name_length already
->    makes them no-ops.
-> 
->   fs/ntfs/attrib.c |   11 ++++++++++-
->   1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -3846,7 +3846,16 @@
->   				(u8 *)a + le16_to_cpu(a->name_offset),
->   				a->name_length * sizeof(__le16));
->   
-> -		a->name_offset = cpu_to_le16(le16_to_cpu(a->name_offset) + 8);
-> +		/*
-> +		 * Windows writes name_offset = 0 for an unnamed attribute
-> +		 * while this driver writes the header size.  Keep the
-> +		 * Windows layout instead of turning 0 into 0x8, which
-> +		 * lands inside the non-resident header and makes chkdsk
-> +		 * reject the attribute.
-> +		 */
-> +		if (le16_to_cpu(a->name_offset))
-> +			a->name_offset =
-> +				cpu_to_le16(le16_to_cpu(a->name_offset) + 8);
->   
->   		a->data.non_resident.mapping_pairs_offset =
->   			cpu_to_le16(le16_to_cpu(a->data.non_resident.mapping_pairs_offset) + 8);
-
-Hi Tianhao,
-    Thanks for the patch.
-    I checked it on a volume whose unnamed $DATA attribute has the
-Windows layout (name_offset = 0): after fallocate() punches a hole, the
-current code leaves name_offset at 0x8 while mapping_pairs_offset moves
-to 0x48, and with the patch name_offset stays 0. An attribute with this
-driver's layout still ends up at 0x48, and filling the hole again gives
-the same result as before.
-    Looks good to me, thanks.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
-
+> Suggested-by: Baolin Liu <liubaolin@kylinos.cn>
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+Applied it with Ernest and Baolin's tags to #ntfs-next.
+Thanks!
