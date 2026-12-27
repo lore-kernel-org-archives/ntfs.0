@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798237740;
-	b=2LIoWf8F5JaT1c+KFKBLMKhLXMSdiLlt2iSCj4PPp4tm50MLbYPg5+9kGhPcL4y03B2D
-	 JltzR1cJ+T0/MS+VL7NPsjSk2sDmfieXJKinKFnpYi8DOylQP0sEIyWLw5ayIBhoW4XrE
-	 37/dts70K9TTVBNXKP93iptgdtrthrN3LLlTTpM5mnZayFTRnbz2bUFwzNkdLpNarp5hs
-	 8p22iaUtEz6PY8AeoDBZb8aj7+t0TcPUtIBlRefkdXSPwMAy8qJ0q1JyBO6SyVhbXm39n
-	 rc7q34ALh6HDvfTHGXNwrSzs7x6ySezci3aZMymLfNfga6Jki1FukY1F2avGojxVbug==
+	t=1798359317;
+	b=4hQg9J6UEq8X9RZztNs5MGaXHS/3uCq7pPig3O0XTI4i1grNxwFSbb5mCR4B93qy37wZ
+	 uJyaCf1te1j4XJTfn6tyb7FjsvWoRt6MeO4/ez9ZJr2JAJYJADzm9axFXbHXObkwdm8YP
+	 yXUBilYv9fsJE2UE6Xl7TK9UNqKbw3JN4wqX+MWKf0IlPFiXplrd44yiQLPBjSAQwUqkS
+	 J5jRMRRP/24nTHKBanJqPPIUcV9VHKn8ciyzCARC7v8jzlcw0l0mzxU83I6q2eFf0xtkk
+	 Nuj3K3JmOcIFoxsh32t2VR+Ye9i5hTdAnV/y1W/hHP2Dapl/nEE5G2dLwCoQut5lppw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798237740;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ov6X4G4/6zyO6mYApXSdgHOASVbT75iXFvfvJ5xLNcA=;
-	b=GNUilHevklNFyMQnkORcJQd3U2HvRUhhErEYiKDQ1DFqKfpbr1f1f/9mvkvRWyR9GsIe
-	 7ctamEDbPtmG3RS/7WNVTYLT2jCSfUC4e4RQUZ2LpSj0PjmTnvsbay4d3iih1oYmOEa4S
-	 ZNgcb3Wb8XPknBsCxRPXqwdxK519xrCo8uQqZlRhhXXjGbHHcHK0ZMBpj61lLkhiL3Duq
-	 liRbwoqfcI34tm6ICVwyKQWkN67UyiL9/a1VGLzjWJPz3xRf973kQErA+ZyX6M9ijRTBk
-	 FciftA2iK/jsVsUKADDqXghlFZD4lNqFuYpt4a9RNb7Cs7FYYHpGRf1K51iwC25z/Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359317;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7kNG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=;
+	b=NvuehDMWa7xC5q40KpZsBgG9lQkSsQ6Qa1nFMAh9OdCHMJHl4ATp0yrcbs93qilvibbY
+	 6HuWL4b14tRre6cb6/lOuI5GO+JK/JuzMygu9y8TLzs6aBlilygbnCMmHYiYiE1z4GSBu
+	 e48mbHvEW9YaI2eyJDLZyCnLjmOrPcGUHvUfPbq3+0gHRAhA1K0h66N7g4SzJJk3YdlWF
+	 XGKnxmPXT4VEIHvs7oQC0NUS5ZGd6LCnIF+1hLY7Ji9MZeLJQidyKNMIi3KHBYckUvkOH
+	 KMVdGJ2D2izGATXOrlYAOEqmL2dxVO/4dKWn4tppOdoV3TSZviGA2N2hWilt5o3R8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmuBKGAO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D3D606A31A
-	for <ntfs@lists.linux.dev>; Fri, 25 Dec 2026 22:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31E0606A322;
+	Sun, 27 Dec 2026 08:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31E0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmuBKGAO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024471F000D9;
-	Fri, 25 Dec 2026 22:28:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798237740;
-	bh=ov6X4G4/6zyO6mYApXSdgHOASVbT75iXFvfvJ5xLNcA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hmuBKGAOJqR/y4JLM+eF9i0Trs0/dqivgipl9X9ppuR9OAbiRUZJNnljKg/9vBv42
-	 phGpUXDWpWbayUS8AZOo9VW/01bg6DEYxqVP4JRuPG8E4E+0Go4CWwqIE/7+7FyW24
-	 FIB+XypprgJ4alQlO0aIlOuq/J4Z9mtfPtZ9L0g1hwnNU2/N47YEB0DwGlyUhozbwl
-	 t8Wg4sZWpW5lGpNAF7qXSJiKocglM6k/IPURnGH6zAlQhwgVrJQlsu2SOWCOdKMHo7
-	 fVIDA8wEcLZYqQJZJ60iEI1yreCWQpuwpOI1F5TJV5Je8V9eCzRg4/jB/s5z2jaVJz
-	 g/o/xermzJSLw==
-Message-ID: <sashiko-outbox-288485@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ntfs: correct a wrong link count when reading an
- inode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Varone" <rich.varone271@gmail.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261225222005.493135-1-rich.varone271@gmail.com>
-References: <20261225222005.493135-1-rich.varone271@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=7k
+	NG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=; b=p+g0w3VaVcIwBYJhth
+	jt/j53FH3E3MjOZPgTDOuTkQ7CJbnQQBuXtbV24C2QGApO6V/44bq8hp+AQoYmnh
+	887RXB3PEGhcxoPHu0F0F47S1aWvqDWR46r3viBfaxSPKB8Fcq5XA3A0si9XOB1u
+	e31ZWG4CLa2JStJQtmT1iZH+c=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnx3_6yDBrbkfwMg--.55908S2;
+	Sun, 27 Dec 2026 16:14:52 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: brauner@kernel.org
+Cc: viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	tytso@mit.edu,
+	dsterba@suse.com,
+	shaggy@kernel.org,
+	slava@dubeyko.com,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	miklos@szeredi.hu,
+	amir73il@gmail.com,
+	linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	almaz.alexandrovich@paragon-software.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-btrfs@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-unionfs@vger.kernel.org,
+	ntfs@lists.linux.dev,
+	ntfs3@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] xattr: enforce special inode rules for local handlers
+Date: Sun, 27 Dec 2026 08:14:50 +0000
+Message-Id: <20261227081450.3016605-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,34 +78,179 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 22:28:59 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDnx3_6yDBrbkfwMg--.55908S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKryftw4UCr4xZF4kZr17Awb_yoWxXry3pa
+	ykA3W0kw48JFy0qa92yF40vw129r10k3y7CrZrK347Z3W5XwnaqFy5t34Ykr1UXrWUXFyq
+	qF1Yqr18Ar15X3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jk9N3UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hxYZmswyPxoIAAA33
 
-> Commit 43d83fe1c083 ("ntfs: prevent modification of $Extend system
-> metadata") calls ntfs_is_extended_system_file() for every user inode. That
-> function returns -EIO when the link count in the MFT record differs from
-> the number of $FILE_NAME attributes, so such a file can no longer be
-> opened. For a directory, everything below it is out of reach too. With
-> errors=3Dremount-ro, the first such inode also turns the volume read-only.
-> With this check, 173 of 2,500 sampled files in Windows\System32 and 6 of
-> 2,500 in Program Files could not be opened on one Windows 11 volume.
->=20
-> Windows accepts these files. On Windows 11, files with a link count that =
-is
-> too high or too low can be read and deleted like files with a right one,
-> and chkdsk without /f reports no problem for them.
->=20
-> Dropping the check alone would not be safe, because the driver uses the
-> count when it deletes a name. If the count is too high, rmdir can remove a
-> [ ... ]
->=20
-> Fixes: af0db57d4293 ("ntfs: update inode operations")
-> Fixes: 43d83fe1c083 ("ntfs: prevent modification of $Extend system metada=
-ta")
-> Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
-> Signed-off-by: Richard Varone <rich.varone271@gmail.com>
+The VFS applies its special-inode and sticky-directory ownership
+checks only to user.* attributes. Other local xattr handlers can therefore
+allow an unprivileged writer to change attributes on a root-owned symlink
+or sticky directory, including filesystem policy attributes.
 
-Sashiko has reviewed this patch and found no issues.
+Add a VFS handler flag for namespaces that use local inode DAC and apply
+the same special-inode checks to writes through those handlers. Mark the
+local ext4, btrfs, JFS, HFS+, OverlayFS, NTFS, and NTFS3 handlers that need
+the rule. Server-mediated handlers keep their existing authorization
+path. Unknown names and unsupported handlers retain their existing
+dispatch errors.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225222005.4931=
-35-1-rich.varone271@gmail.com?part=3D1
+Fixes: e0ad7b073eb7 ("[PATCH] move xattr permission checks into the VFS")
+Cc: stable@vger.kernel.org
+
+Tested: build of fs/xattr.o and the affected xattr handler objects.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ fs/btrfs/xattr.c      |    1 +
+ fs/ext4/xattr_hurd.c  |    1 +
+ fs/hfsplus/xattr.c    |    1 +
+ fs/jfs/xattr.c        |    1 +
+ fs/ntfs/ea.c          |    1 +
+ fs/ntfs3/xattr.c      |    1 +
+ fs/overlayfs/xattrs.c |    1 +
+ fs/xattr.c            |   21 +++++++++++++++++----
+ include/linux/xattr.h |    3 +++
+ 9 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/fs/btrfs/xattr.c b/fs/btrfs/xattr.c
+index 3df0e7be4e8a7..5d6ebd8accc83 100644
+--- a/fs/btrfs/xattr.c
++++ b/fs/btrfs/xattr.c
+@@ -481,6 +481,7 @@ static const struct xattr_handler btrfs_btrfs_xattr_handler = {
+ 	.prefix = XATTR_BTRFS_PREFIX,
+ 	.get = btrfs_xattr_handler_get,
+ 	.set = btrfs_xattr_handler_set_prop,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ const struct xattr_handler * const btrfs_xattr_handlers[] = {
+diff --git a/fs/ext4/xattr_hurd.c b/fs/ext4/xattr_hurd.c
+index 9cd42f6546b5a..3829702ac6fa9 100644
+--- a/fs/ext4/xattr_hurd.c
++++ b/fs/ext4/xattr_hurd.c
+@@ -49,6 +49,7 @@ const struct xattr_handler ext4_xattr_hurd_handler = {
+ 	.list	= ext4_xattr_hurd_list,
+ 	.get	= ext4_xattr_hurd_get,
+ 	.set	= ext4_xattr_hurd_set,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
+diff --git a/fs/hfsplus/xattr.c b/fs/hfsplus/xattr.c
+index 37e04fa253dd4..c5c36e028ee8d 100644
+--- a/fs/hfsplus/xattr.c
++++ b/fs/hfsplus/xattr.c
+@@ -1189,4 +1189,5 @@ const struct xattr_handler hfsplus_xattr_osx_handler = {
+ 	.prefix	= XATTR_MAC_OSX_PREFIX,
+ 	.get	= hfsplus_osx_getxattr,
+ 	.set	= hfsplus_osx_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+diff --git a/fs/jfs/xattr.c b/fs/jfs/xattr.c
+index c3216a34fc662..5f2e1c78869cd 100644
+--- a/fs/jfs/xattr.c
++++ b/fs/jfs/xattr.c
+@@ -998,6 +998,7 @@ static const struct xattr_handler jfs_os2_xattr_handler = {
+ 	.prefix = XATTR_OS2_PREFIX,
+ 	.get = jfs_xattr_get_os2,
+ 	.set = jfs_xattr_set_os2,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ static const struct xattr_handler jfs_security_xattr_handler = {
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index c3066941f37ce..6499429534458 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -1014,6 +1014,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
+ 	.prefix	= "",
+ 	.get	= ntfs_getxattr,
+ 	.set	= ntfs_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ 	.list	= ntfs_xattr_user_list,
+ };
+ 
+diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
+index 7a138e7d0be72..82145d199f655 100644
+--- a/fs/ntfs3/xattr.c
++++ b/fs/ntfs3/xattr.c
+@@ -1077,6 +1077,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
+ 	.prefix	= "",
+ 	.get	= ntfs_getxattr,
+ 	.set	= ntfs_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ 	.list	= ntfs_xattr_user_list,
+ };
+ 
+diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
+index 8f3d3f51fbeeb..a483c9f299347 100644
+--- a/fs/overlayfs/xattrs.c
++++ b/fs/overlayfs/xattrs.c
+@@ -249,6 +249,7 @@ static const struct xattr_handler ovl_other_xattr_handler = {
+ 	.prefix	= "", /* catch all */
+ 	.get = ovl_other_xattr_get,
+ 	.set = ovl_other_xattr_set,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ static const struct xattr_handler * const ovl_trusted_xattr_handlers[] = {
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 53cb7a7270492..b4cb070425bf1 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -118,6 +118,16 @@ static inline int xattr_permission_error(int mask)
+ 	return -ENODATA;
+ }
+ 
++static bool xattr_handler_restrict_special_inode(struct inode *inode,
++						 const char *name)
++{
++	const struct xattr_handler *handler;
++
++	handler = xattr_resolve_name(inode, &name);
++	return !IS_ERR(handler) &&
++		(handler->vfs_flags & XATTR_HANDLER_RESTRICT_SPECIAL_INODE);
++}
++
+ /*
+  * Check permissions for extended attribute access.  This is a bit complicated
+  * because different namespaces have very different rules.
+@@ -152,11 +162,14 @@ xattr_permission(const struct mnt_idmap *idmap, struct inode *inode,
+ 	}
+ 
+ 	/*
+-	 * In the user.* namespace, only regular files, directories, and
+-	 * sockets can have extended attributes. For sticky directories and
+-	 * sockets, only the owner and privileged users can write attributes.
++	 * In the user.* namespace, and in namespaces whose handlers request
++	 * these checks, only regular files, directories, and sockets can have
++	 * extended attributes. For sticky directories and sockets, only the
++	 * owner and privileged users can write attributes.
+ 	 */
+-	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
++	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN) ||
++	    ((mask & MAY_WRITE) &&
++	     xattr_handler_restrict_special_inode(inode, name))) {
+ 		switch (inode->i_mode & S_IFMT) {
+ 		case S_IFREG:
+ 			break;
+diff --git a/include/linux/xattr.h b/include/linux/xattr.h
+index 4cc4257de084e..2a5c4ffe433dd 100644
+--- a/include/linux/xattr.h
++++ b/include/linux/xattr.h
+@@ -50,8 +50,11 @@ struct xattr_handler {
+ 		   const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		   struct inode *inode, const char *name, const void *buffer,
+ 		   size_t size, int flags);
++	unsigned int vfs_flags;
+ };
+ 
++#define XATTR_HANDLER_RESTRICT_SPECIAL_INODE	BIT(0)
++
+ /**
+  * xattr_handler_can_list - check whether xattr can be listed
+  * @handler: handler for this type of xattr
+
