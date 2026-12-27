@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798413240;
-	b=dsmQXdq6znjQvBWFctlwVwoY/cSyAPbZTrkl7/9KcdCUJgY5JgwGrHb/pjfCCOaNukvb
-	 bva678WRqT/E74DcHYDN92QRJ/yDI5nkEMuf/SGPeJ3EexEQ7D+9VbQ7yREYAX2/EeTuf
-	 hGfiWQuvHYZUDGHuL1HRzLKfgmQ/uz+3EQ8U5fR8EZItiW1ScZ+ZD7Yz1rrFcND7XHKYk
-	 NsPLNVmExBJxiqL+rE5s9IwTGMycAYTiC+dKPOSc2PJTwk3aQRxJPxt+L4wmADAS8RRCt
-	 im14A0s2R6tSEaaOdCCZAItBfK53xFEKJXQKb/y+x2b249qfaFo+tQmnDaVoN1latJg==
+	t=1798413289;
+	b=LjXgiLQVEPwKL/v90trVu+WuMWArc7+MRwA5MR2Yd24JXPbElVpht+msjWy8IjsThvxH
+	 4VNDLjS8UrgNTr48tyK7S3lcOYUGI3IZocz92e6Q3VsdYfX1PZI4wl5Q7dHH0nZMfbqNN
+	 yTyb45dnNMYdhSiDwKvYmwX9OuFlf45DWibzZyhUPb+0C/xhZwvW+2KAVf/jhw17V1xSD
+	 hDpeL8OnhFapuPgMUtQ2U0ilcTUiiGwFe2t8GgaA2qVxnJswjHAEz5Uw9vsA8JQSOZl/l
+	 E9VFeyUtmYtcGR6DPHeKLbaI12VTsabTkhq0yiu5CDcwL03N238hmdXuUOY28fWD2vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798413240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798413289;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xExBUfsxdgkCZz/0rPnJPSR9ZjqmZU7N7ul4XMysFgw=;
-	b=XiJU4FZBqwyv7BLiutPz/uZMKxDjVapRXQRe5mdB0yVoGQKw3eysOHPJF5tCQ6/i+n/r
-	 xxDTUzJLym/KTmXzhJdMNQKkOSXzSXVGwUlrPk3g077ZkhZPAdavmmWOt6p6Bp2W80Pz7
-	 VvlxwxxhOR2rs9NlYQjzm+Wz0kGYQ19qGTpHuqzRCnpc4rWpEf6ZnhaKiBwMI0p9lMI8r
-	 05al0CjfdiH+2bYApIZ+KVeXFl6xLZjsdyOXd3wF6YL3kjSl89sr8Ko8tsH7RyY0hPqk8
-	 kb9oitn5jgM3MDUaQrhyZXoyh+zLAEl6ZPRwWmBIA3jSNrZlBtQkarjTUEgKHMOP2TA==
+	bh=XHGrAggTFXsuKrq1BD8KuYbh9yleFnUz5DrEFGUGDlI=;
+	b=3wJH0ZUzVN+BfT6erkOpXMUWD5D0AvL32L0f3lhsQ0ibUnOl6YFUko0TLlN+UQtVB8el
+	 fbld9z0CtWiH6PZ2ae0nr6LqI+whDP0RfUcRuuz8v38hlLBrag7c8MQuQPoUStDoTpebv
+	 J3n9Tw8H5YIEmmGnW2RxTXPt0wqGBIdv6+/vt19pRpMQ1bUyLb5SM8kWxW+P+xRcFdkRG
+	 XlFQNE5wWpCnhOFRupKSYNvcHC9duVnrNidK86bpTrXMvEsmnkob4pKQ4nR3ASW0tdPAq
+	 uWfVK1RVzpX2HDzUF38Nv+pY0/lAjPFxRETJfCv35ahrncvtkf0YuqEFUymvFptJvFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tcF7GeR+;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YkuozgKP;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298C1606A32C
-	for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 23:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 298C1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8969D606A32A
+	for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 23:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8969D606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tcF7GeR+
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so2889777a91.3
-        for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 15:13:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YkuozgKP
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ffcf1681so6262462c88.1
+        for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 15:14:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798413239; x=1799018039; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798413288; x=1799018088; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xExBUfsxdgkCZz/0rPnJPSR9ZjqmZU7N7ul4XMysFgw=;
-        b=tcF7GeR+78VAdIbxZq33a4A7zN7/R7L/SOuOcYPK5ev9ZqOTD4IkA63dNvoeUUbTVU
-         fm4hFBj96V6L/P7+U5cA0K3KEak49WjVBHbrdUcPOuHlXXTIxd8ymk+ld4K4+bILryer
-         fijOug12ZBV8izBEv1FR+k3bebkHKXcbXoFXxz9W764yrOtLwRHx/qUQGk5DJb9vkLHj
-         xmkXYWKKxVKOCnfWKx7TgrO9ozxiG30R5kU67KBuJcsITg6faMGAhc329PHxfx9dRatA
-         i/41A4m305qq7lEqXajL9a/4C80vvJ0/LPaaO2zMiRO4YdPUrMSB0TTa0PHTfE/rSqIf
-         TuZQ==
+        bh=XHGrAggTFXsuKrq1BD8KuYbh9yleFnUz5DrEFGUGDlI=;
+        b=YkuozgKP0b/ratyiGvCcIJRuYdvJ3hTyRUDIDFr1l2D9Pgnri1c6uR66jPj0l3Atmt
+         S/6Pbs7P1syMyikQ0ydDp/XNOPo6EcGYMptsEMyjRKPOrnX7649zSsVypziTKfRSG+8J
+         ISVHtAwVemLiQpfSDnhhMqUKaaRT2T3j5PbJDuRqvJOhNxoS2EullSqoRUU0RixPaWh/
+         o+abIlQuhChsYgTsdAeDWBvqFHW0Cug90HSyUe67yKmvAUXEobVcyqFdbMNq3qwqk8VW
+         E51Wut67G7LvJo0Pq6usonzi883NenAcpZ/Gpg24LN1SPEBuyXXurSHGn1h0r9OcydPr
+         p5xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798413239; x=1799018039;
+        d=1e100.net; s=20260707; t=1798413288; x=1799018088;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xExBUfsxdgkCZz/0rPnJPSR9ZjqmZU7N7ul4XMysFgw=;
-        b=I0CcScYW1zkjECtpdNV1sfF+Gqly4OfhhEOyViZBmE1ULgCg0uEaMKs7j88B1EPqj+
-         YV861Nlu1YC2AJgNSeze688f1DrHiH0CYSLhVeUzhaTKOAMrLWSHKwuINBNEtXp/NRAF
-         +tEXnPKyZjhhc0Vh2tpRFWVShvvhNGxY/DHdR7qWU3Xze25XKMX54ek55At2eoW5yCTr
-         eqCTK65X2wiEEGGbIyVtTDlnvbBOCdisHSVh2I9hkADNoHjUGTsNWSxiTRyUXcWB0U+f
-         UV1BPKGIIsP+iNmDW/3Zvo+diU+mWXGgE3tSW8lJ5pnLUXqPqsI7T0xd21fdCCj5HNCj
-         Z4GA==
-X-Forwarded-Encrypted: i=1; AL+hErGw6tJ0lBdrR5cxr2XHiwsEsycQeALtjvzc8+hG11Kna4MhG+5PRNkYTP7RWOS28SzFIuQw@lists.linux.dev
-X-Gm-Message-State: AB4q+uG/4YKFKWQXU8fBrvFdcyHwLJeOIdctV3a3hAKIer7oW/Gah5jE
-	YuS1AAwN1/KxITpMIHh4Km92/wqO9kGUjOVHZiQmjGnGW6zZk7eZfpuU
-X-Gm-Gg: AZFdTZd90M+UwEA/RZNnDRN/R9OOhOcPPoEkyPmDQHuucUWng+VsoAuaeDuCe4mw/RV
-	dN0NHlUKJHbJd1EctP35Acxz6egqNvoRWTRBiscCaBcj2NSMPHtt35EyX1MBdD7yBq4ij8fdFQU
-	O0j/2uVhSur4VrZK9MuB4ybjiArWt5dwAC+FaMRQgVNnix6vPH9C+QP2JCnYASyoOPkfdkd6Qd5
-	60qX7TjM1h6HvuNVZoFanq2ZQ25a+C9sZ3dz7aQlskMa98HLLpJ0ZeSCdWlUl36Ytc8VKjq3nyi
-	/3BaicKSkqEdcD1cNLLZWb+OIZcgk3IxfiO3lMtkMgE6DH5G67uf4VmsK5zTvNjNuqT8r36w8OU
-	c+nlnLPT989GNsppvGf7q1i1fyghBI/YwiDc3fuGuzoM3y9f17jZr1N3gu9s/2YCP7M5K3BncrC
-	cEszqKHMzjsawnL+LdDmUM9qZsQYObnxBijA4BCYWaYdNAo+BftHKcIoryKFvKqsHUxi6Lz7Vq5
-	cNKI+jfIUbzQwDe1ld7Zg8T9g1VcemcomkVv8RWUaEO3EsAGM8tamg8opxePsShlXMqriK2o0+V
-	C36PVukMIbNzBuE+rgVrlrYM0DUqr8m23scxCIRa6VTHDEddfmDNO0TLTkHXdzAvqn3Fr3CMJoS
-	Bp9IlKzW0N3ZT
-X-Received: by 2002:a17:90b:4a46:b0:3ad:ce34:f63c with SMTP id 98e67ed59e1d1-3bbbb48d143mr15350718a91.30.1798413238949;
-        Sun, 27 Dec 2026 15:13:58 -0800 (PST)
+        bh=XHGrAggTFXsuKrq1BD8KuYbh9yleFnUz5DrEFGUGDlI=;
+        b=nXqhHVcsO6TyBfNJSF6iH9+MvcTskGjlQLBVOhPU5sOZ1Eb+vNs+Go28nFl2wd28JE
+         pzGxdzoixMpQRzrfdh/OaWVuttTVmCM608y5q30VO2hnlpwXufU4jk7i2XQ0yWRq5dzg
+         mz2/ShIGG0mkUgWOaKLlHZfRBE2CgpJR2W/oNAIAJ4tMzzwYJudJLmfAtWqBImrp7wYz
+         v6sYyprqjwEUeXbovBL99pzmXAqmf60Jmzm4o0frlvRX4+pDBgEUAJPxPGzEUQjOTBLt
+         hsQ8tTZKd6GvEP912prDp/EMwJ+faRgIC2zdNyOseFlwt/0IniYLA24zmDjVHgnZqxxg
+         61qA==
+X-Forwarded-Encrypted: i=1; AL+hErFqWxyyqLyQS7NbL7ms9Zl9nKoZa7IqyITPQiWpyEWQrOBL+TzwOyuQo3kBpY+Hxkd4R6hc@lists.linux.dev
+X-Gm-Message-State: AB4q+uHGD/9dCaDH23HlAZ2Gx1zdzzOeDlpb+HdahmNSGUKYGQiPZLnR
+	6QcpxOxc33P6gR9U5C9NIxVZycUsQ0oL/RB79ruLHiJG7yDxZB0mwgvF
+X-Gm-Gg: AZFdTZfUiDb6NMYZTRgQdL/mrq4fnKW7M4HofJQvWiARvxdZDIxHTF0XhaZbbcRxIN+
+	dkHFhG7Nen4bsYLs+lVcrCkEsnz4tuJPvQGTta89t3dXgoJSqDZJ+TLS5txdPXWrUOwe5wEFAHU
+	LoIbFN3XQwzT9itwTnT2fb7vSD1zpS7/8NLzTQzMtCUTEdtf3WoYxSmIqP+Reir5kg5JREOtHlh
+	GUxIJSlBcR7A/CQUACRGjQ8bDmPYgI2FGhk1CN/VoR1YrY3qkXQZS2bZSUJjYAt2T8GKNr2f0nq
+	h4+/T4BfBtssDO+yZdbVvHQgAlsNe+0oP3pX19TuC8xSY4i9N/XX/YjSB4tSyJqel63oncdMazS
+	A6yjwi4FVpewXK6F4MO5D53yJ8kndgzBW2tdKhINbG5cYNzsCgDE3IM7qIA9YRhgMOxGDy2molV
+	IiFWSv8RQHQNZHXrmcg6CJt0LYoPW85XiLBe2qjLPWztZLiDcTfUJHat0QaWQFNo5cZanBwhV9/
+	1rKtmujcDP6DKaq8GIrxzJ2qw9Ysd6JEztA7mdL6TukYOvqLZCnkj37VxO57AMycuz1ou2UWcBm
+	HStwY4h2uGN260LH8kafRScHa0kCjimo1OV3kQww4jjj8hDKo3Loyuc1jSdigyLaanOnPzd7y3K
+	GS87RKWpM7qew
+X-Received: by 2002:a05:7022:29c:10b0:1b7:721e:ebd0 with SMTP id a92af1059eb24-1c9b8f0d56dmr16957503c88.16.1798413288306;
+        Sun, 27 Dec 2026 15:14:48 -0800 (PST)
 Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d129e96sm18811083a12.6.2026.12.27.15.13.55
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm81526873c88.0.2026.12.27.15.14.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:13:58 -0800 (PST)
+        Sun, 27 Dec 2026 15:14:47 -0800 (PST)
 From: Wahid Khan <wahidzk0091@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
 	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: use ntfs_index_iget() for index allocations in fsync
-Date: Mon, 28 Dec 2026 04:43:50 +0530
-Message-ID: <20261227231350.1956508-1-wahidzk0091@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: ntfs: rename() deadlocks against stream write and ftruncate() on named streams
+Date: Mon, 28 Dec 2026 04:44:42 +0530
+Message-ID: <20261227231442.1957353-1-wahidzk0091@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
@@ -101,59 +99,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntfs_file_fsync() walks every non-resident attribute of the base inode
-and gets each one with ntfs_attr_iget(). A named stream of a directory
-uses the same file operations, so fsync() on it walks the directory's
-attributes, including $INDEX_ALLOCATION, which must not be passed to
-ntfs_attr_iget():
+Hi,
 
-  WARNING: fs/ntfs/inode.c:258 at ntfs_attr_iget+0x1260/0x31d0
-  Call Trace:
-   ntfs_file_fsync+0x576/0x1290
-   vfs_fsync_range+0x1ab/0x2e0
-   do_fsync+0x42/0xa0
-   __x64_sys_fsync+0x32/0x50
+With streams_interface=windows, an unprivileged user with write access
+to a file and its directory can leave tasks stuck in D state on fs/ntfs.
 
-  ntfs: (device loop0): ntfs_read_locked_attr_inode(): Failed with error
-  code -5 while reading attribute inode (mft_no 0x42, type 0x0, name_len
-  4).  Marking corrupt inode and base inode 0x42 as bad.  Run chkdsk.
+A named stream operation holds the stream inode's i_rwsem and then takes
+the base inode's i_rwsem. rename() between a file and its own stream
+takes both through lock_two_nondirectories(), which orders them by
+address, so it can take them the other way round.
 
-The volume is healthy, but it gets flagged with errors. With
-streams_interface=windows and errors=remount-ro, an unprivileged user
-with write access to a directory can turn the mount read-only:
+Two paths reach it. Stream write (ioctl here):
 
-  open("dir:s", O_CREAT | O_RDWR), write(), fsync()
+  down_write_nested
+  ntfs_stream_update_base_time+0x2a/0xf0
+  ntfs_inode_attr_pwrite.cold
+  ntfs_ioctl_stream
 
-Use ntfs_index_iget() for index allocation attributes.
+and ftruncate() on the stream:
 
-Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
----
- fs/ntfs/file.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+  down_write_nested
+  ntfs_stream_setattr+0x4d9/0x730
+  notify_change
+  do_truncate
+  do_ftruncate
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 0e168ed34..ab3cf142a 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -379,8 +379,14 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 				err = -ENOMEM;
- 				break;
- 			}
--			attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
--						 name, ctx->attr->name_length);
-+			/* A stream of a directory walks its index allocation here. */
-+			if (ctx->attr->type == AT_INDEX_ALLOCATION)
-+				attr_vi = ntfs_index_iget(vi, name,
-+							  ctx->attr->name_length);
-+			else
-+				attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
-+							 name,
-+							 ctx->attr->name_length);
- 			if (IS_ERR(attr_vi)) {
- 				kfree(attr);
- 				continue;
--- 
-2.53.0
+The other side in both cases:
 
+  down_write_nested
+  lock_two_nondirectories+0xcd/0x1c0
+  vfs_rename
+  filename_renameat2
+
+To reproduce, run these two loops in parallel on one file, for a few
+files at once:
+
+  A: ioctl(fd_of_f, NTFS_IOC_STREAM_WRITE, name "s")
+     or ftruncate(fd_of_"f:s", n)
+  B: rename("f:s", "f")
+
+On v7.4 the write variant hung in
+6 of 6 runs and the ftruncate variant in 5 of 6, with the tasks still in
+D state after SIGKILL. On ntfs-next (2e776dbff0f6) the write variant
+hung in 1 of 6, I assume because of where the two inodes land.
+
+Dropping the base inode lock from ntfs_stream_update_base_time() stops
+the write variant (0 of 6 on v7.4), but the ftruncate variant still
+hangs, because ntfs_stream_setattr() needs that lock for
+notify_change(). So I have not sent a patch: the lock order between a
+stream and its base looks like your call. I can test anything you
+propose, and send the reproducer if useful.
+
+Thanks,
+Wahid
