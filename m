@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798407415;
-	b=xsd6aQPe0P7IYwmOdJlMea6qHGoc+KjNJWMPH6ypg41zNTlb5Kj1GL3KpDwVZvr3opFB
-	 XXyh511wXEgQupG5rfRbLgnRWdXpWKuoKqATcM1VE6EAzo66Nw6phcvsGCTQcGsH1OHs6
-	 F0GxJfxp0qYLbs943Nh7qplzF2pn+9p35ZjOPF4tg6G5wsfZzjVo4jF9rkTCq1/422p4y
-	 IvOo1MjwZN4qFXbqBfWxMqGu94Hpdx8kxIkRVcgODIjmZTGwb5D88zWLA6nbFBONvrz9q
-	 CSJFbhg4qNy7FxmbTNMjET8h4zRn5Ceens8bHRE+NMePzjBOiz5eQ3yxGR8qeVB3huA==
+	t=1798407416;
+	b=xwbJsqEqECytsMduitxObkVkJ2fXNCtEZfzrgVKeOEpnFQQSDG5yHksQQDl0BRBi1Y8H
+	 gki11HrgZ42kqFRxClVfXBlMuJhm0eHsrC044mQ6TKTpdurl+JgV2nSriSRxyLB/6dnuG
+	 omOglLxo7dUI1CQvB0gtNHiVLdzkOvc0JS+ub4MuYn9jL1JlWGjReFAr7q2v+ejTGeEho
+	 UKU0pqveCqNcS3RLxyZ2BFguM8TONdKXGUIWrRizEe9O53BUrP8ie6OdjztO5GHXy8DMm
+	 7RUjQ15XqXnb8W+N77RcfC3okd0CjowzYfH4ydPdv3wLG350wXeE4YAV6d3E26ecetg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798407415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798407416;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=G6k/FxpiEBW45D33qIlI3viCsdFVdD+1wwDTdDX4zbE=;
-	b=0mLkR4nNQndEifYw9ivw0/PdNFDIF39hybKS6BCfIPpB2XTOD/AP4I5th1hTSiMWAixj
-	 F6KFxPJtbYwPnduEGKM2PiPDN+Sb9cqabzQ4kq03KXDkxU/a3qYxSRYceO/wl3OM0N9yY
-	 bIullITGmM+T/jHIEBt9tgcjqyW5hjc+4IFD+3HPCEmubb6eGlsbwNrZMzPPQCs79RMRD
-	 mQMwacgCWBnv668TmmO46ycUJq2SGCrwttxdF74LAGWqgEM+hueQHn6g3DI5X0V6qN8R9
-	 01MYecqLTnImk6P+0fu5KSocGmRNSa7IVjLmTtC0k7TCDfYPuaLDZ2lhHo1T2ih58ow==
+	bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=;
+	b=JdVk/LfkenupLeYxaOxJCCGm7PnSHOtVnZkChCUKarXBtxcduePosjOynIBL+EaM0pTp
+	 8uy9wTAlA51Lq9fK8Uq1l2pfClxEREhr2hGaTQLQYQhc3oeV9yCM07PHXqHaGpaErzGf4
+	 NnesferXuHdm7dO3Ygot1VVtza0ePcRNRHUAsw6TbuI6t7lFINLOjn6VvEvs7WOwrmkQN
+	 Hg/GTGVcxuADUIs3oDZRBTMXeC6jEdm8ICLgZuAmmu4XUdjRifv2bIctL1a/JAt4z2xvg
+	 csCjg/irVS1oNmVdOmIQ5bknlc0Yq1dtT61UIqGEJ+KzeWTXfYYI1VfN0kgHGPlRGww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucianonery.dev;
 	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=rLaeHU9W;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qJ+3XNbN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F23606A31F
-	for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 21:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F23606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AF6606A32D
+	for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 21:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53AF6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=rLaeHU9W
-ARC-Seal: i=1; a=rsa-sha256; t=1798407405; cv=none; 
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qJ+3XNbN
+ARC-Seal: i=1; a=rsa-sha256; t=1798407404; cv=none; 
 	d=zohomail.eu; s=zohoarc; 
-	b=L1Ep9yZWiUtzEbTHAdimS286DohQWch6KVy2E70gSbA07XNX4U2GyK+O6JQ3td6fRRBnAuoDBLQxEnsj2RaEDVhql5K0Hz4l4Berf3clURxMytqf0a4+LUIsRzBW6Tg4/bhptClL24pLYG/FPFGn4FQXyUWvyzszqGKLwuKGJ5E=
+	b=Lo48JzBhDMcC+u5acyUWwAimFLrO1Zj9Fdh5BXS06bgwLNBF2kA6UrbUJTHunBUwycsm0ynzsVCKnpqN2NkzBLqylEhpPF6+7NUfL4sz27q0gLQNObMV0Cqp/nJIWSmPXsIJpxLPPzTySpWe1vmiwFobypqDdOix3nhQFELRfM4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798407405; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=G6k/FxpiEBW45D33qIlI3viCsdFVdD+1wwDTdDX4zbE=; 
-	b=V/FaxWZWm7JZXnXgtBB08odkLo+eC3rClRXxDtvTkbIG4S8wNDo7I1IrGF4/k8ZEI/t5JWgXFdO2iFIsfTVUKeN9shMxTwWikMstHZU6rxIkWBqpPlFrGj+CD0zKfVE/V+46j0IN3T/nf7lOVVUcMBnQdygCg+cxilQs9TW6gu0=
+	t=1798407404; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=; 
+	b=YYCz8CvE5VnfahUrFGsyr5AY+gUpRGK4NrN6ShzH/qFFPx0DQE1DLoxd8O2GY37xHsZgRno5BmGwNLJRSB+/s293W697419YiddJq6ZTKZv331TmgAeQSteyk4efU+OqpGLT6rCWaY7Oh55CEASmXJiC5MFGPdWPm38xLPp1h00=
 ARC-Authentication-Results: i=1; mx.zohomail.eu;
 	dkim=pass  header.i=lucianonery.dev;
 	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
 	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=rLaeHU9WyWwO6Ky5qBXuFzNU2YIUYUiqy16rvu/3OOCzaz1NAqR7CYbAKsoVJ8vHU/Six+ZQiLrjgziKBMcwQ2dqHaW9Yz98EgINmn88IpBfiiC5twp8B/RK56qZo3VCNgSSThEDOrevgdKWsxsS7GQHiyzyOj9iDHM71tEIjNo=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=G6k/FxpiEBW45D33qIlI3viCsdFVdD+1wwDTdDX4zbE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798407403539840.2497603126071;
+DKIM-Signature: a=rsa-sha256; b=qJ+3XNbNYYUktwoMFe+GLMFmBaddj9E4+ASVGwx5YbpJcHy6hjfQpiWH4FCPqkABNaFwCzAtECAwyfyPT3Sl6qaLCbN/pcIoUrA+HYwJ8OtrnzCPXEb6y6cYaXCYgLruB93L6XKcklht8UBq5Q++mXQh2lpBYg9GjFh+64J1d/I=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798407403087399.13070347762573;
 	Sun, 27 Dec 2026 22:36:43 +0100 (CET)
 From: Luciano Nery <luciano@lucianonery.dev>
 To: linkinjeon@kernel.org,
@@ -55,9 +55,9 @@ Cc: liubaolin12138@163.com,
 	ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] ntfs: refuse FIEMAP on compressed files
-Date: Sun, 27 Dec 2026 21:36:41 +0000
-Message-ID: <20261227213641.1851627-3-luciano@lucianonery.dev>
+Subject: [PATCH 1/2] ntfs: do not report the data of compressed files as holes
+Date: Sun, 27 Dec 2026 21:36:40 +0000
+Message-ID: <20261227213641.1851627-2-luciano@lucianonery.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261227213641.1851627-1-luciano@lucianonery.dev>
 References: <20261227213641.1851627-1-luciano@lucianonery.dev>
@@ -73,59 +73,60 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-In a compressed file, a compression block that got smaller is stored as
-its compressed clusters followed by sparse clusters. FIEMAP does not
-report the sparse clusters, so the block looks like a short extent
-followed by a hole even though it is full of data.
+lseek() with SEEK_HOLE and SEEK_DATA looks for holes in the runlist. In a
+compressed file, a compression block that got smaller is stored as its
+compressed clusters followed by sparse clusters, and those sparse clusters
+are reported as a hole even though the block is full of data.
 
-cp from coreutils 8.10 to 8.32 uses FIEMAP to skip the holes of such a
-file, so the copy silently has zeros in place of the data:
+cp (coreutils 9.0 and later) uses SEEK_DATA to skip holes, so the copy
+silently has zeros in place of the data:
 
-  # cp /tmp/m/text /tmp/copy; cmp /tmp/m/text /tmp/copy
-  /tmp/m/text /tmp/copy differ: char 8193, line 1
+  # cp /tmp/m/c /tmp/copy; cmp /tmp/m/c /tmp/copy
+  /tmp/m/c /tmp/copy differ: char 4097, line 1
 
-Return -EOPNOTSUPP, as is done already for files with WOF compression. cp
-then reads the whole file. ntfs3 refuses FIEMAP on compressed files for the
-same reason. filefrag then falls back to FIBMAP, which needs root and still
-shows the clusters as they are stored. Small files whose data is in the MFT
-record have no clusters, so FIEMAP still works on them.
+Treat a compressed file as data up to the end of the file, which lseek()
+allows. This no longer reports the real holes of such a file, but the
+data is always right. Finding the real holes would need a look at the
+first cluster of each compression block, as ntfs3 does.
 
 The bug was found with the help of an AI coding assistant, which also
 helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Opus 5.6 and Mythos 5.2 subagents.
+Mythos 5.2 subagents.
 
-Tested in QEMU on a volume with 4 KiB clusters with cp 8.32: the copies of
-three compressed files (text, text mixed with random data, and one with a
-real hole) differ from the original on an unpatched kernel, and are
-identical with this series. FIEMAP works as before on files that are not
-compressed, and on a small compressed file whose data is in the MFT record.
+Tested in QEMU on a volume with 4 KiB clusters: the copy of a compressed
+1 MiB file differs from the original without this change, and is
+identical with it. So are the copies of a compressed file with a real hole
+and of one that mixes text and random data.
 
 Fixes: 9c87959601e8 ("ntfs: update file operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 ---
-Applies to 7.4. 7.3 needs a small change of context, I can send a backport.
-
- fs/ntfs/file.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/ntfs/file.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 2b13a00572ea..98be4fb299d5 100644
+index 0e168ed348be..2b13a00572ea 100644
 --- a/fs/ntfs/file.c
 +++ b/fs/ntfs/file.c
-@@ -1315,7 +1315,11 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- int ntfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		u64 start, u64 len)
- {
--	if (NInoWofCompressed(NTFS_I(inode)))
-+	struct ntfs_inode *ni = NTFS_I(inode);
-+
-+	/* Sparse clusters at the end of a compression block are not holes */
-+	if ((NInoNonResident(ni) && NInoCompressed(ni)) ||
-+	    NInoWofCompressed(ni))
+@@ -720,6 +720,17 @@ loff_t ntfs_file_llseek(struct file *file, loff_t offset, int whence)
+ 	    (whence == SEEK_HOLE || whence == SEEK_DATA))
  		return -EOPNOTSUPP;
  
- 	return iomap_fiemap(inode, fieinfo, start, len, ntfs_read_iomap_next);
++	/*
++	 * A block that got smaller is stored as its compressed clusters
++	 * followed by sparse ones, which are not a hole. Only a block that
++	 * starts with a sparse cluster is a hole, but iomap does not know
++	 * about blocks. Report the whole file as data.
++	 */
++	if (NInoCompressed(NTFS_I(inode)))
++		return generic_file_llseek_size(file, offset, whence,
++						inode->i_sb->s_maxbytes,
++						i_size_read(inode));
++
+ 	switch (whence) {
+ 	case SEEK_HOLE:
+ 		inode_lock_shared(inode);
 -- 
 2.47.3
 
