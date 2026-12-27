@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798407416;
-	b=xwbJsqEqECytsMduitxObkVkJ2fXNCtEZfzrgVKeOEpnFQQSDG5yHksQQDl0BRBi1Y8H
-	 gki11HrgZ42kqFRxClVfXBlMuJhm0eHsrC044mQ6TKTpdurl+JgV2nSriSRxyLB/6dnuG
-	 omOglLxo7dUI1CQvB0gtNHiVLdzkOvc0JS+ub4MuYn9jL1JlWGjReFAr7q2v+ejTGeEho
-	 UKU0pqveCqNcS3RLxyZ2BFguM8TONdKXGUIWrRizEe9O53BUrP8ie6OdjztO5GHXy8DMm
-	 7RUjQ15XqXnb8W+N77RcfC3okd0CjowzYfH4ydPdv3wLG350wXeE4YAV6d3E26ecetg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798407416;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=;
-	b=JdVk/LfkenupLeYxaOxJCCGm7PnSHOtVnZkChCUKarXBtxcduePosjOynIBL+EaM0pTp
-	 8uy9wTAlA51Lq9fK8Uq1l2pfClxEREhr2hGaTQLQYQhc3oeV9yCM07PHXqHaGpaErzGf4
-	 NnesferXuHdm7dO3Ygot1VVtza0ePcRNRHUAsw6TbuI6t7lFINLOjn6VvEvs7WOwrmkQN
-	 Hg/GTGVcxuADUIs3oDZRBTMXeC6jEdm8ICLgZuAmmu4XUdjRifv2bIctL1a/JAt4z2xvg
-	 csCjg/irVS1oNmVdOmIQ5bknlc0Yq1dtT61UIqGEJ+KzeWTXfYYI1VfN0kgHGPlRGww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qJ+3XNbN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798408158;
+	b=2JdbpzA0vigPkP5qmmG0feLBGJnF14udg5IeqCd6fpsgV+fC+4PI49+Lxn/0ysqZP23V
+	 i9LZcTBr6z3wJX6bY+sJ1+Ku9ap1xrxLqrSEKOVmbmW3gCGbsXbYXfaChQsvM2WW9lVMz
+	 HGsybaTuzKzKWPtDl35gG9/JBjCCYLrNxKjn/NOVc1L8pbc+fDo1mQlFZocf+Hn16m6eB
+	 niXtjPptcfK80yfQPpOc3ke/kH8+U3jtcM8Heli2J5H+w73icW2jYYAADdOouHumHns1n
+	 i7bay8ZRd2shbiBDFyBRja5fVnk05IfkQAbpwc5n6MQhaMOzCAUqUtyj7ccQKCkNdGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408158;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jyKo8kNuRfHbRn+V6rTEa52HF0myoTdjZyj08f32Ayc=;
+	b=GTjLxE8ho8RuRuFirsaCW7qk0sBDeQeC2LVLyhD8CRx7h0nnHj19YOwgvqd53zPnhVwn
+	 xaPmDlaMWYzbbk5aCU6lkM3TuEvzdGxlq6II8KhyvP5zS4fTwn3jAsfthtaOkmFH22nuW
+	 PrPddN9/68N4GKzwT0QBCgxi1zS0btCHmvHFRMxYN7yeemBG9yyp101b1qWqJiXH8tNAN
+	 Hg/uZ8kkPlRva5aYzSOv1LfSrb3bFpSUKEIoxzmC9yCaRSbAXNBa86Ry7hNIvW9nrORIU
+	 kOvEsRFta4Ma2CLUQeuJSreUA214hIjozzQjHNI2j7RY4OFbGaplELXuGUvutwN+muw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddKezbDB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AF6606A32D
-	for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 21:36:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53AF6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F367606A31F
+	for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 21:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qJ+3XNbN
-ARC-Seal: i=1; a=rsa-sha256; t=1798407404; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=Lo48JzBhDMcC+u5acyUWwAimFLrO1Zj9Fdh5BXS06bgwLNBF2kA6UrbUJTHunBUwycsm0ynzsVCKnpqN2NkzBLqylEhpPF6+7NUfL4sz27q0gLQNObMV0Cqp/nJIWSmPXsIJpxLPPzTySpWe1vmiwFobypqDdOix3nhQFELRfM4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798407404; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=; 
-	b=YYCz8CvE5VnfahUrFGsyr5AY+gUpRGK4NrN6ShzH/qFFPx0DQE1DLoxd8O2GY37xHsZgRno5BmGwNLJRSB+/s293W697419YiddJq6ZTKZv331TmgAeQSteyk4efU+OqpGLT6rCWaY7Oh55CEASmXJiC5MFGPdWPm38xLPp1h00=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=qJ+3XNbNYYUktwoMFe+GLMFmBaddj9E4+ASVGwx5YbpJcHy6hjfQpiWH4FCPqkABNaFwCzAtECAwyfyPT3Sl6qaLCbN/pcIoUrA+HYwJ8OtrnzCPXEb6y6cYaXCYgLruB93L6XKcklht8UBq5Q++mXQh2lpBYg9GjFh+64J1d/I=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798407403087399.13070347762573;
-	Sun, 27 Dec 2026 22:36:43 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	liubaolin@kylinos.cn,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] ntfs: do not report the data of compressed files as holes
-Date: Sun, 27 Dec 2026 21:36:40 +0000
-Message-ID: <20261227213641.1851627-2-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261227213641.1851627-1-luciano@lucianonery.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddKezbDB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0FF1F000D9;
+	Sun, 27 Dec 2026 21:49:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798408157;
+	bh=jyKo8kNuRfHbRn+V6rTEa52HF0myoTdjZyj08f32Ayc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ddKezbDB8t9E3Ndw9IjhGYxRX/Lsjx9bSnFEMhh5PPNfMRVZWQDoZoaAXFiUFgnBX
+	 AcvmlJM036m+3xahnVCFPJs8M6D/DpgKNPO8VklWhjYnOZZeaxN4ubXDpDfvwpO0Qi
+	 /qogNJ4sfIZ4gTqNlfElKaPG1xBpUXIlq6nziTjpqJGedNKisuszqPsf3UW95BBNSH
+	 Yd9M4qbRJZI52ikj2TyCejHj1QzQQVNIAi4+iUC4kX/Kpd0TVEKdXs67tBrlktXNGk
+	 ddiC5yIotxiwhJlUz3tSnvwy25A6yH6XyRlk5OuumoyNO1JXpWzl8eQ0x4+6WHykYm
+	 FohaidMAhWZzQ==
+Message-ID: <sashiko-outbox-289812@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ntfs: do not report the data of compressed files as
+ holes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luciano Nery" <luciano@lucianonery.dev>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261227213641.1851627-2-luciano@lucianonery.dev>
 References: <20261227213641.1851627-1-luciano@lucianonery.dev>
+ <20261227213641.1851627-2-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -70,63 +61,80 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Sun, 27 Dec 2026 21:49:17 +0000
 
-lseek() with SEEK_HOLE and SEEK_DATA looks for holes in the runlist. In a
-compressed file, a compression block that got smaller is stored as its
-compressed clusters followed by sparse clusters, and those sparse clusters
-are reported as a hole even though the block is full of data.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: TOCTOU race on NInoCompressed() check in
+  ntfs_file_llseek()
+--
 
-cp (coreutils 9.0 and later) uses SEEK_DATA to skip holes, so the copy
-silently has zeros in place of the data:
+commit 0bfc4ab074c982bfe02b8181a199557caf13e2a1
+Author: Luciano Nery <luciano@lucianonery.dev>
 
-  # cp /tmp/m/c /tmp/copy; cmp /tmp/m/c /tmp/copy
-  /tmp/m/c /tmp/copy differ: char 4097, line 1
+ntfs: do not report the data of compressed files as holes
 
-Treat a compressed file as data up to the end of the file, which lseek()
-allows. This no longer reports the real holes of such a file, but the
-data is always right. Finding the real holes would need a look at the
-first cluster of each compression block, as ntfs3 does.
+This patch makes ntfs_file_llseek() delegate compressed files to
+generic_file_llseek_size() so that SEEK_HOLE and SEEK_DATA treat the
+entire file as data rather than inspecting the runlist via iomap.
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Mythos 5.2 subagents.
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 0e168ed348be4..2b13a00572eac 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -720,6 +720,17 @@ loff_t ntfs_file_llseek(struct file *file, loff_t of=
+fset, int whence)
+>  	    (whence =3D=3D SEEK_HOLE || whence =3D=3D SEEK_DATA))
+>  		return -EOPNOTSUPP;
+>
+> +	/*
+> +	 * A block that got smaller is stored as its compressed clusters
+> +	 * followed by sparse ones, which are not a hole. Only a block that
+> +	 * starts with a sparse cluster is a hole, but iomap does not know
+> +	 * about blocks. Report the whole file as data.
+> +	 */
+> +	if (NInoCompressed(NTFS_I(inode)))
+> +		return generic_file_llseek_size(file, offset, whence,
+> +						inode->i_sb->s_maxbytes,
+> +						i_size_read(inode));
+> +
+>  	switch (whence) {
+>  	case SEEK_HOLE:
+>  		inode_lock_shared(inode);
 
-Tested in QEMU on a volume with 4 KiB clusters: the copy of a compressed
-1 MiB file differs from the original without this change, and is
-identical with it. So are the copies of a compressed file with a real hole
-and of one that mixes text and random data.
+[Severity: Medium]
+Can this NInoCompressed() check race with enabling compression via
+setxattr()?
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
- fs/ntfs/file.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+NInoCompressed() is checked before inode_lock_shared(inode) is acquired
+in the SEEK_HOLE and SEEK_DATA cases.  On an empty regular file, another
+thread can set FILE_ATTR_COMPRESSED via setxattr() and write compressed
+data before lseek() takes the lock:
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 0e168ed348be..2b13a00572ea 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -720,6 +720,17 @@ loff_t ntfs_file_llseek(struct file *file, loff_t offset, int whence)
- 	    (whence == SEEK_HOLE || whence == SEEK_DATA))
- 		return -EOPNOTSUPP;
- 
-+	/*
-+	 * A block that got smaller is stored as its compressed clusters
-+	 * followed by sparse ones, which are not a hole. Only a block that
-+	 * starts with a sparse cluster is a hole, but iomap does not know
-+	 * about blocks. Report the whole file as data.
-+	 */
-+	if (NInoCompressed(NTFS_I(inode)))
-+		return generic_file_llseek_size(file, offset, whence,
-+						inode->i_sb->s_maxbytes,
-+						i_size_read(inode));
-+
- 	switch (whence) {
- 	case SEEK_HOLE:
- 		inode_lock_shared(inode);
--- 
-2.47.3
+CPU0                                CPU1
+ntfs_file_llseek(SEEK_DATA)
+  NInoCompressed() -> false
+                                    vfs_setxattr("system.ntfs_attrib")
+                                      inode_lock(inode)
+                                      ntfs_new_attr_flags()
+                                        NInoSetCompressed(ni)
+                                      inode_unlock(inode)
+                                    ntfs_file_write_iter()
+                                      inode_lock(inode)
+                                      ntfs_compress_write()
+                                      inode_unlock(inode)
+  inode_lock_shared(inode)
+  iomap_seek_data()                 <-- sees sparse tail as hole
 
+iomap_seek_hole() or iomap_seek_data() then runs on the compressed file
+and reports the trailing sparse clusters of compressed blocks as holes,
+defeating the fix.
+
+Checking NInoCompressed() after acquiring inode_lock_shared(inode)
+inside the SEEK_HOLE and SEEK_DATA cases, as ntfs_fallocate() does
+under inode_lock(), closes the race while keeping the other whence
+cases lockless.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227213641.1851=
+627-1-luciano@lucianonery.dev?part=3D1
