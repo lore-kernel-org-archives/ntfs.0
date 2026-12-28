@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438007;
-	b=s/FPRQXWI+csp3mZWfDCUIq10k6pOVr8bX+P1qUoklgUq9LTs0DgCILwpSumbwP/4PvM
-	 wCz1dh6BGvrM+T8wbg3WWQ6QmSf+JXei6JYC30bTiu4O9HWSOhGS1q/Ch2k5KDk+htvzK
-	 d1OfGzAA7aPofgzXMDnfycKRE3ybO4W1TIL07X0/X2wcj+I+rDxly8l86Uc+xD5aL+C/z
-	 WaUDXvPivMeHf/SXh8hC0dOJwOxRMaizX9g9rG4GKUZE5/qDlD0CyotbIIaOMN16Sr0uP
-	 dHcF74MgNsr54aZMDQLa+oacNACBPTY1j7s7XYVTDgN1sFnC75Lfg6ioR+biGtlNOJA==
+	t=1798439867;
+	b=fu6TTPNHXYgq8hsQx2F4FB3GtuluJMAFX7XpFYja9yx+NfZ3lk7NzYw84BOix+9I49fC
+	 KBv9/YBrdIdzQrE4QzFZru3XPHu7CYrmojhTnTQMQQKc7IY4evXZASsOXB8hcb9WYei1R
+	 iCJjt9ouYaal7e6q4pheTASPcjjnQbZqwElBfVlaes3iuCfalx/etTv2dT3v3p8FrBh40
+	 OhyD3ZWS6PPYWoRntbeNZBIeO1mwH9Iremv0ucM7dpxXaATtD+/gLadYwCXXouTt5rNeN
+	 z/gW0vTyI7SFtmL+H8XeikTlB/pnMyiQQ/r/WECKXoRnJTPLGVUjwCFsxRLaIfdwSaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438007;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tWp7TZ5BuIS47mtQ7ULVZ6Q4HCHuUYgvpW5iAl8mlMQ=;
-	b=Ub8DQYHbWLqzgXDOeu1TrWzypz4zdhznuDF6dXN14SpwotlfZNc+R4anNBB+mF6lhE2c
-	 VkXEDdL0ltDkYk3Ij4vY1IEVbnhpxww041nL2P/jRoCovK14VlVoLNMRFoiqibhF9c+hQ
-	 uL8rV8hX465FFztJN1rdoVCUGve0iue81YUWxqX3ArRboXzE1n+0m6gdA7Yl/7s5lij1+
-	 i9/q53ZvYI60KC3qx/iqwCtTlaydBqvtQPUQ+TFrXHaW9snlXvrU1TmkNRq9IC295sd64
-	 nT9g9yVhD7nqgTpTgkymJMxGtFOrkCpl8Woo3049QCOhS0LrD3MdkG9WDQ7rP221g0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439867;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xWWiGDmBYBztSeR7GiDG6TvVG4mZej6tWPcXuTLD6vg=;
+	b=NqhX+KYtrsyGBQxSPzDJ1gaoKqM1ZPHji1wS+b4cl9dLF3rHALP69YzxA7iTzGZ+Eaas
+	 3xhiPingQCJoKqXgEjXOuf3Fm4TbF8Mz5Py5hs7TAUlX+LHfa7i5pnsltKCcVMuavsbRO
+	 exV5ZR1ZIPluM7OiOIMlAm4+ybmY9YwuY8zCW3rwqO+HQlE23rWnCcWXs/cv/OtdokDUy
+	 DSSfELJaE9Ym08DycR6h5OWXjtN29lyeibf8a+XZZdXE065/05z52UNvWqMojgQ+uD8Lc
+	 SAPaP8fbX6jSHMGaxexAxHYlq6zX20tv1BDrRhVjYrYyb2FhYBao9wpmJhCvbSe7ftQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxiPL4wU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60EA606A682
-	for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 06:06:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxiPL4wU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA841F000D9;
-	Mon, 28 Dec 2026 06:06:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438007;
-	bh=tWp7TZ5BuIS47mtQ7ULVZ6Q4HCHuUYgvpW5iAl8mlMQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cxiPL4wUjef8hcSW3xmKAHKy0XCQMjsJaqg9uoD1rniA/64A7FZB228JQgGAbfYD3
-	 tqP07Yl7MQ1RJjHv42qumtzUxkTmgQ28FQKFzinpS9DXAcbQSoOrCfffHzrDtyr9NY
-	 +MZd5MkrKsWBes9g1KAH9ptUg8kGV3MmBAEPPvlwFRfsQE5km8kYZSBpFvC03dGo6Z
-	 8x5sgtRGW682bdcwmLMxkB7GHmoEinwR9t8FAE5EVVyQfvDvL1js2e4MjTD6b+TJFH
-	 jls1C4XrtGND+FSUbt8SSi1H7KzxIFIpKXT9zsff1qwyRD2jVMM1/vWtqp9aBQWTpY
-	 UhX/p0hzgp4Fg==
-Message-ID: <sashiko-outbox-290042@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ntfs: don't pin $DATA attribute inodes in
- ntfs_writepages()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261228055344.2084116-1-wahidzk0091@gmail.com>
-References: <20261228055344.2084116-1-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F81606A683
+	for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 06:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F81606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 28f0fcd8028911f29a56ed5b684f684d-20261228
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:1c1a95ad-7059-4607-a7f9-0d15097af792,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:2a1cafd3b2f1d89a57bd277254dd0bc2,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 28f0fcd8028911f29a56ed5b684f684d-20261228
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1016194582; Mon, 28 Dec 2026 14:37:32 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v2 0/2] ntfs: refresh stale mappings after a runlist change
+Date: Mon, 28 Dec 2026 14:37:26 +0800
+Message-Id: <20261228063728.482560-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,32 +71,60 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:06:46 +0000
+Content-Transfer-Encoding: 8bit
 
-> ntfs_writepages() holds an extra inode reference while it submits bios,
-> so that the final iput() of an unlinked inode cannot wait for writeback
-> from inside that writeback.
->=20
-> A named stream inode is unhashed when the stream is removed. If that
-> happens while the flusher writes the stream back, the iput() in
-> ntfs_writepages() can be the last one. ntfs_drop_big_inode() does not
-> keep an unhashed inode under I_SYNC, so it is evicted, and evict() waits
-> for the writeback that this worker is running:
->=20
->   INFO: task kworker/u16:1:48 blocked for more than 20 seconds.
->   Workqueue: writeback wb_workfn (flush-7:0)
->   Call Trace:
->    inode_wait_for_writeback+0x219/0x320
->    evict+0x2e1/0xa00
-> [ ... ]
-> clean. The hang also reproduces on v7.4.
->=20
-> Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+The first patch only routes the replacement of a runlist array through a
+helper.  The second adds a change counter to the runlist and lets the
+writeback path notice that its cached mapping predates a change.
 
-Sashiko has reviewed this patch and found no issues.
+Changes since the previous posting:
+- The metadata read patch is dropped.  Readahead fills the folios that
+  the index and $MFT reads ask for and ntfs_readahead() does not look at
+  any counter, so those readers took the folio on the lockless path and
+  never reached the check.  Clearing the folio and reading it again, the
+  first repair I tried, fails as well: iomap tracks uptodate per block in
+  folio->private, so the second read submits no bio and the read fails.
+  A load of concurrent xattr, write and fallocate crossed a release 4381
+  times and all 4381 reads failed that way, where the same load without
+  that patch reported no errors and no warnings.
+- The writeback patch counts runlist changes instead of cluster releases.
+  A cached mapping also goes stale when a runlist is truncated, expanded
+  or repacked without a cluster being released, which a release counter
+  cannot see.  The counter is per runlist, so a change of one attribute
+  no longer disturbs the writeback of another, it is read in the same
+  lock section as the mapping, and it stays alone where more of the
+  on-disk mapping is only decoded.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228055344.2084=
-116-1-wahidzk0091@gmail.com?part=3D1
+Measured on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs, on
+the load above: the counter forced 656 remaps where a cached mapping
+would have been reused, out of 87818 mapping lookups, and each of the 656
+had folios dirty or under writeback beyond the cached offset.  No data
+was lost on re-read after dropping the page cache.  The only reports were
+four maple_tree RCU notices from the mm side with no ntfs frame in the
+backtrace.  Both patches build on their own on the current ntfs-next tip
+and were compile-tested on x86_64 and um with W=1.
+
+The patch that rolls back an attribute left extended by a failed lookup,
+posted as 1/6 of the size_lock series, builds on 5/5 of that series and
+goes out once it is merged.
+
+Hongling Zeng (2):
+  ntfs: install runlist arrays through a helper
+  ntfs: don't reuse a cached writeback mapping after a runlist change
+
+ fs/ntfs/attrib.c   | 28 ++++++++++++++--------------
+ fs/ntfs/attrlist.c |  4 ++--
+ fs/ntfs/compress.c |  2 +-
+ fs/ntfs/file.c     |  2 +-
+ fs/ntfs/inode.c    |  4 ++--
+ fs/ntfs/iomap.c    | 10 ++++++++--
+ fs/ntfs/mft.c      |  7 +++++--
+ fs/ntfs/runlist.c  | 32 +++++++++++++++++++++++++++++---
+ fs/ntfs/runlist.h  | 16 ++++++++++++++++
+ 9 files changed, 78 insertions(+), 27 deletions(-)
+
+
+base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
+-- 
+2.25.1
+
