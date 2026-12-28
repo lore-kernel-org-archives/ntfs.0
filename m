@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798420271;
-	b=hY3y3vM33Dcyuxo978b93kA4ife0fMXpHspZxvtmzlE48mPkyF0NELahjeZtiNIcNGqj
-	 NIXdksgEikJGzSkShYONrWOEknkF62V03FqvM4hNW4s1vhX0tuQvlR4Y21VKa95hpRg16
-	 kfTunJcGYdIQDbhi2Fd1aSso+HFmrFp5e1MqLPGAPll4y4dMFaBB00vTDWfqVjgI9D4e0
-	 4d+DLfumCLZJ3wKqrvs2HJBKHpYUKyMtviXgdMuQfiAKVKhol+f7e/pilu57hzuWFcn1i
-	 DT/jXVwSyhm8yR4hqtl1G4xdzSj8Jk6d42lTTnQKg9D7pU9eMpPVLc5Ituo9pUN0IaA==
+	t=1798432249;
+	b=WVY2SjTVVbVDymCwmeM6J6sZ+XEomnlkCLM/KGPxUXUdIQlAKcGJFruAAgK0ZVFWrBi3
+	 sSbWeGvKbxC2UaBrZq7eWtwXriB9Zzg7/2fy81fwQuA6IPbpmmXHEZJfeYYDcPH2+4tEI
+	 C05vQ+aAEuvbFhTZP+8diz2lIaq1M04YrJOXCCo0xE/H5+ntzrOTGYMZL2GyAGBJoOTXT
+	 n55SWOg/9etOMB2SuzUn8Ugcq8dA+Wr5iLcEhIEjoXILbkdyjQBp51xqs8NK244P0J+xx
+	 LXMK5QIt/XQn+ekvOnX/tDaOVFGc7cduIAy9IrEafAkN14YSzAHjyGqOtRO5M9grk2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798420271;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dF3190yo1VmcCQWTEZsAdNFyT5Ht+a8RL5QfXUgsgh8=;
-	b=AGD6jqUKtJS6Nf4MNrbkefOabIwO608CEELdt4Yo6g/fRp4bdAyathOgkRYQC5KOebKq
-	 BYUZqKjLrdxQXhlj6s2d7HuisxR8I4t1swTamIhQ8EfQ/61wulUsOVdvIXko2ns0g2CSH
-	 JDSB1NsQ7vLFcBzvwiXsOCGtk9ojYCQmaHyWI88scpOxDUlHe5xKsGhgE7U2mvuR2bOgj
-	 0z+x+GbXXwX0MRgaViLIZJ6hta7NpJqP2fDtlkegjKfqPv7xoiquHiRnbmdTM74zomywF
-	 /LFj/yvHKKIlVkagCDb0NIXojJdbb9Lh8OQRGvUTUDL4RsO+eIPbZFdaBBCQCfDdybA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798432249;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UKP5AZRhwbcwSXbZl7KbtxIH+YWNb5Ewdg4s3mfDhXs=;
+	b=CG9iih8RQmPnyUPkqiF37D2Xln8evbCWWaeE+O6TduraJCWRweJkg0F8cD0FidHHHD6b
+	 OYA5Mq8kwJBuKyMQeLm9sih0K8Llfx70C580gFZxduJtIGjtgknyH91y+y1R40QjoWeCy
+	 wT8NOR2XZrWjL67+ZXd3zWWj2wjABlzLI2OXMgRpTWKNuRvKJmDsxnr5ToBwWTqkLTFI9
+	 MdMEouZnHoVQZAbom8xb4wpwkfUdtIflxp5Zpo44OeHf9lYuecUuROI8B6VWxsmZBbgDh
+	 ewQfqcfE4GBA9OynwxU+k1/vvETG1uPFYKVVumRbCijiSKSVkmQ5rmR2NFeOrRLOp7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWiSr2E+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBDLsofk;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DED9606A31F
-	for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 01:11:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082F4606A31F
+	for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 04:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082F4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWiSr2E+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBFB81F000D9;
-	Mon, 28 Dec 2026 01:11:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798420270;
-	bh=dF3190yo1VmcCQWTEZsAdNFyT5Ht+a8RL5QfXUgsgh8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dWiSr2E+22MYIRavi6+rz8iZFXcOisoNWIapfdNKbAnDoqju1zm91haUctT5JtvfQ
-	 bjOCHlGN8cI+AXdxU5yNxrCVI3mxoqXvfZ7NJEek9KAHAbruP5Bozda1qN2/H9LlUP
-	 1s0rftBtUcGgEmwMyLeC/P96gptl/plj5XQRLqXhx/nuvrerxL8Jmki06+LTY+Xizx
-	 LH8FuYrIZ3UtrCDjr1aIoAb0ubbTXtR+lBEIQ7wBeH3Tbij87mA5wJPaZm/axvnBZK
-	 tilOSYYMSvALbXQnnEScvnXz4ItzDn3WP771KFP4JoLzGOv1/plnc0IZifyJnKKc/C
-	 PL+2gxB5iPFzg==
-Message-ID: <sashiko-outbox-289903@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ntfs: don't pin $DATA attribute inodes in
- ntfs_writepages()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261228005939.1991017-1-wahidzk0091@gmail.com>
-References: <20261228005939.1991017-1-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBDLsofk
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f717c964faso39485295ad.2
+        for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 20:30:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798432248; x=1799037048; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UKP5AZRhwbcwSXbZl7KbtxIH+YWNb5Ewdg4s3mfDhXs=;
+        b=GBDLsofkYQ72hwfA3sGOLkAGizi51Ta2Nnd2qYQnOyGgPG6Q/2RJ48syLbDeZCxR0+
+         xMi77zDmNvGwTWni/oG/yUm6tZqUeLmtKNx5ZcJN9987hePfGl1XX9c1BpdKcEZTknla
+         Sq7D9Id19r9RsKXQsyES0A+2kp2i7meZqXT9RmDxfPON8DV8Nj/AZ5+KBCLPKLG9oobs
+         kSh8ypcGqocsZes7V71hL7EPzhNAMW//7KNp63SUVYtbGyyAhv7wJab8YjlFxJDaJbfx
+         UV18TNdamQZ0vt2ev2Exso/i6MBAUhWSWJymCto6mNA8S2r4+bz5WVw5ZuaNVRFv5gYt
+         FcEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798432248; x=1799037048;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UKP5AZRhwbcwSXbZl7KbtxIH+YWNb5Ewdg4s3mfDhXs=;
+        b=awAB5rnB8xG3BVswl37aGi3TWpau3sVMCG7td7Aoxq/3kzyRIGJTmVemn3FOA7Bur4
+         yNTpjYcKyRyQDT8YFZN/kPf/P7+tw/lGM4oVPgRv6k1vUhm2ak76sm0LVNhqMIbJYL4S
+         H2wjBAlC1IZP8mA8OHyqgkZCIDVen4e3gP62MgYiJqpg7KsjwgXYC6gbMLrNirROP5Xg
+         8GMPL5RtLWxcT+Gab/KLvaH0aukO/n+JyX3I17YySEkfcYFC/1uOsWJoMz0T7yglvy+S
+         4J/yQ2xOUXrIoj46wcDOYLne09vNSVp0jvkBKitPUpG2ioQgqrIdgHq+uqSi8i7PsrW4
+         283Q==
+X-Forwarded-Encrypted: i=1; AL+hErGoyfdgbH1eQ5BbUymglb+cwotspAPRdGhBJDLhl8nuWBv6w6oeHPafuG0JflMSYDDyT3ZW@lists.linux.dev
+X-Gm-Message-State: AB4q+uHmOTGIQlbgY4UqSEWgUExC+k+Z+ZPKOiFMPyRed+HlChu5CCwU
+	Ja6FGhBP07wpU08Eyqx+hgBlr6ghg00vvpj0Y8GoVBhg97V4iztmMRDb1uBI8g==
+X-Gm-Gg: AZFdTZf6ax6VrvzEUD32AyUIw4akYnxX1EwU/39nqaWlOUGXsexRG7sfjMtN54h8Mfo
+	1YXIoeOwgmC137ViXtof14abUjgnzZ++qeWM+c5NH/I6pA0MFY5DHIREv99tIL84ulnB68Eg7Ug
+	Fg5wv8iEeNe+SFNQOZ25IjRlAh9DsVGVbiKNbTn5mRhM0itiYy2OTyn+ntmlKXMPfif3yePXrzH
+	gpUf/fY7TK6tW4SonF+4G95Kr+bFrWaYlTNqDjVrkZ+ec3qZm9lNEtC94QrNjYjgyPF4SHgUGb1
+	pSh8S+p9CTNLB3rowg4aAfMKy8OEfn8lL5WZPSWV+0uzC7iYR7IX2pNTksUhvm5+spI5pQ+6zPt
+	ZbFFo7LXG6sSpq3Hhhuk+iU26fbXjX/OHSNNyYWbqiwJYwihNSc/4I8I6v9aZ0HkqFmAjLrFRvb
+	iIYjafdDvvenEY6wYXwy4GskXSEiFJH9/d7bCQgCTmrMy2yLzA2uxraquX/Nm2rmGCjgnM8Q37l
+	CVjpxmK/+fDvmrQbUN0/Hjqk4SM3To2dBIrimMsaL/pgu57u88Djh+Izn6qekYEk5ajB6zYDefc
+	1UDA5xg6EXv9EfX4pJjWsJ65gZ8Y+01NUx+NOiQI1KxFBEwa3EcTktfcW4/hGSo//Y/uJASKew6
+	JZWHyMNc89RRsgfXxM5OC3nePSTTNpzLYFA==
+X-Received: by 2002:a17:903:3708:b0:2e4:b112:14d with SMTP id d9443c01a7336-2f772383b46mr161958935ad.54.1798432248017;
+        Sun, 27 Dec 2026 20:30:48 -0800 (PST)
+Received: from hyunchul-PC01.tail461a24.ts.net ([211.173.3.137])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f720de1eb5sm160014305ad.40.2026.12.27.20.30.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 20:30:47 -0800 (PST)
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>,
+	Baolin Liu <liubaolin@kylinos.cn>,
+	ntfs@lists.linux.dev,
+	Victor Probio Lopes <victor.probio@gmail.com>
+Subject: [PATCH v2] ntfs: reset $LogFile with bios and mark partial resets dirty
+Date: Mon, 28 Dec 2026 13:30:25 +0900
+Message-ID: <20261228043025.4008132-1-hyc.lee@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,32 +97,619 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 01:11:10 +0000
+Content-Transfer-Encoding: 8bit
 
-> ntfs_writepages() holds an extra inode reference while it submits bios,
-> so that the final iput() of an unlinked inode cannot wait for writeback
-> from inside that writeback.
->=20
-> A named stream inode is unhashed when the stream is removed. If that
-> happens while the flusher writes the stream back, the iput() in
-> ntfs_writepages() can be the last one. ntfs_drop_big_inode() does not
-> keep an unhashed inode under I_SYNC, so it is evicted, and evict() waits
-> for the writeback that this worker is running:
->=20
->   INFO: task kworker/u16:1:48 blocked for more than 20 seconds.
->   Workqueue: writeback wb_workfn (flush-7:0)
->   Call Trace:
->    inode_wait_for_writeback+0x219/0x320
->    evict+0x2e1/0xa00
-> [ ... ]
-> clean. The hang also reproduces on v7.4.
->=20
-> Fixes: 77dc384207d5 ("ntfs: avoid self-deadlock during inode eviction")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Resetting $LogFile through the block device page cache can overwrite
+the wrong folios.  With 4 KiB pages on 32-bit systems the physical
+page index wraps at 16 TiB.  The reset also reads data it is about to
+overwrite and only waits for writeback of the first cluster.
 
-Sashiko has reviewed this patch and found no issues.
+Write each run with 64-bit sector numbers and a single page of 0xff
+bytes.  Drain the bios for each run and flush the device before marking
+the log empty.  On failure, record the error and keep the volume
+read-only even with errors=continue.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228005939.1991=
-017-1-wahidzk0091@gmail.com?part=3D1
+A read-only unmount will not persist the error.  If any reset bio was
+submitted or the initial mount repaired $Bitmap for $BadClus, commit
+and flush VOLUME_IS_DIRTY after dropping the reset locks.  Track
+submission across runs so an early allocation failure leaves an
+untouched volume clean while a later failure still prompts chkdsk.
+Defer panic on nested errors during initial mount until the original
+reset error is reported.
+
+Fixes: 5218cd102aec ("ntfs: update misc operations")
+Reported-by: Victor Probio Lopes <victor.probio@gmail.com>
+Closes: https://lore.kernel.org/linux-fsdevel/CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com/
+Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
+---
+Changes since v1 [1]
+
+- On reset failure, commit and flush VOLUME_IS_DIRTY before falling
+  back to read-only mode.
+- Share the $Volume commit code with the read-only remount path.
+  On reset failure, try to flush even if the $Volume write fails.
+
+[1] https://lore.kernel.org/ntfs/20261224023438.2840822-1-hyc.lee@gmail.com/
+
+ fs/ntfs/bdev-io.c |  48 ---------
+ fs/ntfs/logfile.c | 242 ++++++++++++++++++++++------------------------
+ fs/ntfs/logfile.h |   2 +-
+ fs/ntfs/ntfs.h    |   1 -
+ fs/ntfs/super.c   | 133 +++++++++++++++----------
+ 5 files changed, 196 insertions(+), 230 deletions(-)
+
+diff --git a/fs/ntfs/bdev-io.c b/fs/ntfs/bdev-io.c
+index afb1d1df37e0..7db940ca50b5 100644
+--- a/fs/ntfs/bdev-io.c
++++ b/fs/ntfs/bdev-io.c
+@@ -70,51 +70,3 @@ int ntfs_bdev_read(struct block_device *bdev, char *data, loff_t start, size_t s
+ 		invalidate_kernel_vmap_range(data, size);
+ 	return error;
+ }
+-
+-/*
+- * ntfs_bdev_write - Update block device contents via page cache
+- * @sb:		super block of the mounted NTFS filesystem
+- * @buf:	source buffer containing data to write
+- * @start:	starting byte offset on the block device
+- * @size:	number of bytes to write
+- *
+- * Writes @size bytes from @buf to the block device (sb->s_bdev) starting
+- * at byte offset @start. The write is performed entirely through the page
+- * cache of the block device's address space.
+- */
+-int ntfs_bdev_write(struct super_block *sb, void *buf, loff_t start, size_t size)
+-{
+-	pgoff_t idx, idx_end;
+-	loff_t offset, end = start + size;
+-	u32 from, to, buf_off = 0;
+-	struct folio *folio;
+-
+-	idx = start >> PAGE_SHIFT;
+-	idx_end = end >> PAGE_SHIFT;
+-	from = start & ~PAGE_MASK;
+-
+-	if (idx == idx_end)
+-		idx_end++;
+-
+-	for (; idx < idx_end; idx++, from = 0) {
+-		u32 len;
+-
+-		folio = ntfs_read_metadata_folio(sb->s_bdev->bd_mapping, idx);
+-		if (IS_ERR(folio)) {
+-			ntfs_error(sb, "Unable to read %ld page", idx);
+-			return PTR_ERR(folio);
+-		}
+-
+-		offset = (loff_t)idx << PAGE_SHIFT;
+-		to = min_t(u32, end - offset, PAGE_SIZE);
+-		len = to - from;
+-
+-		memcpy_to_folio(folio, from, buf + buf_off, len);
+-		buf_off += len;
+-		folio_mark_uptodate(folio);
+-		folio_mark_dirty(folio);
+-		folio_put(folio);
+-	}
+-
+-	return 0;
+-}
+diff --git a/fs/ntfs/logfile.c b/fs/ntfs/logfile.c
+index cdc951309d0c..0f538dd812dc 100644
+--- a/fs/ntfs/logfile.c
++++ b/fs/ntfs/logfile.c
+@@ -627,155 +627,139 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
+ 	return false;
+ }
+ 
++struct ntfs_logfile_io {
++	struct completion done;
++	atomic_t pending;
++	int error;
++};
++
++static void ntfs_logfile_end_io(struct bio *bio)
++{
++	struct ntfs_logfile_io *io = bio->bi_private;
++
++	if (bio->bi_status)
++		cmpxchg(&io->error, 0, blk_status_to_errno(bio->bi_status));
++	bio_put(bio);
++	if (atomic_dec_and_test(&io->pending))
++		complete(&io->done);
++}
++
++static int ntfs_reset_logfile_run(struct block_device *bdev, struct page *page,
++				  loff_t start, u64 bytes, bool *submitted)
++{
++	const u64 cache_max = ((u64)ULONG_MAX << PAGE_SHIFT) | (PAGE_SIZE - 1);
++	u64 cache_end = min(start + bytes - 1, cache_max);
++	u64 first = (u64)start >> PAGE_SHIFT;
++	u64 last = cache_end >> PAGE_SHIFT;
++	struct ntfs_logfile_io io = { .pending = ATOMIC_INIT(1) };
++	int err = 0, invalidate_err;
++
++	/*
++	 * Only the cache range is limited by pgoff_t on 32-bit.
++	 * Boundary folios may contain dirty data outside the log.
++	 */
++	if (first <= last) {
++		err = sync_blockdev_range(bdev, start, cache_end);
++		if (err)
++			return err;
++		err = invalidate_inode_pages2_range(bdev->bd_mapping, first, last);
++		if (err)
++			return err;
++	}
++
++	init_completion(&io.done);
++	while (bytes && !READ_ONCE(io.error)) {
++		unsigned int len = min_t(u64, bytes, BIO_MAX_VECS * PAGE_SIZE);
++		struct bio *bio;
++
++		bio = bio_alloc(bdev, DIV_ROUND_UP(len, PAGE_SIZE),
++				REQ_OP_WRITE | REQ_META, GFP_NOFS);
++		bio->bi_private = &io;
++		bio->bi_end_io = ntfs_logfile_end_io;
++		bio->bi_iter.bi_sector = ntfs_bytes_to_bio_sector(start);
++		start += len;
++		bytes -= len;
++		while (len) {
++			unsigned int n = min_t(unsigned int, len, PAGE_SIZE);
++
++			__bio_add_page(bio, page, n, 0);
++			len -= n;
++		}
++		atomic_inc(&io.pending);
++		*submitted = true;
++		submit_bio(bio);
++		cond_resched();
++	}
++
++	/* The submitter holds the initial reference. */
++	if (!atomic_dec_and_test(&io.pending))
++		wait_for_completion_io(&io.done);
++	err = io.error;
++
++	/* Compressed reads can repopulate boundary folios during I/O. */
++	if (first > last)
++		return err;
++	invalidate_err = invalidate_inode_pages2_range(bdev->bd_mapping, first, last);
++	return err ?: invalidate_err;
++}
++
+ /*
+  * ntfs_empty_logfile - empty the contents of the LogFile journal
+  * @log_vi:	struct inode of loaded journal LogFile to empty
++ * @submitted:	true if any write bio was submitted
+  *
+- * Empty the contents of the LogFile journal @log_vi and return 'true' on
+- * success and 'false' on error.
+- *
+- * This function assumes that the LogFile journal has already been consistency
+- * checked by a call to ntfs_check_logfile() and that ntfs_is_logfile_clean()
+- * has been used to ensure that the LogFile is clean.
++ * The caller must check the log and rule out hibernation first.
+  */
+-bool ntfs_empty_logfile(struct inode *log_vi)
++int ntfs_empty_logfile(struct inode *log_vi, bool *submitted)
+ {
+-	s64 vcn, end_vcn;
+ 	struct ntfs_inode *log_ni = NTFS_I(log_vi);
+ 	struct ntfs_volume *vol = log_ni->vol;
+-	struct super_block *sb = vol->sb;
+-	struct runlist_element *rl;
++	struct block_device *bdev = vol->sb->s_bdev;
++	struct page *page;
+ 	unsigned long flags;
+-	int err;
+-	bool should_wait = true;
+-	char *empty_buf = NULL;
+-	struct file_ra_state *ra = NULL;
++	s64 vcn, end_vcn;
++	int err = 0;
+ 
+-	ntfs_debug("Entering.");
+-	if (NVolLogFileEmpty(vol)) {
+-		ntfs_debug("Done.");
+-		return true;
+-	}
++	*submitted = false;
++	page = alloc_page(GFP_NOFS);
++	if (!page)
++		return -ENOMEM;
++	memset(page_address(page), 0xff, PAGE_SIZE);
+ 
+-	/*
+-	 * We cannot use ntfs_attr_set() because we may be still in the middle
+-	 * of a mount operation.  Thus we do the emptying by hand by first
+-	 * zapping the page cache pages for the LogFile/DATA attribute and
+-	 * then emptying each of the buffers in each of the clusters specified
+-	 * by the runlist by hand.
+-	 */
+-	vcn = 0;
+ 	read_lock_irqsave(&log_ni->size_lock, flags);
+ 	end_vcn = (log_ni->initialized_size + vol->cluster_size_mask) >>
+ 			vol->cluster_size_bits;
+ 	read_unlock_irqrestore(&log_ni->size_lock, flags);
++
++	filemap_invalidate_lock(log_vi->i_mapping);
+ 	truncate_inode_pages(log_vi->i_mapping, 0);
+ 	down_write(&log_ni->runlist.lock);
+-	rl = log_ni->runlist.rl;
+-	if (unlikely(!rl || vcn < rl->vcn || !rl->length)) {
+-map_vcn:
+-		err = ntfs_map_runlist_nolock(log_ni, vcn, NULL);
+-		if (err) {
+-			ntfs_error(sb, "Failed to map runlist fragment (error %d).", -err);
+-			goto err;
+-		}
+-		rl = log_ni->runlist.rl;
+-	}
+-	/* Seek to the runlist element containing @vcn. */
+-	while (rl->length && vcn >= rl[1].vcn)
+-		rl++;
+-
+-	err = -ENOMEM;
+-	empty_buf = kvzalloc(vol->cluster_size, GFP_NOFS);
+-	if (!empty_buf)
+-		goto err;
+-
+-	memset(empty_buf, 0xff, vol->cluster_size);
++	for (vcn = 0; vcn < end_vcn; ) {
++		struct runlist_element *rl;
++		s64 offset, len, lcn;
+ 
+-	ra = kzalloc_obj(*ra, GFP_NOFS);
+-	if (!ra)
+-		goto err;
+-
+-	file_ra_state_init(ra, sb->s_bdev->bd_mapping);
+-	do {
+-		s64 lcn;
+-		loff_t start, end;
+-		s64 len;
+-
+-		/*
+-		 * If this run is not mapped map it now and start again as the
+-		 * runlist will have been updated.
+-		 */
+-		lcn = rl->lcn;
+-		if (unlikely(lcn == LCN_RL_NOT_MAPPED)) {
+-			vcn = rl->vcn;
+-			kvfree(empty_buf);
+-			empty_buf = NULL;
+-			kfree(ra);
+-			ra = NULL;
+-			goto map_vcn;
++		rl = ntfs_attr_find_vcn_nolock(log_ni, vcn, NULL);
++		if (IS_ERR(rl)) {
++			err = PTR_ERR(rl);
++			break;
+ 		}
+-		/* If this run is not valid abort with an error. */
+-		if (unlikely(!rl->length || lcn < LCN_HOLE))
+-			goto rl_err;
+-		/* Skip holes. */
+-		if (lcn == LCN_HOLE)
++		/* Mapping an extent can merge runs across vcn. */
++		offset = vcn - rl->vcn;
++		len = min(rl->length - offset, end_vcn - vcn);
++		vcn += len;
++		if (rl->lcn == LCN_HOLE)
+ 			continue;
+-		start = NTFS_CLU_TO_B(vol, lcn);
+-		len = rl->length;
+-		if (rl[1].vcn > end_vcn)
+-			len = end_vcn - rl->vcn;
+-		end = NTFS_CLU_TO_B(vol, lcn + len);
+-
+-		page_cache_sync_readahead(sb->s_bdev->bd_mapping, ra, NULL,
+-			start >> PAGE_SHIFT, (end - start) >> PAGE_SHIFT);
+ 
+-		do {
+-			err = ntfs_bdev_write(sb, empty_buf, start,
+-						  vol->cluster_size);
+-			if (err) {
+-				ntfs_error(sb, "ntfs_dev_write failed, err : %d\n", err);
+-				goto io_err;
+-			}
+-
+-			/*
+-			 * Submit the buffer and wait for i/o to complete but
+-			 * only for the first buffer so we do not miss really
+-			 * serious i/o errors.  Once the first buffer has
+-			 * completed ignore errors afterwards as we can assume
+-			 * that if one buffer worked all of them will work.
+-			 */
+-			if (should_wait) {
+-				should_wait = false;
+-				err = filemap_write_and_wait_range(sb->s_bdev->bd_mapping,
+-						start, start + vol->cluster_size);
+-				if (err)
+-					goto io_err;
+-			}
+-			start += vol->cluster_size;
+-		} while (start < end);
+-	} while ((++rl)->vcn < end_vcn);
+-	up_write(&log_ni->runlist.lock);
+-	kvfree(empty_buf);
+-	kfree(ra);
+-	truncate_inode_pages(log_vi->i_mapping, 0);
+-	/* Set the flag so we do not have to do it again on remount. */
+-	NVolSetLogFileEmpty(vol);
+-	ntfs_debug("Done.");
+-	return true;
+-io_err:
+-	ntfs_error(sb, "Failed to write buffer.  Unmount and run chkdsk.");
+-	goto dirty_err;
+-rl_err:
+-	ntfs_error(sb, "Runlist is corrupt.  Unmount and run chkdsk.");
+-dirty_err:
+-	NVolSetErrors(vol);
+-	err = -EIO;
+-err:
+-	kvfree(empty_buf);
+-	kfree(ra);
++		lcn = rl->lcn + offset;
++		err = ntfs_reset_logfile_run(bdev, page,
++					     ntfs_cluster_to_bytes(vol, lcn),
++					     ntfs_cluster_to_bytes(vol, len),
++					     submitted);
++		if (err)
++			break;
++	}
+ 	up_write(&log_ni->runlist.lock);
+-	ntfs_error(sb, "Failed to fill LogFile with 0xff bytes (error %d).",
+-			-err);
+-	return false;
++	filemap_invalidate_unlock(log_vi->i_mapping);
++	__free_page(page);
++	return err ?: blkdev_issue_flush(bdev);
+ }
+diff --git a/fs/ntfs/logfile.h b/fs/ntfs/logfile.h
+index dadb56fd0b18..47116e4414fc 100644
+--- a/fs/ntfs/logfile.h
++++ b/fs/ntfs/logfile.h
+@@ -241,5 +241,5 @@ struct log_client_record {
+ 
+ bool ntfs_check_logfile(struct inode *log_vi,
+ 		struct restart_page_header **rp);
+-bool ntfs_empty_logfile(struct inode *log_vi);
++int ntfs_empty_logfile(struct inode *log_vi, bool *submitted);
+ #endif /* _LINUX_NTFS_LOGFILE_H */
+diff --git a/fs/ntfs/ntfs.h b/fs/ntfs/ntfs.h
+index 6de2bdc22f25..0c93d1dbef15 100644
+--- a/fs/ntfs/ntfs.h
++++ b/fs/ntfs/ntfs.h
+@@ -293,6 +293,5 @@ struct folio *ntfs_read_metadata_folio(struct address_space *mapping,
+ 
+ /* From fs/ntfs/bdev-io.c */
+ int ntfs_bdev_read(struct block_device *bdev, char *data, loff_t start, size_t size);
+-int ntfs_bdev_write(struct super_block *sb, void *buf, loff_t start, size_t size);
+ 
+ #endif /* _LINUX_NTFS_H */
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index b204755f4992..6d861d171552 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -299,6 +299,70 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 
+ static int ntfs_sync_volume_dirty_state(struct ntfs_volume *vol);
+ 
++static int ntfs_commit_volume_flags(struct ntfs_volume *vol, bool flush_on_error)
++{
++	struct super_block *sb = vol->sb;
++	int err, flush_err;
++
++	/* ntfs_commit_inode() would discard the error. */
++	err = __ntfs_write_inode(vol->vol_ino, 1);
++	if (err) {
++		ntfs_warning(sb,
++			     "Failed to commit volume information flags.  Run chkdsk.");
++	} else if (NInoDirty(NTFS_I(vol->vol_ino))) {
++		ntfs_warning(sb,
++			     "Volume information flags remain dirty after commit.  Run chkdsk.");
++		err = -EIO;
++	}
++	if (err && !flush_on_error)
++		return err;
++
++	/* The $MFT write may have succeeded even if $MFTMirr failed. */
++	flush_err = blkdev_issue_flush(sb->s_bdev);
++	if (flush_err)
++		ntfs_warning(sb,
++			     "Failed to flush volume information flags.  Run chkdsk.");
++	return err ?: flush_err;
++}
++
++static int ntfs_start_logfile_reset(struct ntfs_volume *vol,
++				    bool bitmap_repaired)
++{
++	bool defer_panic, submitted;
++	int err;
++
++	if (NVolLogFileEmpty(vol))
++		return 0;
++
++	/* Defer panic so we can mark the volume dirty on failure. */
++	defer_panic = !sb_rdonly(vol->sb) && vol->on_errors == ON_ERRORS_PANIC;
++	if (defer_panic)
++		vol->on_errors = ON_ERRORS_CONTINUE;
++
++	err = ntfs_empty_logfile(vol->logfile_ino, &submitted);
++	if (err) {
++		NVolSetErrors(vol);
++
++		/* A read-only unmount skips the dirty bit update. */
++		if (submitted || bitmap_repaired) {
++			if (ntfs_sync_volume_dirty_state(vol))
++				ntfs_warning(vol->sb,
++					     "Failed to mark the volume dirty.");
++			else
++				ntfs_commit_volume_flags(vol, true);
++		}
++	}
++	if (defer_panic)
++		vol->on_errors = ON_ERRORS_PANIC;
++	if (err) {
++		ntfs_error(vol->sb, "Failed to reset LogFile (%d). Run chkdsk.",
++			   err);
++		return -EROFS;
++	}
++	NVolSetLogFileEmpty(vol);
++	return 0;
++}
++
+ static int ntfs_reconfigure(struct fs_context *fc)
+ {
+ 	struct super_block *sb = fc->root->d_sb;
+@@ -317,13 +381,13 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 			return err;
+ 	}
+ 
++	if (!(fc->sb_flags_mask & SB_RDONLY))
++		return 0;
++
+ 	/*
+ 	 * For the read-write compiled driver, if we are remounting read-write,
+ 	 * make sure there are no volume errors and that no unsupported volume
+-	 * flags are set.  Also, empty the logfile journal as it would become
+-	 * stale as soon as something is written to the volume and mark the
+-	 * volume dirty so that chkdsk is run if the volume is not umounted
+-	 * cleanly.
++	 * flags are set.
+ 	 *
+ 	 * When remounting read-only, mark the volume clean if no volume errors
+ 	 * have occurred.
+@@ -338,7 +402,7 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 				   es);
+ 			return -EROFS;
+ 		}
+-		if (NVolErrors(vol)) {
++		if (NVolErrors(vol) || NVolShutdown(vol)) {
+ 			ntfs_error(sb, "Volume has errors and is read-only%s",
+ 					es);
+ 			return -EROFS;
+@@ -356,12 +420,7 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 					le16_to_cpu(vol->vol_flags), es);
+ 			return -EROFS;
+ 		}
+-		if (vol->logfile_ino && !ntfs_empty_logfile(vol->logfile_ino)) {
+-			ntfs_error(sb, "Failed to empty journal LogFile%s",
+-					es);
+-			NVolSetErrors(vol);
+-			return -EROFS;
+-		}
++		return ntfs_start_logfile_reset(vol, false);
+ 	} else if (!sb_rdonly(sb) && (fc->sb_flags & SB_RDONLY)) {
+ 		/* Remounting read-only. */
+ 		/*
+@@ -394,28 +453,9 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 			}
+ 		}
+ 		if (NInoDirty(NTFS_I(vol->vol_ino))) {
+-			/* ntfs_commit_inode() would discard the error. */
+-			err = __ntfs_write_inode(vol->vol_ino, 1);
+-			if (err) {
+-				ntfs_warning(sb,
+-					"Failed to commit volume information flags.  Run chkdsk.");
++			err = ntfs_commit_volume_flags(vol, false);
++			if (err)
+ 				return err;
+-			}
+-			/*
+-			 * write_mft_record() redirties the record on
+-			 * -ENOMEM and still reports success.
+-			 */
+-			if (NInoDirty(NTFS_I(vol->vol_ino))) {
+-				ntfs_warning(sb,
+-					"Volume information flags remain dirty after commit.  Run chkdsk.");
+-				return -EIO;
+-			}
+-			err = blkdev_issue_flush(sb->s_bdev);
+-			if (err) {
+-				ntfs_warning(sb,
+-					"Failed to flush volume information flags.  Run chkdsk.");
+-				return err;
+-			}
+ 		}
+ 	}
+ 
+@@ -574,12 +614,9 @@ int ntfs_set_volume_flags(struct ntfs_volume *vol, __le16 flags)
+  * and every persistence point re-derives the on-disk bit from it; the
+  * last one, ntfs_put_super(), runs after evict_inodes() on a quiesced
+  * filesystem, so a volume that is read-write at unmount time cannot
+- * unmount clean.  A volume that is already read-only when the error is
+- * recorded (an earlier remount-ro) has no persistence point left and
+- * keeps whatever on-disk bit it had; that behaviour is unchanged.  The
+- * residual window is a crash between the error and the next
+- * persistence point.  errors=remount-ro keeps the superblock read-write
+- * and ntfs_error_work() persists the error state right away.
++ * unmount clean.  Runtime errors on SB_RDONLY mounts stay in memory.
++ * With errors=remount-ro, ntfs_error_work() marks the volume dirty
++ * in the emergency read-only state.
+  *
+  * This is the single point that persists the in-memory error state to disk.
+  * The runtime error paths only record NVolErrors() because they run under a
+@@ -1670,7 +1707,8 @@ static int ntfs_validate_badclus(const struct runlist *runlist, s64 clusters,
+  * before repairing $Bitmap, and let the later free-space scan account for
+  * the reservations without subtracting the bad-cluster count again.
+  */
+-static int load_and_check_badclus(struct ntfs_volume *vol)
++static int load_and_check_badclus(struct ntfs_volume *vol,
++				  bool *bitmap_repaired)
+ {
+ 	static __le16 bad_name[] = {
+ 		cpu_to_le16('$'), cpu_to_le16('B'),
+@@ -1754,6 +1792,7 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
+ 		err = blkdev_issue_flush(sb->s_bdev);
+ 		if (err)
+ 			return err;
++		*bitmap_repaired = true;
+ 		ntfs_warning(sb,
+ 			     "Marked %lld bad clusters as used in $Bitmap.",
+ 			     free_bits);
+@@ -1790,6 +1829,7 @@ static int load_system_files(struct ntfs_volume *vol)
+ 	struct restart_page_header *rp;
+ 	int err, ret = -EINVAL;
+ 	u8 saved_on_errors;
++	bool bitmap_repaired = false;
+ 
+ 	ntfs_debug("Entering.");
+ 	/* Get mft mirror inode compare the contents of $MFT and $MFTMirr. */
+@@ -2008,7 +2048,7 @@ static int load_system_files(struct ntfs_volume *vol)
+ 	saved_on_errors = vol->on_errors;
+ 	if (saved_on_errors == ON_ERRORS_PANIC)
+ 		vol->on_errors = ON_ERRORS_REMOUNT_RO;
+-	err = load_and_check_badclus(vol);
++	err = load_and_check_badclus(vol, &bitmap_repaired);
+ 	vol->on_errors = saved_on_errors;
+ 	if (err == -ENOMEM) {
+ 		ret = err;
+@@ -2023,18 +2063,9 @@ static int load_system_files(struct ntfs_volume *vol)
+ 			   err);
+ 	}
+ 
+-	/* If (still) a read-write mount, empty the logfile. */
+-	if (!sb_rdonly(sb) &&
+-	    vol->logfile_ino && !ntfs_empty_logfile(vol->logfile_ino) &&
+-	    vol->on_errors == ON_ERRORS_REMOUNT_RO) {
+-		static const char *es1 = "Failed to empty LogFile";
+-		static const char *es2 = ".  Mount in Windows.";
+-
+-		/* Convert to a read-only mount. */
+-		ntfs_error(sb, "%s.  Mounting read-only%s", es1, es2);
++	if (!sb_rdonly(sb) && ntfs_start_logfile_reset(vol, bitmap_repaired))
+ 		sb->s_flags |= SB_RDONLY;
+-		NVolSetErrors(vol);
+-	}
++
+ 	/* If on NTFS versions before 3.0, we are done. */
+ 	if (unlikely(vol->major_ver < 3))
+ 		return 0;
+
+base-commit: 2e776dbff0f60554ee49924e7b1937578d0b31a9
+-- 
+2.43.0
+
