@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798432625;
-	b=hQRNvkJ4gbZXXp6mErs/+1eIP2oPZc8bbeglH4bgo8B/z1b8WxES43lfjRbSeYwjRaCP
-	 tx0JXzYyaVBLM18uKIn8Nbp9kbstik1WhNsG+KE7p4WLl8LqftGWVTcNSPCjW7pQcMqB7
-	 opkBoZmSYcj6gb9fhZDDO6vYWYJvetEhJ3hMuJyBldgmp/6JOQpNUXSje2QTCKy4GKXn2
-	 0ItetLyC3VriyYl/DTbAx4hE/awrwP+2Qvq7M9PtgCX0TDgZIlgdzyRlK20SKzi9EeC4e
-	 hWr233LI/HmRC2RvgQkBHLKELwWFrJYG+jLwFbnVGUMhWkm/qsWJU/LijeoKPsprxDw==
+	t=1798433113;
+	b=niUJu3Sm/QOXYvs/kepdoY/VQ10jp+0m6N46nwiSUJy87O+lNFUQ7NiFNjouI+XLgDQj
+	 edTK616OchWIZfIPUIB9EpAxRqesA2L7p4PqxEM7iXtnIAJ/QyqDaF8SBsTiXfisQj6LW
+	 tSaugdjsANr7PCOAATHkXdUnVC1dQJa3VOYlOAxpygzc6/6JN9zLQHSi/NYUI5bggW90p
+	 EzTX1iAfe9mzJVTVFCFnRJO+L0kR2rqvBvyb2HQAUReEfGIE6o1gIrZj8S900X/mN5jit
+	 +zXyqZqs9WfnJUmxCqZBFMTkexIaD9qyFJ0uyayr8/T3WIsIOr80tqBMnLTeJuOI7zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798432625;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=oRYEWJh0ccSwdO61lmm6IppWDq5KOytyR8NDK2c/9rs=;
-	b=pS4JBI7S9xAQzgnMPz+YD9m4Y5gXk4OOroxXWjurgqnrCTnyrT0204hLc35uHAB1NsYG
-	 McNn2IemVi9PWhg0aT5z3mzYs0ytnGOESfHvFaNdz2b07yD9PFLg2vm1VfSTEGbZH4VOr
-	 RTRdCOruO1tDVEOQX7FtePZErw6Jbpuc74OIfuTKZFo0ZKurqTLrxjJ7lGNHmCCqcchy+
-	 nUVM/cLYHtXd3VaqfuXWkgDH6YXSZQwSkTEh3wqS3/E6C/81dhQPFL3WJqsOW51GG3tWb
-	 2L1ycHTnM9btdtx1zcnAmyOTtjZIIYtmL8ojbvcfWJ0U7owo6d/Y5IpgNTgxn85Fcyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433113;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zcyxPkigBdA1xeP/tzWIcXAWI7PIulAtIwTTxrtfm5E=;
+	b=NT1kMMsNjLzDM/nyxSZ0KaCz5Mu/+NOolSL0HSb/fxecTSzLQ1oBqY8Gv0XSRY8fFpCk
+	 ir+eXLmJPYhT0uEAQqXnfB2AxgdjR35kgErVqi2hCXx+PBdXzOIK7e3widkK4TeseFG82
+	 1YIoXTjVcak+Z7RS/5wgsAN+zGe56gI8Uf4URjM/n7pSYwlZsxRbIenuUGTm/pENUJooU
+	 i9Ou568vR4Vr0+/IsKR1L3La3ydEp5z9ej6vFkWMNxeIybIudtDmDo84XlQeD7ii2K6Sf
+	 sg+aRRN1/eEuwrCZTSY2b9GlemfwMIux4oLocPXf23YpAVw7cPMa8MMr08J1wXZZoGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l9RzgneZ;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ7LESaE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DC2606A31F
-	for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 04:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DC2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6B8606A31F
+	for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 04:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l9RzgneZ
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so2242319b3a.2
-        for <ntfs@lists.linux.dev>; Sun, 27 Dec 2026 20:37:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798432625; x=1799037425; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oRYEWJh0ccSwdO61lmm6IppWDq5KOytyR8NDK2c/9rs=;
-        b=l9RzgneZOKXRZgi7sCqUFJDKzkHOnxM7KYVzUv3mr9zkbhj/3qGzb69IHcaq7p9DI5
-         xS7CyOuEvW9qFc1Xvud139pnF6apQK53lb8yupVydT7o0QnW0sytLIFqXPn5nrITZ2yM
-         w11OSbJ1JUgyTjwzqSsshE1j9BQmx9hY/rsyBcEIkrAt8HszZTZAmbLiDMcwC6Fzafyk
-         hd4FMbA9SEyUWDjh+XLTYwCmL/SZhZfPOU/48zP+SZslbkpw+D+MfN3z7v1cqWczojWc
-         Cu8ueD/jAnksBzxVxvJOD0SZ+JNgW7E0Gm8s+jlJ+Z+7eu7i5Tn0BXB5fFDXKi3mUShN
-         3pdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798432625; x=1799037425;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oRYEWJh0ccSwdO61lmm6IppWDq5KOytyR8NDK2c/9rs=;
-        b=jB/6I89qzB4ifgeSgYBojEDUnbMZ1Xy9HbV+ZhaEa+3dxgmQjM1Ry73uXqbWDv+lZS
-         vy2CbdkynHRG635A869P/3shVk0M+rHx3y+by+g7kFSqk3MgQH9Z0bbiu2RhVD6GNAVV
-         Ny9CXIQQp6hXyt66bzvVaZiCV9RvZ/fDJ8y22fTiQoo4FXyGPn6USi6kQmyPGQZ7JQwZ
-         byfa1aAD9PdX+3st9srwdfLqxhUfZK79j81xTGxpEHV6UN6CV/WK7dWlYTyictCtNyIx
-         UwgYBj8XqoTrSyZq8pfNiVI09Ccq31U0CMlMX+boY2a/LZ4jyE1tMm4KAV8vo4K6VSov
-         WDoA==
-X-Forwarded-Encrypted: i=1; AL+hErEHIoutpb4RO6TFp0a3pmbhwZIo5JN81cnm2iWeykYGqI5G3bze5qoLpOStwzcMiHuAM/TN@lists.linux.dev
-X-Gm-Message-State: AB4q+uHq2m0w7A0L8HA+ru3j1LiKVfMZAJKMm4pxmHd7N5RAcWEkmWkE
-	obJIPKFX+by05C8Bh1rfHAO7F5c59h2ES1k8cROMR44nyn6f+sd4ZdzX
-X-Gm-Gg: AZFdTZftCk/hX0PohGzYsw7SOURLliRmvE8v9g/HADzuv7eMRsEZXNCrp/8DG4W0VDb
-	WhrK95pCONl630+sWOSvkaxXXoR4ud5qix99npmkiLH7CCJAubs/lAUUCbNtwKikxWIHaBwMnp9
-	KlbeGTxF+mTYrqFgaYiM+jOFBxwIbNggzp3kYru4xj52+GgXJQC2+b2HGiI2yIX9U8eY9Ldx78k
-	/Oyq17vKDXkuH41ZYnoJV0R83f4pemXH+xD3sQdWDCn9wVa8U5gO+uJvpRrTRRtk5F/XWpUKoW3
-	tQy/tQVq7sJoAx0ng/23iCusqnkPwHuyMuVDax/n9l2l54j/7moVziVahlaswI0Anrns02ZuA1n
-	kWnUN0geIw9EQvsIeLt79TXmGcOlCuR6YEgNo2L3WdkLCgODQbOCe4GLZ9U9bNFIZbOlGHh3s0W
-	gg8+rwCX1gti92b/UqtsLQBJrncwP457JOdHmdilMncdrJcl54GBlhiV0fqwGBDcKcdVaKgQ19s
-	0F+UGcGkJlESa9syXbjHM7c4ahqJdzBFVZKBtwxIIESRHFYtFuqPmRBF/5BealNlJdpqpzn0BzI
-	Q6PtvyA0TZvnU4XmLcIY1+THvJC/4Vm1Fdo3aTQ3gNlrS1hONTuCjHvxPnFuwKZ31hi+iAPvdbN
-	YQgeYL9S+/MpXUcPLuOdjRLCXKA==
-X-Received: by 2002:a17:903:1905:b0:2f7:e9b2:5b58 with SMTP id d9443c01a7336-2f7e9b262e5mr56420195ad.14.1798432624471;
-        Sun, 27 Dec 2026 20:37:04 -0800 (PST)
-Received: from localhost ([211.173.3.137])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ced1ae2esm54649305ad.6.2026.12.27.20.37.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 20:37:03 -0800 (PST)
-Date: Mon, 28 Dec 2026 13:37:01 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Dandan Wu <dand_wu@163.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
-	Dandan Wu <wudandan@kylinos.cn>, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v5 12/16] ntfs: trace volume synchronization, shutdown
- and errors
-Message-ID: <azHnbYU9amgy_lD2@hyunchul-PC01>
-References: <20261224070122.1439722-1-dand_wu@163.com>
- <20261224070122.1439722-13-dand_wu@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ7LESaE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5831F000D9;
+	Mon, 28 Dec 2026 04:45:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798433113;
+	bh=zcyxPkigBdA1xeP/tzWIcXAWI7PIulAtIwTTxrtfm5E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OQ7LESaEPztUxlB3e/SVnJXwKT5dFNqdXFqvCIYWWVT7RrXD1buqIVS8bxgioofG9
+	 B49rea1t+0OZ7o8f6FjiiJHZmyn6HdT3Zgm97RITAyAdlSpvGJ6sl81nOahGXprHkF
+	 GLiOicyJOiTZfWbbaY5fTz8nAmncYt/7e7rGJmRG9GcKMi7ZEA1M6IaB/MLb0uCZqs
+	 fo8OIPzUEsuZqgRNTqOVTKYkubZX++xkbYAVLd6cvp0IHpx91MpC7/pW79y0Iee30v
+	 xiMUVMjVpsgUOB0ETSY9+P75vgE+H3VF3vzveNCCrnDpZfHt2Rs+dXoClze2OjhlDx
+	 QeOf14qcilV2A==
+Message-ID: <sashiko-outbox-289976@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ntfs: reset $LogFile with bios and mark partial
+ resets dirty
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hyunchul Lee" <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261228043025.4008132-1-hyc.lee@gmail.com>
+References: <20261228043025.4008132-1-hyc.lee@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -99,20 +60,86 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224070122.1439722-13-dand_wu@163.com>
+Date: Mon, 28 Dec 2026 04:45:12 +0000
 
-On Thu, Dec 24, 2026 at 03:01:18PM +0800, Dandan Wu wrote:
-
-Hi Dandan,
-
-Could you check Sashiko's review comment for this patch?
-
-Other than that, this series looks good to me.
-
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: unchecked negative LCN in ntfs_empty_logfile() allows
+  volume overwrites
 --
-Thanks,
-Hyunchul Lee
+
+commit 8470cd14c900a8b7036e9280a08f0257a66435ac
+Author: Hyunchul Lee <hyc.lee@gmail.com>
+
+ntfs: reset $LogFile with bios and mark partial resets dirty
+
+This commit rewrites $LogFile emptying to submit direct 0xff write bios
+per run instead of going through the block device page cache, and commits
+and flushes VOLUME_IS_DIRTY if a reset fails after writing to disk or
+repairing $Bitmap.
+
+> diff --git a/fs/ntfs/logfile.c b/fs/ntfs/logfile.c
+> index cdc951309d0ca..0f538dd812dc8 100644
+> --- a/fs/ntfs/logfile.c
+> +++ b/fs/ntfs/logfile.c
+> @@ -627,155 +627,139 @@ bool ntfs_check_logfile(struct inode *log_vi, str=
+uct restart_page_header **rp)
+
+[ ... ]
+
+> +int ntfs_empty_logfile(struct inode *log_vi, bool *submitted)
+>  {
+
+[ ... ]
+
+> +		rl =3D ntfs_attr_find_vcn_nolock(log_ni, vcn, NULL);
+> +		if (IS_ERR(rl)) {
+> +			err =3D PTR_ERR(rl);
+> +			break;
+>  		}
+> -		/* If this run is not valid abort with an error. */
+> -		if (unlikely(!rl->length || lcn < LCN_HOLE))
+> -			goto rl_err;
+> -		/* Skip holes. */
+> -		if (lcn =3D=3D LCN_HOLE)
+> +		/* Mapping an extent can merge runs across vcn. */
+> +		offset =3D vcn - rl->vcn;
+> +		len =3D min(rl->length - offset, end_vcn - vcn);
+> +		vcn +=3D len;
+> +		if (rl->lcn =3D=3D LCN_HOLE)
+>  			continue;
+
+[ ... ]
+
+> +		lcn =3D rl->lcn + offset;
+> +		err =3D ntfs_reset_logfile_run(bdev, page,
+> +					     ntfs_cluster_to_bytes(vol, lcn),
+> +					     ntfs_cluster_to_bytes(vol, len),
+> +					     submitted);
+> +		if (err)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can a crafted $LogFile with rl->lcn =3D=3D LCN_DELALLOC (-1) cause
+ntfs_empty_logfile() to overwrite arbitrary volume clusters with 0xff?
+
+ntfs_mapping_pairs_decompress() allows on-disk lcn =3D=3D -1 runs without
+checking vol->nr_clusters, and ntfs_attr_find_vcn_nolock() returns any
+run with rl->lcn >=3D LCN_HOLE (-2).  Since this loop only skips LCN_HOLE,
+LCN_DELALLOC falls through to lcn =3D rl->lcn + offset.
+
+If an overlapping $ATTRIBUTE_LIST extent with lcn =3D=3D -1 starts before v=
+cn,
+__ntfs_runlists_merge() permits the overlap because its check requires
+both LCNs to be non-negative.  That yields offset >=3D 1, turning
+rl->lcn + offset into a valid cluster (such as LCN 0) that gets overwritten.
+
+When offset =3D=3D 0, lcn =3D=3D -1 passes a negative byte offset to
+ntfs_reset_logfile_run(), submitting an out-of-bounds bio and marking the
+volume dirty even though nothing was written.  Rejecting any run with
+rl->lcn < 0 with -EIO after skipping LCN_HOLE would avoid both cases.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228043025.4008=
+132-1-hyc.lee@gmail.com?part=3D1
