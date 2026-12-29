@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798527506;
-	b=Ui5GSqsMNjC3+WxFV1xoYtYBvMybp8vIUeSvartvRrAsyMVytNemIe91lIKsh/EAMtnM
-	 H3C+BDWf4Bs6RITAtaXis1XUdsoP703a1aFhm2SW55fwngbC8dJNOdJDh7csERAxJFVgM
-	 fYQf0LzXbAoJi5AKLL4SmcCC+V/nJRCwvcrIZ87Kpk2jmLbOXvK/vzmkaw3OQReNFEjnl
-	 kWqDWoFurI6O58c6l4P5XI9LJ/mBs0LzFmS/z2CoKSWFfbxawlc+ReMEi6qWu07ijl9zO
-	 oQGrr5uSL+DfqDGviqzjoH+fI90KbMI1xX+0GBHGA5eDZrj3JSUTjNL1l9PUCJsLvew==
+	t=1798528164;
+	b=VXllmP2j5AFBMOwLMyYduhNghH0AOhkQ6B9dVD6qwuVi86MUNTcgLImqG4xvl2hJLaPT
+	 SARvg3zYegxwsXi+VU8Cq1LMD36H5c0do6rkSjMwS1K1AKFLg80Y27eDr0q/qY3XgcH2j
+	 6XQhvzSaj1bxR80MEF4RbkJYOvvB02/mZ9cL5+UNS33+/ctABTih4tUVR24yYTCXOWCcA
+	 z0wDve7+2/MOF41XswUC/MXscShcl/NuPcKKzDG8lwCa4Tc8Ict7zuLFIcs9GQ73N7GH3
+	 uuwezueR0HNftFKRakqojVGw6hQXvm1KIYdoVpmJKtSSRnumDH45EaUEEIKpQnxRDdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798527506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528164;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mR7Jtl6KT3qS6dxUHsQpUBkma0C01P+bKkgedjTPU0Y=;
-	b=dtGqJCAcgaP7SK+CEUrtzRo+pX1bl/aE95z9QQSbxFuCa9KdAwVizx5tmnP3VdyvhWuL
-	 xv6e0WxZj4rx5120O7lcDa7YWunWX7ChgpIU8mfja7sYtK6dZP6wubhbXDZJP399aABb2
-	 4GkEiINaglIHi+zJmKuhbcHb8PLrX0FAwdTB8OAq0UG9RjYOwRDZNQjiXZ2LzrkxpvUVQ
-	 Jq8ifjk7w6g3ZlLbqW2PkXhidTH03RgLWFwRuuVfYztaXYaaJAgc9EMVoS8KMlW5Ox0gE
-	 jDdEfU9X5IrBgK6pax/12DM18S1m8E6Q9ZEj5OLKCVQNAcCF2hZv0UBjxS+0U70tq9Q==
+	bh=A5YiTNXsvrEJ4bev5mBWxxFfpskuqObuIYohpxi0p+g=;
+	b=tOikpDGKDOdYFAbckeGj/3pM/A/dKUpeBGmHOCqR7OQjE34YmPoZF8PwOH0GfD4PiEVY
+	 XFez+L7jCOzkAA5cO19ieIhrMrE9rq/VH2//D7u6it6ceCTdjeIvpwEXC3MSjtgbWia71
+	 /51o0jZnwxFpTSoe+jt5wPzFg8a0HcofA6aBqRajDGWipnvAUZ5JYyz4vph5sNhQPGYAy
+	 ci4AFPURgDg8W0oViw6MP1F5FqusRcRIT5V8Nj44k2Oi83xI9/GwSGWkrLxFoWonEVHub
+	 026JELfWiglH2aVYAaK9Jjcq+6zIBMrg9Msg2dG6tBzfzpHll8NwODHAUUtugJQU2Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jueuO+D6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1YKt4gs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BDE606A683
-	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 06:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44651606A31F
+	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 07:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jueuO+D6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B96F1F000DB;
-	Tue, 29 Dec 2026 06:58:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1YKt4gs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5CA1F000D9;
+	Tue, 29 Dec 2026 07:09:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798527506;
-	bh=mR7Jtl6KT3qS6dxUHsQpUBkma0C01P+bKkgedjTPU0Y=;
+	s=k20260515; t=1798528163;
+	bh=A5YiTNXsvrEJ4bev5mBWxxFfpskuqObuIYohpxi0p+g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jueuO+D6wCZ8LorCRMVYJdbG/Gr7UmZmJ1XsoIAowbZcT/8vi+C4/0yfqeLBE12jW
-	 35izWx5RV0GEgXqhIlC/W253j2b/DhYnlLAfrOLnid7zAF4poqGXl7TB0hUQdQ9Wc8
-	 YLSsSzGqlGozBciAxSrOnCnYpkbLvd803iHP3NixtDnxX9V8yH1rJ/ewHqs+Y9Gizp
-	 jF8aSA+lHd/cBju09H5YfZ845g+nPxZiEC/pKgjqVgiwXpjgXY0M/mlaIDxs8ZAnUC
-	 ERKIT5RitRJdOZhznhi/niznoVRDIaenxrz4/Wv/C27U7VHobhVeIRlUzucOZL6K5z
-	 6jNw+Ahx2b6ZA==
-Message-ID: <sashiko-outbox-291225@kernel.org>
+	b=b1YKt4gscx3YIpaMRX/a6rTUuwFMLVpGg21Wzk3rIStykqJG4heOYruGPQ5mVoe+v
+	 UJv7lkHqCgtDW1NBZHHwTk9vup0MuyfZqOHvpj2K6tr7/vPmI4eGh7kcZqUAoRDqxR
+	 S/XJevPJlpM2FM0ww5l6v90+HeVoVpOQOyht/Tu05Ua2ZDIhaqJ3VxUiXb0CvcLRpi
+	 yKqss9IVdi1IKSl8qZoCxnwcBeEMgk8i5IQbtByUtUFI9F5FjE6dVprKrGWNkYxT17
+	 81UQzh54cXHcWlT08lFLUg+ZC5Hd+ABbNr0kcNwfqtHelpWUu0forDlj/HHzeyPH5M
+	 K7yvzuKoX/Lmw==
+Message-ID: <sashiko-outbox-291233@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] ntfs: take the runlist lock in the
- make_non_resident error path
+Subject: Re: [PATCH v3 3/3] ntfs: don't reuse a cached writeback mapping
+ after a runlist change
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongling Zeng" <zenghongling@kylinos.cn>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261229064620.1342428-2-zenghongling@kylinos.cn>
+In-Reply-To: <20261229064620.1342428-4-zenghongling@kylinos.cn>
 References: <20261229064620.1342428-1-zenghongling@kylinos.cn>
- <20261229064620.1342428-2-zenghongling@kylinos.cn>
+ <20261229064620.1342428-4-zenghongling@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,91 +61,62 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 06:58:25 +0000
+Date: Tue, 29 Dec 2026 07:09:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ntfs: lockdep same-class recursion in
-  __ntfs_attr_make_non_resident()
-- [Low] ntfs: dead NULL store locked in __ntfs_attr_make_non_resident()
-  error path
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: extending writes thrash cached writeback iomap via
+  runlist.seq bumps
 --
 
-commit 4258061100f7a95a818bf8fdde3a5c9ebe0bde40
+commit f604e397b1ae02f9ba0f86a1b480d189f08559d1
 Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-ntfs: take the runlist lock in the make_non_resident error path
+ntfs: don't reuse a cached writeback mapping after a runlist change
 
-This commit wraps the ni->runlist.rl =3D NULL assignment in the err_out path
-of __ntfs_attr_make_non_resident() with down_write() and up_write() on
-ni->runlist.lock.
+This commit adds a change counter to struct runlist, stores it in
+iomap->validity_cookie during write mapping, and invalidates the cached
+writeback iomap in ntfs_writeback_range() when the counter changes.
 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index c9e5e06a3fc72..873f78a0efa14 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -2370,7 +2370,9 @@ static int __ntfs_attr_make_non_resident(struct ntf=
-s_inode *ni, const u32 data_s
->  		ntfs_attr_put_search_ctx(ctx);
->  	if (m)
->  		unmap_mft_record(base_ni);
-> +	down_write(&ni->runlist.lock);
->  	ni->runlist.rl =3D NULL;
-> +	up_write(&ni->runlist.lock);
-> =20
->  	if (err =3D=3D -EINVAL)
->  		err =3D -EIO;
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index aa80b8a61ce48..e2194a64ead29 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+
+[ ... ]
+
+> @@ -858,7 +861,10 @@ DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs=
+_dio_iomap_begin,
+>  static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
+>  		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
+>  {
+> -	if (offset < wpc->iomap.offset ||
+> +	/* A changed runlist means the cached mapping is stale. */
+> +	if (wpc->iomap.validity_cookie !=3D
+> +			READ_ONCE(NTFS_I(wpc->inode)->runlist.seq) ||
+> +	    offset < wpc->iomap.offset ||
+>  	    offset >=3D wpc->iomap.offset + wpc->iomap.length) {
+>  		int error;
 
 [Severity: Medium]
-Can taking ni->runlist.lock unconditionally at err_out trigger a lockdep
-recursive-locking warning on early error paths?
+Can concurrent extending buffered writes thrash the cached writeback iomap
+here?
 
-Write paths like ntfs_non_resident_attr_expand() hold
-locked_ni->runlist.lock (default class) while updating the attribute list.
-When the base MFT record is full and resizing AT_ATTRIBUTE_LIST fails with
--ENOSPC, ntfs_resident_attr_resize() tries another resident attribute:
+Every extending write into a preallocated hole converts LCN_HOLE clusters to
+LCN_DELALLOC in ntfs_write_simple_iomap_begin_non_resident() and calls
+ntfs_runlist_install(), bumping runlist.seq.  Appending preallocated space =
+at
+end of file in ntfs_non_resident_attr_expand() does the same.
 
-ntfs_non_resident_attr_expand()
-  down_write(&locked_ni->runlist.lock)
-  ...
-  ntfs_attrlist_update_locked()
-    ntfs_attr_truncate_i_locked()
-      ntfs_resident_attr_resize()
-        __ntfs_attr_make_non_resident(NTFS_I(tvi), ...)
-          ntfs_cluster_alloc()                  /* returns -ENOSPC */
-          err_out:
-          down_write(&ni->runlist.lock)         <-- same lockdep class
+Neither operation moves or frees allocated clusters, yet each write
+invalidates writeback's cached IOMAP_MAPPED extent.  Each remap enters
+ntfs_write_da_iomap_begin_non_resident() -> ntfs_attr_map_cluster(),
+contending on mrec_lock and runlist.lock and re-scanning the MFT attribute.
 
-__ntfs_init_inode() only assigns attr_list_rl_lock_class to
-AT_ATTRIBUTE_LIST inodes, so other NInoAttr(ni) inodes keep the default
-runlist.lock class.
-
-Previously, early failures like -ENOSPC from ntfs_cluster_alloc() jumped
-to err_out without taking ni->runlist.lock.  With this patch, they hit
-lockdep's same-class recursion check and disable lockdep for the rest of
-the boot.
-
-Dropping the redundant NULL store avoids the new acquisition here, and
-giving other NInoAttr inodes a separate runlist.lock lockdep class would
-address the underlying class collision.
-
-[Severity: Low]
-Is the ni->runlist.rl =3D NULL assignment at err_out still needed at all,
-instead of wrapping it in ni->runlist.lock?
-
-__ntfs_attr_make_non_resident() returns -EINVAL up front if
-NInoNonResident(ni) is already set, so ni->runlist.rl is NULL on entry.
-The only assignment to ni->runlist.rl happens after all error checks,
-right before returning 0.
-
-Every path reaching err_out already has ni->runlist.rl =3D=3D NULL, so this
-causes rl_err_out to drop and immediately re-acquire ni->runlist.lock to
-write NULL over NULL, and will also bump the runlist change counter on
-no-op error paths once the later patches land.
-
-Removing the dead ni->runlist.rl =3D NULL store achieves the same invariant
-without the extra lock cycle.
+Could ntfs_writeback_range() instead refuse to reuse cached IOMAP_HOLE
+mappings, so hole-to-delalloc and append updates do not need to bump
+runlist.seq?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229064620.1342=
-428-1-zenghongling@kylinos.cn?part=3D1
+428-1-zenghongling@kylinos.cn?part=3D3
