@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554569;
-	b=Vs+OfSXRizkk4J/2kxsYjGLywadE+9XeY+DxicV8w/e4Sbsf+ircQatAySCxp2sSmmSe
-	 l6ybgQxGkenz7EkoOYSpcLt6Ib+Ggnd3p6oqzh4KqFjJkXmoqe8Kc8gOKiVF+3++x8/WZ
-	 SFsWCl2v51LMA1uHsur7TUbS84b0Mj9sXUWtvSwhGPutWxWKiBiaFZCJmyrAPRa0CNYcB
-	 unhcLTJEO4f5zpW26N5oNnRiihYe9K6eaq0OScYyIjhZXtIpAo+RLS7/ceY1UA8RMYoZT
-	 dHWQfNjDIhMExqXk38on6AFFNT7F0BKsLGYKh4qfun+N15UrhMTMkaVd1xg2MiHMw5Q==
+	t=1798554852;
+	b=mErmvbw9hjEwBeh5skQ7ROr1d25Ex1TpdB9KAWrfGZlhVYNJAO65q4vhFphd6XLmJHzd
+	 sZPFEN3Vp09Sy0N+LdVu7fPIRxMm4IZ3LM0B9Zwv80gG/x0HfcEyJqCkFg3QH6kHbnhuC
+	 MfqiQektkhAkWUyi4w3UtsmHOVD9nRvyXYvHM92j67JGfQsyoOnwjUlNMcnJBoPp8ITMm
+	 U4KX8x59sXNbd+0oPxEhMAedxmwA65aowiFEX0Yfa4oiA9AlEcQ1tqo3f5yy4qLfxn4jL
+	 lD0N8WdGpia7ixsxPDNebdWPEOPyWFfIblwUAhAwM9TTwPza+ZH5eDIcCPVnblbIFDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554852;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=T3FJA/Lu2/2vBc5GpTZbqKOLLgoubhPrqebuRfyfgZg=;
-	b=b/YJwjAvwSLNpTLEVvbfUhB1O3ET7L9BRlTZLEoGV/BOQcgssPJAooUeiGm//CKDGLPY
-	 ZYfQBojOXJiq9l2GzZ88R0RtX7s86YVLouFHGx+5b0VYzkx9aoMkdwcRG0Aisl7UE2bU3
-	 6apVjLX38PY4EJqXax+GBcmDE25dFhv1NfAyAx53Hl8cxI+G4IcPP8MKh91c8PwoRdkXX
-	 qlnrUSRMNmRTnaQTEEc/F1xdVKZVIkQUFR3bz87yI5G7rnYJ49ZyLWjpgCojU5yDmjPZw
-	 vdQlr6d+BiIpIKQQT1C25TjtHFYZ8Da2lrHMWZ2/79nu8a+uXVE1NQqeEnzHy675ugQ==
+	bh=IkrO7kLPtjih22kseKIfsFWLseO8n0U6Ici5ssxCveA=;
+	b=lf7Av1AF3TjEq7IRnAJP0m67DBEdKjG1AJrFOuffgXghPhz900Rk3ohhK8SvhYv8fYBM
+	 ef3TAVVQUgb3kIcPm9XH7YVmqNs4K3fY3Aup7OpdeQuBAAXlhPFDvokctppwxfHO8s3bL
+	 /98FYi/Kyeq3mD9hbTLZA2WkKvoYRPRhY5N91oD5JlYncW5RzvIcyg17limnUAK+tSpfY
+	 qecFKWNCuXpM2739K6dRBEa4EARiT1E/YBcqB2CwfUo7Z3JOC9Xm6CrOaU01j68a55ZzL
+	 5qg36AnelJGWQY1TO2x+QRBKqT5quq8IVty09aikh+VfpMzQ0GyyZzMAwW1wTwbVitQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgDRFyhw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA3RSZCE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F54B606A31F
-	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 14:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B204606A31F
+	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 14:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgDRFyhw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6FB1F000DA;
-	Tue, 29 Dec 2026 14:29:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA3RSZCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76271F000D9;
+	Tue, 29 Dec 2026 14:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798554569;
-	bh=T3FJA/Lu2/2vBc5GpTZbqKOLLgoubhPrqebuRfyfgZg=;
+	s=k20260515; t=1798554852;
+	bh=IkrO7kLPtjih22kseKIfsFWLseO8n0U6Ici5ssxCveA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SgDRFyhwSE3R25uQoBoS18R6QV7slXI7JwO9O9Sw2q/oekfW/PL+T7TZBaiJ4DxoB
-	 hodwi/yuiphE8K2vSPSmhY9EnxGpQ6uuivYKjU6W6YbeGREEYKY0kYFZ3DJFC3u5ZY
-	 +e/sIUwl/9KMPURYRrKdBTTWXOLUglOE4GBWOVEQcaimJ/7dCrfdq8FuZkyaXIcp4B
-	 91/ajH7SmK2byxiNv0AJ40wlO/Bd6RJlZtSrQSpIwbkbPSjvkOjlLlENbFD6J/B379
-	 3TOMHg1nj+vuG5bC3FVuR+0rx3SNhYHD0R8YH1kOIQSFWT19eQZPFtJhFRl8pRAdVi
-	 M40uwWSa3iLAA==
-Message-ID: <sashiko-outbox-291642@kernel.org>
+	b=ZA3RSZCE0yZyPmsUsATtPgJcXLqXOW3I924Al4Bc9JrTp0E+fg/LAYWfRpm77drVU
+	 IcX/bZhrlMEvWwVV14FKpQfuJkXzk3bsK56QUgb0X7RZeZNyE/Z0cE4N97aU8fYtZI
+	 fWgP8epvUss6fOTkADTizHsx4FTDPWUn1ru/bAjP9ZVSHrcg71ayv8FUoDwa3Kybkf
+	 CdkbmOZAg2YHtlP/yftc45VXQrtdLLEbSvX6rKSILrF7y7cFIObZreHxymLg+yiv0l
+	 erFsRQ0Or6CEbSkHFpvCzDKid5cdPuxXVb3jXrQ98LGlHvGd9POaDasMsuVnw5ioRH
+	 XEHLH36k8XYPg==
+Message-ID: <sashiko-outbox-291650@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/2] ntfs: zero up to a page that a shared mapping
- makes writable
+Subject: Re: [PATCH v10 2/2] ntfs: write back the zeroes before a fault
+ initializes them
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zhan Xusheng" <zhanxusheng1024@gmail.com>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261229141230.1692015-2-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261229141230.1692015-3-zhanxusheng1024@gmail.com>
 References: <20261229141230.1692015-1-zhanxusheng1024@gmail.com>
- <20261229141230.1692015-2-zhanxusheng1024@gmail.com>
+ <20261229141230.1692015-3-zhanxusheng1024@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,233 +61,222 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 14:29:28 +0000
+Date: Tue, 29 Dec 2026 14:34:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Critical] ntfs: TOCTOU race in ntfs_filemap_page_mkwrite() with
-  writeback and O_DIRECT
-- [High] ntfs: missing base_ni->mrec_lock in ntfs_cluster_unallocated()
-- [Medium] ntfs: asymmetric size_lock allows 32-bit torn
-  initialized_size reads
-- [Medium] ntfs: exclusive invalidate_lock held across I/O in
+- [High] ntfs: ntfs_file_mmap_prepare() freezes and writes disk on
+  PROT_READ mmap()
+- [High] ntfs: sync writeback under mmap_write_lock in
+  ntfs_file_mmap_prepare()
+- [Medium] ntfs: TOCTOU on sb_rdonly() and emergency state in
+  ntfs_file_mmap_prepare()
+- [Medium] ntfs: sync WB_SYNC_ALL writeback in
   ntfs_filemap_page_mkwrite()
-- [Medium] ntfs: unconditional IRQ-disabling size_lock on every write
-  page fault
-- [Medium] ntfs: repeated exclusive linear runlist scans in
-  ntfs_cluster_unallocated()
+- [Medium] ntfs: ntfs_file_mmap_prepare() defeats initialized_size
+  fast-path
+- [Medium] ntfs: errseq_check_and_advance() steals or drops wb_err
+  outside fsync()
+- [Medium] ntfs: filemap_fdatawait_range() clears AS_EIO/AS_ENOSPC
+  concurrently with DIO
 --
 
-commit 3bbf5518394ef79ed05bde631a22c903eb18dc01
+commit 3e33f3368a913789ca948a8c098f5eb186fdffc3
 Author: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-ntfs: zero up to a page that a shared mapping makes writable
+ntfs: write back the zeroes before a fault initializes them
 
-This patch zeroes the gap between initialized_size and a faulting page in
-ntfs_filemap_page_mkwrite(), stopping at the start of an unallocated
-cluster and taking mapping->invalidate_lock exclusively when a cluster
-larger than a page is unallocated.
+This commit flushes zeroed ranges to disk before raising initialized_size
+during page faults and shared mmap() setup, and adds freeze protection
+around the extension in ntfs_file_mmap_prepare().
 
 > diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index ab3cf142a0055..0e68214b8af42 100644
+> index 0e68214b8af42..e639187276cbb 100644
 > --- a/fs/ntfs/file.c
 > +++ b/fs/ntfs/file.c
+> @@ -1367,8 +1367,16 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *de=
+sc)
+>  		to =3D min_t(loff_t, i_size_read(inode),
+>  			   from + desc->end - desc->start);
+> =20
+> -		if (NTFS_I(inode)->initialized_size < to) {
+> -			err =3D ntfs_extend_initialized_size(inode, to, to, false);
+> +		/*
+> +		 * This writes to the disk like a write fault does, so take the
+> +		 * same freeze protection, which nests inside mmap_lock.  On a
+> +		 * read-only volume leave the range to the write faults.
+> +		 */
+> +		if (NTFS_I(inode)->initialized_size < to &&
+> +		    !sb_rdonly(inode->i_sb) && !ntfs_emergency_state(vol)) {
+> +			sb_start_pagefault(inode->i_sb);
+> +			err =3D ntfs_extend_initialized_size(inode, to, to, true);
+> +			sb_end_pagefault(inode->i_sb);
+>  			if (err)
+>  				return err;
+>  		}
+
+[Severity: High]
+Can ntfs_file_mmap_prepare() freeze and write to disk on a read-only
+PROT_READ mapping?
+
+The enclosing check tests VMA_SHARED_BIT and VMA_MAYWRITE_BIT, which
+do_mmap() sets for any MAP_SHARED mapping on an O_RDWR file descriptor
+even when prot is PROT_READ.  Calling sb_start_pagefault() and
+ntfs_extend_initialized_size() here then hangs a PROT_READ mmap() on a
+frozen filesystem while holding exclusive mmap_write_lock, stalling all
+sibling threads in the process.  On an unfrozen volume, it writes zeroes
+to disk, updates on-disk initialized_size, and can fail if an unrelated
+earlier writeback error is pending in mapping->wb_err, even though
+ntfs_filemap_page_mkwrite() already extends initialized_size on demand.
+
+[Severity: High]
+Does passing fault=3Dtrue here perform unbounded synchronous disk writeback
+under exclusive mmap_write_lock?
+
+When a file is preallocated with fallocate() and then mapped MAP_SHARED,
+ntfs_seek_iomap_begin() reports the preallocated clusters as IOMAP_MAPPED,
+so iomap_zero_range() zeroes [old_init_size, to) and sets did_zero.
+__ntfs_extend_initialized_size() then runs filemap_fdatawrite_range()
+(WB_SYNC_ALL) and uninterruptible filemap_fdatawait_range() over the whole
+range while holding current->mm->mmap_lock in write mode,
+sb_start_pagefault(), and exclusive mapping->invalidate_lock.  On a large
+preallocated file this stalls sibling threads needing mmap_lock, blocks
+concurrent faults and FIFREEZE, cannot be interrupted by SIGKILL, and
+doubles write traffic if the caller writes to the mapping.
+
+[Severity: Medium]
+Can ntfs_file_mmap_prepare() race with shutdown or emergency read-only
+remount between the guard check and sb_start_pagefault()?
+
+sb_rdonly() and ntfs_emergency_state() are checked before taking freeze
+protection and are not rechecked afterward:
+
+CPU0                              CPU1
+ntfs_file_mmap_prepare()
+  !sb_rdonly() && !emergency
+                                  ntfs_force_shutdown()
+                                    bdev_freeze()
+  sb_start_pagefault()  (blocks)
+                                    bdev_thaw()
+                                    NVolSetShutdown(vol)
+  (wakes up)
+  ntfs_extend_initialized_size()  <-- writes on shut-down volume
+
+The same window exists when ntfs_handle_error() sets SB_STATE_EMERGENCY_RO
+while frozen, or on a forced read-only remount.  Over sparse holes where
+did_zero is false, ntfs_attr_set_initialized_size() updates on-disk
+initialized_size and dirties the MFT record; over allocated clusters,
+folios are dirtied or written out on a forced read-only volume.
+Rechecking both conditions after sb_start_pagefault(), as
+ntfs_filemap_page_mkwrite() does for ntfs_emergency_state(), avoids this.
+
+[Severity: Medium]
+Does passing fault=3Dtrue defeat the initialized_size < to fast-path for
+files with an unallocated tail cluster?
+
+With fault=3Dtrue, ntfs_extend_initialized_size() calls
+ntfs_init_size_limit(), which rounds size down to cluster_size whenever
+to is not cluster-aligned and lies in an unallocated tail cluster.
+Because ni->initialized_size then stays strictly below to, every repeated
+MAP_SHARED mmap() still enters this branch and acquires
+sb_start_pagefault(), exclusive mapping->invalidate_lock, and exclusive
+ni->runlist.lock under mmap_write_lock only to return as a no-op.
+
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index a6357f675a6d2..8a10cb7d3152b 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -2712,11 +2712,19 @@ int __ntfs_extend_initialized_size(struct inode *=
+vi, const loff_t offset,
+>  		goto out;
+> =20
+>  	if (!NInoCompressed(ni)) {
+> +		/*
+> +		 * Another flush of the range, such as a direct read, can
+> +		 * clear AS_EIO before this one checks it, so check against
+> +		 * the error sequence.
+> +		 */
+> +		errseq_t since =3D filemap_sample_wb_err(vi->i_mapping);
+> +		bool did_zero =3D false;
 
 [ ... ]
 
-> +	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
-> +	init_size =3D NTFS_I(inode)->initialized_size;
-> +	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
-
-[Severity: Medium]
-Does taking size_lock here prevent torn 64-bit reads of initialized_size on
-32-bit SMP kernels?
-
-ntfs_attr_set_initialized_size() updates ni->initialized_size without
-holding size_lock, and ntfs_write_da_iomap_begin_non_resident() calls it
-during a concurrent write fault while only filemap_invalidate_lock_shared()
-is held.  If two faults race across a 4 GiB boundary on 32-bit SMP, a torn
-read can falsely see pos + PAGE_SIZE <=3D init_size, skip gap zeroing, and
-advance initialized_size over unzeroed clusters, exposing stale disk data.
-
-ntfs_file_mmap_prepare() also reads NTFS_I(inode)->initialized_size without
-size_lock, invalidate_lock, or READ_ONCE().
-
-[Severity: Medium]
-Is an interrupt-disabling rwlock needed on every shared write fault?
-
-Previously ntfs_filemap_page_mkwrite() did not touch size_lock.  Taking
-read_lock_irqsave() unconditionally on the fast path disables local
-interrupts and dirties cacheline 0 of struct ntfs_inode, where size_lock
-shares a line with hot fields like state and vol, causing cacheline
-bouncing across cores under concurrent write faults.  A lockless read (or a
-seqcount like i_size_read() for 32-bit) would avoid that overhead.
-
-> +	limit =3D 0;
-> +	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
-> +	    pos + PAGE_SIZE > init_size && pos < i_size_read(inode)) {
-> +		unallocated =3D ntfs_cluster_unallocated(inode, pos);
-> +		if (unallocated < 0) {
-> +			err =3D unallocated;
-> +			goto out_unlock;
-> +		}
-> +		/* see ntfs_init_size_limit() */
-> +		limit =3D unallocated ? round_down(pos, vol->cluster_size) : pos;
+> +			if (fault && did_zero) {
+> +				int err2;
 > +
-> +		/*
-> +		 * A fault that allocates a cluster does not zero it if its page
-> +		 * is the first of the cluster and past the initialized size.  A
-> +		 * concurrent fault on a later page would then move the
-> +		 * initialized size over the pages between, so keep it out.
-> +		 */
-> +		if (unallocated && vol->cluster_size > PAGE_SIZE && !exclusive) {
-> +			filemap_invalidate_unlock_shared(mapping);
-> +			exclusive =3D true;
-> +			goto retry;
-> +		}
-> +	}
-> +	if (limit > init_size) {
-> +		ntfs_page_mkwrite_unlock(mapping, exclusive);
-> +		/* lowered again meanwhile: let the fault be retried */
-> +		if (extended) {
-> +			sb_end_pagefault(inode->i_sb);
-> +			return VM_FAULT_NOPAGE;
-> +		}
-> +		err =3D ntfs_emergency_state(vol);
-> +		if (!err)
-> +			err =3D ntfs_extend_initialized_size(inode, pos, pos, true);
-> +		if (err)
-> +			goto out_error;
-> +		extended =3D true;
-> +		goto retry;
-> +	}
-> +
->  	ret =3D iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
-> -	filemap_invalidate_unlock_shared(mapping);
-> +	ntfs_page_mkwrite_unlock(mapping, exclusive);
-
-[Severity: Critical]
-Can writeback or an O_DIRECT write race with this check and leave an
-unzeroed gap or lose flushed data?
-
-Exclusive filemap_invalidate_lock() serializes concurrent page_mkwrite
-faults, but neither writeback (ntfs_writeback_range()) nor O_DIRECT writes
-(ntfs_dio_write_iter()) take mapping->invalidate_lock.  Because
-ntfs_cluster_unallocated() treats both LCN_HOLE and LCN_DELALLOC as
-unallocated and drops ni->runlist.lock, a 64K-cluster file with a 4K
-buffered write at offset 0 (initialized_size =3D 4K, VCN 0 LCN_DELALLOC)
-truncated to 64K can race as follows:
-
-CPU0 (page_mkwrite at 8K)             CPU1 (writeback of page 0)
--------------------------             --------------------------
-filemap_invalidate_lock(mapping)
-ntfs_cluster_unallocated()
-  -> 1 (LCN_DELALLOC), limit =3D 0
-                                      ntfs_writeback_range()
-                                        ntfs_attr_map_cluster()
-                                          allocates cluster 0, skips zeroing
-                                        flushes page 0 only
-iomap_page_mkwrite()
-  ntfs_attr_map_cluster()
-    already mapped, balloc =3D false
-    skips ntfs_dio_zero_range()
-  ntfs_attr_set_initialized_size(12K) <-- exposes unzeroed [4K, 8K)
-
-This permanently exposes stale on-disk blocks in [4K, 8K) to userspace.
-In the reverse order, if CPU0 allocates cluster 0 first and drops
-runlist.lock and mrec_lock before whole-cluster ntfs_dio_zero_range(), CPU1
-can flush page 0 before the zeroout finishes and silently overwrite page 0
-with zeroes.
-
-The same race occurs with an O_DIRECT write at offset 0 on an LCN_HOLE
-cluster, since ntfs_file_write_iter() unlocks mapping->invalidate_lock
-before calling ntfs_dio_write_iter().
+> +				err =3D filemap_fdatawrite_range(vi->i_mapping,
+> +							       old_init_size,
+> +							       offset - 1);
 
 [Severity: Medium]
-Can holding filemap_invalidate_lock() exclusively across
-iomap_page_mkwrite() stall unrelated readers across the whole inode?
+Does running WB_SYNC_ALL writeback here regress non-contiguous write
+faults into synchronous storage round-trips under exclusive locks?
 
-Inside iomap_page_mkwrite(), the fault allocates clusters, runs synchronous
-blkdev_issue_zeroout() in ntfs_dio_zero_range(), and waits in
-folio_wait_stable().  While mapping->invalidate_lock is held exclusively,
-concurrent buffered read misses in filemap_update_page() (returning -EAGAIN
-for IOCB_NOWAIT), readahead, and faults at unrelated offsets on the same
-inode all stall.
+On volumes with cluster_size larger than PAGE_SIZE (such as 64 KiB
+clusters), a write fault on page 0 allocates the full cluster while
+ntfs_write_da_iomap_begin_non_resident() advances ni->initialized_size
+only to the end of that page.  Subsequent strided write faults within the
+same cluster, or forward-jumping faults after fallocate(), hit did_zero
+and block in filemap_fdatawrite_range() and filemap_fdatawait_range()
+while holding mmap_lock or the VMA lock, sb_start_pagefault(), and
+exclusive mapping->invalidate_lock, stalling concurrent faults, truncates,
+and fallocates on the inode.
 
-In addition, upgrading to exclusive before checking limit > init_size takes
-the exclusive lock only to drop it immediately for
-ntfs_extend_initialized_size() to re-acquire it, and exclusive is never
-reset to false on retry even if another thread already allocated the
-cluster.
-
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 33b23d66a99b0..a6357f675a6d2 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -2646,11 +2646,48 @@ int ntfs_show_options(struct seq_file *sf, struct=
- dentry *root)
->  	return 0;
->  }
-> =20
-> +/*
-> + * Is the cluster that holds @pos still without clusters on disk, a hole=
- or a
-> + * delayed allocation?  Return 1 if so, 0 if not, or a negative error.
-> + */
-> +int ntfs_cluster_unallocated(struct inode *vi, loff_t pos)
-> +{
-> +	struct ntfs_inode *ni =3D NTFS_I(vi);
-> +	struct runlist_element *rl;
-> +	s64 lcn;
-> +
-> +	down_write(&ni->runlist.lock);
-> +	rl =3D ntfs_attr_vcn_to_rl(ni, ntfs_bytes_to_cluster(ni->vol, pos), &lc=
-n);
-> +	up_write(&ni->runlist.lock);
-> +	if (IS_ERR(rl))
-> +		return PTR_ERR(rl);
-> +	return lcn < 0;
-> +}
-
-[Severity: High]
-Does ntfs_cluster_unallocated() need to hold ntfs_base_inode(ni)->mrec_lock
-before calling ntfs_attr_vcn_to_rl()?
-
-When ni->runlist.rl is NULL or the target VCN is not yet mapped,
-ntfs_attr_vcn_to_rl() calls ntfs_attr_map_whole_runlist() or
-ntfs_map_runlist_nolock(), which call map_mft_record(base_ni) and walk
-base_ni->mrec and base_ni->attr_list without internal locking.
-
-CPU0 (page_mkwrite)                   CPU1 (setxattr / removexattr)
--------------------                   -----------------------------
-ntfs_cluster_unallocated()            mutex_lock(&base_ni->mrec_lock)
-  down_write(&ni->runlist.lock)         ntfs_attrlist_entry_rm()
-  ntfs_attr_vcn_to_rl()                   kvfree(base_ni->attr_list)
-    ntfs_attr_lookup()
-      walks base_ni->attr_list        <-- use-after-free
-
-This can cause a use-after-free of base_ni->attr_list, torn reads of
-shifted MFT attributes, or double-mapping base_ni->folio.  Taking
-base_ni->mrec_lock before down_write(&ni->runlist.lock) matches the
-invalidate_lock -> mrec_lock -> runlist.lock order used elsewhere in ntfs.
+> +				/*
+> +				 * Report the error through the error sequence,
+> +				 * which also catches an earlier one that nobody
+> +				 * has seen yet, and mark it seen.  Clear AS_EIO
+> +				 * and AS_ENOSPC as well, as fsync() does, or the
+> +				 * next flush of the file fails on them again.
+> +				 */
+> +				filemap_fdatawait_range(vi->i_mapping,
+> +							old_init_size, offset - 1);
 
 [Severity: Medium]
-Does ntfs_cluster_unallocated() need exclusive runlist.lock and a linear
-scan on every call?
+Can filemap_fdatawait_range() clear AS_EIO and AS_ENOSPC out from under a
+concurrent O_DIRECT flush?
 
-ntfs_attr_vcn_to_rl() walks ni->runlist.rl linearly from the beginning, and
-taking down_write(&ni->runlist.lock) unconditionally blocks concurrent
-runlist readers even on sequential faults where pos =3D=3D init_size.  On an
-unaligned fault into an unallocated cluster past init_size with
-vol->cluster_size > PAGE_SIZE, this scan runs up to four times per fault
-(twice in ntfs_filemap_page_mkwrite() before extension, once in
-ntfs_init_size_limit(), and once more after retry), turning fragmented
-files into quadratic work.
+__ntfs_extend_initialized_size() holds mapping->invalidate_lock without
+i_rwsem, while O_DIRECT reads and writes hold i_rwsem without
+invalidate_lock and rely on filemap_check_errors() inside
+filemap_write_and_wait_range() to detect async writeback errors:
 
-Using down_read(&ni->runlist.lock) with __ntfs_attr_find_vcn_nolock() on
-the mapped fast path and only upgrading to down_write() on
-LCN_RL_NOT_MAPPED would avoid both the contention and the linear scan.
+CPU0                              CPU1
+ntfs_filemap_page_mkwrite()       ntfs_file_read_iter() (O_DIRECT)
+  __ntfs_extend_initialized_size()  iomap_dio_rw()
+    filemap_fdatawrite_range()        kiocb_write_and_wait()
+                                        filemap_write_and_wait_range()
+                                          (async bio fails -> sets AS_EIO)
+    filemap_fdatawait_range()
+      filemap_check_errors()  <-- clears AS_EIO; return value ignored
+                                          filemap_check_errors() -> 0
+
+The O_DIRECT read then proceeds and returns stale on-disk data without
+error, and an O_DIRECT write buffered fallback in ntfs_dio_write_iter()
+can similarly ignore a flush failure and return success.  Using
+filemap_fdatawait_range_keep_errors() avoids clearing those flags
+concurrently.
+
+> +				err2 =3D errseq_check_and_advance(&vi->i_mapping->wb_err,
+> +								&since);
+> +				if (!err)
+> +					err =3D err2;
+
+[Severity: Medium]
+Can errseq_check_and_advance() on a local cursor steal or silently drop
+unseen writeback errors outside fsync()?
+
+When filemap_fdatawrite_range() returns a direct error without updating
+mapping->wb_err (such as -EROFS or -EIO from ntfs_emergency_state() in
+ntfs_writepages()), errseq_check_and_advance() still sets ERRSEQ_SEEN on
+mapping->wb_err and then err2 is discarded because err is already
+non-zero, dropping any pending unseen writeback error.  Conversely, when
+zeroing writeback succeeds, an unrelated prior unseen writeback error
+causes mmap() to fail or page_mkwrite() to deliver SIGBUS while marking
+the error seen so a subsequent open() and fsync() return 0.  Using
+filemap_check_wb_err() instead checks for errors without advancing
+ERRSEQ_SEEN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229141230.1692=
-015-1-zhanxusheng1024@gmail.com?part=3D1
+015-1-zhanxusheng1024@gmail.com?part=3D2
