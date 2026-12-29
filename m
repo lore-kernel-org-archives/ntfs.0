@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526769;
-	b=Jgd9EfKvrs0+gMdkGiBjc1pHPlRC0ibgltnFFEUh14L0QH6hjhmZUNrPZCNRoAe2gba3
-	 XlaqfKtABBKHx/CcJpVi+WrNcfdPK5sDKkzVH3+vooleMg9iEo/Cinws2ohSM13WFIXQx
-	 h+xMuSGVRO1rTNYQfWPdsEE+fH4Rwk5Of8ysZqaS04uTfDcvBkzuk51aCM3oNDPJIZ4J2
-	 wksB+DoRgcF6ulDVDr/8KLGuluU5QUUCCvC3cVnkIGuzcQ2/qfXogz06Lj2ycjkblRa7t
-	 /T9o7kc4ZwRWTvVrMdcoanfzhmaw3FnhNiMViAsgJTc6l+drpuwQsGKJkNYSX4wPznw==
+	t=1798526773;
+	b=3xPkoYpzwPgeB9MEff019Nff9CNXtWA+Vnend7oD288PRWYBeVn8p7zAuoWQXW9VsEpI
+	 wzLWcVXvHB5Pe3R4kH+qLujRiEwjVXV8d2Bt10fcu6RJsrMWcgZcZ6c7GP0u3jjMCD1K7
+	 9iVlmwi66fWzOW2HXVgBbO/Qei9USU3UxpUI2K0ZpcNs+hXaHK/NtkeClFG5D3QLk3raf
+	 tGpeOJD+Mq9T04ra+a5nAbmockDXLY8zCZuZtvtKKYeJom6XBM9hS21On/5xcIINuyBBl
+	 ULurZj6WXC/JxzcIpuSFVo9ZmS/LPXKwrq3DG0MPTZ4PSCHBEHI3cc20d3oo8AWfOlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hE8ECq9lZ+2cHM7959ylanwDQe36C5U6dowRTCuAv28=;
-	b=bVWIZmEs09VnFp9FrJ26oJNW9O58cUpWzHCIo2WSnxo0ByJFgMOHC/F8AhMuCUJ8qj+/
-	 fkIlDEiDzaxzO/5nS5fqwwlfkC3DnSSKOXMb8bgsqYwtykD4+rw9nGAd1THHtCyCPmwJS
-	 G9wnDtm71xM1iyiPdGUs0bmsVaFkSs706tB0/AV4A35oUsy/rO5r/1S2LUA5Be/uyzNXh
-	 1uhxrPMCC7qWNgPUUfzA7IFLIwDUzBrPuWilCLMe26lG0hmJ3CX0bZqnQaYr6E3lNe7jL
-	 GZqOdF44cPPICBRCaIg/ZpCR5fHTYuEs1IlbqXOXzQQuOMBQZgryVp3PSqiZA5oRZ7g==
+	bh=yvkFdrgvOuBjEVsbEXcF3v6pnBi/CPpFyRaWZdx19Oo=;
+	b=H2+t9I+75ViRQzpfWhdTR+2uMqZ2NUDfK+bGOOfHN8AwG5z/L4t8ejJwAPN4OUc+bz5B
+	 aK41sqDYp98aacP2rFZvIHW+RfI8HOGnIuCj80X8Ft7Av5XCSI5c8oyLiiaZzymDHunCn
+	 cfaSvuGFiMQoMLF3JeRHMq3dwQ9sz/emd18CHD2IXFjr7xVQGWu5UNzR0PCiyeQ/PgYEW
+	 SJAsGL2uOhra5zR7KMnpHie1LN5IUjy88hNbBc62SeCcfNIbV+xd9lwV/s6RMgFPX6ZIF
+	 Hp609s5l47bIn8R/0vHmFxRsmD77Epa/seWJC5kqwLX/G2GruDdJT63Rf+kMUjM/+QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iIthnjBq;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WoVDguED;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790F9606A335
-	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 06:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790F9606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F44606A330
+	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 06:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F44606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iIthnjBq
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2f59de176so4156646b3a.2
-        for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 22:46:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WoVDguED
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2382bf051so3058833b3a.3
+        for <ntfs@lists.linux.dev>; Mon, 28 Dec 2026 22:46:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798526769; x=1799131569; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798526772; x=1799131572; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hE8ECq9lZ+2cHM7959ylanwDQe36C5U6dowRTCuAv28=;
-        b=iIthnjBq777hZaQD3RGVAkoRK+bzhQGIl19PV/af1pOKKX+uaPr8SJ1ExyW+rdGGSJ
-         St6njqNepMTMvpTDfMvnEnDOH7mwz5CyZIuATMc/Qtsv8Fe9PfVyhqPwQ/Z80gQH5gRI
-         Oa8uYBz3mPrcYw/z6nwV0bNo8ErizeWYM8PICKkALYkq5nQ+smKc41zdhe6CVggUpiy1
-         svFG2itKqAThdGVUEdoMkdYMULIq0kAgwlVYH76X7Ixi2JYgQ8zMAmevaXysA4s0ATY3
-         HCpUTWCXuKMA9Jn6JALsWfxRrJewzPXVWKodYWjLm/wABsE38YvjffxTUWxEk6DeGPxk
-         POFQ==
+        bh=yvkFdrgvOuBjEVsbEXcF3v6pnBi/CPpFyRaWZdx19Oo=;
+        b=WoVDguEDsok2nedEUCBWIz5xpmluReQTkyVsL4+TiT3OFBpZDLkfX1cdJ/YpajSksC
+         Cu3ghmQW7gYgPXAQumc6RTZUP1IjlYtNPbtStNYBBl8zg44Z0ODZ3XBpwXgH8j6mixbu
+         P/mFZVP27RH1QnGZ7mEaOSsHNBD0EUf9PbpXx64Di/QFjmvPqE7eyE6dQoi53M5q/gQ3
+         M6jEVpBSXu/kBAP20p59yt6qbMvfOcA02BPgry8a32/DlRoGhhb9XY0FeHAjSv9GXrVm
+         e8y4hKKa9iJ7cZbCT5EhUbQr4J2sX1ZfVBjkIAMgEvziaGDRYS2+9FtDirmsGEksKG8F
+         yUUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798526769; x=1799131569;
+        d=1e100.net; s=20260707; t=1798526772; x=1799131572;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hE8ECq9lZ+2cHM7959ylanwDQe36C5U6dowRTCuAv28=;
-        b=BTjmvtBxiqBnaX+zyRk083fs+AK4PhmWJeclleIbaMZNu8KIJKH2HgwTLpkLLxDoBi
-         cew4JdouJM0BtlFfnA/4TOYZsasH5LMSd/wfneyC+mjDP29tonzPd2BX5hBLyMFMxjQZ
-         FPi6R+4pE430xofixCpqUf8w3JjrASbHDtACymvWCFobX7idpgYngz5MHmm5c0rKVaef
-         Qm0owyX71YdiHOAoOwSG77GE1v1/koqRTEPL4gKZ08q2e7G9Hco6fKluNp7NCqyF9YQ9
-         AvIS0auceI1p0FQ0iS5phc2ti3nFf6EA/oLVDSfS5gceXUl9DanZMuAbXt2BfNsDkvkp
-         3QZg==
-X-Forwarded-Encrypted: i=1; AL+hErHJGdQa+szECfhVsLLjs+1lDwge9YltNIbVMhyDhHK/Qo/yv+q0NBGurM30xmGLnaMVavHn@lists.linux.dev
-X-Gm-Message-State: AB4q+uFsaMUFM3MHmUh+wt/6yR4JTajOqtxYwUaIbFkQLg31TI0bLtIR
-	zark6zozZSg8dZ8N9PMwMF0pGpVlI4YEJLpYXZYDUcD10OSaDg4MjCuSiYs1dcSUJWk=
-X-Gm-Gg: AZFdTZdKyGYDmD0Ar2yeRr7FT8YkdtJc/DEwQ9SqddZPnzuP/PQxWJeZbqZLhb1N2dg
-	izrbflNeAYGeyFeSwuyZgv6kN11ICC0NMkwcKcsQ57JXvy/q5luAgrw3jtEzel7L+M2aOUK9aRJ
-	byLLRhbo3FfEcaUbOmCBCKgP+5j8CHTzb2CgPIuDkKEZjYBebj0qVVrmz+hmPjkxMe0lBRfhBO/
-	Dd1EpCreh4eRmZNqWojfvN3En5ZaFG3bckFTKrRa0LPsOEk7R09nX/6PHkX+d5pnyYryUMDteHh
-	j/eYPR9wlcSiu4mkR2NnEwtLQC+uxhYnGVlwSNYJijoAdV2Kr+zzxb+SFt7GkynFDb50GcAWOSz
-	wS5zJkj58dZ0nKBGqgW6eojLkf4RwKeodMJcloIkQt/dRpOXdeHAMJMNXc/9S+/XsYWgkMgQpUi
-	EkqlKmzA91D05P/S9gVGzDQubDwDd0gwFsIv9AQQRdntBgusR2RUrflZbaIsAo4q+zvTMG+ySlH
-	H1sUsj+vk68efP1GMHHCSaca6NsLz5fxpoyaDfGaCe/rW9x2T/J5ZCDF1NrYK35Z6P27UqLsswq
-	gLfvObjf4gIdJYVwWD+QytvDggjbFJKrLaIIP0GDMJioG5jd74rWyfL5USml6Q6XN/oZWIihwVA
-	8Q2n+d+q8Qqyl
-X-Received: by 2002:a05:6a00:f0e:b0:8f2:44e3:c23 with SMTP id d2e1a72fcca58-8f274c0eb86mr17287917b3a.3.1798526768619;
-        Mon, 28 Dec 2026 22:46:08 -0800 (PST)
+        bh=yvkFdrgvOuBjEVsbEXcF3v6pnBi/CPpFyRaWZdx19Oo=;
+        b=Mt3nPaFqP0QUI37YEgmVc1rzMUHD1R+LMaYQ0/eH6mECfx1+kl+JDKHZbDmgIxF9Zf
+         jsVM2z4vnsd19vUyUjfzhUxoWA8KDBW7bKsndfY8ia9IWVLsIchpuUIyWx9p89bdTuqG
+         mcT8qIc1o+abKqrXB0IWH99dKLkkT4pul0ejzfujc1qYIi9qtEA8P8QWq3lUEfbZdIsP
+         oOFRL+F9qj2e66hG+8/5HjqfJq1xLLVgOBvSe3z17NCBAkRiUJ1lG96HOh4qc1ZZNsq2
+         5IlqiOSGmY0lDqrxaemxwHcDfKIfaDZ76ybiKeYSPrs3k4zcn5f4xDXuFb99WV5l8O4T
+         KQ3A==
+X-Forwarded-Encrypted: i=1; AL+hErFLLhxtaTqmdMdAL9JVmMWWbnUC/mcXtSuTC6N9CX4j5z5ZLDZVZ/ouEDch8V7hjbuMl72c@lists.linux.dev
+X-Gm-Message-State: AB4q+uH/fVLSvJf+XwJ+fSo+uOPDKX28V/S9YyCCDnCHOHWPHx2XHJFG
+	9bghkBtX5Uu/RnWaK95ZByUjnv5k8Bldu0xEYDcfMw214FCDVnV8K0EB
+X-Gm-Gg: AZFdTZfp3s023FYK0/OTOqaXId+AJ4YKq30oa68pTC1+WbcXyVZnGkB1bg4BqnsSzqp
+	swJteC5Rrtse2bUk1ZyearSkm8RFRs0vbV70RyHQjpmX7eD1CMp4LxT2DIokT71pQOnFyy+QmBE
+	Jdii2e1Zuvdf9VJ3APOokht7mrnoWMX4KLtLcvQfp2Y1xd91zfBkdiKEUwpM1rUeBtCsA3IG+71
+	eHXUVGSIVY1IoCAETVLsxKDj2WEukzC9cENGCARF6Sk9nt6/Pj6srHBRnrFpbACq8AMV7e0fzZW
+	Ne5s6pcZFXbcylVVMqZEgCO8p4SQXUqYVrKijvdXVIyNznHRxFGbvFc7KG09WXiUYvhZh4yGGKN
+	d1l+qYqtP0fosYrP8Q7aj4aEBrVnDdlie+JYC1p7kEGMSW+Z6mmbVJmoLjTqhDZeOqAAWPbrPeF
+	S9gFwTBa//jnFZRTbDe7lQHmUS4inc3aWKawQsKg/vSV610yvsnWDLMwA6p04beOWwiTCdsJZwi
+	p3FofEbRNZXmHcXxNuLiOLMei/bfJ9i/AFN9ZZnQ5CxPN603/GAWIDEOfJh78Uy/yzalzeAv/mF
+	GQXgFwaP6BoHEHuZXnaPkW6h34ABZ9biklpuR3Gy7PgFz/MzR5C5Ps3R9BJ/TwSRwn4lZsgXSyZ
+	en2qcRaGMvn49
+X-Received: by 2002:a05:6a00:9504:b0:8e0:feb:2030 with SMTP id d2e1a72fcca58-8f274ddb113mr17108148b3a.60.1798526771864;
+        Mon, 28 Dec 2026 22:46:11 -0800 (PST)
 Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm21622283b3a.7.2026.12.28.22.46.05
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm21622283b3a.7.2026.12.28.22.46.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:46:08 -0800 (PST)
+        Mon, 28 Dec 2026 22:46:11 -0800 (PST)
 From: Wahid Khan <wahidzk0091@gmail.com>
 To: linkinjeon@kernel.org
 Cc: hyc.lee@gmail.com,
@@ -86,9 +86,9 @@ Cc: hyc.lee@gmail.com,
 	linux-kernel@vger.kernel.org,
 	Wahid Khan <wahidzk0091@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] ntfs: free an inode's name only after it is unhashed
-Date: Tue, 29 Dec 2026 12:16:01 +0530
-Message-ID: <20261229064602.2823059-1-wahidzk0091@gmail.com>
+Subject: [PATCH] ntfs: don't reuse an attribute instance number that is still in use
+Date: Tue, 29 Dec 2026 12:16:02 +0530
+Message-ID: <20261229064602.2823059-2-wahidzk0091@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
@@ -101,97 +101,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__ntfs_clear_inode() frees ni->name from ->evict_inode, while the inode
-is still hashed. A concurrent lookup of an attribute of the same base
-inode runs ntfs_test_inode() on it before it looks at I_FREEING, and
-compares the freed name:
+The instance number of a new attribute comes from the 16-bit
+next_attr_instance counter of the mft record, which wraps to zero after
+65536 attributes have been added to that record. The new attribute can
+then get the number of one that is still there, $STANDARD_INFORMATION for
+instance.
 
-  BUG: KASAN: slab-use-after-free in ntfs_ucsncasecmp+0x188/0x1c0
-  Read of size 2 at addr ffff888005485c00 by task init/85
-  Call Trace:
-   ntfs_ucsncasecmp+0x188/0x1c0
-   ntfs_names_are_equal+0x68/0x140
-   ntfs_test_inode+0x410/0x530
-   find_inode+0x1b1/0x900
-   ilookup5_nowait+0x84/0xc0
-   ilookup5+0xa9/0x160
-   iget5_locked+0x33/0xa0
-   ntfs_attr_iget+0x12e/0x2e00
-   ntfs_ioctl_stream+0xeca/0x1870
+ntfs_external_attr_find() matches an attribute list entry to a record by
+instance number, then fails with -EIO when the type or name differs:
 
-  Freed by task 1:
-   kfree+0x1b7/0x550
-   __ntfs_clear_inode+0x1a5/0x210
-   ntfs_evict_big_inode+0x201/0x10b0
-   evict+0x362/0xa00
-   prune_icache_sb+0x185/0x2b0
+  ntfs_external_attr_find(): Base inode 0x1b contains corrupt attribute,
+  mft 0x1b, type 0x30. Unmount and run chkdsk.
 
-An unprivileged user with write access to one file can hit this with the
-default mount options by creating and removing named streams with the
-stream ioctls while inodes are reclaimed.
+The damage is on disk. After unmount and mount, writing to the file and
+linking it still fail.
 
-Free the name in ->free_inode instead, which runs after the inode is
-unhashed and an RCU grace period has passed. Set name and name_len at
-allocation, as ->free_inode also sees inodes that were never set up.
+One unprivileged task hits this by calling link() and unlink() on a file
+with a few link names, after 150000 to 200000 calls, which takes seconds.
+The counter is stored on disk, so it also adds up over the life of the
+file.
 
-On ntfs-next with KASAN a reproducer reported this 663 times in one run
-without the patch, and not at all in two runs with it (the
-ntfs_writepages() fix was also applied in those).
+Skip the numbers that are in use in the record. With this, millions of
+the same calls run without errors, with and without KASAN.
 
-Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
- fs/ntfs/inode.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ fs/ntfs/attrib.c | 37 ++++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index d9020302481..33b23d66a99 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -373,6 +373,8 @@ struct inode *ntfs_alloc_big_inode(struct super_block *sb)
- 		ni->state = 0;
- 		ni->type = 0;
- 		ni->mft_no = 0;
-+		ni->name = NULL;
-+		ni->name_len = 0;
- 		return VFS_I(ni);
- 	}
- 	ntfs_error(sb, "Allocation of NTFS big inode structure failed.");
-@@ -381,7 +383,18 @@ struct inode *ntfs_alloc_big_inode(struct super_block *sb)
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index c9e5e06a3fc..c746e79b7a9 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1654,6 +1654,31 @@ int ntfs_attr_lookup(const __le32 type, const __le16 *name,
+ 			val, val_len, ctx);
+ }
  
- void ntfs_free_big_inode(struct inode *inode)
- {
--	kmem_cache_free(ntfs_big_inode_cache, NTFS_I(inode));
-+	struct ntfs_inode *ni = NTFS_I(inode);
++/*
++ * Instance numbers are 16 bits and wrap, so skip those which another attribute
++ * in this mft record still uses. @new is the attribute being given a number.
++ */
++static __le16 ntfs_attr_new_instance(struct mft_record *m,
++				     const struct attr_record *new)
++{
++	u16 instance = le16_to_cpu(m->next_attr_instance);
++	u8 *end = (u8 *)m + le32_to_cpu(m->bytes_in_use);
++	struct attr_record *a;
 +
-+	/*
-+	 * ntfs_test_inode() compares the name of an inode that is being
-+	 * evicted until it is unhashed, so free it only here, after that and
-+	 * an RCU grace period.
-+	 */
-+	if (ni->name_len && ni->name != I30 &&
-+	    ni->name != reparse_index_name &&
-+	    ni->name != objid_index_name)
-+		kfree(ni->name);
-+	kmem_cache_free(ntfs_big_inode_cache, ni);
- }
++again:
++	for (a = (void *)m + le16_to_cpu(m->attrs_offset);
++	     (u8 *)a + offsetofend(struct attr_record, instance) <= end &&
++	     a->type != AT_END && a->length;
++	     a = (void *)a + le32_to_cpu(a->length)) {
++		if (a != new && le16_to_cpu(a->instance) == instance) {
++			instance++;
++			goto again;
++		}
++	}
++	m->next_attr_instance = cpu_to_le16(instance + 1);
++	return cpu_to_le16(instance);
++}
++
+ /**
+  * ntfs_attr_init_search_ctx - initialize an attribute search context
+  * @ctx:        attribute search context to initialize
+@@ -2628,7 +2653,7 @@ int ntfs_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+ 				sizeof(a->data.resident.reserved))) : cpu_to_le16(0);
  
- static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
-@@ -2451,13 +2464,6 @@ static void __ntfs_clear_inode(struct ntfs_inode *ni)
- 		kvfree(ni->attr_list);
- 		ni->attr_list = NULL;
+ 	a->flags = flags;
+-	a->instance = m->next_attr_instance;
++	a->instance = ntfs_attr_new_instance(m, a);
+ 	a->data.resident.value_length = cpu_to_le32(size);
+ 	a->data.resident.value_offset = cpu_to_le16(length - ((size + 7) & ~7));
+ 	if (val)
+@@ -2642,8 +2667,6 @@ int ntfs_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+ 	if (name_len)
+ 		memcpy((u8 *)a + le16_to_cpu(a->name_offset),
+ 				name, sizeof(__le16) * name_len);
+-	m->next_attr_instance =
+-		cpu_to_le16((le16_to_cpu(m->next_attr_instance) + 1) & 0xffff);
+ 	if (ni->nr_extents == -1)
+ 		base_ni = ni->ext.base_ntfs_ino;
+ 	else
+@@ -2757,7 +2780,7 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+ 					      data.non_resident.compressed_size) +
+ 			csize_len);
+ 	a->flags = flags;
+-	a->instance = m->next_attr_instance;
++	a->instance = ntfs_attr_new_instance(m, a);
+ 	a->data.non_resident.lowest_vcn = cpu_to_le64(lowest_vcn);
+ 	a->data.non_resident.mapping_pairs_offset = cpu_to_le16(length - dataruns_size);
+ 	/*
+@@ -2779,8 +2802,6 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+ 	if (name_len)
+ 		memcpy((u8 *)a + le16_to_cpu(a->name_offset),
+ 				name, sizeof(__le16) * name_len);
+-	m->next_attr_instance =
+-		cpu_to_le16((le16_to_cpu(m->next_attr_instance) + 1) & 0xffff);
+ 	if (ni->nr_extents == -1)
+ 		base_ni = ni->ext.base_ntfs_ino;
+ 	else
+@@ -3641,9 +3662,7 @@ int ntfs_attr_record_move_to(struct ntfs_attr_search_ctx *ctx, struct ntfs_inode
+ 		goto put_err_out;
  	}
--
--	if (ni->name_len && ni->name != I30 &&
--	    ni->name != reparse_index_name &&
--	    ni->name != objid_index_name) {
--		WARN_ON(!ni->name);
--		kfree(ni->name);
--	}
- }
- 
- void ntfs_clear_extent_inode(struct ntfs_inode *ni)
+ 	memcpy(nctx->attr, a, le32_to_cpu(a->length));
+-	nctx->attr->instance = nctx->mrec->next_attr_instance;
+-	nctx->mrec->next_attr_instance =
+-		cpu_to_le16((le16_to_cpu(nctx->mrec->next_attr_instance) + 1) & 0xffff);
++	nctx->attr->instance = ntfs_attr_new_instance(nctx->mrec, nctx->attr);
+ 	err = ntfs_attr_record_resize(ctx->mrec, a, 0);
+ 	if (err) {
+ 		err = -EFSCORRUPTED;
 -- 
 2.53.0
 
