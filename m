@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554852;
-	b=mErmvbw9hjEwBeh5skQ7ROr1d25Ex1TpdB9KAWrfGZlhVYNJAO65q4vhFphd6XLmJHzd
-	 sZPFEN3Vp09Sy0N+LdVu7fPIRxMm4IZ3LM0B9Zwv80gG/x0HfcEyJqCkFg3QH6kHbnhuC
-	 MfqiQektkhAkWUyi4w3UtsmHOVD9nRvyXYvHM92j67JGfQsyoOnwjUlNMcnJBoPp8ITMm
-	 U4KX8x59sXNbd+0oPxEhMAedxmwA65aowiFEX0Yfa4oiA9AlEcQ1tqo3f5yy4qLfxn4jL
-	 lD0N8WdGpia7ixsxPDNebdWPEOPyWFfIblwUAhAwM9TTwPza+ZH5eDIcCPVnblbIFDA==
+	t=1798588864;
+	b=hg6uclFztFI/EV2+ZRMVPscwm9xaGcFrq9qn0/06muxP1hwz/9+bM0OW7GhEqTR1q4ZH
+	 vzN0UOxVXvLQCuAdLifBEgs1nrdXjvRJy4K5z3I7kzgt29HQSbeyYIlQblsGq9NeyIy9f
+	 72Y8DhFyie+gedF+eU1pfqSLQ7/qGN7l4IKC1aTzm4kPPJyBSAV+BQGRpBKBqapQSWeio
+	 gAGI8wBhRo/m4kc603v+xnwDo3w/wFVtrI2wi9E8OVlhutudADiaKlgjIO+7IhygHddcu
+	 IVvsiZaq45JsnZjvUEMasLTc+bIEl3WO6emaLuxbEhZMLQG5IAGfCUC+H1P6ta7AR0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554852;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IkrO7kLPtjih22kseKIfsFWLseO8n0U6Ici5ssxCveA=;
-	b=lf7Av1AF3TjEq7IRnAJP0m67DBEdKjG1AJrFOuffgXghPhz900Rk3ohhK8SvhYv8fYBM
-	 ef3TAVVQUgb3kIcPm9XH7YVmqNs4K3fY3Aup7OpdeQuBAAXlhPFDvokctppwxfHO8s3bL
-	 /98FYi/Kyeq3mD9hbTLZA2WkKvoYRPRhY5N91oD5JlYncW5RzvIcyg17limnUAK+tSpfY
-	 qecFKWNCuXpM2739K6dRBEa4EARiT1E/YBcqB2CwfUo7Z3JOC9Xm6CrOaU01j68a55ZzL
-	 5qg36AnelJGWQY1TO2x+QRBKqT5quq8IVty09aikh+VfpMzQ0GyyZzMAwW1wTwbVitQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588864;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=NMshIvad0BGYieH7VAAhxoGNONaGHoBcqp/ii42+huE=;
+	b=tnSDyV5g5trnjrmiIKR5E5KoCyDO8CCwPgBKR0oSvH0iqI+gH4LrcxVj1Bv/A4JXScIH
+	 3r2ou6tTmD1yUfNl3Z4xfTAuLXYk4hVaIN0Y0Cl16Bu7HR4y0YWU1+pNFvv89OF3+kaxt
+	 +MgJ8okNYi6n/k2XsAMTtQqS8F3/xzvGAgtxk8urMJYxKL+qJF/OUfK+ud7tSGPMlguBy
+	 X56WNBJpRZ9PNXie3ijdxFxZYOM+AHszMD1V3OY4CrDnUwBe3wdjD3LoLQZkFZHwPki0r
+	 RZ5P+zd8RIqwGnKPJorvaH4R4QMpI8VreBNCzXsuvLecgGz1gdB93rf0zwjKdr1RDqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA3RSZCE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gEtcBKOE;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B204606A31F
-	for <ntfs@lists.linux.dev>; Tue, 29 Dec 2026 14:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B68606A31F
+	for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 00:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B68606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA3RSZCE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76271F000D9;
-	Tue, 29 Dec 2026 14:34:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798554852;
-	bh=IkrO7kLPtjih22kseKIfsFWLseO8n0U6Ici5ssxCveA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZA3RSZCE0yZyPmsUsATtPgJcXLqXOW3I924Al4Bc9JrTp0E+fg/LAYWfRpm77drVU
-	 IcX/bZhrlMEvWwVV14FKpQfuJkXzk3bsK56QUgb0X7RZeZNyE/Z0cE4N97aU8fYtZI
-	 fWgP8epvUss6fOTkADTizHsx4FTDPWUn1ru/bAjP9ZVSHrcg71ayv8FUoDwa3Kybkf
-	 CdkbmOZAg2YHtlP/yftc45VXQrtdLLEbSvX6rKSILrF7y7cFIObZreHxymLg+yiv0l
-	 erFsRQ0Or6CEbSkHFpvCzDKid5cdPuxXVb3jXrQ98LGlHvGd9POaDasMsuVnw5ioRH
-	 XEHLH36k8XYPg==
-Message-ID: <sashiko-outbox-291650@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/2] ntfs: write back the zeroes before a fault
- initializes them
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhan Xusheng" <zhanxusheng1024@gmail.com>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261229141230.1692015-3-zhanxusheng1024@gmail.com>
-References: <20261229141230.1692015-1-zhanxusheng1024@gmail.com>
- <20261229141230.1692015-3-zhanxusheng1024@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gEtcBKOE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=NMshIvad0BGYieH7VAAhxoGNONaGHoBcqp/ii42+huE=;
+	b=gEtcBKOE/iVpt9ETVtwwJx2kYQwCS9nT1aj/yrJ02WUIaFRekvsePf1y24rFRq
+	kVuM2eBJ3X17nzqSvf3CFnu6OnhSmIPp56aR8SQ8jHSmCtJ4VVkjtR4Z1ubHkRcx
+	QbiLwe5tG25BrchB5tV8aSkvnVEWWs/nZFLzM6gMct1OM=
+Received: from [IPV6:2409:8900:18f3:3cfd:c974:c18f:ecb4:1d46] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD356uxSTRrcvnKRw--.24603S2;
+	Wed, 30 Dec 2026 08:00:51 +0800 (CST)
+Message-ID: <cb23b675-9cb3-4701-a876-4c42ba7ba788@163.com>
+Date: Wed, 30 Dec 2026 08:00:49 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -61,222 +54,167 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 14:34:11 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ntfs: don't reuse an attribute instance number that is
+ still in use
+To: Wahid Khan <wahidzk0091@gmail.com>, linkinjeon@kernel.org
+Cc: hyc.lee@gmail.com, ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261229075931.2862473-1-wahidzk0091@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261229075931.2862473-1-wahidzk0091@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD356uxSTRrcvnKRw--.24603S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW8GrykAFWfXw4xKr15urg_yoW7Kr17pF
+	W3Cr9xtrsxAr17JasFvr4Uua4Fqw4rW34UXryqg34akFsYqw1xtryftrWagF1IyrZ5Jr1Y
+	qr4qg3y3CayDZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hNmMWs0SbPZEgAA3A
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] ntfs: ntfs_file_mmap_prepare() freezes and writes disk on
-  PROT_READ mmap()
-- [High] ntfs: sync writeback under mmap_write_lock in
-  ntfs_file_mmap_prepare()
-- [Medium] ntfs: TOCTOU on sb_rdonly() and emergency state in
-  ntfs_file_mmap_prepare()
-- [Medium] ntfs: sync WB_SYNC_ALL writeback in
-  ntfs_filemap_page_mkwrite()
-- [Medium] ntfs: ntfs_file_mmap_prepare() defeats initialized_size
-  fast-path
-- [Medium] ntfs: errseq_check_and_advance() steals or drops wb_err
-  outside fsync()
-- [Medium] ntfs: filemap_fdatawait_range() clears AS_EIO/AS_ENOSPC
-  concurrently with DIO
---
 
-commit 3e33f3368a913789ca948a8c098f5eb186fdffc3
-Author: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-ntfs: write back the zeroes before a fault initializes them
-
-This commit flushes zeroed ranges to disk before raising initialized_size
-during page faults and shared mmap() setup, and adds freeze protection
-around the extension in ntfs_file_mmap_prepare().
-
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 0e68214b8af42..e639187276cbb 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1367,8 +1367,16 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *de=
-sc)
->  		to =3D min_t(loff_t, i_size_read(inode),
->  			   from + desc->end - desc->start);
-> =20
-> -		if (NTFS_I(inode)->initialized_size < to) {
-> -			err =3D ntfs_extend_initialized_size(inode, to, to, false);
-> +		/*
-> +		 * This writes to the disk like a write fault does, so take the
-> +		 * same freeze protection, which nests inside mmap_lock.  On a
-> +		 * read-only volume leave the range to the write faults.
-> +		 */
-> +		if (NTFS_I(inode)->initialized_size < to &&
-> +		    !sb_rdonly(inode->i_sb) && !ntfs_emergency_state(vol)) {
-> +			sb_start_pagefault(inode->i_sb);
-> +			err =3D ntfs_extend_initialized_size(inode, to, to, true);
-> +			sb_end_pagefault(inode->i_sb);
->  			if (err)
->  				return err;
->  		}
-
-[Severity: High]
-Can ntfs_file_mmap_prepare() freeze and write to disk on a read-only
-PROT_READ mapping?
-
-The enclosing check tests VMA_SHARED_BIT and VMA_MAYWRITE_BIT, which
-do_mmap() sets for any MAP_SHARED mapping on an O_RDWR file descriptor
-even when prot is PROT_READ.  Calling sb_start_pagefault() and
-ntfs_extend_initialized_size() here then hangs a PROT_READ mmap() on a
-frozen filesystem while holding exclusive mmap_write_lock, stalling all
-sibling threads in the process.  On an unfrozen volume, it writes zeroes
-to disk, updates on-disk initialized_size, and can fail if an unrelated
-earlier writeback error is pending in mapping->wb_err, even though
-ntfs_filemap_page_mkwrite() already extends initialized_size on demand.
-
-[Severity: High]
-Does passing fault=3Dtrue here perform unbounded synchronous disk writeback
-under exclusive mmap_write_lock?
-
-When a file is preallocated with fallocate() and then mapped MAP_SHARED,
-ntfs_seek_iomap_begin() reports the preallocated clusters as IOMAP_MAPPED,
-so iomap_zero_range() zeroes [old_init_size, to) and sets did_zero.
-__ntfs_extend_initialized_size() then runs filemap_fdatawrite_range()
-(WB_SYNC_ALL) and uninterruptible filemap_fdatawait_range() over the whole
-range while holding current->mm->mmap_lock in write mode,
-sb_start_pagefault(), and exclusive mapping->invalidate_lock.  On a large
-preallocated file this stalls sibling threads needing mmap_lock, blocks
-concurrent faults and FIFREEZE, cannot be interrupted by SIGKILL, and
-doubles write traffic if the caller writes to the mapping.
-
-[Severity: Medium]
-Can ntfs_file_mmap_prepare() race with shutdown or emergency read-only
-remount between the guard check and sb_start_pagefault()?
-
-sb_rdonly() and ntfs_emergency_state() are checked before taking freeze
-protection and are not rechecked afterward:
-
-CPU0                              CPU1
-ntfs_file_mmap_prepare()
-  !sb_rdonly() && !emergency
-                                  ntfs_force_shutdown()
-                                    bdev_freeze()
-  sb_start_pagefault()  (blocks)
-                                    bdev_thaw()
-                                    NVolSetShutdown(vol)
-  (wakes up)
-  ntfs_extend_initialized_size()  <-- writes on shut-down volume
-
-The same window exists when ntfs_handle_error() sets SB_STATE_EMERGENCY_RO
-while frozen, or on a forced read-only remount.  Over sparse holes where
-did_zero is false, ntfs_attr_set_initialized_size() updates on-disk
-initialized_size and dirties the MFT record; over allocated clusters,
-folios are dirtied or written out on a forced read-only volume.
-Rechecking both conditions after sb_start_pagefault(), as
-ntfs_filemap_page_mkwrite() does for ntfs_emergency_state(), avoids this.
-
-[Severity: Medium]
-Does passing fault=3Dtrue defeat the initialized_size < to fast-path for
-files with an unallocated tail cluster?
-
-With fault=3Dtrue, ntfs_extend_initialized_size() calls
-ntfs_init_size_limit(), which rounds size down to cluster_size whenever
-to is not cluster-aligned and lies in an unallocated tail cluster.
-Because ni->initialized_size then stays strictly below to, every repeated
-MAP_SHARED mmap() still enters this branch and acquires
-sb_start_pagefault(), exclusive mapping->invalidate_lock, and exclusive
-ni->runlist.lock under mmap_write_lock only to return as a no-op.
-
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index a6357f675a6d2..8a10cb7d3152b 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -2712,11 +2712,19 @@ int __ntfs_extend_initialized_size(struct inode *=
-vi, const loff_t offset,
->  		goto out;
-> =20
->  	if (!NInoCompressed(ni)) {
-> +		/*
-> +		 * Another flush of the range, such as a direct read, can
-> +		 * clear AS_EIO before this one checks it, so check against
-> +		 * the error sequence.
-> +		 */
-> +		errseq_t since =3D filemap_sample_wb_err(vi->i_mapping);
-> +		bool did_zero =3D false;
-
-[ ... ]
-
-> +			if (fault && did_zero) {
-> +				int err2;
+在 2026/12/29 15:59, Wahid Khan 写道:
+> The instance number of a new attribute comes from the 16-bit
+> next_attr_instance counter of the mft record, which wraps to zero after
+> 65536 attributes have been added to that record. The new attribute can
+> then get the number of one that is still there, $STANDARD_INFORMATION for
+> instance.
+> 
+> ntfs_external_attr_find() matches an attribute list entry to a record by
+> instance number, then fails with -EIO when the type or name differs:
+> 
+>    ntfs_external_attr_find(): Base inode 0x1b contains corrupt attribute,
+>    mft 0x1b, type 0x30. Unmount and run chkdsk.
+> 
+> The damage is on disk. After unmount and mount, writing to the file and
+> linking it still fail.
+> 
+> One unprivileged task hits this by calling link() and unlink() on a file
+> with a few link names, after 150000 to 200000 calls, which takes seconds.
+> The counter is stored on disk, so it also adds up over the life of the
+> file.
+> 
+> Skip the numbers that are in use in the record. The walk stops at a
+> record length that does not fit, as the records after the new one have
+> not been checked. Under KASAN, the same calls then run past the point of
+> failure without errors.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+> ---
+> v2:
+> - Stop the walk at a record length that does not fit (Sashiko).
+> - Not changed: next_attr_instance can still end up below a live instance.
+>    It already wraps without this patch, and ntfs-3g wraps the same way.
+> 
+>   fs/ntfs/attrib.c | 43 ++++++++++++++++++++++++++++++++++---------
+>   1 file changed, 34 insertions(+), 9 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index c9e5e06a3fc..1daee9fdf02 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -1654,6 +1654,37 @@ int ntfs_attr_lookup(const __le32 type, const __le16 *name,
+>   			val, val_len, ctx);
+>   }
+>   
+> +/*
+> + * Instance numbers are 16 bits and wrap, so skip those which another attribute
+> + * in this mft record still uses. @new is the attribute being given a number.
+> + */
+> +static __le16 ntfs_attr_new_instance(struct mft_record *m,
+> +				     const struct attr_record *new)
+> +{
+> +	u16 instance = le16_to_cpu(m->next_attr_instance);
+> +	u8 *end = (u8 *)m + le32_to_cpu(m->bytes_in_use);
+> +	struct attr_record *a;
+> +	u32 len;
 > +
-> +				err =3D filemap_fdatawrite_range(vi->i_mapping,
-> +							       old_init_size,
-> +							       offset - 1);
+> +again:
+> +	for (a = (void *)m + le16_to_cpu(m->attrs_offset);
+> +	     (u8 *)a + offsetofend(struct attr_record, instance) <= end &&
+> +	     a->type != AT_END;
+> +	     a = (void *)a + len) {
+> +		if (a != new && le16_to_cpu(a->instance) == instance) {
+> +			instance++;
+> +			goto again;
+> +		}
+> +		/* The records after @new have not been checked by a lookup. */
+> +		len = le32_to_cpu(a->length);
+> +		if (len < offsetofend(struct attr_record, instance) ||
+> +		    len > end - (u8 *)a)
+> +			break;
+> +	}
+> +	m->next_attr_instance = cpu_to_le16(instance + 1);
+> +	return cpu_to_le16(instance);
+> +}
+> +
+>   /**
+>    * ntfs_attr_init_search_ctx - initialize an attribute search context
+>    * @ctx:        attribute search context to initialize
+> @@ -2628,7 +2659,7 @@ int ntfs_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+>   				sizeof(a->data.resident.reserved))) : cpu_to_le16(0);
+>   
+>   	a->flags = flags;
+> -	a->instance = m->next_attr_instance;
+> +	a->instance = ntfs_attr_new_instance(m, a);
+>   	a->data.resident.value_length = cpu_to_le32(size);
+>   	a->data.resident.value_offset = cpu_to_le16(length - ((size + 7) & ~7));
+>   	if (val)
+> @@ -2642,8 +2673,6 @@ int ntfs_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+>   	if (name_len)
+>   		memcpy((u8 *)a + le16_to_cpu(a->name_offset),
+>   				name, sizeof(__le16) * name_len);
+> -	m->next_attr_instance =
+> -		cpu_to_le16((le16_to_cpu(m->next_attr_instance) + 1) & 0xffff);
+>   	if (ni->nr_extents == -1)
+>   		base_ni = ni->ext.base_ntfs_ino;
+>   	else
+> @@ -2757,7 +2786,7 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+>   					      data.non_resident.compressed_size) +
+>   			csize_len);
+>   	a->flags = flags;
+> -	a->instance = m->next_attr_instance;
+> +	a->instance = ntfs_attr_new_instance(m, a);
+>   	a->data.non_resident.lowest_vcn = cpu_to_le64(lowest_vcn);
+>   	a->data.non_resident.mapping_pairs_offset = cpu_to_le16(length - dataruns_size);
+>   	/*
+> @@ -2779,8 +2808,6 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+>   	if (name_len)
+>   		memcpy((u8 *)a + le16_to_cpu(a->name_offset),
+>   				name, sizeof(__le16) * name_len);
+> -	m->next_attr_instance =
+> -		cpu_to_le16((le16_to_cpu(m->next_attr_instance) + 1) & 0xffff);
+>   	if (ni->nr_extents == -1)
+>   		base_ni = ni->ext.base_ntfs_ino;
+>   	else
+> @@ -3641,9 +3668,7 @@ int ntfs_attr_record_move_to(struct ntfs_attr_search_ctx *ctx, struct ntfs_inode
+>   		goto put_err_out;
+>   	}
+>   	memcpy(nctx->attr, a, le32_to_cpu(a->length));
+> -	nctx->attr->instance = nctx->mrec->next_attr_instance;
+> -	nctx->mrec->next_attr_instance =
+> -		cpu_to_le16((le16_to_cpu(nctx->mrec->next_attr_instance) + 1) & 0xffff);
+> +	nctx->attr->instance = ntfs_attr_new_instance(nctx->mrec, nctx->attr);
+>   	err = ntfs_attr_record_resize(ctx->mrec, a, 0);
+>   	if (err) {
+>   		err = -EFSCORRUPTED;
 
-[Severity: Medium]
-Does running WB_SYNC_ALL writeback here regress non-contiguous write
-faults into synchronous storage round-trips under exclusive locks?
+Hi Wahid,
+    Thanks for the patch.
+    I reproduced it on 2e776dbff0f6 in a QEMU guest, with a file carrying
+six long link names and link()/unlink() in a loop.
+Without the patch the unlink() at pair 65529 fails with EIO and
+"ntfs_external_attr_find(): Base inode ... contains corrupt attribute"
+is logged.  After an unmount and a mount, every name of the file fails
+to stat with EIO, so the file cannot be reached at all any more.  With
+the patch the same loop ran 130000 pairs and, after a remount, 3000
+more, with no error; the link count and the data are intact.
+    Looks good to me, thanks.
 
-On volumes with cluster_size larger than PAGE_SIZE (such as 64 KiB
-clusters), a write fault on page 0 allocates the full cluster while
-ntfs_write_da_iomap_begin_non_resident() advances ni->initialized_size
-only to the end of that page.  Subsequent strided write faults within the
-same cluster, or forward-jumping faults after fallocate(), hit did_zero
-and block in filemap_fdatawrite_range() and filemap_fdatawait_range()
-while holding mmap_lock or the VMA lock, sb_start_pagefault(), and
-exclusive mapping->invalidate_lock, stalling concurrent faults, truncates,
-and fallocates on the inode.
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
-> +				/*
-> +				 * Report the error through the error sequence,
-> +				 * which also catches an earlier one that nobody
-> +				 * has seen yet, and mark it seen.  Clear AS_EIO
-> +				 * and AS_ENOSPC as well, as fsync() does, or the
-> +				 * next flush of the file fails on them again.
-> +				 */
-> +				filemap_fdatawait_range(vi->i_mapping,
-> +							old_init_size, offset - 1);
-
-[Severity: Medium]
-Can filemap_fdatawait_range() clear AS_EIO and AS_ENOSPC out from under a
-concurrent O_DIRECT flush?
-
-__ntfs_extend_initialized_size() holds mapping->invalidate_lock without
-i_rwsem, while O_DIRECT reads and writes hold i_rwsem without
-invalidate_lock and rely on filemap_check_errors() inside
-filemap_write_and_wait_range() to detect async writeback errors:
-
-CPU0                              CPU1
-ntfs_filemap_page_mkwrite()       ntfs_file_read_iter() (O_DIRECT)
-  __ntfs_extend_initialized_size()  iomap_dio_rw()
-    filemap_fdatawrite_range()        kiocb_write_and_wait()
-                                        filemap_write_and_wait_range()
-                                          (async bio fails -> sets AS_EIO)
-    filemap_fdatawait_range()
-      filemap_check_errors()  <-- clears AS_EIO; return value ignored
-                                          filemap_check_errors() -> 0
-
-The O_DIRECT read then proceeds and returns stale on-disk data without
-error, and an O_DIRECT write buffered fallback in ntfs_dio_write_iter()
-can similarly ignore a flush failure and return success.  Using
-filemap_fdatawait_range_keep_errors() avoids clearing those flags
-concurrently.
-
-> +				err2 =3D errseq_check_and_advance(&vi->i_mapping->wb_err,
-> +								&since);
-> +				if (!err)
-> +					err =3D err2;
-
-[Severity: Medium]
-Can errseq_check_and_advance() on a local cursor steal or silently drop
-unseen writeback errors outside fsync()?
-
-When filemap_fdatawrite_range() returns a direct error without updating
-mapping->wb_err (such as -EROFS or -EIO from ntfs_emergency_state() in
-ntfs_writepages()), errseq_check_and_advance() still sets ERRSEQ_SEEN on
-mapping->wb_err and then err2 is discarded because err is already
-non-zero, dropping any pending unseen writeback error.  Conversely, when
-zeroing writeback succeeds, an unrelated prior unseen writeback error
-causes mmap() to fail or page_mkwrite() to deliver SIGBUS while marking
-the error seen so a subsequent open() and fsync() return 0.  Using
-filemap_check_wb_err() instead checks for errors without advancing
-ERRSEQ_SEEN.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229141230.1692=
-015-1-zhanxusheng1024@gmail.com?part=3D2
