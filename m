@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635745;
-	b=UL33uV81ggIPp06nOQSem8afn78EAaIGUXJ2jOgEEKasW6RLxDEUkrZBYgP//d9paSpn
-	 x82PvU7aqvd0ryA9wYjcbYAPfmg0dZ86SNXOMG2NkpPLa8J4ZYqO/u4vc9qZ2zm7gr0W2
-	 m9q/ulQxUget64Aeu5VtvGxVIdMpRrN2GRZv2/IfdLPEvzlzqFy0+ThyoC4pCx0kztCt6
-	 lbTB5QzZNa/pcT0s3tYTnMB0TNdVr4vqh2KXyoRXw4FeZQ8CyHsNCp/o2ierE3lwZu3oV
-	 dOBWFyPgyE8PwqvheZJW6/bCM7QzFzXB9ItLfwjPlSOxH9ZhSEm94i3ff++9KDll2pw==
+	t=1798655011;
+	b=EuNMuKhFy4PKFKoEVNkpKnIZ45h7Xezggfy1Jg0Kn1JTddRj4RqRy1AumFlPBVKFof0W
+	 EEwBJ8v9BGjDZVpPk6lbKltRSAWn5kqHTebRm8Satji7y/qaAwtopBLwfI5/5APhb1iNj
+	 Wx+V++gwj48lw2z/jGzbifl8i92A9IfW7T3ykqLdZFUZFMsxEdaxQfY6Dfb/D5lVer5Kn
+	 R9uQHjhfNKFlARY2PrthR/s84RkgfbJFU+VXbpopxaUjHX6YvxDKx1ODecf09uU8UmfSi
+	 yOO7orPMe9egwVKjUYohRE781r3KfoTAtmAt0Bl8oCf4AbfevxXorJeyKCyiuSI1HYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635745;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GUUiJO/fYT5jMC5upuFEOlah+y+aJEPettLZiHv9K4w=;
-	b=oULElT1b3t2HLyIfIzrvJ6atvNP/OlC0SomEDg2Qc5OhnWI0VtowzXZQX475cUbAs96H
-	 VhHt64pWjH1c95vN6/vhN5GBK5G8lWlGcrMBQ90r/n65rRyXJ9m9N9Q5xDcwv6AfJX/wh
-	 UoVabIb8u3SkEIZWUEF1JZrsxQCMHT5NUb9Li5eeuQCVON5wFhK2IEhVL4SHOMsfGoWku
-	 enSyXg2v9mN5qVc8f6ZarYQAtq4kLMS8JufPieJXyegDI9mjxhqmwftSOfVYxYndPCqlv
-	 zmxQj2A0qclzhe+gOAgpcH2aTq0Ckb8JzIzuml/BEXogwn8LhQxfIWcmonZT5rkMNow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AIRwq3r541HJeCx8SyzgOO9LXMdweG+6gyomvPXRDd0=;
+	b=A1k+cAOoE2i20XLdaLVfkDIo2dmILWOwpbhZ+ipEEDcHOWhbSGSIVxAAVSiB8AZ45kI4
+	 8t/sKoo5tYWO0jdewWnLaeNlyfIEHbr5hhBKa8Ae0BwGplZJVbM/LVHAhz+1yYiRtkGRD
+	 uJXVt6GkwEtzGErkdpEsWolz40J63qnrabPAw2qATJDNI1PkwjaP9b6K9VBTP+FYfgDJ8
+	 m/QJih1D2Qzwgpgs1HCSPbVwNEC+zP+XJ2bwEoqKM7fP8UQErddiipaJjlmR1mGp9IySb
+	 OmUJTykBlGXNX6MQyZ3EeTFSqWea5naHMvH5XU5ardTqK4sRtxBU6mjRO2XCN9BnTUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gqr1ZUFe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgaylbXv;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44135606A31F
-	for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 13:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78B4606A31F
+	for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 18:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A78B4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gqr1ZUFe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78E21F000D9;
-	Wed, 30 Dec 2026 13:02:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635744;
-	bh=GUUiJO/fYT5jMC5upuFEOlah+y+aJEPettLZiHv9K4w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Gqr1ZUFejar5dvJm7vOyujbfVA5RkGSgfBuVy2IVbVvThnGp6VD1ufoZd4Cl8IU2f
-	 ANL+PJGL9hER3T5gugzZZEnzixaP9m3KL1vaANqFH38NmytpknJengqjZhJZupBPq+
-	 mcxRrBICwyERQ/YXKQ28qIerbnlSUyMOLlA9AKzYT4HQkqPNbkmBLzPtER1fy00S40
-	 DfrRMFX1aDetWL3smzP98qT+jl2v2/CJ3IDxulLhqnQkg9yX/gUOMq/B/fsLHdTBy0
-	 1SDB16/c3NCSzHf+iQgJ/Be6HLzou98UpanlQE/wx2Io7sc0bH8oU/MF8B7IMPjN/c
-	 xSEO5lIyGs1kA==
-Message-ID: <sashiko-outbox-292838@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ntfs: lock named streams and base inodes in rename
- order
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Namjae Jeon" <linkinjeon@kernel.org>
-Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261230124455.50054-1-linkinjeon@kernel.org>
-References: <20261230124455.50054-1-linkinjeon@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgaylbXv
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2a394335so9870260eec.1
+        for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 10:23:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798655010; x=1799259810; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AIRwq3r541HJeCx8SyzgOO9LXMdweG+6gyomvPXRDd0=;
+        b=IgaylbXvXBir8mqiYIH6S7Qzq5aF+i7g6oSQxJfF8+9RSrEZ8xVKbsJa4ujGHJHZUs
+         KGhAC48E1NMKBI1yr66N6AKP04iaarohCXQF9q0EU4chkWPrLIftf4JDjSYK/hIKWBkl
+         J/gCrOXgwtKiTa6G/8GiMuZQ0e/PwjXZRNQ17iMNXAX1m84J6d65PiBfNFB9dJuAWoJJ
+         U1N+Y5o3qpAcscH2cqDoeb4UFPlaV+1a5C4GWMskWqdnzZ10zrHeg4zzW4Tp6YHQ/3tT
+         rpI+OYfIsbm/1hT3lC3rcC4vGmy0EN5kX7zRvNY5uHtMdaaZyroN/wJjtJ5krH5EZVBW
+         PSTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798655010; x=1799259810;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AIRwq3r541HJeCx8SyzgOO9LXMdweG+6gyomvPXRDd0=;
+        b=cT0zyDdx4NKAo9/2d7KKcG0aa938oazoNAE1Dfw+s6mO4zgeUdQ/WytGk1cYL8iXkU
+         GMLLlsbMnLMlrTw9jlJUhVRfC4Hvx/t0g0hbPvcCorF1zUsZl5RrW8o3Am7o8G7BMVPC
+         gXrZ7CJ6esPnIdsRbe903xwhCcOCQieAmojhHUT8MYc76PAk2gexK1BbQvUZRc0Eq1fi
+         g5q5ODzefAX+86ltUCkM5QsDjGFpcEdvjlONv1fHI7YQI7za0FQpBlfp8CSzEnbmSk4c
+         fL90go2mw/w3IyYJ5GqXKOgLypGLOrPbxc5PjpKZ3rE3zz3moVMaW2F2gcpLqyK/nqnl
+         uAAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEKMeGWf5gK7BcnaEHYo06mIfJE/Ic5dv4fdzDHyfOtqOECJy5m/bF/kZ/ta7m1sQmvTLUI@lists.linux.dev
+X-Gm-Message-State: AB4q+uGXzmYK7gH1vPHEsoOxToYgDCtpcSdaLFdTRVNLUM1xQIphXQPJ
+	ynx1fsqhJt/Qh2RUcdbfTq0ZKeYc4tIiMKH0pHyfvP63BE7X1pJFeli4
+X-Gm-Gg: AZFdTZcesMjRJdYD0e2R9ib3soScfbWQA8QiEvoaOf+FhXsoUf1FzXvpNJcWxj9Rami
+	yfQj7CZBTuX1dUdMlEJHy2ZMlYSkhvTA9iNMOp9jor7jKWIO89UBZ1CwQ6WGgwMxcVwr30ejPfQ
+	h28h+9dLEmBEtz6v9641QMP/StDW+MPFsSPwBlaD17N4y2zjFJp6VFCV5RRZhx3Y32Qk43Mawdg
+	c7Jd+ujwwyQZZZ5T2ebee4g7HzTbjwL90b3AB0C8BjG6wPmHQBTmMJ/0Ktkm535OCM51k4Iu2/8
+	nNP0O13BHmv8iagr285NHDuuf/wX/JCSRbWe4Zbd5LFkzt1v3Nafzqtt/O5I8ZSjdHnqpo7owCp
+	vBpTcQ0zVzR1ACLgr9COCRAMDF6ec4EhWjHBI4kYbLAcphFGJw3sjyy4EL3b7HbYE9T6f+3z60v
+	YKvmz8GZqiYc8yX/2wxawydTEIIvdD8M89t/upvQl+TImwTnrvYXtGps+oHAgeojwPlYYorWlrj
+	b4tGBtJwuYLCSzgtXEfdUTnz472kxfS6kMn/S06mukC0LM7G1ofeonSahM5QeZGzdZ8eGV9VDFV
+	kQZ8w/TLylxlYnj+o7C8f39LOBxuq6JQTT+DDjNXSXjTviFZApch3a+ciWWd/78HM0Ld5OS1tf1
+	qR87L
+X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr36999681eec.22.1798655009463;
+        Wed, 30 Dec 2026 10:23:29 -0800 (PST)
+Received: from localhost.localdomain ([155.69.193.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm75196395eec.28.2026.12.30.10.23.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 10:23:29 -0800 (PST)
+From: "Yaoqi Guo (NTU Singapore)" <ianwalls0903@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	liubaolin@kylinos.cn,
+	zenghongling@kylinos.cn,
+	ntfs@lists.linux.dev
+Subject: [PATCH] ntfs: write $Volume again if an error was recorded
+Date: Thu, 31 Dec 2026 02:23:25 +0800
+Message-ID: <20261230182325.3011-1-ianwalls0903@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -60,163 +98,94 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:02:24 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ntfs: blocking O_APPEND stream writes take base i_rwsem
-  unconditionally
-- [Medium] ntfs: preserved dir set-ID bits break IOCB_NOWAIT and setattr
-  fast path
-- [Medium] ntfs: unlocked mtime/atime update in ntfs_rmdir() races with
-  stream writes
---
+If a write of the $Volume MFT record fails, VOLUME_IS_DIRTY can stay
+clear on disk until the volume is unmounted, although errors were
+recorded and the device works again. The unmount even logs
 
-commit 1380498fd721f81346f9eb27c71f8c83f0f09a1c
-Author: Namjae Jeon <linkinjeon@kernel.org>
+  ntfs: (device dm-0): ntfs_put_super(): Volume has errors.  Leaving
+  volume marked dirty.  Run chkdsk.
 
-ntfs: lock named streams and base inodes in rename order
+but the volume is clean on disk and nothing asks for chkdsk.
 
-This commit aligns named-stream and base inode locking with VFS rename
-order to avoid deadlocks, and moves base inode timestamp updates under the
-MFT record lock so stream writes and unlink do not need the base i_rwsem.
+The first modification sets VOLUME_IS_DIRTY in vol->vol_flags and marks
+the record dirty. write_mft_record_nolock() clears the dirty state of
+the record before the I/O and does not restore it if the I/O fails. All
+later calls of ntfs_sync_volume_dirty_state() find that the in-memory
+flags already have the requested value and return without marking the
+record dirty, so ntfs_sync_fs(), a remount and ntfs_put_super() have
+nothing to write and report success.
 
-[ ... ]
+Always mark the record dirty when the dirty bit is to be persisted
+because of recorded errors. A failed write of the record is always
+recorded in NVolErrors(), except for -ENOMEM, where the record is
+redirtied. If the new write fails too, the unmount now says so and a
+read-only remount fails, which is the intention of
+commit 1a3883b3685c ("ntfs: check the dirty-state commit on remount and
+unmount").
 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index ab3cf142a0055..6a09d040f7a83 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
+A forced remount would now return that error as well, and
+reconfigure_super() answers it with a WARN(). Ignore a failed commit
+there, as it is done for a failed sync. ntfs_commit_volume_flags() has
+already printed a message.
 
-[ ... ]
+On a volume with recorded errors each sync now writes the record and its
+copy in $MFTMirr once more. Volumes without errors are not affected.
 
-> @@ -1121,8 +1137,14 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, s=
-truct iov_iter *from)
->  	if (iocb->ki_flags & IOCB_NOWAIT) {
->  		if (!inode_trylock(vi))
->  			return -EAGAIN;
-> -	} else
-> +	} else if ((iocb->ki_flags & IOCB_APPEND) &&
-> +		   ntfs_inode_is_named_stream(ni)) {
-> +		/* Keep the append offset stable through privilege removal. */
-> +		ntfs_stream_lock_pair(vi);
-> +		base_lock_held =3D true;
-> +	} else {
->  		inode_lock(vi);
-> +	}
+The bug was found with test programs written by an AI model, and the fix
+and this description were written with an AI assistant. Tested in a
+virtual machine on x86-64 with KASAN and a device-mapper device whose
+writes fail for a while.
 
-[Severity: Medium]
-Does this need to acquire base_vi->i_rwsem on every blocking O_APPEND write
-to a named stream even when no privileges need to be removed?
+Fixes: 521978c4f444 ("ntfs: sync the volume dirty bit with the recorded error state")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yaoqi Guo (NTU Singapore) <ianwalls0903@gmail.com>
+Assisted-by: Claude:claude-opus-5-6
+---
+Based on ntfs-next. A reproducer is available and is sent to the
+maintainers only.
 
-When base_vi is a directory or has a lower address than vi,
-ntfs_stream_lock_pair() takes base_vi->i_rwsem exclusively before waiting on
-vi->i_rwsem.  If another thread holds vi->i_rwsem across stream I/O or
-truncate, the waiting append writer holds base_vi->i_rwsem for the entire
-duration, stalling concurrent directory operations on a base directory or
-I/O on a base regular file.
+ fs/ntfs/super.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Only acquiring the lock pair when privilege removal is actually needed, or
-removing privileges before sampling i_size as ntfs_fallocate() does, would
-keep base_vi->i_rwsem out of the common append path.
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 6d861d171552..479d263d0dcf 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -454,7 +454,8 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 		}
+ 		if (NInoDirty(NTFS_I(vol->vol_ino))) {
+ 			err = ntfs_commit_volume_flags(vol, false);
+-			if (err)
++			/* See above: a forced remount must not fail. */
++			if (err && !(fc->sb_flags & SB_FORCE))
+ 				return err;
+ 		}
+ 	}
+@@ -527,7 +528,9 @@ void ntfs_handle_error(struct super_block *sb)
+  * evaluated under the same mrec_lock, which orders this against other
+  * locked flag updates; the runtime error paths themselves record the flag
+  * lock-free, so see ntfs_sync_volume_dirty_state() for the guarantee this
+- * provides against them.
++ * provides against them.  The $Volume record is then written again even if
++ * the in-memory flags do not change: an earlier write of the record may have
++ * failed, in which case VOLUME_IS_DIRTY is set in memory but not on disk.
+  *
+  * Return 0 on success and -errno on error.
+  */
+@@ -551,7 +554,8 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
+ 	ntfs_debug("Entering, old flags = 0x%x, new flags = 0x%x.",
+ 			le16_to_cpu(vol->vol_flags), flags);
+ 
+-	if (le16_to_cpu(vol->vol_flags) == flags)
++	if (le16_to_cpu(vol->vol_flags) == flags &&
++	    !(dirty_if_errors && (flags & le16_to_cpu(VOLUME_IS_DIRTY))))
+ 		goto done;
+ 
+ 	ctx = ntfs_attr_get_search_ctx(ni, NULL);
 
-[ ... ]
+base-commit: 0ebf6a7cbf44b39745e78639f00b7af63c1d5f21
+-- 
+2.53.0
 
-> diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-> index e3e745556ce78..05b22bcab55de 100644
-> --- a/fs/ntfs/named_stream.c
-> +++ b/fs/ntfs/named_stream.c
-
-[ ... ]
-
-> +/* VFS chose the set-ID bits from the cached stream mode. */
-> +static unsigned int ntfs_stream_setattr_flags(const struct mnt_idmap *id=
-map,
-> +					      struct inode *base_vi,
-> +					      unsigned int valid)
-> +{
-> +	bool kill_privs =3D (valid & ATTR_FORCE) &&
-> +			  (valid & (ATTR_KILL_SUID | ATTR_KILL_SGID | ATTR_KILL_PRIV));
-> +
-> +	if (valid & (ATTR_KILL_SUID | ATTR_KILL_SGID))
-> +		valid &=3D ~ATTR_MODE;
-> +
-> +	/* Directory SGID controls group inheritance for new children. */
-> +	if (S_ISDIR(base_vi->i_mode))
-> +		return valid & ~(ATTR_KILL_SUID | ATTR_KILL_SGID);
-
-[Severity: Medium]
-Does preserving S_ISGID and S_ISUID on directory base inodes cause
-file_remove_privs_flags() to re-trigger on every write to a directory
-stream?
-
-ntfs_read_locked_attr_inode() and ntfs_stream_inode_refresh() still copy
-base_vi->i_mode onto the S_IFREG stream inode and overwrite vi->i_flags
-(clearing S_NOSEC).  On a named stream of a setgid directory (e.g., mode
-02775), ntfs_file_modified() refreshes the stream inode right before
-kiocb_modified() calls file_remove_privs_flags(), so callers without
-CAP_FSETID always see set-ID bits to drop.
-
-As a result, IOCB_NOWAIT writes to such streams fail with -EAGAIN forever,
-and every blocking write and fallocate() re-enters ntfs_stream_setattr() to
-take the base directory's i_rwsem exclusively for a no-op.  Masking off
-S_ISUID and S_ISGID when mirroring a directory's mode onto its stream inode
-would avoid this.
-
-[ ... ]
-
-> diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
-> index 8d9dc955999ed..3a6d316e45aae 100644
-> --- a/fs/ntfs/namei.c
-> +++ b/fs/ntfs/namei.c
-
-[ ... ]
-
-> @@ -1206,7 +1207,14 @@ static int ntfs_delete(struct ntfs_inode *ni, stru=
-ct ntfs_inode *dir_ni,
->  	}
-> =20
->  	ntfs_attr_put_search_ctx(actx);
-> -	if (need_lock =3D=3D true) {
-> +	if (need_lock) {
-> +		if (!S_ISDIR(VFS_I(ni)->i_mode)) {
-> +			struct inode *dir =3D VFS_I(dir_ni);
-> +			struct timespec64 now =3D inode_set_ctime_current(dir);
-> +
-> +			inode_set_mtime_to_ts(dir, now);
-> +			inode_set_ctime_to_ts(VFS_I(ni), now);
-> +		}
->  		mutex_unlock(&dir_ni->mrec_lock);
->  		mutex_unlock(&ni->mrec_lock);
->  		if (link_count_zero)
-
-[Severity: Medium]
-Does skipping S_ISDIR here leave ntfs_rmdir()'s timestamp update racing
-with concurrent stream writes on the directory?
-
-ntfs_check_empty_dir() only inspects $I30, so rmdir() can run on a directory
-that still has an open named stream, and ntfs_cleanup_deleted_inode() does
-not wait for in-flight stream operations.  Because ntfs_stream_update_base_=
-time()
-now synchronizes on mrec_lock instead of i_rwsem, its lockset is disjoint
-from ntfs_rmdir()'s update after ntfs_delete() returns:
-
-CPU0                                CPU1
-ntfs_rmdir()
-  ntfs_delete()
-    ...
-    mutex_unlock(&ni->mrec_lock)
-    ntfs_cleanup_deleted_inode()
-                                    ntfs_stream_update_base_time(ni)
-                                      mutex_lock(&ni->mrec_lock)
-  inode_set_mtime_to_ts(vi, ...)      inode_set_mtime_to_ts(base_vi, ...)
-                                        <-- data race on i_mtime
-
-This causes a data race on vi->i_mtime_sec and vi->i_mtime_nsec, and can
-leave torn or overwritten timestamps visible to fstat() on the open stream
-fd.  Updating vi's timestamps under ni->mrec_lock in ntfs_rmdir() or
-ntfs_delete() would avoid the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230124455.5005=
-4-1-linkinjeon@kernel.org?part=3D1
