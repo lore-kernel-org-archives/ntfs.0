@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618121;
-	b=UUOHchHg89trYvOrqUSMGbES4fPUrWIq+t7jS7/sZCUAsRs9u6uHqxJVoMjVTgwc4Izt
-	 mECuQlRGFLlO19V3/yWvFEoTM9qifxWuynLhtfF0VGDNA6+m+zS5It+59hCtni71jMr3q
-	 7eIcOUBvjvWSFaknHNJYljTsDKUwR6PFx4SKuKRfSkAr972+Lsqd1UjK7pZjDgxbIu/3i
-	 JCdR2+uVODdj/uFAh2Fq5zU6Ax8c3MqNt3f8S6daMmTtzehS/A8CZtm/8DwXyVUlAE6fU
-	 kS/VM+36QQdY/LJYdH3hpiN6CpR1Z+t/Qb96BGdtcZaHINkwWQR5LwDXD+CB9Db0omg==
+	t=1798618819;
+	b=v98VGTe9qiIzX1b9hi7/HUNzjb2gRkH2QnySiMiMb9l+wri7d0rP13j0rYGdNack9FbG
+	 K/N/4kmAtsY+kCncdl8hps0U227Cw49ciJbHScMtukOcDcOwUDa8WRTQRiPyARiEeG6Hn
+	 fTfUioRJlScYQKVh4TdQIIk5k6lvgzHrBMJKGE1tk8o2zBKxbthoxo085PAj2abJYB5Y1
+	 f1YWzRoqNEA/aXSTeZwchhC3XxVTuS2PF2EDkOtIdEPLqygSxmzkLYgY6h9iDw5gVQEUy
+	 JefqipAG7E+o+UggPp/QP6TMMjTeaybfOadM0aT0CLHzElflDu5oho6Zr6QokUAVyZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618121;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N7dRH0k54S1E9K+jDfoJ6PYOg3dD8+DSVz1iUmhqDKo=;
-	b=aJ4cGFk8yL4CirPFmTD1MjpfzLaHkD7YL1sXkRUT+K4Z9bmRhF5ROeM8yLEWrYeygaxX
-	 RoOL72qiLOveqMbKweEg1NDIRJZnyIT6Aj2mcrTBOCstFJeoGPpccBnmqEBAPPU2//cJ8
-	 mTPf43cud41NYAbitzaw8iZTvj6qwDXO22hSa/ZMOdb/wBm9LHaQ0mzRpyHcZnhloWPsZ
-	 K7pRyGCinMEzcKMbxRETQ9iGkLJqDKFBMNlsqKxcVqegC73TcT+wVAJ/TZsKOBA3odekp
-	 3akLMrLJdLZVoCCnU9/dzdG/OQ+IodYxNQ7F9BVVa/It0u6sohy15Ii9RZAcV+8VcNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618819;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qakyRqZdM9QUQ+OH2YxvjKnF5iYSCbrY3Wcu8aDBn40=;
+	b=cTE+sPKuMUTRs93cAtryW322q43px3358SOPs52XKwMsuJwqFyRF1nn6CI3Bq+mTASrV
+	 bfsKj2x5ON4uwO5jcwwgnDIoXRnDhOcpxorLTUXMmI/p/tlqXV/8M3FywlGyH3typFjpZ
+	 NPqAYjOuD//AKDg8Vy7yokD9zgKJbzsWfXnxIc0x8MrQPtHrMpVEKPZu+EHrABb+I0jsM
+	 9l++vVn1HO4+e8Byf3IAzmA6tZtDfAFZY9GSbqy8gPHJqyFn9AtdZuKJDzHDMUzgUL4cv
+	 Zet/fPoFCDFTZzQD4RY1LmfnEWf+ADBEC1HCot4CbV+VGJY13Yz0jKwrWyYXLK1H6lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfCiUw1z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC93E606A68E
-	for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 08:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC93E606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 34827982042811f29a56ed5b684f684d-20261230
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:2f336342-b26e-4942-a66e-a57185a59846,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:d6cc4002c440da858e46d33e41825382,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 34827982042811f29a56ed5b684f684d-20261230
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 30795972; Wed, 30 Dec 2026 16:08:32 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] ntfs: read initialized_size under size_lock in the mmap prepare path
-Date: Wed, 30 Dec 2026 16:08:23 +0800
-Message-Id: <20261230080824.95984-5-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261230080824.95984-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE8B606A31F
+	for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 08:20:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfCiUw1z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72121F000DA;
+	Wed, 30 Dec 2026 08:20:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798618819;
+	bh=qakyRqZdM9QUQ+OH2YxvjKnF5iYSCbrY3Wcu8aDBn40=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IfCiUw1zmH8BqHozZwLDDZtpuosGtgJ91It0P7WEwPeuFhFGP8AAZTHRo78S3DGYr
+	 gVNT3pM+9kaP1qfDS0BGJIHAY+XWoBHLpOCPHnn757+LJeUMCYkFQQaAJ0zTVnm9Mg
+	 6bOhCg/yAS9hJRdIonqfhCmUk+rxUEI5Cgy00PDr2YE3sS1CC8gsW3ys8l7DbuXC+P
+	 dg5U/t1rHbEGfdWpzXo+hFUY6uENkZdev0V8DB+lRXj+kUBaX8hotq1BcIkouIN5kM
+	 kGOI3mVGUhQu2ko516lfTKtY4EEFxYHeIcgmji80E1aQ5Dbe6UAyqhTEOZseYGukZW
+	 pEXIteQ1Mkl6Q==
+Message-ID: <sashiko-outbox-292469@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/5] ntfs: read initialized_size under size_lock in
+ the iomap paths
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongling Zeng" <zenghongling@kylinos.cn>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261230080824.95984-2-zenghongling@kylinos.cn>
 References: <20261230080824.95984-1-zenghongling@kylinos.cn>
+ <20261230080824.95984-2-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -74,54 +61,74 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 08:20:18 +0000
 
-ntfs_file_mmap_prepare() reads ni->initialized_size without the
-size lock when deciding whether a shared writable mapping needs
-its initialized size extended before the faults start. The field
-is published under size_lock, so the read is a data race on the
-protocol the other readers follow: a stale low value causes a
-redundant call that __ntfs_extend_initialized_size() re-checks
-under the lock, and a stale high value skips the extension and
-leaves it to the write faults.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: hot-path size_lock rwlock causes IRQ masking and
+  cacheline 0 bouncing
+--
 
-Take the snapshot under size_lock like the other readers.
+commit 2c9c589bca064428fa2609a5b9a036b18d95050d
+Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/file.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ntfs: read initialized_size under size_lock in the iomap paths
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 640bdbe82a33..b113baa0a94f 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1290,14 +1290,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 
- 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
- 		struct inode *inode = file_inode(file);
-+		struct ntfs_inode *ni = NTFS_I(inode);
- 		loff_t from, to;
-+		loff_t initialized_size;
-+		unsigned long flags;
- 		int err;
- 
- 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		if (initialized_size < to) {
- 			err = ntfs_extend_initialized_size(inode, to, to);
- 			if (err)
- 				return err;
--- 
-2.25.1
+This commit wraps reads of ni->initialized_size in read_lock_irqsave() /
+read_unlock_irqrestore() on ni->size_lock across the NTFS iomap read,
+write, and bio completion paths.
 
+Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
+
+> diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+> index b03d5f647e1a3..4b977132180c5 100644
+> --- a/fs/ntfs/aops.c
+> +++ b/fs/ntfs/aops.c
+> @@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
+>  {
+>  	int error =3D blk_status_to_errno(bio->bi_status);
+>  	struct folio_iter iter;
+> +	struct ntfs_inode *ni =3D NULL;
+> +	unsigned long flags;
+> +	s64 init_size =3D 0;
+> =20
+>  	bio_for_each_folio_all(iter, bio) {
+>  		struct folio *folio =3D iter.folio;
+> -		struct ntfs_inode *ni =3D NTFS_I(folio->mapping->host);
+> -		s64 init_size;
+>  		loff_t pos =3D folio_pos(folio);
+> =20
+> -		init_size =3D ni->initialized_size;
+> +		/* One bio carries one inode's folios, and they stay locked. */
+> +		if (ni !=3D NTFS_I(folio->mapping->host)) {
+> +			ni =3D NTFS_I(folio->mapping->host);
+> +			read_lock_irqsave(&ni->size_lock, flags);
+> +			init_size =3D ni->initialized_size;
+> +			read_unlock_irqrestore(&ni->size_lock, flags);
+> +		}
+>  		if (pos + iter.offset < init_size &&
+>  		    pos + iter.offset + iter.length > init_size)
+>  			folio_zero_segment(folio, offset_in_folio(folio, init_size),
+
+[Severity: Medium]
+Can taking read_lock_irqsave(&ni->size_lock) on every hot-path snapshot of
+ni->initialized_size regress throughput and multi-core read scaling?
+
+ntfs_iomap_read_end_io() runs on every buffered read and readahead bio
+completion, and ntfs_iomap_put_folio_non_resident() does the same on every
+order-0 folio during buffered writes (ntfs_read_iomap_begin_non_resident()
+also takes it on every mapped extent lookup).
+
+Each read_lock_irqsave() / read_unlock_irqrestore() pair disables local
+IRQs and performs two atomic updates on the qrwlock.  Since size_lock sits
+at offset 0 of struct ntfs_inode next to read-mostly fields like state,
+mft_no, and vol, concurrent readers bounce cacheline 0 across CPUs.
+
+Since these readers only load a single s64 scalar, a lockless helper
+modeled on i_size_read() (using READ_ONCE()/smp_load_acquire() on 64-bit
+and a seqcount on 32-bit SMP) would avoid IRQ masking, atomic updates, and
+cacheline bouncing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230080824.9598=
+4-1-zenghongling@kylinos.cn?part=3D1
