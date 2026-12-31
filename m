@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798674950;
-	b=OdIPpUf90Y3+2PSHVtzxINuue3kIO1eYd2zRGub3vaeLqr0vLtVTYwJjpGvtO7qhB1LJ
-	 1whXwFFNH9ipy3ZZDJZA61qjTv/osIRD36IkAZFLP/VePBc+XXhLeQkPzAyz6b/5SkpjJ
-	 BPUAUjj0ANl4H4JEBPfipuET++RsyxKGg3CwJ226OeCfkXd6us1MxuyHwKg0TuiNRJlKg
-	 vH23k+iwv1EZEaX6naGSnsJKSo5W96zknePso0r0BYMA3sGXku5/cvtqXu4f0JiZzd5sF
-	 PODWOttwNRXLU1fPTo8F1AEUQVnKyxE5TXWh/iHWr19vEsQ1Nx+Vq3YB1JiQ7jD52kw==
+	t=1798675790;
+	b=J7c1yP3nc9a2NtdzhXUjUtYBOW+ew8WHgFF2+NHKbRzDHuj4QL4qFOD/P14dFr6DqPno
+	 q/dY0xJGNCDYLaEUxPMVBLg0tnunr1DhG6QjlKt+wKenNMmsAW2aWfoIbf5WL1rQqB/m4
+	 bchCj3iv/SqNbBsrHJFh8LG3WZAsIIy2+JftBWJVV4Hu8sakVGC6wzKlJEbKYZIFsSGWA
+	 2WBgIurxPmZRtVtCu8hdvgARV1wnjFnvpjbfvovwXg8uWJNfbpj3+2k9kSao4ciIPRMQ8
+	 261nuHo+TQl5UFnBE2guLOPjQ0r5c2n/busjgaOluXuOsK5Ri+nT+uzO7ma8anSEhpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798674950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675790;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VG4RL/UBNjbDvSTcPOmBTsyg40FsFeEALHFiMacNvyU=;
-	b=l0v5MAcKk5QraB0vzKI/1T1UJGzWlvL/NUUb938Y2xZyVhM77cjMxTHW00RAvpTgBeF+
-	 DkaXP3eiTPKgWK/vTR7darivR2HG9GL7EUwhln8ieXy+pCDPgs7xckH+0dqIcjT9k856/
-	 YsJHu+ZYbK5c3la989j3POYxbwH/qR/nfg1DyPbfYNWo67va/sBLlRhCFHMUGY1p65Qm1
-	 0foLD44Kiab6q7x1WzWRz5PLpJ5Zz6MCQSzoyhbS6VP02Zy7iHlA34pjK/FQRXbzWgLbl
-	 SNrVtceuvv7qZIs2J/E5J5arpVwrcYwePZaP0WDv9vSKQOdJ5FQTPJs4rKbJ5Q8pR/A==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=MRO3cr45Ed0d9FI5T+3TEdDSgJHdEFdSwZ2TlpT3dBw=;
+	b=IMOhEW+wrqAGvu1Vx8OcA+ByiR+6APLGReNUVV6jEC0HB8rHrRSfxCxYydJG3aYePYSG
+	 BEIiijfHOncBq027KshXnArQ8D8pz8s8Yuz9A9a1U6GxgjpzTcmKISwKQlJrS3zz19m2V
+	 G81w6v6TB+C+3d8SnH6WHeGEj7TQZo/Pb+Z4o4rutyBmGdzub91eJoKIOtRLpGshA+evb
+	 D22+SIVnnJCVye3qm8bsts9Zg+bo9harwDz2SYvyVOrCJSxQc5KaEQdryPHUKqzNUXZoZ
+	 UoIdU6YccvY76SGBg12H3A3apKrgKYEYCw7lxnXowKX8i1i6QD6ITCbMhH+FDrkHV5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zo4bysQC;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vh4LJk1I;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816D9606A31F
-	for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 23:55:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816D9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9614606A31F
+	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 00:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9614606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zo4bysQC
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-924848e9a9dso85620276d6.0
-        for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 15:55:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vh4LJk1I
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f776e574d7so74923575ad.2
+        for <ntfs@lists.linux.dev>; Wed, 30 Dec 2026 16:09:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798674949; x=1799279749; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VG4RL/UBNjbDvSTcPOmBTsyg40FsFeEALHFiMacNvyU=;
-        b=Zo4bysQCM/9zSgHljFYVtj6RN0BkHArqpx62Kxmef6Lf+rh6CSXeYKTWrsiItPgvy0
-         05hD08yv2gCs7Q661Qpq/YmLBQiBGwAHSQ9avqpQ0tTkiQG4s6sXqovO4WiiKehwX8Jz
-         6LjuK6uuBnOJpmutTedBnOkxhNWrLGXT5hVn7bNDi2r1p00uBPBOtg/lOZu86lWsodKD
-         9l9jGYi3Gdf1NAkRak2v6nPTE+CMLOcws3OHYOSKJ+mKFKCfWssrkWfU+31oB4nVM89u
-         L2o/9lcM+eno5jDVjWSpydRDr4Bcksd22OS5IZ4CE6su4zZ58fMpq6jptmGEv3lb+nDe
-         BnCw==
+        d=gmail.com; s=20260707; t=1798675789; x=1799280589; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MRO3cr45Ed0d9FI5T+3TEdDSgJHdEFdSwZ2TlpT3dBw=;
+        b=vh4LJk1Id8Ni+woYXG+JX+MBOZgV+zzUvE7ImXnWBPrfRCTDkTooU9cqwT1QHUP2QU
+         //y/tHoXeAQEU61Tgs1iqbpX+Dbb/YlczCgis2RX6KjvQDg6L2jCk5RDcZ/zQiGExlIF
+         arG4vH7bZMSsH3MdPBIuyrVGTNqrnxDyd99rT48UnCRLr4fHGSlt8PMnlW+c5UpmgF4I
+         EzMFZu6Gxmh/oK3oi4D03x54GSbbTxuMIMDj4YhenqimSfQ16d2XIXkS0tI8T5Prij2t
+         GD3F7MZ4CoqboJjt5mgYA3dqkj4ylV09657+klRdiHvOTkeRnk64Z581ohxXMVFAi0ln
+         tJyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798674949; x=1799279749;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VG4RL/UBNjbDvSTcPOmBTsyg40FsFeEALHFiMacNvyU=;
-        b=L0naJsTUNOGys2Dmh2diXwGiYBuOD2GZ2QNQiQVsXHYYc8ziTBewa2Fha/nhwCnpsS
-         uFCkc92SMVeboSbMvRhyEDMNk5PUHf4mzGU3EpIrojG45uw+qmq3ele/AJfkCy66VfM7
-         H7gA75vA/q2/DC7JsXLtkmZg7+A7H6z+hcG07LYSlF/i7fJpR7sH48/CmqDqKBxB/9Gq
-         GbNN+aQiTSwZOtDyRHppxJYvWHxotLMcqmUZMOuziNcWKEisEVyNdchVoV3za2w1MRXa
-         1gCuwnDcHAwsHGsl0JacIAKxi8ye7SOY24/xWbGML9l1rdehk96CCsA1Tx2wCvTquoF0
-         Bp9w==
-X-Forwarded-Encrypted: i=1; AL+hErEstDHGicSAhiqCc3JRzW1yzLtFxQHD73POK3vCg4lIDOIikoScbz1H6LEW8f7vyZMp1WBA@lists.linux.dev
-X-Gm-Message-State: AB4q+uF6/DVVHv+QSZ8QJ0mS0xbwTzxV+3O//00xXh9zN89bFxdk43QS
-	Ev2zuMix1rzrZmcASONvLVfK7JIL6i5xnubtY1GDCZJYcWkzpKWQvT4P
-X-Gm-Gg: AZFdTZcEjPB80+tZv5VYA1XHr9FFEcRYcJCPoUCp/RAo7HF/NuobsxUY2FLeT2GAoZd
-	S6n2OwLxcFM+0fwyw6LUaHu1BGsmRRIhLSC1lkQrixWkmttS2Js5RWyKc6IxW+dP/dQXb7djakQ
-	ZeGCsYqWf0eGIuupTSOkqPgYwouZvg1NdUCB73Y5mBBdQArvyrmNOfGcS2QTdmWGBmjJTohemnm
-	c9iyM0jkt5LC2rOufA00AkLA8HSmSNRPqmjW23l0Rx648s+DL3wPqFBHKhZBcWl+nnxpeNJ5QCZ
-	Dyc7neU+Y3C6AKIOgomivYz/NMqeKZKt1hjKcBm5nRH/+rxdOCMwKqS6z9PCDRX4xtZJDAuSwGP
-	RWUw0fqfRKa2FGCzjeLK8K9Y3nxOgpfqr1QRqQkv/x/Mcu7gqVOCzCQyGJahLpQdL545ikdggsJ
-	LhfaewPMiu0STAyW5x65mo+92LV3L5RvqXDKlwYXlWLOqn5tCPT7/CGNPAQJPA5qXfFrN9Nx0tV
-	FeLK/Sn2GKO7RxgHEOY2Iwd82X3DHTqAOi1bbGTjBTvbZzLiqbwupPNwjLzsWzZRCNbbiekukl3
-	WVGYbfZhL5c3Eavw7XK4tM3EDkt7GIjfoglt/GQcd7LbmP9EP5/TTWeKCQ1LVes0MdprS1ByHCc
-	sd4LYsnnGw3tuLIuxFZ3+qF63irqewF3I6qRGwAq+tcsolUw8Sq3MYtOmxy5zW87WaSdFu5Ykmo
-	3sjBjyY/5Guw==
-X-Received: by 2002:a05:6214:848e:20b0:926:5fba:274e with SMTP id 6a1803df08f44-9265fba2911mr240785706d6.41.1798674949381;
-        Wed, 30 Dec 2026 15:55:49 -0800 (PST)
-Received: from battlestation (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92484c67a98sm265922536d6.43.2026.12.30.15.55.48
+        d=1e100.net; s=20260707; t=1798675789; x=1799280589;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MRO3cr45Ed0d9FI5T+3TEdDSgJHdEFdSwZ2TlpT3dBw=;
+        b=w48RNhZ/E4vZWEBd/8Bmm6FQBW6NPacgxNo/t3aTXeY+WvfGFn62+mIhGtVJsYVy1u
+         SukYTb8uFIKfd2nHJVgzQsEQw540Y2KpT6JCIV+yiH2vVgeB9u2GR/xDlOl0bt+qbMzE
+         BjWvpwM/JBxl1Or7hEBRx+Pg60Ag/+dDr21J9n2FjoUECNTcyaNPkdg9jIPoOzz/Gdrz
+         ka8Y8rWJiOY+jFNFa2cBiGDDdJFvSXGFBjK807g62NVwQ+Tv60HkQ98PxOMzvoyxDiHJ
+         2z1DMR3ipsb3D/bCmSYV9hSkz/oDmTroyBNsQsKXECBhM+x5UFqDdVvLoq8aDwjeDE58
+         RkhA==
+X-Forwarded-Encrypted: i=1; AL+hErHTFEa2x1u8178fGfkMrvFMkwUOU4aHOsyj3o/9tw+o56LK2iws4UvVOplrIaLhJRl+bXHE@lists.linux.dev
+X-Gm-Message-State: AB4q+uGcOmAlfwOSm1TviYGZe6WLmpvSRjMev/v0yZoBaS141ThBQUPY
+	90IC48IabbjxkQ3KzK/wkMhIqnRyDRfK2d+KJ7QjOu21THpx2yJkv26IONzqeg==
+X-Gm-Gg: AZFdTZfI/qdQzmt6Obz6UuGdE8nu0qk7+1yP5LDB359Q76GrBx+ut+d3N5ZYzD6MZhT
+	tPbGFn4e6cDFwfg3l0eXR3xv0tX9Yy4r8UdCLdaGjbVUApAl4bNOCU2xwckobgUCHTS6ENVuzxr
+	VDcb2NRSlFmFohB2BWylKsETex/bQLgC+3w9nqqxEc9vj3QWDSronCiX04E8q8Qr0uLZo8sPY4b
+	dBoufFKOlN8cfUu4cYxcP/YNXH07mjL9N95Oleyjr3DFtye4LLlSpoUrcdx1CL4HK6pf8Zm6/iJ
+	0RwpklJenWFQqDMF8Gyspqf9XzgdQsqBFZiq7tjcnwLxBWd/iJIrQZb2GaNOXp6aWNwrmGVoTaE
+	72V9cPE8gOrsdyz3tGN0dMaOvadJ33wQIFOALKrWhgmSKQDDusLf+2lqDc4CeVLHGrzPKNFplHd
+	P4jpaVQJCwfBJucWbWtLhkljaOL2cMj1yBnv2eOSJd8YucHi+kxlFolEax0BdwhLOM7bNsPnctA
+	nDY/wKwaqO3Wdx7n9iYd3Yat/viVHXg23jhdaRc1JoX8PG26SkbYS6DMYHba8Cy597h7pdwL+QV
+	wgipmSdSNG/ozI+S2+obWpLzaMyX6le+M94kmtX/UZxDf0LxnYjklcUZnobVW3UcS2PvuV4kI6F
+	RYhVD
+X-Received: by 2002:a17:903:228e:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f771d4aa39mr237519645ad.3.1798675789212;
+        Wed, 30 Dec 2026 16:09:49 -0800 (PST)
+Received: from localhost ([211.173.3.137])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f749003e7fsm206332845ad.64.2026.12.30.16.09.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:55:49 -0800 (PST)
-From: Richard Varone <rich.varone271@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev
-Subject: Re: [PATCH v2] ntfs: correct a wrong link count when reading an inode
-Date: Wed, 30 Dec 2026 18:55:45 -0500
-Message-ID: <20261230235545.1332088-1-rich.varone271@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAKYAXd_1KYeCCUMQdPcac_enZDMd1N59_PJDJkigaFEjOKazOA@mail.gmail.com>
-References: <20261225222005.493135-1-rich.varone271@gmail.com> <CAKYAXd_1KYeCCUMQdPcac_enZDMd1N59_PJDJkigaFEjOKazOA@mail.gmail.com>
+        Wed, 30 Dec 2026 16:09:47 -0800 (PST)
+Date: Thu, 31 Dec 2026 09:09:43 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: "Yaoqi Guo (NTU Singapore)" <ianwalls0903@gmail.com>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com, liubaolin@kylinos.cn,
+	zenghongling@kylinos.cn, ntfs@lists.linux.dev
+Subject: Re: [PATCH] ntfs: write $Volume again if an error was recorded
+Message-ID: <azWdR-AQ2NlEIH05@hyunchul-PC01>
+References: <20261230182325.3011-1-ianwalls0903@gmail.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -100,47 +97,26 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230182325.3011-1-ianwalls0903@gmail.com>
 
-Hi Namjae,
+Hi Yaoqi,
 
-On Tue, 29 Dec 2026 16:50:14 +0900, Namjae Jeon wrote:
-> Can't we count the same $FILE_NAME twice if $ATTRIBUTE_LIST has
-> duplicate entries? That could let rmdir() succeed on non-empty
-> directories.
+> @@ -551,7 +554,8 @@ static int ntfs_write_volume_flags(struct ntfs_volume *vol,
+>  	ntfs_debug("Entering, old flags = 0x%x, new flags = 0x%x.",
+>  			le16_to_cpu(vol->vol_flags), flags);
+>  
+> -	if (le16_to_cpu(vol->vol_flags) == flags)
+> +	if (le16_to_cpu(vol->vol_flags) == flags &&
+> +	    !(dirty_if_errors && (flags & le16_to_cpu(VOLUME_IS_DIRTY))))
 
-Yes. On a test image with a stored count of 1 and the name listed twice,
-v2 removes the non-empty directory.
+Every subsequent sync will dirty $Volume MFT record and write it, even
+after VOLUME_IS_DIRTY has been successfully written to disk.
 
-ntfs_check_unlinkable_dir() can let a non-empty directory go when its
-count is above 1; rename needs that. In v3, rmdir() would return
--ENOTEMPTY for every non-empty directory, whatever the count says.
-Windows 11 refused it as well, with a stored count of 2. The v3 check
-also covers a stored count of 2 with the name listed twice: there both
-numbers agree, and ntfs-next at 2e776dbff0f6 removes the directory, too.
+This also means that the syncfs() after the filesystem has been frozen
+can initiate new metadata write.
 
-> If $ATTRIBUTE_LIST is missing one of two hard links, unlinking the
-> other could free the file. Can we keep returning -EIO on mismatches
-> when NInoAttrList(ni) is set?
-
-You are right, v2 frees the file there. But with -EIO at open, some real
-files would be unreadable: I saved the MFT records of six of the 179
-Windows files from the v2 mail while their count was wrong. All six have
-an attribute list, and every name in those records is listed once.
-
-Would -EIO from unlink, rmdir and rename (also over such a file) be
-enough? With an attribute list and a mismatch, v3 would open the file
-with the stored count (0 is refused, unlike in v2) and refuse to remove
-a name. Hyunchul was concerned on 22 December that this could confuse
-users, but with -EIO at open they could not even read the file.
-
-Both changes are written and were tested on images of your two cases:
-the directory and the file stay. Apart from rmdir(), inodes without an
-attribute list are handled as in v2. From the code, neither way helps if
-an entry is missing and the stored count happens to match. If you prefer
--EIO at open, I will send that instead.
-
-An AI assistant (Claude) ran the Linux tests and drafted this mail.
-
+--
 Thanks,
-Richard
+Hyunchul Lee
