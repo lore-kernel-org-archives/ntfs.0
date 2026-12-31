@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738543;
-	b=qC2ewk6yUa2zHo+CAfPY/FVRhDNHnwoAwrvEBSPCjyjyqQfTAIp9mON95+WK2BPAViV/
-	 9dmUh7TK5+L/PFbCy9ZjipOxyIKa3rr5wZRi71+fBjeOPkF5h9AMNR/IEulEsvU07P4HK
-	 ris52f3qN91qgFhlQZWRSf85MP08BevAcnZ+qiKpX0rVNs9uHaP1HuBEpNn0K3y5LDwH+
-	 ee+uBiv6i8OLSpTD4Dy45KjHtGIpXyOqJSV2VA7DpCZbT8a+sLFR81Wwiy8/FR6C+PWPP
-	 DpwuozBDhlIH5wT6NqBw2XnGibx9er82DPWixhgKbsQRwJE6nDstMMldcIkHmxSGbIQ==
+	t=1798738820;
+	b=BEz5CeCV/gwEw37bPuQWhw66x4QdLIQ43yU851Ws4AGYZpv3gKgCGE20CZXm8UKGNbeO
+	 BOZ+MglDPGbQguoWUktUPDTZh/iKyoUnkV4dJHvWq8e9yIGleHvZhmgGnJmQSGpcKBzLS
+	 4GlNsUS1pRXQhBpHww3al1ic8q5KZY2HQGOkiEIcO54uTOiAcOcSm1uM1tORwgzOjZu0R
+	 RhsPo03fMhPg/n9RUx+qHEU95lAw9tkrWQzDiQuXk+cYazSxRnjMdlPMZ1f78beBtrQO9
+	 SFxnvByDHAEa7W9qd12y0O+nS02VbHo39R2w3Kfz9Mel2aMntJF9gntknrA4yesdoLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738820;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LTFG4GOqqIHg4rUJpEM4NOazW5w2eg6TUl0YRD1KOXM=;
-	b=Xg7C7T888h6tGBCdUYfStAP1EjD5ir49JDJvU9FFGMDh8+/OQendXtZlQb1bWsJiitd1
-	 3vfiN/gHlgpzFdkJMeLG2Ff7mVVe4K6W1TYKTasGmmzf4YPsBxJmbCkFaR2Z4bPQUWRZR
-	 IvtFb7VeJjmj9A12VbbKdr1Oa7NNmBefJT6sRbPlv0jGguv/ZOh7OjBbW0ZdHVMGzKEs0
-	 uYNDFgRardx6msyRVo33+GSDOb/mDomKtH6HBjnqel/QlCVaYxM6n3C0RIxgHbIWSiRxx
-	 P8bouRZH0UevnWvqnmHfpydc7yX7uw0KSzLHrw+eLwe83GE42iLzTXoA3e7f8O5FDxg==
+	bh=4GXHlD9bGtQrPqacRhNCvbcJJX4wyL0KG1VIRn5EmzY=;
+	b=J7zHrxAYHAxbp6qzLFmOYkFbHhW4Lt7yyzgLE3zfVVjf1fUSeLAVPP664knoaGTgh9Ip
+	 VIn15zSyhYDFJ2zBT+UWHrXGSwztFgwkxbWRad17cljwkR/b+V80TtcYp17I/prbWCPP3
+	 WgxvHQoxf3ZpVxvmmf/iY+bw3W2tju1Tj2JHEMCYxtQwj1U8hC2Zu32MWGtH1n1F+7B+N
+	 Fy98DnA/OcZng+Fc0uW3IBMpCidoNW3CARgYypf5euxjN86QSOTDYtDXyvWE37o9+3jP8
+	 X6GHh/fTkvbla6uEMWA8AILCc7j8VdWdbje0IO0eAtt1/rZgTdb5aHNCZ4So7DlR8zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vzm4tTD/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bL30Pe/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA16606A31F
-	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 17:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A59606A683
+	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 17:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vzm4tTD/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56181F000C4;
-	Thu, 31 Dec 2026 17:35:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL30Pe/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA6A1F000CA;
+	Thu, 31 Dec 2026 17:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738543;
-	bh=LTFG4GOqqIHg4rUJpEM4NOazW5w2eg6TUl0YRD1KOXM=;
+	s=k20260515; t=1798738820;
+	bh=4GXHlD9bGtQrPqacRhNCvbcJJX4wyL0KG1VIRn5EmzY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vzm4tTD/i2nKJ2JKuSt03JSF9QCClkpXwGveDOfd+zZbH7vnylJIkfFTFvSE9axnf
-	 4DFZzYS7+4/U1X7XmpFr+adHzPcQ+38JJNSItw1JxXPedbXRMZUmb5P2b27CdZiy5u
-	 sGT1V3zYIaZ905gNFeu2+LCvke+boiqJf5tZ4wSMs5Me0xwobj8OTEQ1lIt272FO0x
-	 PJ5Qc5MNkwgKUlZYtNvkUoBZ2od1iJboz56YUGcylTS7B+fy7RoaBaudTWnIDa/gRK
-	 vS3hCTeuap6IHV172OUdvuk58qDjTc/Ye6GUwwWQ3faNU8+cKgukfWFgI1XU14kAJ7
-	 PpNUM3tapa5AQ==
-Message-ID: <sashiko-outbox-294133@kernel.org>
+	b=bL30Pe/x9mgLi25f+J0ArTZ8QJxGY80czZInRrUlmPs/mp5rGBi2VZ2dNNnUrYU68
+	 1mgOWWlfU/Xa/3BDKqHrIAtzRoc88E4O+2jWbm99A3n2qqbx0tK7F4l12XWewtxRdo
+	 UI2Wodt613pPcQjias7tRzFMTuE1s8WRQC/aTXH1pNi2vvKeVj7k0t2VAulRr+agjo
+	 bNhzPxtoIX48petmgyH0S7xQhnThK3NFAUSR5SkGrqs1xRqQMF2uCXvUaF4ZzkbKdR
+	 2zYE3IJrA7/a7qGTnG1c2ZyRFk7VR+RReNMriXW97zEn8oGr9nm9NqWf4XP6GHlkST
+	 bEMI+UItNVc7A==
+Message-ID: <sashiko-outbox-294140@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 14/16] ntfs: zero what a compressed write leaves
- before it
+Subject: Re: [PATCH v9 12/16] ntfs: do not write uninitialized pages after a
+ short copy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20261231-b4-ntfs-compress-fix-v9-14-42fb848c3f49@proton.me>
+In-Reply-To: <20261231-b4-ntfs-compress-fix-v9-12-42fb848c3f49@proton.me>
 References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
- <20261231-b4-ntfs-compress-fix-v9-14-42fb848c3f49@proton.me>
+ <20261231-b4-ntfs-compress-fix-v9-12-42fb848c3f49@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,89 +61,85 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 17:35:42 +0000
+Date: Thu, 31 Dec 2026 17:40:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ntfs: unlocked read of ni->runlist.rl in
-  ntfs_range_has_clusters()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] ntfs: bdev page cache incoherency in
+  ntfs_attr_write_conversion()
+- [Medium] ntfs: redundant sync bio under locks in
+  __ntfs_attr_make_non_resident()
 --
 
-commit 19d3b4a3692081f85c662f3304b68cbe65a4f613
+commit 29edc839b0fa56c227f7347b05dc4b35a6132e38
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: zero what a compressed write leaves before it
+ntfs: do not write uninitialized pages after a short copy
 
-This commit zeros the gap before a compressed write past initialized_size
-by rewriting the partial compression block and punching out full blocks in
-between, and updates handle_bounds_compressed_page() to zero past the
-smaller of i_size and initialized_size.
+This commit retries full compression block writes in ntfs_compress_write()
+after a short copy by reading the block's pages first, and writes resident
+compressed data synchronously in __ntfs_attr_make_non_resident() before
+converting the attribute.
 
 Link: https://github.com/xerrni/linux-ntfs [1]
 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index 0f12beffcef2f..41ba492799535 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index baaa5fcc7d36e..c9cdc2951e39a 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -2064,8 +2064,10 @@ static int __ntfs_attr_make_non_resident(struct nt=
+fs_inode *ni, const u32 data_s
+>  		base_ni =3D ni;
+>  	else
+>  		base_ni =3D ni->ext.base_ntfs_ino;
+> -	sync =3D NInoAttr(ni) && (!vi->i_nlink || !VFS_I(base_ni)->i_nlink) &&
+> -		!ntfs_inode_is_named_stream(ni);
+> +	/* ntfs_compress_write() writes its pages itself: leave none dirty. */
+> +	sync =3D NInoCompressed(ni) ||
+> +		(NInoAttr(ni) && (!vi->i_nlink || !VFS_I(base_ni)->i_nlink) &&
+> +		 !ntfs_inode_is_named_stream(ni));
+>  	m =3D map_mft_record(base_ni);
+>  	if (IS_ERR(m)) {
+>  		err =3D PTR_ERR(m);
 
-[ ... ]
+[Severity: Critical]
+Can writing the converted clusters through ntfs_attr_write_conversion() lea=
+ve
+stale pages in sb->s_bdev->bd_mapping?
 
-> @@ -1615,6 +1614,70 @@ static int ntfs_write_cb(struct ntfs_inode *ni, lo=
-ff_t pos, struct page **pages,
->  	return err;
->  }
-> =20
-> +/* Return 1 if [@start, @end) has clusters, 0 if not, or an error. */
-> +static int ntfs_range_has_clusters(struct ntfs_inode *ni, loff_t start,
-> +				   loff_t end)
-> +{
-> +	s64 vcn =3D ntfs_bytes_to_cluster(ni->vol, start);
-> +	s64 end_vcn =3D ntfs_bytes_to_cluster(ni->vol, end);
-> +	const struct runlist_element *rl;
-> +	int ret =3D 0;
-> +
-> +	if (!NInoFullyMapped(ni) || !ni->runlist.rl) {
-> +		mutex_lock(&ntfs_base_inode(ni)->mrec_lock);
-> +		down_write(&ni->runlist.lock);
-> +		ret =3D ntfs_attr_map_whole_runlist(ni);
-> +		up_write(&ni->runlist.lock);
-> +		mutex_unlock(&ntfs_base_inode(ni)->mrec_lock);
-> +	}
-> +	down_read(&ni->runlist.lock);
-> +	for (rl =3D ni->runlist.rl; !ret && rl && rl->length && rl->vcn < end_v=
-cn;
-> +	     rl++)
-> +		ret =3D rl->lcn >=3D 0 && rl->vcn + rl->length > vcn;
-> +	up_read(&ni->runlist.lock);
-> +	return ret;
-> +}
+ntfs_attr_write_conversion() writes directly to vol->sb->s_bdev without
+invalidating sb->s_bdev->bd_mapping, and folio 0 is now left clean.  If
+ntfs_compress_write() hits a short copy with copied > 0, it clears
+PG_uptodate on folio 0 and reloads via ntfs_read_compressed_block().
 
-[Severity: Low]
-Can the unlocked read of ni->runlist.rl here race with a concurrent
-FS_IOC_FIEMAP ioctl?
+Because ntfs_read_compressed_block() reads through
+read_mapping_page(sb->s_bdev->bd_mapping, ...), any cached uptodate page for
+the newly allocated clusters (such as from a previously read and deleted
+compressed file) is returned instead of the converted resident data.
 
-ntfs_range_has_clusters() is called from ntfs_compress_write() holding
-only inode_lock(), while ioctl_fiemap() -> ntfs_fiemap() does not take
-inode_lock() for compressed inodes and maps the runlist under
-ni->runlist.lock:
+That silently corrupts the file and can expose another user's deleted data =
+on
+disk.  Invalidating the written range in sb->s_bdev->bd_mapping (as well as
+in ntfs_cb_write_runs(), which also uses direct bios) would avoid returning
+stale bdev pages.
 
-CPU0                            CPU1
-ntfs_file_write_iter()
-  inode_lock(vi)
-  ...
-  ntfs_range_has_clusters()
-                                ioctl_fiemap()
-                                  ntfs_fiemap()
-                                    ...
-                                    down_write(&ni->runlist.lock)
-                                    ntfs_attr_map_whole_runlist()
-    if (... || !ni->runlist.rl)       ni->runlist.rl =3D rl;  <-- data race
+[Severity: Medium]
+Does setting sync for all compressed inodes add a redundant synchronous wri=
+te
+under mrec_lock and ni->runlist.lock?
 
-Both branches re-acquire ni->runlist.lock and re-check or reload
-ni->runlist.rl, so this only causes a KCSAN data race rather than
-corruption.  Checking NInoFullyMapped(ni) and ni->runlist.rl under
-down_read(&ni->runlist.lock) first avoids the unlocked read.
+On a growing write, ntfs_file_write_iter() -> ntfs_expand_for_write() runs
+ntfs_attr_write_conversion() while holding inode_lock,
+filemap_invalidate_lock, base_ni->mrec_lock, folio_lock, and ni->runlist.lo=
+ck.
+That stalls concurrent metadata operations for the submit_bio_wait() round-=
+trip.
+
+Immediately afterward, ntfs_compress_write() -> ntfs_write_cb() allocates
+fresh clusters for compression block 0, writes them synchronously a second
+time via ntfs_cb_write_runs(), and frees the clusters just written during
+conversion.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-b4-ntfs-co=
-mpress-fix-v9-0-42fb848c3f49@proton.me?part=3D14
+mpress-fix-v9-0-42fb848c3f49@proton.me?part=3D12
