@@ -1,50 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714849;
-	b=UuHY61mwIFUbsOheMtRTtnwFXyaGHrpY4IOrBNQEnQgyzDzTcPMto8dvfve892ommOLf
-	 KBXobyL056v0Ky6kGOQGagXxWuwApjDRJDwJnL3gscjYz1lGQBuNULXwKtuIDQV+88mIP
-	 Go72NxnDaqjen+v5QYrwd2zKB2dXuMw5E5IpyZZonKvMYbUA4wua79mrYrkG82GZgtrge
-	 78YR/DNLt0gBkUq7Beo73H7YFIm3KkFta4rMo7WMmKovxeRcG/niFiBf7eetYzAou4GxK
-	 jZeKz/1YG0l6Ddn5OFhgzChfCLscRSut/Fhicc2I3mE29UtKHDeSdvVXV1EFyMv1tlQ==
+	t=1798724050;
+	b=I7tUDwM+KBJl3585lraE5iKua0aK6ZWJCidD9EeXM4rA3l863V4STba6+7Cm+MQoNpXL
+	 1aAxb6TUneS6DONzIE2q6otz5mZ8Y3jFBCOCoXuLhf25zm28ODrrCxzvDacOLfsqlU3nx
+	 u6XYfqFIufESEzRyt177bIbL71i9/qLrAbzue72YFFiM1kdlDGj/jLs+BMrBIgAxSrE+x
+	 V3cAdLvvRpzypqOjKa5CA/XCVbjfbo7NyY7uFUV83UDZprWlooz7fJ9EHAhoBoroHo0JW
+	 dNmwugwRIGi4b9RBeqt6H5Vas+DNP07mKqwgJr6xnqKLX5RuSFyp6HJvHL4Qps3KAsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714849;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=ZhsmA2EuQojBS1TxG/6/yaMSkUF8niTF7tqN7C6Kdu0=;
-	b=RkTO5Lnnpb/Rw7xPW5I9QlFFdFvN6KGmySKMQhtcXN1jIAe8q3IdcjIVy/OmdPtcC0OZ
-	 i5M4c6eAre4PrXuC7Ju3alKRvC/1Zfaoak5a9/boJ6qNGyJWUZx6nAObaN5J2QNWKdZib
-	 /Y+Y2bLVBm9NKV5n4UjgsE/y/g7CitGiXd0vxqzzEdeMra60vNyEpIwUJQnbf4tkc2ERr
-	 EwOA/02wdyaZmLN9OuSY4yvDnkNas9u7WNfzFXjmhBqvGDYelu8ByuQiif2vnYsPtD4Cb
-	 ZokSosPtJV/K093l795W3U3OwjMEJaKQ6jLQjou8ZG6Ewiit+fOYOkRHJ+1XiJeBxLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798724050;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5HT6KbWL4DZfnjWA71qmEwmBKTa1juS5Tthh8g5qN38=;
+	b=d8e/U6PDT0zeg1pTA1KVaJtf4LBiJCobYkE31F+6+IUuG4cJm9KnAf4nlvwBYxHpO14u
+	 wgGlmH1It7cLpQUXfegfkxuZ6Ehwt75RSuz/knGmm0K4wmfABDOWayLPvpCdRVLYv7/KC
+	 C1WSAYnNXgyAcSsSZCmz3gru7sjauFyo56T3Ukgii4mnUeUU7CzUl6aXrQTOH24wjNEhP
+	 tcNpXbsVGyGC8bsJCszHPkT4S9/UfrTDaeIE9J2b6+PTNsI1lmqgcM0rUHRXF5T7Z0102
+	 tBsoINsWAKvNK0HkYyNfqR5vBMYNMSMtCMKP/7gpozd17To7QTR8BpP677qHjtRMyxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dgSbCXE3;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyHsgoIR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9821606A31F
-	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 11:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9821606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974A6606A31F
+	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 13:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dgSbCXE3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=ZhsmA2EuQojBS1TxG/6/yaMSkUF8niTF7tqN7C6Kdu0=;
-	b=dgSbCXE3LpAW+Dtnr8YzVAbCFeSBXHm4DGLcHh+Fmv9Lm/azwIKQlix0KujfGE
-	DJ16cK8jVRZYAjHOpXRtBdrXS1GPdX5UfMG6rf56bb0ezoujtw4/kz/gvil/jRX/
-	cn7TI3up44oq/dstAF9yIwIoLR4b+NErw8x1e5SUma9CU=
-Received: from [IPV6:2409:8900:18f3:2b99:ff9:2b79:b846:7c57] (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDniZPONTZr4HbkOw--.61400S2;
-	Thu, 31 Dec 2026 19:00:31 +0800 (CST)
-Message-ID: <66b9386b-0cf6-43ea-bbe2-c47f03a8a8b5@163.com>
-Date: Thu, 31 Dec 2026 19:00:30 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyHsgoIR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336851F000DC
+	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 13:34:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798724050;
+	bh=5HT6KbWL4DZfnjWA71qmEwmBKTa1juS5Tthh8g5qN38=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gyHsgoIRLxDwOSoVJQB9bioqcPom78P8EQHQAWsWkJeDDHPUI+HCpO3dnnf6YQcEw
+	 9hbhu2Js7M+s3gpp6sHfX50NSynh+gOGgSf0kjCGFnikNmcPsbSvZ4BYljcv6VvMnE
+	 Oiqg32PvwvOJ1q9gMCbZEaAaEEyVHJDDg58gWCHSbwBCfXElMWqOMVTOK9ReIGUkRQ
+	 ELfBr4p0j7irlFZQC6RM+CTLyY7j4SyQ1fhiNWTUHe8k/CNapCquXux7FVvUoFIkun
+	 HUqGnyp2kEET5F2259ewPE4bkF+zf8EokA+BYslyOY1MvbC9M5mCDXdNJwLuTyf0Nv
+	 DLL3HIH5RP91Q==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5a89895a31so221991866b.3
+        for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 05:34:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGm1ZrN0oc0d2PINf5O/CFSzT3GrOnvaZDYGUBrO35oWYo6sbl9n/6GWlKQhtQ72HjGPMMs@lists.linux.dev
+X-Gm-Message-State: AB4q+uG7SGqWL1wn77gemsblYhrffaukWD/gX38MPdGWzeiXQjwgL0Jy
+	y8FX4URYNSuFuocyVV+9VDKk4qEJRiNOCnpCZPAyNOfozs9IhSslaz4Kjrq9hzP9IDG+pZqfACa
+	jaiBHSx4mxvf9I++cQkakvkeaLubYr8Q=
+X-Received: by 2002:a17:907:3ccc:b0:c55:8e5d:8d98 with SMTP id
+ a640c23a62f3a-c59ea7ef4a7mr1766230966b.8.1798724048887; Thu, 31 Dec 2026
+ 05:34:08 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,59 +59,26 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: fix error code in ntfs_attr_open()
-To: Dan Carpenter <dan@pereq.eu>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
 References: <azYhl65elnmzDliS@stanley.mountain>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
 In-Reply-To: <azYhl65elnmzDliS@stanley.mountain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDniZPONTZr4HbkOw--.61400S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruryUGryfWF1DAr13Xr1UWrg_yoWktrb_ua
-	n2vFWkKFyUJF9Fk3ZrCrsYyw4Iq34xJr1vqrs8tFyIga90y3WkZr4kXrs8tF47Ww15Gry5
-	Gr1v9F1rWF9IqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUU89NDUUUUU==
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hDptGs2NdBk8gAA3J
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 31 Dec 2026 22:33:55 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9Kz08ydPSKNqn6+KVfq=Vc=2gvjM_7eySgR1Rc3Vvk-Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rqiftEeCXPR4ktkkT-wYpsF3ZAoYIZ60G1MM7cN2-AOLGISw-PzV-E4mo
+Message-ID: <CAKYAXd9Kz08ydPSKNqn6+KVfq=Vc=2gvjM_7eySgR1Rc3Vvk-Q@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: fix error code in ntfs_attr_open()
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-在 2026/12/31 17:34, Dan Carpenter 写道:
+On Thu, Dec 31, 2026 at 10:11=E2=80=AFPM Dan Carpenter <dan@pereq.eu> wrote=
+:
+>
 > The "err" variable is zero here because the ntfs_attr_lookup()
 > succeeded.  Set it to -ENOMEM when ntfs_ucsndup() fails.
-> 
+>
 > Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 > Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
->   fs/ntfs/attrib.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index c9e5e06a3fc..3207816bafd 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -3313,8 +3313,10 @@ int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
->   		if (a->name_length) {
->   			name = ntfs_ucsndup((__le16 *)((u8 *)a + le16_to_cpu(a->name_offset)),
->   					    a->name_length);
-> -			if (!name)
-> +			if (!name) {
-> +				err = -ENOMEM;
->   				goto put_err_out;
-> +			}
->   			newname = name;
->   			name_len = a->name_length;
->   		} else {
-
-Looks good to me.
-
-Hi Namjae and Hyunchul,
-    This branch cannot be reached today: both callers pass I30 or
-AT_UNNAMED, and a lookup with a NULL name returns -ENOENT for a named
-attribute, so a->name_length is always zero there.
-    This one is a cleanup rather than a fix that can trigger.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-
+Applied it with Baolin's tag to #ntfs-next.
+Thanks!
