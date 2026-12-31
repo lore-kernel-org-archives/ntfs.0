@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744967;
-	b=gyYTUnbhkTMedzlRC2Axj8RoY7fM7mggfBUzaqlYNGsEds2/kPeQIDTrWBdMbx8tWzKP
-	 mQQQIBhxhcjJ3oVKmLKHMPnP/t1BAd8NKK49ATNs8Zub+tYy0AsaVZfdtCU/9jtAYNqcy
-	 gb/SxRsZNizu054zP0710TGavE/iCi4LuuFFU7vWOtqEaBh4bi82U/raVFTRz4DeFGgbd
-	 VLWcd58yQSAKOEX67tJizpuhALMDxSjQajarSgmrdIyc8G2Be1vuII2CGhp9APTuwo0CE
-	 xdL1UC6QnmyyMyOsSunP09ndAvMltw2kKLY1k8US1EDskFGweM/zT6p1CdUPfipBI6w==
+	t=1798747240;
+	b=JfpMX3LBF+T5sEYatwdIs85/4O9DjKGRMPYrkhCApQMd+sVzs6InzUDfjED6JgcVqEdD
+	 MBr7Zkp351hCu5RUC1I1WMLt7yiiXTab093jALccCpJE4XWVSraXiDQWGBcKkX1fSegyq
+	 2QaNVmg0G/xUae7t6+ISSye4RRIULKJKEZlfbjtE5lXAyu1AnWbndpeI5amryZfmXu8uV
+	 PqISYLKzSJYQQOGJssi91G2PkGv9/h3fKoWQwUu3REj457Bz3c3ZVGibs/8KTEXzamB+t
+	 KQ5Z0P9fdzw6StZpK7l1lwQ0r5u5MBhpJ2ZEhycD3028I4jFW4/zF/ecoY7rfO3pgag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744967;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tLzX8EHgis7sYgX/GMjiTJhsBznf6PWP+1FVHmpOaIE=;
-	b=hMa95z+7VSB7EmDN4qDCpjsRM5w25sYQsGnfURQhKGEvxqeWV0ZC0Nnb5q30fyOHhYfR
-	 OmS/OL20P50fX0N4KuBqeJsc5dEuKqcCPgoj8xwlPBIhmBxoQR/C2cbMUz62jNMO75aa/
-	 224IrVLfW71J3/k/Gsop9MaagJFDBvsfCS43OPdlOPONHM8yuaNqYwriCPh9k9DxNs9ug
-	 Mjo8PqPuYn9Btu6hwkhA2uzKEE2e+o6P9qAUBdPYmS4xw0cKUz0qKrUCUMZjb9E2HWG0F
-	 JsZLAz4z49BxC03xLJnvCxnJpLARDQZ9yvXzg19pHk7Iyg1JgtxFFMYfCXCfTZZ2BPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798747240;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6jkvJcgiSeumUTj+RfV+jPsLjZDBGAeigugRnlUr/Xc=;
+	b=LRzjfaSNDYZB/J3951ghLgD14vmlUfFW50o1/eD7LIlk3yKNLF9sjiD4WWOprF5ym2oK
+	 mkP0d3eQhoIodAQygK/Do0zwAB1i8aVN882KjX5/A+VMZ7o/HuEMRYTf+tHE7d47233Kl
+	 34i8A62PCz8I9S7jz/ePm2y0bQU02osT0Q2GzRYBZJWbxAEyI/+6IPrWPJSMoBSQtqWom
+	 rjgNEjX22rRQ0wsRshv7jbzVToX6SrlhjWT1nEtB/owByiRuLqMTy3UrUR85TGkhrNCQR
+	 uoHwbSmSXLB4uccfSzBFjKoIBRTerq3dhnfElkB3wqoZWZ1fg2ChYUZSWqs+5cvAFow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=uQiotnM+;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZavlQ6r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAAB606A696
-	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 19:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFAAB606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD62606A31F
+	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 20:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=uQiotnM+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798744963; x=1799004163;
-	bh=tLzX8EHgis7sYgX/GMjiTJhsBznf6PWP+1FVHmpOaIE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=uQiotnM+F9ywUyGvqj53md/mqWLDTM12AI+8cvDmK7+S5TYpkoPtM7hw+5XvizyY5
-	 OrLAj3YaYbmcGI4Ttz6F+t+1l0pAL8PTb6TdyLFp8zVwluZON45pWrozmyiq612nfY
-	 I+pXV+MhIJBzrmOg1q/1YTHW3MiGGs55jvqOjHE+WQAdJA1bTgSvuWn9F9aeYi1X9O
-	 eGs5C0/AT8nuIEyqN4aBStSGqvz8Jhx0+8UIpTIG/sOeP6EsOwpdNMEeOmWHX+usi/
-	 rfeHm3nuzD3VA1M9+hdYnb5ywhQ5rksY4vh0n4eXM1T3Jd3dfmLa6W0MDCvVGcGBX1
-	 vI/jb5QxY9WCg==
-Date: Thu, 31 Dec 2026 19:22:39 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
-Subject: Re: [PATCH v7 5/9] ntfs: do not hold mrec_lock while readdir copies names to user space
-Message-ID: <179874495252.2735906.5058969008349557273.b4-reply@b4>
-In-Reply-To: <b5b77f63-67d4-4aff-9b29-5e4f45732273@163.com>
-References: <20261222-ntfs-metadata-folio-nofs-v7-0-7b0302ea8641@proton.me> <20261222-ntfs-metadata-folio-nofs-v7-5-7b0302ea8641@proton.me> <b5b77f63-67d4-4aff-9b29-5e4f45732273@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 3a553c8d0fb7cb38dcf3128dff0e6b7e8e008101
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZavlQ6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5DA1F000C4;
+	Thu, 31 Dec 2026 20:00:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798747240;
+	bh=6jkvJcgiSeumUTj+RfV+jPsLjZDBGAeigugRnlUr/Xc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HZavlQ6r/edFWAckK5XwIOHnJBuwzBKDbwGkAwxI8aKj+TrpCChgqMvHKe6GQWJZ6
+	 ZCvVS5EpfUzOC6xYJMYadz+/TIEmridyi1twcD+VPmVjUoeVfKsnW59F7+AdwOAH3T
+	 JkfK2YIWtGynUJ7wf5XL+ihtPVlzU14BWXla20GrL7zkUyf6eIWYs3NMS+dBEcb7S3
+	 9Pb33vYik7Dce+r/AcJJIKGs2U4k9o6NsNrqqYNL93d7moT6/xaRTIzLV6NYPu7sbk
+	 IleJfAOwr20xtQ09kqX8ReYGibx+JyAPt6V5DI+Nd6JYAch2LmKnI70o0C06EUmsg+
+	 g9q2w/x2TwDpg==
+Message-ID: <sashiko-outbox-294237@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 5/9] ntfs: do not hold mrec_lock while readdir
+ returns names
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20261231-ntfs-metadata-folio-nofs-v8-5-03cc4734122a@proton.me>
+References: <20261231-ntfs-metadata-folio-nofs-v8-0-03cc4734122a@proton.me>
+ <20261231-ntfs-metadata-folio-nofs-v8-5-03cc4734122a@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -64,32 +61,70 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 20:00:37 +0000
 
-Hi Baolin,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: 5x buffer limit in ntfs_readdir() amplifies work on
+  long/UTF-8 names
+--
 
-thanks for testing. You are right, v7 was written before that change.
-I have just sent v8. It mentions the page fault only for v7.4 and older,
-and gives another reason: to get the d_type of a reparse point,
-ntfs_filldir() opens its inode with the mrec_lock of the directory held.
-If that inode is being evicted with a dirty mft record and file name,
-the eviction waits for the same mrec_lock in ntfs_inode_sync_filename(),
-and neither goes on. I found this by reading the code and have no test
-for it. As you say, actors that allocate do not run under the lock any
-more either, and the message now says so.
+commit c075cd64a02b63fc4d1df4ac9d945acd73a5aa6f
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-An actor that does not sleep does not help there, because ntfs_iget()
-is what waits. So a path for actor->atomic would still have to drop
-the lock for reparse points. For the other entries it would save
-the cost of the buffer. With the buffer, 20000 cached names take 2.7 ms
-instead of 2.3 ms when the user buffer has 32 KiB, and 3.8 ms instead
-of 3.3 ms with 4 KiB.
+ntfs: do not hold mrec_lock while readdir returns names
 
-I kept one path in v8, as this is a fix and v7.4 and older do not have
-that flag. I can send the atomic case as a patch on top. Would that
-be fine with you?
+This commit changes ntfs_readdir() to copy directory index entries into a
+temporary buffer under ndir->mrec_lock in ntfs_readdir_fill(), then release
+the lock before looking up reparse-point d_types and calling dir_emit().
 
-Thanks,
-Ernest
+Link: https://github.com/xerrni/linux-ntfs [1]
 
+> diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
+> index 6106ca727215e..f4160989fda9f 100644
+> --- a/fs/ntfs/dir.c
+> +++ b/fs/ntfs/dir.c
+[ ... ]
+> @@ -1089,6 +1053,126 @@ static int ntfs_readdir(struct file *file, struct=
+ dir_context *actor)
+>  	return err;
+>  }
+> =20
+> +static int ntfs_readdir(struct file *file, struct dir_context *actor)
+> +{
+[ ... ]
+> +	/* Some callers call only once, so go on until @actor stops or the end.=
+ */
+> +	while (1) {
+> +		/* Most entries take less than five times their struct dirent. */
+> +		limit =3D size;
+> +		if (sized)
+> +			limit =3D min(5LL * actor->count + SZ_1K, size);
+> +		err =3D ntfs_readdir_fill(file, actor, buf, limit, &used, first);
+> +		first =3D false;
+
+[Severity: Medium]
+Can this fixed 5x multiplier on actor->count cause ntfs_readdir_fill() to
+over-fetch and discard most buffered entries on long or multi-byte UTF-8
+names?
+
+The 5x heuristic fits short ASCII names, where struct ntfs_readdir_entry is
+about 4x larger than struct linux_dirent64, but longer names and UTF-8
+expansion reverse that ratio.
+
+For 255-character 3-byte UTF-8 names (such as CJK), each ntfs_readdir_entry
+is 600 bytes while filldir64() emits 792 bytes.  On an 8 KiB do_getdents()
+pass, limit hits 32 KiB and ntfs_readdir_fill() buffers 54 entries, but
+filldir64() only takes 10 and discards the other 44.
+
+Each discarded entry then repeats index block reads, validation, collation,
+copies, and MFT readahead on later passes, amplifying work by over 5x (and
+nearly 2x even for 200-character ASCII names).
+
+Tracking an estimated dirent byte budget from
+next->key.file_name.file_name_length in ntfs_readdir_fill() when sized is
+true would avoid buffering entries that cannot fit in actor->count.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-ntfs-metad=
+ata-folio-nofs-v8-0-03cc4734122a@proton.me?part=3D5
