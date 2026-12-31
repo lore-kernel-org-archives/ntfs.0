@@ -1,50 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732496;
-	b=c4pEqrezUPEYoILHu4DPPW47bIcwvYip447kaL5mBcmgJk1H3v8SYGU+Mvd7SBuz7Z08
-	 VpIAF5zNowvw5InpER2dxnfKv8TnAO7No1Pq7Ck7WQMsOzREczf197tBMbe2jxtzMUClg
-	 uX+b87UeSuFlvYQlzhu3XEYs1yw6peuvgmaNZA3n0enJ3aRlhpBC+S22Uo+aEUgIfcVFK
-	 p3rMEyHa2O/MpjT+lVn+A8KRG5JP0hEU2DBKt15hU6K+ITF0hlGU43b8GAD7jCaax3qji
-	 gSgnNjJdSBjkAJ4zCzPNZyhsblOO4k7xmUQ8vQ5h1v8zeUNLdtsQrxP9cEpAXb23Idg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732496;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=YB6/BLrOQm63FidNnj5Ju9yEImQWpZpySpS9xVwO/wU=;
-	b=KRmDDE/7BEaS/JJU6ONtDsn5nkpfSXCtB12z+W2xlhNP+PhzrXIBJHKVnWtEYekKHdFv
-	 fDeUFWTnlKns6fog/3/bXIMctcLmXJybvNW4VQdMUvyW9YE/TPndHly5RDhegV7arZum6
-	 VjGcnuzvuri0JfkIWxpbjRvX5EnEpijOBp7AlHXFOcnycYesf8lfS5zwUepPyGzjB4yH7
-	 5EW45TDflZex6EGPbKXEjGPoeIAfX9ij9FZQO1vSfWe1KkdS595cgHvZaL9U63J04FmMK
-	 G3BJSw6LwukbKmW+eCiD18tUjBpFenwwlX/EfqD2IFuI8a5mmpF6296Wr8hC2AR+B8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TfjzCakA;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798737098;
+	b=lvLe1t6cuheyvTeJGookiaEbPtim28R99RFolwOnsg5wlsG1P5VKobEkoGbkmV8N6VHk
+	 ioIQu/wmMyAyzRXdNZYoYkIaCC7NmNHrZ5zr27fnJ7fMkY2bxLaORs2x8EjWn4HeW9XdO
+	 JVj17djFr64sTolSW4yYrlBaCD5YC+8xqVs5YsRuvdp8ViNI1yzmjfBvH2HF8ayes16fn
+	 HjvLzTE5sIVzF2pYqbLCXAnOwURSKbbbG9tlymzRq719DBjLvaQxT9DRacs/fQWs0RIys
+	 mwTBR3LEZ8sApWC2wJZjlS+mjjcduKEMsH/0q9vSriKEfopSMUnFHNCUd6kuuXVBO1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737098;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=3yDcbQozOoiOYIGApZfCq5Rk/veosxg1sK+0KnRLYTs=;
+	b=yasGIov/md7aY7PHpdizPr7Un8/w07Op5pTLqN1qTc92W+pFIflYGHPKGQe2txa30gMM
+	 uGH9c8Wq2he5IJRKWnpBC/CJ9RU8TjUl1zluXZBLK36XSYxj/GoPhf+3MdWyOopy2t4tg
+	 G2NkjdtiZlzxkVDuUFIZwHUfWWa3mwpwVnYnIw0K8ZZuAEqEWwNkIjbFnd4ouxNBDbRfR
+	 o8S4r/uGj7b2NTsw4EkynADGFULDzP+V/SdhzcMAxli6T672jPTiGahB9ROKIAxMztOxx
+	 avCkgnYlVqNDVFhA/O9dJxfUvkDk9kVpGysvAEOGXhD1/Hzlq5Gz1U2sD6SdPHWDeEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkL+plpU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891C2606A683;
+	Thu, 31 Dec 2026 17:11:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkL+plpU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798737098;
+	b=ywjwnx+VcErXh68t0nuOFIXGyYQ0abXbu6v+gsALHXq2OPyENS1kFpWt/LU53dLgxPE2
+	 0V9AhQ/bWh078Qp975FuToq5lvW0sNDa0tJBsmWRUJZUKxqLgkYGSjCsXNOqfXSxFgmmV
+	 Xvdhc/e4+J3Qy/sgK+VuKt1cPRxy5nutA1LApdArzAQdT+LRFbSeT2xjeIVu6MjG8zI7j
+	 qlxqf34wm/SIxXIj9OI3feN6AH4TnHWBiBlUAiqrPpkXd4Jy0TyaX/DS92STZ75ok967o
+	 2GvJVsTyFK6c52XBRfa1Cu8w7X8sIon9MANXHxw1KLpTnBhUaJYBHgjJsviFPoJxsAw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798737098;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=3yDcbQozOoiOYIGApZfCq5Rk/veosxg1sK+0KnRLYTs=;
+	b=e7O95YO1454Veo53m7h9rJ8skdAsTPhetopIPKfyjPmfSNW38TiLMMEGBOF+fQCzOTLM
+	 Vol+PbOyIzZy9gxoLdk20CVPv3NHBzLbhev2VWqHXS44tD1ENX847Kc2FtHGiDIJedNLW
+	 ct0CUje5EeaJxTnRnST/eITTGg07vi54ZcXqz9GSajvL4vC+t0dyyAS9g2NdoWJ1YuOIy
+	 tP68TtSYr4TuQCoDrWEx1QbCv1iTkdcmz92ns/ku2c1EVju+VHiHrlmRLn5pieT/tr/i2
+	 Re1N56msKBoIkQZDIXqds1Xyzz+EIKXYKLJOnHRU6qwf1R+CCgmsPt1W/JNCfc4G7iQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4F1606A31F
-	for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 15:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4F1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TfjzCakA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=YB6/BLrOQm63FidNnj5Ju9yEImQWpZpySpS9xVwO/wU=;
-	b=TfjzCakAMM3gp2EDBFd3+/JlCM/yNdQssVd3xuOEv0dnr71M6i6o3j+aBgJRPk
-	WT8uJoGvvvtGhv3BRAQdNai0d2r6HZ+PavxpTL1RC3J5W5OOHywlixiUbfhUeQ5d
-	a0aKOZ1qW83SXsyfKK2OE2ZPp/rK2Zk3Fx+VShlR7b6tY=
-Received: from [IPV6:2409:8900:18f3:2b99:3282:e4e3:38b8:c191] (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXX9a5ejZri94rSA--.24307S2;
-	Thu, 31 Dec 2026 23:54:35 +0800 (CST)
-Message-ID: <59483c51-9e70-4167-b37f-483ff4fd46c9@163.com>
-Date: Thu, 31 Dec 2026 23:54:32 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 95D221F000C4;
+	Thu, 31 Dec 2026 17:11:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798737098;
+	bh=3yDcbQozOoiOYIGApZfCq5Rk/veosxg1sK+0KnRLYTs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JkL+plpUSWzeTzYFLYAOnJ90EUJFxwqSqTzAulNoibb7mriPK3Lp+tT4QJYb4EwxX
+	 ml2PZipD1Ewx0uADuU3ARrapZW5bkSbRjL/z9HYdqE8/zTgumfaWFk0kn3l4yjbPGJ
+	 xSb3zNBXf4RUhvcA71sO3maJYmkyDAdO2R12ppsRRyltYQWAkOb+balgvlRVuwBIdq
+	 HZE4CUmygSqm815cehChs9B8ESrZqvlqH9GkifWD4JjMbWY+Acr6DTeMpE4i4pS7yS
+	 LufpocmTB3miTp117oxNVmw2LELdM5mZUX4w7PkE+LJFOkNjoODp0rC1styuHZ6SPN
+	 8/s64y9J6ppFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 11AF854E04;
+	Thu, 31 Dec 2026 17:11:37 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v9 00/16] ntfs: compressed write fixes
+Date: Thu, 31 Dec 2026 18:11:32 +0100
+Message-Id: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,122 +83,128 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: refuse to set REPARSE_POINT via system.ntfs_attrib
-To: dontbalabala@gmail.com, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <6b366992.afee3263.5784d.7508@mx.google.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <6b366992.afee3263.5784d.7508@mx.google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXX9a5ejZri94rSA--.24307S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF4DZF17tF1ruF48Cr1DAwb_yoWrZw1Dpr
-	ZrKF9Ykw4DC34Ikwn2yw12qayF9r1xCr4UC34rWrWSy3ZIqr1xK34rKw4qgrnFyrWUAr10
-	vrn8WrWDXrWqv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR-18dUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rs1AGs2ersgRgAA39
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43RzW6EIBQF4FeZsC4tl39m1fdougC8VpuMTsSaa
+ Sa+e8HZWFsTlxcuX84Jd5JwaDGR8+lOBpza1PZdHtzTicTGdx9I2yrPhDOuATjQIGk31onG/nI
+ dMCVatzfKUddgjJCMG5Kf5pt8vLBv7485fYVPjGOxykbwCWkYfBebclTIl8Xt8DaWhaZNYz98L
+ 8EmKNAjAwf2f4YJKKMoTdTBMe9E9Xod+rHvni9ISoaJr5GdIhPPiLLeacuk8t5sEXEEERkJgXm
+ htPca+RaRa0TtILLUAW+tq5gBBVtErZC9f5lUqQOmqp1RRkLcInqN8B1EZ0QIx1BZKWxlt4g5g
+ piM1EqwXMYpiH9+xx5BbKlTWbBaOSbgV5J5nn8Ak0iacc4CAAA=
+X-Change-ID: 20261121-b4-ntfs-compress-fix-2e6f17734027
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>, 
+ Baolin Liu <liubaolin@kylinos.cn>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4689;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=Pd/jAdqxAp+bxgfQn8GOWsvlbFKL9IlmC4kKPF1Fn0k=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyznqM1DnJxx1/urLPbm1gZHWUTt2yS/jeuM0H+mwU7z
+ s9t3aHbUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIlE5jP8T01Jk6roZJrgWm2R
+ 6Xy1cWVds70Gz8n6Y8+SjPb1VNzSYvgrv9D1Cpea1g3ue0zFKjefPOi5cGuClPf6E2vv+7DfTVd
+ jAQA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
+Writing to a compressed file on a volume whose free space is fragmented
+overwrites other files, directory index blocks and MFT records.
+ntfs_write_cb() asks for one contiguous run, gets a shorter one, and
+still writes the whole compression block there. Patch 3 fixes that, and
+the other patches fix bugs found while testing it.
 
+The reproducers are in https://github.com/xerrni/linux-ntfs
+(tests/*compressed_*.sh and tests/ntfs_punch_hole_errors.sh). One
+of them, ntfs_compressed_reread, needs patch 1 of Baolin Liu's large
+folio series [2]. That patch applies on top of this series as it is.
+Please take it together with this series, which lets some writes succeed
+that fail today and that depend on correct reads. The series applies
+to ntfs-next ac9b790b8ed.
 
-在 2026/12/31 22:41, dontbalabala@gmail.com 写道:
-> From: Minghui.Qi <dontbalabala@gmail.com>
-> Subject: [PATCH] ntfs: refuse to set REPARSE_POINT via system.ntfs_attrib
-> 
-> ntfs_setxattr() copies every bit of the 4-byte system.ntfs_attrib value
-> into ni->flags.  The only guard, ntfs_validate_fattr(), protects the
-> SPARSE_FILE and REPARSE_POINT bits of WOF-compressed files; for every
-> other inode any value is accepted, whether or not the driver can honour
-> it.
-> 
-> FILE_ATTRIBUTE_REPARSE_POINT is the one bit that makes the inode
-> unusable: the xattr cannot create a $REPARSE_POINT attribute, so once
-> the bit is set without one, ntfs_read_locked_inode() calls
-> ntfs_parse_reparse(), which fails with -ENOENT, and the inode is marked
-> bad on every later mount (dmesg, prefixes dropped):
-> 
->      ntfs_parse_reparse(): Failed to read reparse point: -2.
->      ntfs_read_locked_inode(): Failed with error code -2.  Marking corrupt inode 0x24 as bad.  Run chkdsk.
->      ntfs_lookup(): ntfs_iget(0x24) failed with error code -2.
-> 
-> The inode is then gone from the namespace for everybody, including its
-> owner, who would need a path lookup to clear the flag again.  Nothing
-> else is wrong with the image, and the volume is left marked dirty
-> because the failed lookups still write to it.  Applied to a directory,
-> the whole subtree disappears.
-> 
-> Setting the flag needs no privilege beyond being allowed to set an xattr
-> on the inode: the write returns success and has no visible effect until
-> the next mount, so the owner of a file or directory can do this by
-> accident as well as on purpose.  Since commit 3df6ace0bfe0 ("ntfs:
-> require ownership for system xattr changes") only the owner can reach
-> the handler; before that commit any user could do this to any inode of
-> the volume.
-> 
-> Refuse the change instead: setting FILE_ATTRIBUTE_REPARSE_POINT on an
-> inode that does not have it already fails with -EINVAL.  Clearing the
-> bit on an inode that has it stays allowed, so an inode with a real
-> reparse point can still be turned back into a plain one.
-> 
-> Reproducer (v7.4-rc7, unprivileged user 1000 on its own files;
-> ntfs_setxattr()'s handling of system.ntfs_attrib is unchanged on today's
-> mainline and ntfs-next apart from the ownership check):
-> 
->    # mkdir D; chown 1000 D    (then as user 1000)
->    mkdir D/sub; echo hello > D/g
->    # little-endian values: 0x10 DIRECTORY, 0x20 ARCHIVE, 0x400 REPARSE_POINT
->    setfattr -n system.ntfs_attrib -v 0x10040000 D/sub
->    setfattr -n system.ntfs_attrib -v 0x20040000 D/g
->    ls D/sub D/g                # still there
->    # umount and mount again: both gone, dmesg as quoted above
-> 
-> AI assistance: this bug was found by an AI coding assistant (GLM 5.4 model)
-> auditing fs/ntfs/ea.c; the reproducer was run and the fix was built and
-> boot-tested in QEMU with KASAN by the same tools. The fix was verified with
-> the reproducer on v7.4-rc7; the code paths are unchanged on current
-> mainline and ntfs-next apart from the ownership check.
-> 
-> Fixes: fc053f05ca28 ("ntfs: add reparse and ea operations")
-> Signed-off-by: Minghui.Qi <dontbalabala@gmail.com>
-> ---
->   fs/ntfs/ea.c | 11 +++++++++++
->   1 file changed, 11 insertions(+)
-> 
-> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-> index 68397b2..16b5f66 100644
-> --- a/fs/ntfs/ea.c
-> +++ b/fs/ntfs/ea.c
-> @@ -898,6 +898,17 @@ static int ntfs_validate_fattr(struct ntfs_inode *ni, __le32 fattr)
->   	if (NInoWofCompressed(ni) && ((ni->flags ^ fattr) & wof_flags))
->   		return -EPERM;
->   
-> +	/*
-> +	 * The driver cannot create a $REPARSE_POINT attribute, so the flag can
-> +	 * only be set on an inode that already is a reparse point.  Without the
-> +	 * attribute ntfs_read_locked_inode() treats the inode as corrupt and
-> +	 * every lookup of it fails with -ENOENT from the next mount on,
-> +	 * including the lookup needed to clear the flag again.
-> +	 */
-> +	if ((fattr & FILE_ATTR_REPARSE_POINT) &&
-> +	    !(ni->flags & FILE_ATTR_REPARSE_POINT))
-> +		return -EINVAL;
+Patch 10 of v6 is gone. Richard Varone's fix for the same bug
+is in ntfs-next now [1].
 
-Hi Minghui,
-    Clearing the bit leaves the same kind of inode behind: the
-$REPARSE_POINT attribute and the $Extend/$Reparse entry stay, and
-ntfs_delete_reparse_index() returns early once the flag is gone.  A WSL
-FIFO that had the bit cleared through this xattr comes back after a
-remount with i_mode 0110644, S_IFIFO | S_IFREG, on ntfs-next and with
-this patch.
-    Could the check refuse both directions,(ni->flags ^ fattr) & 
-FILE_ATTR_REPARSE_POINT, like the WOF one above?
+This series conflicts with the delalloc series
+in ntfs_non_resident_attr_punch_hole(). That one also replaces
+ntfs_available_clusters_count(), which patch 4 calls, and uses
+ntfs_rl_punch_hole(), which patch 9 renames. I will rebase whichever
+lands second. It also conflicts with [2] in compress.c and file.c.
 
-Thanks,
-Baolin
-> +
->   	return 0;
->   }
->   
+[1] https://lore.kernel.org/all/20261222114623.154272-1-rich.varone271@gmail.com/
+[2] https://lore.kernel.org/all/20261223071424.2567274-1-baolin.liu@linux.dev/
+
+---
+Changes in v9:
+- Patch 1 (was 8): move it to the front. Patch 6 fixes the read error
+  that stops most writes to such a file, so it must come later.
+  The message now says what goes wrong.
+- Patch 9: no error message when memory runs out. Patch 13: Cc stable.
+- Patch 14: do not write the block again that the previous write ended
+  in, and look up mapped clusters under the shared lock. In v8, writes
+  with gaps between them took 1.7 times as long as without the series.
+  Also zero cached pages past the end of the file, so that old data
+  in the last block cannot become file data.
+- Patch 16: use the check for resident-only attributes that is there
+  already, and cover all of them (was: $INDEX_ROOT only).
+- Link to v8: https://patch.msgid.link/20261222-b4-ntfs-compress-fix-v8-0-5d8186590318@proton.me
+
+Changes in v8:
+- Patch 9: do not copy the runlist. Hyunchul had asked for that in v1,
+  and v7 undid it, sorry. Also check that the range is in the runlist.
+- New patch 11: refuse a store through a mapping that is older than
+  the compressed flag.
+- Patch 12 (was 11): write the data of a small file to disk when
+  it leaves the MFT record, so that a failed write cannot lose it.
+- Patch 14 (was 13): leave a gap without clusters alone.
+- Patch 15 (was 14): correct the Fixes tag.
+- New patch 16: $INDEX_ROOT stays resident on a crafted volume.
+- Link to v7: https://patch.msgid.link/20261222-b4-ntfs-compress-fix-v7-0-f530d07951cd@proton.me
+
+To: Namjae Jeon <linkinjeon@kernel.org>
+To: Hyunchul Lee <hyc.lee@gmail.com>
+To: Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev
+
+---
+Ernest Borowski (16):
+      ntfs: do not compress a file that has clusters allocated
+      ntfs: do not consume delalloc reservations for compressed writes
+      ntfs: allocate and write a compression block run by run
+      ntfs: reserve the clusters of a compression block before allocating
+      ntfs: allow index root resizes in compressed directories
+      ntfs: read pages past the initialized size of a compressed file as zeroes
+      ntfs: fix compressed writes past 2 GiB
+      ntfs: hold mrec_lock while a compressed write updates the mapping pairs
+      ntfs: keep the old compression block until the new one is in place
+      ntfs: restore the runlist when a hole punch cannot be written
+      ntfs: refuse a store through a mapping of a compressed file
+      ntfs: do not write uninitialized pages after a short copy
+      ntfs: return a short count when a compressed write fails midway
+      ntfs: zero what a compressed write leaves before it
+      ntfs: do not give a small compressed file 4 GiB of allocated size
+      ntfs: keep attributes resident that must be, whatever $AttrDef says
+
+ fs/ntfs/attrib.c   | 159 +++++++++++++++------
+ fs/ntfs/attrib.h   |   2 +
+ fs/ntfs/compress.c | 398 ++++++++++++++++++++++++++++++++++++++++-------------
+ fs/ntfs/ea.c       |   9 ++
+ fs/ntfs/file.c     |  27 +++-
+ fs/ntfs/inode.c    |   1 +
+ fs/ntfs/inode.h    |   3 +
+ fs/ntfs/runlist.c  |   4 +-
+ fs/ntfs/runlist.h  |   2 +-
+ 9 files changed, 460 insertions(+), 145 deletions(-)
+---
+base-commit: ac9b790b8ed2d225382caa0d815b68bcdf4bac1e
+change-id: 20261121-b4-ntfs-compress-fix-2e6f17734027
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
