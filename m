@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798781329;
-	b=va9xi0b34Ve29DVl360fKZCdXs/IEoQBlk1JIJUibSnFq7SABquUNNeFJXut5E0cLvE1
-	 lLxlwrbQVtce45N1vhJILY7e6DwSdjeykyQ8B15b2j0FBD6GsLmJ5dLTDA9axuhdjJuIb
-	 QFVE5VR9hiB4xNUZyRQupU1oTcI7M7doVcAdgLXrfhBuYmwQOOvb2uzB1jebbuol3ug66
-	 H8yZLK8Tr/b1kj6jp4olwvGYeIEYtnoxIgBeFzI4tRidU1kRIXoRpokXsYohlPDGx0V7D
-	 jhL4W6NWE59XHCWc5MxHNn1T3dIZ2h4bBbitzkzaDs4cu2GUYnAwJ5SV0DuIJjMg7wQ==
+	t=1798781954;
+	b=jmh1LbgGkNjk++UT4LihmQAJ0hH+FS+UKkYjgk5aihF8zvisjntYjba54u/bXiQvebAT
+	 o8h8V2f0naD4RHaWc31hdQSaFUJp+OKMtnWq+7ofCUjHFp8bLzTazLx3zaUDbdi7x4bQu
+	 87MnUDaPSb9qQMsos9S13Gcyh8D3o1+5Xkl9zPk3pgz7SQL0zckseMB3LmnYzNoc1EGer
+	 kJ+1OApMcVa/R62psDh8c84VTkhenmTJrXckWjKd1RqqT6AIBJgTiE7uyZA0c6UUMbjm1
+	 wfGWtZPRttH4FROZIYMQ9+gBtpTY1YfDZ/sKZpc8Eohlvvow9GZZkX6KMH/ww4uouPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798781329;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date:In-Reply-To:
-	 References;
-	bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
-	b=4KLUn597EkSmikQ41gBbYStkkS1uI0nA07tI4TpMHMaVO0RoyO+zDmu48tU4ZFU37DWF
-	 pOd3a3pexmECuvgR3sYojBwOmRMyQj85V6pS4eLcKqgTx/H7kRqVT0D0MOFgOOlGEZ2Zv
-	 9mUNY9+EHpZalKOFD3imRWu4h7i12Mj4TW6PyMnfKBSoQSoz2fMtN/SA3mx511SfIZpAC
-	 +RucSqOtOlgQX28hTfhsIZbH50xr3n6GD+kO8ei+o9f5X5ItFiF6u6GFHzVNDeAAvIKRn
-	 SqqP5DnnWAW8Dy5cHP3Yv87/+JQf/U/xghE3lqJkZjQHbO8kWdwJc3ACdKot9LrTewQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798781954;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2dSdNmxFillHecSOHyuVTu9PA1p5Ncl/NinUdi5kGi0=;
+	b=AGYHzuSEITuafcoiWH6xBra15FCUoKTvKaYxcEOxHuGOjOB9ebe6FUIHJYemEf78qD9f
+	 VvDc9yHjnRoVqM7/ChIHry613WSW10uR4gdVL5JTPZSVVlzhVvoXtXsTY0RQZkGYm+KAj
+	 KBrtJ+SR4vwVw3Kj6FG6+CTN9dEF5tBhS+SIIS106UPdYQ6YP33NADQUoUWPMIgMcNZOq
+	 MvpRhZKAX+I7yHP2suedtb856lj0bK+qDGzhZ97TPs+pc+ESQlh3GyoECqFzRBNG+WhId
+	 cjTWkvapdVuuS0lVAo7IXdcn9Bc6jXIPOAsK7cY8NfIh+sGZCEpDGorn+aQnbYz/v5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfpiTLaE;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZjBgx7h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09706606A31F
-	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 05:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09706606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75B0606A31F
+	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 05:39:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfpiTLaE
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so5683745a91.1
-        for <ntfs@lists.linux.dev>; Thu, 31 Dec 2026 21:28:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798781328; x=1799386128; darn=lists.linux.dev;
-        h=references:in-reply-to:date:subject:to:from:mime-version
-         :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
-        b=IfpiTLaEf9FXmQ6h8YoV/R5r8HMgYLgbqYUsPHbQl18F4x1KaSzImRIaa/57sd/0D/
-         6MVQXFx3IqMBtA5nxChwOqJKVZGdxzRRp+WT4HdumRTxMQe3lLUCi9m+AIMEITvvpKNl
-         RxYACbaPTihBnWLv7pze12X0M4yLIPG7K5TipnmFLhWXUMqM4OFsf2KBFCHN4odxyo52
-         hVS0Ip/AWSKyuNVI3BIs2dqO+oBqW0W2XaQnACaI/Sa6yqMuviC9GawgW3mp390tML7N
-         LXyKT1bp7PL3KDVozDg7pW47D8r8uzP7I6zeUkBMBFkSkhkHQDrF7Gtt4gaXRQa9VhjH
-         FZww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798781328; x=1799386128;
-        h=references:in-reply-to:date:subject:to:from:mime-version
-         :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
-        b=Jyymb34mWcU3PbC2z30QvuqfJOjyQz4yMdZrUMWN52B99DMKMyFzxXWmsYYlve6hAP
-         y9ugF6WHqV3KiELMuPSqwtYeBVjCRCDUI9796+gMr1j3auX750jRfmfElP3wo3Pkl9ed
-         7YVW7EmMx7m6ZhmVKdL1hkhUcsYP2QCeSmIywNzfO8INxu8CAxAVpJVjN5JCuo6gZAJS
-         Ktkp9XSu6oH459lvLY3BDeqziV48/RRS7muk09rwtojvytLUaw/dvXobO1tpyNYSacxu
-         WMB8hM9N4FwVVHQCEXh4dAbgPSTKaHD/UEn52ttQJZUvjjpu12L7LqNkmNMyTOwyrsiU
-         rvig==
-X-Forwarded-Encrypted: i=1; AL+hErHV0NBQf/nrRJwjLOm3MvBQW4GAbynjib0QMfJXO7hOhw8lMwEXIk9icFtAIYgWOQQX4Wcd@lists.linux.dev
-X-Gm-Message-State: AB4q+uF7NH0z88sMX1cJdk90mUAPmGP+X7AZXVTXDM0M5bWre+zqpM1I
-	r8vf0YIVMoL1Rgy7mm4AXriPf04qwTsdi4aNiu4LwPYBpEvfhEUqxmQN0dn/yZy2
-X-Gm-Gg: AZFdTZe2SSKh7sb1Hwj5h9usLm7h6DGDCFJANSGEY7Quajcp8NA+S2G/PVZCur/yeDP
-	Eh+eW51CIuLsrSVRS3KDVIJWoBNSojzBsHK3qUKsnZeg8sHt7TJqa6BCQzW7rlqYc9czHA1RDCn
-	PHiPw9OqO1z0Wb7u2dAD5Cgi4bF4pmxvADve/gQkiIW+nlG/I83YakmndW7JTvdbRq8ftfmQiTu
-	+DNFIVLFlbyCmAYjIaZcOBg7zQSNTt6b4sd7V6YT0205Y/NIMXKTZ1I7Wi4gLJw2suqr45anIT1
-	faalLIQFVuMx7HItqcyXu4L7Rn/ZcIAKID7lbR7NWoAw7VUcCXr9upoZGrXPCLaGaH9W6UgTJja
-	9f3lMHRUNTZkzpeQL/qiGtZ0TtZu17ck45W1MfZxmoSzqVUrOymWUNoVj8xOlf00COcOdqxARZ6
-	UmNDIVg/LV3t1P99shkPrGaS6ICcG+iVF3UL7VDL2oNqif9iiZ0qAtZAzdQSUojBxoieKOe3LUh
-	zbdvJxK4HjSsfk9bxHSFkXMPgyQRdWWJ+kaACSE2FtHY4+OjISsf4wLOHE/0wxi9Mpspj9gbYyj
-	qurMZYWuSHSUOChaqV+Mn0O6knotzsiJ7RBURBahwYIj82368BKN9iJZtH7/Zm8zh8dPlqi4/Xn
-	Sli1p8g==
-X-Received: by 2002:a17:90b:570e:b0:3bb:9909:b837 with SMTP id 98e67ed59e1d1-3bbbb7c6c97mr23767563a91.40.1798781328104;
-        Thu, 31 Dec 2026 21:28:48 -0800 (PST)
-Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm44185108a91.2.2026.12.31.21.28.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:28:47 -0800 (PST)
-Message-ID: <6b37398f.2d239900.2fb1b2.70a0@mx.google.com>
-Content-Type: multipart/mixed; boundary="===============0088240200640885209=="
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZjBgx7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994661F000C4;
+	Fri,  1 Jan 2027 05:39:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798781954;
+	bh=2dSdNmxFillHecSOHyuVTu9PA1p5Ncl/NinUdi5kGi0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=IZjBgx7hpMchiPnb5KODhnLJ1+4AlRVWVZxuhW8zn+b3/AUuubXZzqesEtzDAEER+
+	 ZzPuFbNam8FD1CNrdIZRDkUPG3TVh3XZ+NuFxmvLMcm05ihb09YGbL0YmvlmVuL7gd
+	 7cUZDFIVVj5umAZEgrZRoKeELX++/YPME5UWrNtqslsjgzTC2WJVxGr1ft7s1rU/nQ
+	 i/Bd4pT7idEyubFzLtqqIwoMrV8A+OFVJHUJYvgEB4Isw1N1jJrOaUWdELtknM/+iW
+	 D8Tlg+Jyo2o8aprDx9zx1hyaupNXVbCqSc2zcvCH2BqLkw0YBUQfjF4J0S6Y7RkAt4
+	 6+Qt5YuvJXs+g==
+Message-ID: <sashiko-outbox-294519@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ntfs: refuse to change REPARSE_POINT via
+ system.ntfs_attrib
+Reply-To: sashiko-reviews@lists.linux.dev
+To: dontbalabala@gmail.com, ntfs@lists.linux.dev
+In-Reply-To: <6b37398f.2d239900.2fb1b2.70a0@mx.google.com>
+References: <6b366992.afee3263.5784d.7508@mx.google.com>
+ <6b37398f.2d239900.2fb1b2.70a0@mx.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -90,118 +60,67 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: dontbalabala@gmail.com
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
- ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ntfs: refuse to change REPARSE_POINT via
- system.ntfs_attrib
-Date: Fri, 01 Jan 2027 13:28:44 +0800
-In-Reply-To: <6b366992.afee3263.5784d.7508@mx.google.com>
-References: <6b366992.afee3263.5784d.7508@mx.google.com>
+Date: Fri, 01 Jan 2027 05:39:14 +0000
 
---===============0088240200640885209==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: inaccurate ntfs_validate_fattr() comment and commit
+  message
+--
 
-bnRmc19zZXR4YXR0cigpIGNvcGllcyBldmVyeSBiaXQgb2YgdGhlIDQtYnl0ZSBzeXN0ZW0ubnRm
-c19hdHRyaWIgdmFsdWUKaW50byBuaS0+ZmxhZ3MuICBUaGUgb25seSBndWFyZCwgbnRmc192YWxp
-ZGF0ZV9mYXR0cigpLCBwcm90ZWN0cyB0aGUKU1BBUlNFX0ZJTEUgYW5kIFJFUEFSU0VfUE9JTlQg
-Yml0cyBvZiBXT0YtY29tcHJlc3NlZCBmaWxlczsgZm9yIGV2ZXJ5Cm90aGVyIGlub2RlIGFueSB2
-YWx1ZSBpcyBhY2NlcHRlZCwgd2hldGhlciBvciBub3QgdGhlIGRyaXZlciBjYW4gaG9ub3VyCml0
-LgoKRklMRV9BVFRSSUJVVEVfUkVQQVJTRV9QT0lOVCBpcyB0aGUgb25lIGJpdCB0aGF0IG1ha2Vz
-IHRoZSBpbm9kZQp1bnVzYWJsZSBpbiBib3RoIGRpcmVjdGlvbnMuICBUaGUgeGF0dHIgY2Fubm90
-IGNyZWF0ZSBhICRSRVBBUlNFX1BPSU5UCmF0dHJpYnV0ZSwgc28gb25jZSB0aGUgYml0IGlzIHNl
-dCB3aXRob3V0IG9uZSwgbnRmc19yZWFkX2xvY2tlZF9pbm9kZSgpCmNhbGxzIG50ZnNfcGFyc2Vf
-cmVwYXJzZSgpLCB3aGljaCBmYWlscyB3aXRoIC1FTk9FTlQsIGFuZCB0aGUgaW5vZGUgaXMKbWFy
-a2VkIGJhZCBvbiBldmVyeSBsYXRlciBtb3VudCAoZG1lc2csIHByZWZpeGVzIGRyb3BwZWQpOgoK
-ICAgIG50ZnNfcGFyc2VfcmVwYXJzZSgpOiBGYWlsZWQgdG8gcmVhZCByZXBhcnNlIHBvaW50OiAt
-Mi4KICAgIG50ZnNfcmVhZF9sb2NrZWRfaW5vZGUoKTogRmFpbGVkIHdpdGggZXJyb3IgY29kZSAt
-Mi4gIE1hcmtpbmcgY29ycnVwdCBpbm9kZSAweDI0IGFzIGJhZC4gIFJ1biBjaGtkc2suCiAgICBu
-dGZzX2xvb2t1cCgpOiBudGZzX2lnZXQoMHgyNCkgZmFpbGVkIHdpdGggZXJyb3IgY29kZSAtMi4K
-ClRoZSBpbm9kZSBpcyB0aGVuIGdvbmUgZnJvbSB0aGUgbmFtZXNwYWNlIGZvciBldmVyeWJvZHks
-IGluY2x1ZGluZyBpdHMKb3duZXIsIHdobyB3b3VsZCBuZWVkIGEgcGF0aCBsb29rdXAgdG8gY2xl
-YXIgdGhlIGZsYWcgYWdhaW4uICBOb3RoaW5nCmVsc2UgaXMgd3Jvbmcgd2l0aCB0aGUgaW1hZ2Us
-IGFuZCB0aGUgdm9sdW1lIGlzIGxlZnQgbWFya2VkIGRpcnR5CmJlY2F1c2UgdGhlIGZhaWxlZCBs
-b29rdXBzIHN0aWxsIHdyaXRlIHRvIGl0LiAgQXBwbGllZCB0byBhIGRpcmVjdG9yeSwKdGhlIHdo
-b2xlIHN1YnRyZWUgZGlzYXBwZWFycy4KCkNsZWFyaW5nIHRoZSBiaXQgb24gYW4gaW5vZGUgdGhh
-dCByZWFsbHkgaXMgYSByZXBhcnNlIHBvaW50IGlzIGp1c3QgYXMKYmFkIGluIHRoZSBvdGhlciBk
-aXJlY3Rpb246IHRoZSAkUkVQQVJTRV9QT0lOVCBhdHRyaWJ1dGUgYW5kIGl0cwokRXh0ZW5kLyRS
-ZXBhcnNlIGluZGV4IGVudHJ5IHN0YXkgYmVoaW5kIC0tIG50ZnNfZGVsZXRlX3JlcGFyc2VfaW5k
-ZXgoKQpyZXR1cm5zIGVhcmx5IG9uY2UgdGhlIGZsYWcgaXMgZ29uZSAtLSBhbmQgbnRmc19yZWFk
-X2xvY2tlZF9pbm9kZSgpCnRoZW4gY2xhc3NpZmllcyB0aGUgaW5vZGUgYXMgYSBwbGFpbiBmaWxl
-IG9yIGRpcmVjdG9yeSB3aXRoIGlfbW9kZQp0YWtlbiBmcm9tIHRob3NlIGxlZnRvdmVyczsgYSBX
-U0wgRklGTywgZm9yIGV4YW1wbGUsIHJlYXBwZWFycyBhZnRlcgpyZW1vdW50IGFzIG1vZGUgMDEx
-MDY0NC4KClNldHRpbmcgdGhlIGZsYWcgbmVlZHMgbm8gcHJpdmlsZWdlIGJleW9uZCBiZWluZyBh
-bGxvd2VkIHRvIHNldCBhbiB4YXR0cgpvbiB0aGUgaW5vZGU6IHRoZSB3cml0ZSByZXR1cm5zIHN1
-Y2Nlc3MgYW5kIGhhcyBubyB2aXNpYmxlIGVmZmVjdCB1bnRpbAp0aGUgbmV4dCBtb3VudCwgc28g
-dGhlIG93bmVyIG9mIGEgZmlsZSBvciBkaXJlY3RvcnkgY2FuIGRvIHRoaXMgYnkKYWNjaWRlbnQg
-YXMgd2VsbCBhcyBvbiBwdXJwb3NlLiAgU2luY2UgY29tbWl0IDNkZjZhY2UwYmZlMCAoIm50ZnM6
-CnJlcXVpcmUgb3duZXJzaGlwIGZvciBzeXN0ZW0geGF0dHIgY2hhbmdlcyIpIG9ubHkgdGhlIG93
-bmVyIGNhbiByZWFjaAp0aGUgaGFuZGxlcjsgYmVmb3JlIHRoYXQgY29tbWl0IGFueSB1c2VyIGNv
-dWxkIGRvIHRoaXMgdG8gYW55IGlub2RlIG9mCnRoZSB2b2x1bWUuCgpSZWZ1c2UgYm90aCBkaXJl
-Y3Rpb25zIGluc3RlYWQ6IGFueSBjaGFuZ2Ugb2YgRklMRV9BVFRSSUJVVEVfUkVQQVJTRV9QT0lO
-VAp2aWEgc3lzdGVtLm50ZnNfYXR0cmliIGZhaWxzIHdpdGggLUVJTlZBTCB1bmxlc3MgdGhlIGJp
-dCBhbHJlYWR5IG1hdGNoZXMuCgpSZXByb2R1Y2VyICh2Ny40LXJjNywgdW5wcml2aWxlZ2VkIHVz
-ZXIgMTAwMCBvbiBpdHMgb3duIGZpbGVzOwpudGZzX3NldHhhdHRyKCkncyBoYW5kbGluZyBvZiBz
-eXN0ZW0ubnRmc19hdHRyaWIgaXMgdW5jaGFuZ2VkIG9uIHRvZGF5J3MKbWFpbmxpbmUgYW5kIG50
-ZnMtbmV4dCBhcGFydCBmcm9tIHRoZSBvd25lcnNoaXAgY2hlY2spOgoKICAjIG1rZGlyIEQ7IGNo
-b3duIDEwMDAgRCAgICAodGhlbiBhcyB1c2VyIDEwMDApCiAgbWtkaXIgRC9zdWI7IGVjaG8gaGVs
-bG8gPiBEL2cKICAjIGxpdHRsZS1lbmRpYW4gdmFsdWVzOiAweDEwIERJUkVDVE9SWSwgMHgyMCBB
-UkNISVZFLCAweDQwMCBSRVBBUlNFX1BPSU5UCiAgc2V0ZmF0dHIgLW4gc3lzdGVtLm50ZnNfYXR0
-cmliIC12IDB4MTAwNDAwMDAgRC9zdWIKICBzZXRmYXR0ciAtbiBzeXN0ZW0ubnRmc19hdHRyaWIg
-LXYgMHgyMDA0MDAwMCBEL2cKICBscyBEL3N1YiBEL2cgICAgICAgICAgICAgICAgIyBzdGlsbCB0
-aGVyZQogICMgdW1vdW50IGFuZCBtb3VudCBhZ2FpbjogYm90aCBnb25lLCBkbWVzZyBhcyBxdW90
-ZWQgYWJvdmUKCkFJIGFzc2lzdGFuY2U6IHRoaXMgYnVnIHdhcyBmb3VuZCBieSBhbiBBSSBjb2Rp
-bmcgYXNzaXN0YW50IChHTE0gNS40IG1vZGVsKQphdWRpdGluZyBmcy9udGZzL2VhLmM7IHYyIHdh
-cyBidWlsdCBhbmQgdGVzdGVkIGJ5IHRoZSBzYW1lIHRvb2xzLgoKVGVzdGluZyAodjcuNC1yYzcs
-IGdjYyAxMi4yLjAsIENPTkZJR19OVEZTX0ZTPXksIEtBU0FOIG91dGxpbmUsClBST1ZFX0xPQ0tJ
-TkcvTE9DS0RFUC9ERUJVR19MSVNUL1NMVUJfREVCVUcsIG5vIHdhcm5pbmdzOyBmcy9udGZzIGFs
-c28KYnVpbGRzIGNsZWFubHkgb24gbWFpbmxpbmUgYTc5NTQzYzEwYjIsIG5vdCBib290ZWQgdGhl
-cmUpOgoKLSBUaGUgbWFpbGVkIHBhdGNoIGFwcGxpZWQgdG8gdjcuNC1yYzcgZnMvbnRmcy9lYS5j
-IGJ5dGUtZm9yLWJ5dGUuICBBcwogIHVpZCAxMDAwLCBzZXR0aW5nIEZJTEVfQVRUUklCVVRFX1JF
-UEFSU0VfUE9JTlQgdmlhIHN5c3RlbS5udGZzX2F0dHJpYgogICh2YWx1ZXMgMHgxMDA0MDAwMCBh
-bmQgMHgyMDA0MDAwMCkgb24gb3duIGZpbGVzIGFuZCBkaXJlY3RvcmllcyBub3cKICBmYWlscyB3
-aXRoIC1FSU5WQUw7IG9uIHRoZSB1bnBhdGNoZWQga2VybmVsIHRoZSBzYW1lIHdyaXRlcyBzdWNj
-ZWVkCiAgYW5kIHRoZSBpbm9kZXMgYXJlIG1hcmtlZCBjb3JydXB0IG9uIHJlbW91bnQgKCJudGZz
-X3BhcnNlX3JlcGFyc2UoKToKICBGYWlsZWQgdG8gcmVhZCByZXBhcnNlIHBvaW50OiAtMiIsIGxv
-b2t1cHMgZmFpbCB3aXRoIC1FTk9FTlQpLgotIENsZWFyIGRpcmVjdGlvbjogb24gYSByZWFsIHN5
-bWxpbmsgcmVwYXJzZSBwb2ludCBpbiB0aGUgdGVzdCBpbWFnZQogICgkUkVQQVJTRV9QT0lOVCBh
-dHRyaWJ1dGUsIHRhZyBJT19SRVBBUlNFX1RBR19TWU1MSU5LKSwgY2xlYXJpbmcgdGhlCiAgYml0
-IHdpdGggbHNldHhhdHRyICh2YWx1ZXMgMHgyMCBhbmQgMHgwKSBub3cgZmFpbHMgd2l0aCAtRUlO
-VkFMIGFuZAogIHRoZSBzeW1saW5rIHN1cnZpdmVzIHJlbW91bnQ7IG9uIHRoZSB1bnBhdGNoZWQg
-a2VybmVsIHRoZSBjbGVhcgogIHN1Y2NlZWRzIGFuZCB0aGUgaW5vZGUgY29tZXMgYmFjayBhcyBh
-IHplcm8tc2l6ZSByZWd1bGFyIGZpbGUgKG1vZGUKICAxMDA1NTUpIHdpdGggdGhlIGF0dHJpYnV0
-ZSBzdGlsbCBvbiBkaXNrLiAgbHNldHhhdHRyIHdhcyB1c2VkIGJlY2F1c2UKICBzZXRmYXR0ciBm
-b2xsb3dzIHN5bWxpbmtzIG9udG8gdGhlaXIgdGFyZ2V0cy4KLSBObyByZWdyZXNzaW9uOiB3cml0
-aW5nIG90aGVyIGF0dHJpYnV0ZSBiaXRzIG9uIGEgcGxhaW4gZmlsZSBzdWNjZWVkcywKICBhbmQg
-d3JpdGluZyBhIHJlcGFyc2UgcG9pbnQgd2l0aCB0aGUgUkVQQVJTRSBiaXQgdW5jaGFuZ2VkIHN1
-Y2NlZWRzLgotIFdPRi1jb21wcmVzc2VkIGZpbGVzIHdlcmUgbm90IHRlc3RlZCAoYnVpbGQgdmFs
-aWRhdGlvbiBvbmx5KS4KClRoZSBjb2RlIHBhdGhzIGFyZSB1bmNoYW5nZWQgb24gY3VycmVudCBt
-YWlubGluZSBhbmQgbnRmcy1uZXh0IGFwYXJ0CmZyb20gdGhlIG93bmVyc2hpcCBjaGVjay4KCkZp
-eGVzOiBmYzA1M2YwNWNhMjggKCJudGZzOiBhZGQgcmVwYXJzZSBhbmQgZWEgb3BlcmF0aW9ucyIp
-ClNpZ25lZC1vZmYtYnk6IE1pbmdodWkuUWkgPGRvbnRiYWxhYmFsYUBnbWFpbC5jb20+Ci0tLQpD
-aGFuZ2VzIGluIHYyOgotIEFsc28gcmVmdXNlIGNsZWFyaW5nIEZJTEVfQVRUUklCVVRFX1JFUEFS
-U0VfUE9JTlQgb24gYW4gaW5vZGUgdGhhdAogIHJlYWxseSBpcyBhIHJlcGFyc2UgcG9pbnQsIGFz
-IHN1Z2dlc3RlZCBpbiByZXZpZXc7IHYxIG9ubHkgcmVmdXNlZAogIHNldHRpbmcgdGhlIGJpdC4K
-CiBmcy9udGZzL2VhLmMgfCAxMyArKysrKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMTMgaW5z
-ZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2ZzL250ZnMvZWEuYyBiL2ZzL250ZnMvZWEuYwppbmRl
-eCBjMzA2Njk0Li4wN2EwNjk0IDEwMDY0NAotLS0gYS9mcy9udGZzL2VhLmMKKysrIGIvZnMvbnRm
-cy9lYS5jCkBAIC05MDAsNiArOTAwLDE5IEBAIHN0YXRpYyBpbnQgbnRmc192YWxpZGF0ZV9mYXR0
-cihzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIF9fbGUzMiBmYXR0cikKIAlpZiAoTklub1dvZkNvbXBy
-ZXNzZWQobmkpICYmICgobmktPmZsYWdzIF4gZmF0dHIpICYgd29mX2ZsYWdzKSkKIAkJcmV0dXJu
-IC1FUEVSTTsKIAorCS8qCisJICogVGhlIGRyaXZlciBjYW5ub3QgY3JlYXRlIG9yIGRlc3Ryb3kg
-YSAkUkVQQVJTRV9QT0lOVCBhdHRyaWJ1dGUsCisJICogc28gdGhlIGZsYWcgbWF5IG9ubHkgYmUg
-c2V0IG9uIGFuIGlub2RlIHRoYXQgYWxyZWFkeSBpcyBhCisJICogcmVwYXJzZSBwb2ludCBhbmQg
-bWF5IG5vdCBiZSBjbGVhcmVkIG9uIG9uZSB0aGF0IGlzLiAgU2V0dGluZyBpdAorCSAqIHdpdGhv
-dXQgdGhlIGF0dHJpYnV0ZSBtYWtlcyBudGZzX3JlYWRfbG9ja2VkX2lub2RlKCkgdHJlYXQgdGhl
-CisJICogaW5vZGUgYXMgY29ycnVwdCBmcm9tIHRoZSBuZXh0IG1vdW50IG9uOyBjbGVhcmluZyBp
-dCBvbiBhIHJlYWwKKwkgKiByZXBhcnNlIHBvaW50IGxlYXZlcyB0aGUgYXR0cmlidXRlIGFuZCBp
-dHMgaW5kZXggZW50cnkgYmVoaW5kLAorCSAqIGFuZCB0aGUgaW5vZGUgaXMgdGhlbiBjbGFzc2lm
-aWVkIGFzIGEgcGxhaW4gZmlsZSBvciBkaXJlY3RvcnkKKwkgKiB3aXRoIGlfbW9kZSB0YWtlbiBm
-cm9tIHRob3NlIGxlZnRvdmVycy4KKwkgKi8KKwlpZiAoKG5pLT5mbGFncyBeIGZhdHRyKSAmIEZJ
-TEVfQVRUUl9SRVBBUlNFX1BPSU5UKQorCQlyZXR1cm4gLUVJTlZBTDsKKwogCXJldHVybiAwOwog
-fQogCi0tIApNaW5naHVpLlFpCgo=
+commit 30825a24f2d2585bc8b55dce4ffaa0d6138abb42
+Author: dontbalabala@gmail.com <dontbalabala@gmail.com>
 
---===============0088240200640885209==--
+ntfs: refuse to change REPARSE_POINT via system.ntfs_attrib
+
+This commit updates ntfs_validate_fattr() to reject attempts to set or clear
+FILE_ATTR_REPARSE_POINT via the system.ntfs_attrib extended attribute.
+
+> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+> index c3066941f37ce..07a0694722ba8 100644
+> --- a/fs/ntfs/ea.c
+> +++ b/fs/ntfs/ea.c
+> @@ -900,6 +900,19 @@ static int ntfs_validate_fattr(struct ntfs_inode *ni=
+, __le32 fattr)
+>  	if (NInoWofCompressed(ni) && ((ni->flags ^ fattr) & wof_flags))
+>  		return -EPERM;
+> =20
+> +	/*
+> +	 * The driver cannot create or destroy a $REPARSE_POINT attribute,
+> +	 * so the flag may only be set on an inode that already is a
+> +	 * reparse point and may not be cleared on one that is.  Setting it
+> +	 * without the attribute makes ntfs_read_locked_inode() treat the
+> +	 * inode as corrupt from the next mount on; clearing it on a real
+> +	 * reparse point leaves the attribute and its index entry behind,
+> +	 * and the inode is then classified as a plain file or directory
+> +	 * with i_mode taken from those leftovers.
+> +	 */
+> +	if ((ni->flags ^ fattr) & FILE_ATTR_REPARSE_POINT)
+> +		return -EINVAL;
+> +
+>  	return 0;
+>  }
+
+[Severity: Low]
+Are the comment and commit message accurate about how i_mode is corrupted
+when FILE_ATTR_REPARSE_POINT is cleared?  When that flag is clear,
+ntfs_read_locked_inode() skips ntfs_parse_reparse() and never reads
+$REPARSE_POINT or $Extend/$Reparse.
+
+Instead, mode 0110644 on a WSL FIFO comes from ntfs_ea_get_wsl_inode()
+loading S_IFIFO | 0644 from the $LXMOD EA before ntfs_read_locked_inode()
+ORs in S_IFREG.
+
+The comment also states the driver cannot create or destroy a
+$REPARSE_POINT attribute, whereas fs/ntfs/reparse.c does create
+(ntfs_set_ntfs_reparse_data()) and unindex (ntfs_delete_reparse_index())
+reparse points; only the system.ntfs_attrib xattr path cannot.
+
+In addition, the commit message states that any change of
+FILE_ATTRIBUTE_REPARSE_POINT via system.ntfs_attrib fails with -EINVAL,
+but WOF-compressed files hit the preceding NInoWofCompressed(ni) check
+and return -EPERM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b37398f.2d239900.2=
+fb1b2.70a0@mx.google.com?part=3D1
