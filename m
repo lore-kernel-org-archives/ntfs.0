@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798799791;
-	b=CmQpoQoZcCQAV9C90xOBeDobOwnzKOoG0xCbreNQVRu4VChMLOSB8SShEWV725SN9h8U
-	 DNxIOJdwXRRtSTPfb72Lvx6Ckqn7iv0EL+LCkTAUCnjhnL0iJUmnogqEms1NV9uP4JwOO
-	 p7FDQANloPQDah70zrJ+yG6nKAk8/PLjwJVyNuCc1jhjcsXnVMhJYSihodU2cYvaQPV5y
-	 mRaA8sc2x11UuegUgbD6iT2tp+abZmD6WO9JXuhaWhxJkWcJOb8DemgPbDiNChB1Qt8LE
-	 r5EveAwQPkcPhQsAXQBBmuffXHYJOl8o37RJoF/cay2X9Lt8ub4YyKlZh9xjjC9VeYw==
+	t=1798802853;
+	b=rChEuNXjqkdRXcEhqCBrRdrGjwnOqJ6u60a7V2nL+8wxuBCdONuxlPP3mPDiSbWk7uzv
+	 m19h7i7AwsVUXahgFlcWGYLjdp+eIeYsnRXvZU5w3dXrsoTa3KON2FUWdi+KLqYzyOpaa
+	 f63QhekwNEyOrjPkcMUjUfRnF5cbwn/k+An3IpQjhWxVgwBYgcC4ZGxMhHMUG3krnqp9n
+	 64SbCHe8bqSNcmWrCFyZeDULqaSnoTO0/whJv59kMGfgQ3K2bIHWbrXHHsubOFHge+JOE
+	 GXX/RX53m6p7iOnwfZbdFE46phbfVmpANlavjjEljDTnYFyP+piidmrY43QkFcHoQYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798799791;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R2iSTdlUAbqdA5gQx9/LCLPudJskES/TVz8ZkOnKDP0=;
-	b=RhC/GBC2A+B3EZA5L0oVKWuPD7JGAy6fTENOgxi46xz4n1JNhEH2sE1tMzY5AiYJ/MW1
-	 YY9fHyigjvZkKtTbrCl++cYBroK0Pngr0BZKR9NiHJI3zgPmhTrUVMbBW9W//mo00tFy/
-	 KaMapCKWrtTTblbDE3rcqoWRY+PR513Ap90BdR3MKt+IuNE//Z3k3Etu8JXF5QRv5ZOc0
-	 fTfeeUL4FQodSC9Nqo+/m1tvoGXlJNSGeyF4U5Zz0/RLy0Q4gsYw7doNPw60dfQ2ij6ce
-	 Xk43oFffFejOHXNYaU0LEl31VZzpGNUIVzuhtSXij+B2VZ2O/8CctaZWfdh1FQz/ALg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798802853;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=At8zN2wAswqNv7kIt7XvfR5xCXRvMybNVzfHajM7OeI=;
+	b=IaSpZVGKnwTp5Eec6bgb9WnnyzR6ZFxPB5TWAW8fFX/oOo5tTXuQvaLPu9Ckl5yNla/J
+	 xslx2sSTyJ09u0IF1+cAFd1LKfsqnzMb8faSzUpfghSv1V4RmiJUmJz1Cn4V6fh0JNwN5
+	 nfgKqdXU1TGqP4N1LbBjebJnx/SJjLwo7oGHo/j1Zl/pCLc5clmyqQbuN+ycdc0elPfqb
+	 NJMcJrp4bVSRd2e7N3JBiXWExwqMQ7kcuK8RVjHCLzbJLQ69Dn8uUJM3OIJpsQn8Gj4NU
+	 NqsjeGSQIixhtm1CLRrjyVQwqD1GS5VozS+2bjneFShLkDQiOCJwThJEEABjiVnWBSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=D4nJFqgU;
-	arc=none smtp.remote-ip=91.218.175.44
-Received: from out-44.mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmsUZUDG;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5AA606A31F
-	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 10:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5AA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA66606A31F
+	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 11:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA66606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=D4nJFqgU
-X-Envelope-To: ntfs@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=3S9gljqy6ml/ZfU18f0nVRO1kXOZ2FkZpInMRTopwzY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798799788; v=1; x=1799404588;
- b=D4nJFqgUDjYrSmjNo+/TxdawsiVCoIoSaIxymD8T8wxU0Cf2jVa4sr3X10id/YHF86YAX+f1
- PGRc3StN6WeNiEixgTKNpb94qEX20Akrt9NwTDiPjZZf9gI89vv3NTPkr2EyN/TwjHWeSHtrle6
- UfIIYIg0O5h+bts84AJWvjyo=
-X-Envelope-To: ntfs@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 0ffd1eeaf2207cfd;
-	Fri, 01 Jan 2027 10:36:28 +0000
-X-Mizu-Trace-ID: 0ffd1eeaf2207cfd
-X-Migadu-Flow: FLOW_OUT
-From: baolin.liu@linux.dev
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v6 10/10] ntfs: enable large folios for ordinary files
-Date: Fri,  1 Jan 2027 18:34:27 +0800
-Message-ID: <20270101103427.3388463-11-baolin.liu@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101103427.3388463-1-baolin.liu@linux.dev>
-References: <20270101103427.3388463-1-baolin.liu@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmsUZUDG
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so3957944a12.3
+        for <ntfs@lists.linux.dev>; Fri, 01 Jan 2027 03:27:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798802852; x=1799407652; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=At8zN2wAswqNv7kIt7XvfR5xCXRvMybNVzfHajM7OeI=;
+        b=qmsUZUDGei9uKC4zkv6MDcDdg/m5EUiQV5zp/KUVPUxYsw0PU/sDEth4aNbkTPym3i
+         EktLsaGycofYkuBzrWVI4G7MP/1grm9uh8YA+6Qe3XPI5gcE/Izlw/uF23qQUDkoSY2r
+         YRkqEh1nVgSQVr4MjYKZBwlOshv96oxFBc6P1PS2YRg52BWk2vdsqxpCz3a1BcHdVNoC
+         B3WkY2Nzce9zvuL9wx7Pgp9wKWDEUI4wKWgWjPR42XoNSBVD4Peun0qiUnGvpralpjNV
+         WNlhT8xMQB1R9jt78N9m9uJGSJsV3IBYptEtDdlbM55HI5h9FuDeEfn855qcie5x/ri9
+         PAvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798802852; x=1799407652;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=At8zN2wAswqNv7kIt7XvfR5xCXRvMybNVzfHajM7OeI=;
+        b=OQ7l29Sed5LcAN/YEKox3n0bZbHxju9yhBE51Zr4Ha/JlzMFl4ySA4c3/m/r1Th+if
+         CGG+mZkP13IpnRn4v1qr6uzzoZtYkHXi9FNUQBTQWpppplS9ZNAdeqxmDoYRxZ4HWGYW
+         PCyxvii0r6etEpKeVov8xN5tg5z7mbpfEzreUZNLpJGF8pZDr6uzqy0d2RfTaexIcq59
+         PP3F+93h3vqnsqgxH4h5S5k14hlMa914BuBrYSbST3XTzXrdqQnMJCBNxTKnCmccZd3d
+         1oTYs0R/iFftfhC39usuutitrllPQXzLpMmFXHACCUvbebhYbB7NjxiRy6UFwHqIXlib
+         W6XQ==
+X-Forwarded-Encrypted: i=1; AL+hErHmVS9nad9ClKB9H3m/yuipREjJyB7ieb9yH3fjppSYnUziytzL0vTkNlPoNAbajNjfJoD1@lists.linux.dev
+X-Gm-Message-State: AB4q+uFwilzVCVeHXSApzv4goZlttbijYFoVo8iGnIKKXFgV7qS+0LLr
+	jbOF+ixd91FfKFAF4ZjxrA8gzPPDOCVEwbDy9vDYf6TPeEcFgal9I+Y+
+X-Gm-Gg: AZFdTZeROoCRYt36eqcT0aDzTilc5GC7I6DS2/RF4H7FVC6XmyyijgnlkkMCfYZjzN9
+	BtrQAI74w4x8X316k368QYxYGs5G2rlBbg83S7ZqO/G+46evcacU8DovMeXqDMjj+l+OVdMPCOh
+	yUtse3uqSPg8M4Gi+VDEsQciyI+EpjISdcHWY4mLm6t+zZopAT7mk+ljiMOdCnFKO1cFlQjaG0v
+	Jlqv2IrxFFnAumPAk9HuDbxItav6CwVzX5zJgqq+OZmUa1Z5KWZPWH9CM5cMnlU8o57Z/TUDaVM
+	YuG6NyTYv6YYxrvmS46jCdMc93ReCaLgBQCFut5UN4t2SA6TezE3qfnG4xe8XtrwNEziB7ZLVQj
+	dWBI0zlMbsPhZ9gLZjpPRr03IfTQn47qzKyNVxtWF5GbsZ8JnKyw53yiMnLjh7PnPWb1QrI17oM
+	qj26lFnx8NOFbe7HU9zHchvUmZ+NELXV380Ph6AfXI/go0RbrIjqv/5/6IjN/EJeDgXyjFImY5x
+	EYzoBx+zt1qzGGRxBdH8qGpu5FKWoRB6U2Jhpf2mwo1e4D7bMO0a0R2rZQwuYZxlotEmIUvRbds
+	NuJRtf+43Gvz5h9sRDqe1WPQTeH9Wi0diuhzcxJtpEYQ8bVvkIpT16Ctl2tI/lg09diI5iP4iq4
+	RdSA=
+X-Received: by 2002:a17:90b:3c0f:b0:3b5:81bd:3050 with SMTP id 98e67ed59e1d1-3bbbb8db112mr21338368a91.47.1798802852236;
+        Fri, 01 Jan 2027 03:27:32 -0800 (PST)
+Received: from localhost ([211.173.3.137])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm28922212b3a.26.2027.01.01.03.27.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 03:27:31 -0800 (PST)
+Date: Fri, 1 Jan 2027 20:27:28 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: dd <zhongling0719@126.com>
+Cc: =?utf-8?B?5pu+57qi546y?= <zenghongling@kylinos.cn>,
+	sashiko-bot <sashiko-bot@kernel.org>,
+	linkinjeon <linkinjeon@kernel.org>,
+	liubaolin <liubaolin@kylinos.cn>, ntfs <ntfs@lists.linux.dev>
+Subject: Re: Re: =?utf-8?B?5Zue5aSNOiBSZTogW1BBVEM=?= =?utf-8?Q?H?= v4 0/3]
+ ntfs: refresh stale mappings after a runlist change
+Message-ID: <azeNoAsJy-mVq20B@hyunchul-PC01>
+References: <3tjtaz8crsgz-3tjy9mqraw9w@nsmail8.2--kylin--1>
+ <azXoMGJ4kPy9OMez@hyunchul-PC01>
+ <12ec4d83.5ddd.1a2cb472391.Coremail.zhongling0719@126.com>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -67,213 +102,75 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <12ec4d83.5ddd.1a2cb472391.Coremail.zhongling0719@126.com>
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+Hi Hongliing,
 
-Enable large page-cache folios for the data stream of ordinary regular
-files. The minimum order stays 0, so base pages are still used when a
-large folio cannot be allocated.
+On Thu, Dec 31, 2026 at 04:46:06PM +0800, dd wrote:
+> Hi Hyunchul,
+> 
+>   the load is UML on 2 CPUs with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, a
+>   fresh 4 GiB ntfs image per run, 60 seconds each, four shapes:
+> 
+>     append          four threads rewriting a file at EOF with 12KiB
+>                     writes, fsync every third write
+>     append, fsync   the same writers, no inline fsync, a thread that only
+>                     fsyncs those files every 1, 10 or 100 ms
+>     overw+holes     one thread overwrites a mapped 4MiB region of a file,
+>                     another punches 64KiB holes further out and writes
+>                     into them, with the same fsync thread
+>     mixed           the previous revision's load, fsetxattr growing $EA on
+>                     four threads with two readers, a named stream program
+>                     and an appending writer
+> 
+>   A pass always needs its first mapping, since the writepage context lives
+>   on the stack of ntfs_writepages() and starts empty, so I counted that
+>   apart.  "extra" is what the counter cost us, "run end" the begin call the
+>   end of a cached run needs.
+>  
+>     shape                  calls    reuse  extra  first  run end  extra/needed
+>     append, fsync every 3  239675  201174      0  38462       39          0.0%
+>     append, no fsync         3739    3341      7    385        6          1.8%
+>     append, fsync 1ms      145667  137844   2519   4902      402         47.5%
+>     append, fsync 10ms     143231  135329   2855   4654      393         56.6%
+>     append, fsync 100ms     78664   74371   1579   2532      182         58.2%
+>     overw+holes 1ms        535044  481815   3325   2713    47191          6.7%
+>     overw+holes 10ms       608332  545251   3600   3093    56388          6.1%
+>     overw+holes 100ms      565314  500962   3058   2949    58345          5.0%
+>     mixed                  667746  602729    663  24116    40238          1.0%
+> 
+>   Against all the mapping calls the share is 2% or less, 60 begin calls a
+>   second at the most.  Against the begins a pass needs anyway the fsync
+>   thread rows are near 50%, because most calls hit the cache and never
+>   reach a begin.  There was no fsync thread in the earlier run, it came
+>   from the writer every third write, which is the first row and gives zero
+>   extra: a pass finishes inside the run it mapped.  Your shape is the
+>   second block, 0.6% of the calls.  The count of bumps is not the cost by
+>   itself, the run without fsync took 444339 of them and lost 7 mappings.
+>   No run gave a lockdep, BUG or WARNING report.
+> 
+>   The share I gave when replying to the review of this patch, 740 out of
+>   87818, was counted against a run without the counter and did not separate
+>   the first mapping of a pass.  The table above is the split version, on a
+>   larger image so the writes do not run out of space.
+> 
+>   At 2% or less I would keep the single rule and leave the sites as they
+>   are, unless you expect the append pattern to hurt more on real storage
+>   than on ubd.
 
-The policy is set when the inode is initialized and kept by an empty
-file whose compression is changed later. Metadata, the files below
-$Extend, files marked SYSTEM, directories, named and internal streams,
-MST-protected data, encrypted files and files with native or WOF
-compression are excluded.
+I also tested v4 with courrent overwrites and hole punching followed
+by writes to the same file, while a background thread called fsync()
+at varying intervals.
 
-The write path maps the clusters past the initialized size as written
-and zeroed them in the put_folio callback, up to the last sector the
-copy reached, so a short copy left the sectors read beyond it as the
-device had them. Zero them in the ->read_folio_range() callback of the
-write path instead, before the range is marked uptodate, and drop the
-put_folio callbacks.
+I didn't observe any noticeable regression in write throughput or
+fsync latency.
 
-Also document the feature; there is no mount option or on-disk format
-change.
+Looks good to me.
 
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
----
- Documentation/filesystems/ntfs.rst | 19 +++++++
- fs/ntfs/inode.c                    | 10 ++++
- fs/ntfs/iomap.c                    | 87 +++++++++---------------------
- 3 files changed, 55 insertions(+), 61 deletions(-)
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 
-diff --git a/Documentation/filesystems/ntfs.rst b/Documentation/filesystems/ntfs.rst
-index fd324f59ee..d5cc9917a9 100644
---- a/Documentation/filesystems/ntfs.rst
-+++ b/Documentation/filesystems/ntfs.rst
-@@ -12,6 +12,7 @@ The Linux NTFS filesystem driver
-    - Linux file attributes
-    - Temporary files
-    - Space accounting
-+   - Large folios
-    - Supported mount options
- 
- 
-@@ -98,6 +99,24 @@ an allocation policy, not an on-disk allocation; it is independent of the
- placement preference controlled by ``mft_zone_multiplier``.
- 
- 
-+Large folios
-+============
-+
-+With ``CONFIG_TRANSPARENT_HUGEPAGE`` enabled, ordinary regular files support
-+large page-cache folios through iomap. This includes newly created files,
-+``O_TMPFILE`` files and resident files that grow into non-resident data.
-+The minimum folio order remains zero; allocation may fall back to base pages.
-+No mount option or on-disk format change is needed.
-+
-+System metadata, directories, named streams, encrypted files and files loaded
-+with native or WOF compression retain their existing folio policy. Empty files
-+can still switch native compression on or off through ``system.ntfs_attrib``
-+or ``system.ntfs_attrib_be``. The mapping keeps its original folio order limits;
-+the native compression paths also handle large folios encountered after a
-+switch. Shared writable mappings created before enabling compression cannot
-+write compressed data; such writes fault with ``SIGBUS``.
-+
-+
- Supported mount options
- =======================
- 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 41f4027a9e..54bb3398b6 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -698,6 +698,8 @@ static struct lock_class_key ntfs_dir_inval_lock_key;
- 
- void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
- {
-+	struct ntfs_inode *ni = NTFS_I(inode);
-+
- 	if (S_ISDIR(mode)) {
- 		if (!NInoAttr(NTFS_I(inode))) {
- 			inode->i_op = &ntfs_dir_inode_ops;
-@@ -722,6 +724,14 @@ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev)
- 		else
- 			inode->i_mapping->a_ops = &ntfs_aops;
- 	}
-+
-+	/* Enable large folios only for ordinary, uncompressed data streams. */
-+	if (S_ISREG(mode) && ni->type == AT_DATA && !ni->name_len &&
-+	    !NInoAttr(ni) && ni->mft_no >= FILE_first_user &&
-+	    !NInoExtendSys(ni) && !(ni->flags & FILE_ATTR_SYSTEM) &&
-+	    !NInoMstProtected(ni) && !NInoCompressed(ni) &&
-+	    !NInoWofCompressed(ni) && !NInoEncrypted(ni))
-+		mapping_set_large_folios(inode->i_mapping);
- }
- 
- static bool ntfs_non_resident_sizes_inconsistent(struct inode *vi,
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 1661494e6d..ad074c64a7 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -12,72 +12,37 @@
- #include "ntfs.h"
- #include "iomap.h"
- 
--static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
--					      unsigned int len, struct folio *folio)
--{
--	struct ntfs_inode *ni = NTFS_I(inode);
--	unsigned long sector_size = 1UL << inode->i_blkbits;
--	loff_t start_down, end_up, init;
--
--	start_down = round_down(pos, sector_size);
--	end_up = (pos + len - 1) | (sector_size - 1);
--	init = ni->initialized_size;
--
--	if (init >= start_down && init <= end_up) {
--		if (init < pos) {
--			loff_t offset = offset_in_folio(folio, pos + len);
--
--			if (offset == 0)
--				offset = folio_size(folio);
--			folio_zero_segments(folio,
--					    offset_in_folio(folio, init),
--					    offset_in_folio(folio, pos),
--					    offset,
--					    folio_size(folio));
--
--		} else  {
--			loff_t offset = max_t(loff_t, pos + len, init);
--
--			offset = offset_in_folio(folio, offset);
--			if (offset == 0)
--				offset = folio_size(folio);
--			folio_zero_segment(folio,
--					   offset,
--					   folio_size(folio));
--		}
--	} else if (init <= pos) {
--		loff_t offset = 0, offset2 = offset_in_folio(folio, pos + len);
--
--		if ((init >> folio_shift(folio)) == (pos >> folio_shift(folio)))
--			offset = offset_in_folio(folio, init);
--		if (offset2 == 0)
--			offset2 = folio_size(folio);
--		folio_zero_segments(folio,
--				    offset,
--				    offset_in_folio(folio, pos),
--				    offset2,
--				    folio_size(folio));
--	}
--	folio_unlock(folio);
--	folio_put(folio);
--}
--
- /*
-- * iomap_zero_range is called for an area beyond the initialized size,
-- * garbage values can be read, so zeroing out is needed.
-+ * Read for a buffered write or for zeroing.  iomap_write_begin() reads
-+ * the blocks around the operation into a folio that is not uptodate and
-+ * marks the range uptodate itself.  The device holds no data from the
-+ * initialized size on, and the write path maps the allocated clusters
-+ * past it as written, so zero what the read brought in from there
-+ * before iomap marks the range uptodate.  Doing it here rather than at
-+ * the end of the operation keeps a short copy from leaving stale device
-+ * data in the folio.
-  */
--static void ntfs_iomap_put_folio(struct inode *inode, loff_t pos,
--		unsigned int len, struct folio *folio)
-+static int ntfs_iomap_read_folio_range(const struct iomap_iter *iter,
-+				       struct folio *folio, loff_t pos, size_t len)
- {
--	if (NInoNonResident(NTFS_I(inode)))
--		return ntfs_iomap_put_folio_non_resident(inode, pos,
--							 len, folio);
--	folio_unlock(folio);
--	folio_put(folio);
-+	struct ntfs_inode *ni = NTFS_I(iter->inode);
-+	loff_t init = ni->initialized_size;
-+	int err;
-+
-+	err = iomap_bio_read_folio_range_sync(iter, folio, pos, len);
-+	if (err)
-+		return err;
-+
-+	if (init - pos < (loff_t)len) {
-+		folio_zero_segment(folio,
-+				   offset_in_folio(folio, max(init, pos)),
-+				   offset_in_folio(folio, pos) + len);
-+	}
-+	return 0;
- }
- 
- const struct iomap_write_ops ntfs_iomap_folio_ops = {
--	.put_folio = ntfs_iomap_put_folio,
-+	.read_folio_range = ntfs_iomap_read_folio_range,
- };
- 
- static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, loff_t length,
-@@ -347,7 +312,7 @@ static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *iomap)
- }
- 
- static const struct iomap_write_ops ntfs_zero_iomap_folio_ops = {
--	.put_folio = ntfs_iomap_put_folio,
-+	.read_folio_range = ntfs_iomap_read_folio_range,
- 	.iomap_valid = ntfs_iomap_valid,
- };
- 
--- 
-2.53.0
-
+--
+Thanks,
+Hyunchul Lee
