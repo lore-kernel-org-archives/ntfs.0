@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798797445;
-	b=LPscCpApNhf6YBds/mqx6L82VvCpcmDDDeMoYEhy+9ooC8+dUKZV/8b/9a3VB7WlG8ND
-	 Uq5rzr6okKD1fLL7R+C88nVqN9ALZ1bXgCU6hRxvCjTrJKdpgod8PEpqSC6bMJOgWFD9r
-	 pYfzUrAZ5euGXcPHvp5dct/sN1rTDiTSsfFVu9Z9h6k2T4yS70jNIgcEODdq365fznjxj
-	 b76NEa3WhMBwaKIy0yLSZVyDpUPHqLWV/WG6ZkVPhTg6j2n0sXZgL3pg+lHAJstKvI8N+
-	 WyDibByLoBsRQQW2uT+owVoboihjjs32kPyPKrizzWgbkh3iPH1+qB9gZvAcF58+aiA==
+	t=1798797467;
+	b=v+yEpY+dmiySPU5v0AxqbkNUZG01F5GlM0B3ar2GzjulZM3+he0NP4lUzldv2NQaMZo2
+	 /d6se+DJN35NtclUh3lzDy4MJD54NS7DO8fj7M03rKuj/K/TTchldoP6S5pZT1Qg+QOvN
+	 Y88OYiTszgllpd5slVw+xMxsHhpsXdGmHGuWZs2NNmLm8vtlUQhwkf9mGMdmXZZ0VA6YH
+	 nsEQoDlCAkfaEmqRKDLyNsnKQCtdZyZS85JkNzGKBERqqtd0q3dqjJ8s/5MMqdGDaFLKm
+	 95ouEiBnoS+Ua6OgosyOpVb6jXVAuHtLUHbe/cgwvc0LEncsmKHIX83NO9RTFJDm7hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798797445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798797467;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Shd/3ghcaF1u5R+QsabiomTkRIh+KJk12q97luwgym8=;
-	b=4DrxGHVfPhswwL9xhCLzhgl5stdZj6d4/ULtBgxj2lXIPNMY2LuwceQrXHCx9Kbm23PQ
-	 xdKI8QGSJbHY99SBRz2/GwmKgvAJzjtq1+qMgl64ubwBSvgUyVPbZegGL2N0Qbd3801NX
-	 7o9ld0lbi4yTVaqMslsPD+zAWtVXGM+aG7DCZT+3saR7LMiWaV/BGrQ2RV4Ag3RnFpbQ2
-	 asGw3iKUDmeyVZpAQJjrEXi+PLdBIrDHagk+FLV199SvaDRM499SA4ZskFJG9JIex/zNL
-	 u5pI7MvU67HsYZ/4aGQEcmJvKWmfe0OLb1he+kOHSjchUqDH5GhgtWZX5LfvQXiaWwA==
+	bh=/j8ayWmC396uqkeOZkamQG4+j1wTH9Jh2URIQxKKKEw=;
+	b=M7F6rts4YJayzFkGIyhPxX6I5Q5dxpapdB6netoaRJisBqisEnpGEwptrCTk61c1hREE
+	 hG/+h/o5m1hg2MfoK+3pzPS8JWp1xnWA3ywla97UD6jN+//UrRcJCG+gtVX2Gp8RRYMCq
+	 3C8O4U/OSLkPbXM03uUG0eEq9621OKkvHn76huz1Ld/HAy+npJMTf1LqOoL/QctjPdJRb
+	 ctO+ao2F3wOj7myCAS70T8k3ChSq9jUlir3YElF2iOq+cRaWLnWZXtAdnthw14vtkHcW0
+	 CRuWDBe1MwRd/pcUZSsJG0mUhz++5uLPTP9xVuV1V1PUDkPMS5RXEg026it42kkXyDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lGWs6lgW;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gOfXmv39;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8C4606A31F
-	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 09:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8C4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2BD606A683
+	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 09:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2BD606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lGWs6lgW
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gOfXmv39
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=Shd/3ghcaF1u5R+QsabiomTkRIh+KJk12q97luwgym8=;
-	b=lGWs6lgW/8unLvkF19Akaynqvn8tBzzm205SeWY8YX+1PWBgRQ2zJVLLbAxGU6
-	C0VH4Mre5pFY1BzNUZ3erXG7OfOSANg7AuHbSVtcNBNLQn45e7twigvV9N66e6KB
-	e7rg9PZf0cknziIcvKOc35ghtBJcl3a31IcG9pBZ0OTYU=
+	Content-Type; bh=/j8ayWmC396uqkeOZkamQG4+j1wTH9Jh2URIQxKKKEw=;
+	b=gOfXmv39CKsV3G/++iDXubN/wXUsI1ILMpA2GA7sg4K8aptQ5fLepfSIhfTZod
+	jUUPIDgup6fXhRdDU8I/hKKOr7oLyxCLSfArk1gavsPr+HolT0d1uJC4bbQb4AOi
+	HF5ZWUoUYbNnoVsu5/3f6GnYYuCqlw5xOJB955SVrOFAc=
 Received: from [IPV6:2409:8900:1fd7:d05e:a482:c103:eba6:e327] (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgC3v7Z1eDdrrsWOPA--.22934S2;
-	Fri, 01 Jan 2027 17:57:10 +0800 (CST)
-Message-ID: <7db582f6-cdf9-42b5-bcc4-6c84f4146ec1@163.com>
-Date: Fri, 1 Jan 2027 17:57:09 +0800
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBXNxOOeDdrAhcmSw--.30503S2;
+	Fri, 01 Jan 2027 17:57:35 +0800 (CST)
+Message-ID: <15508be9-1730-4422-ace0-d26158061273@163.com>
+Date: Fri, 1 Jan 2027 17:57:34 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -55,57 +55,53 @@ List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 05/16] ntfs: allow index root resizes in compressed
- directories
+Subject: Re: [PATCH v9 06/16] ntfs: read pages past the initialized size of a
+ compressed file as zeroes
 To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
  Hyunchul Lee <hyc.lee@gmail.com>
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org,
  Baolin Liu <liubaolin@kylinos.cn>
 References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
- <20261231-b4-ntfs-compress-fix-v9-5-42fb848c3f49@proton.me>
+ <20261231-b4-ntfs-compress-fix-v9-6-42fb848c3f49@proton.me>
 Content-Language: en-US
 From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261231-b4-ntfs-compress-fix-v9-5-42fb848c3f49@proton.me>
+In-Reply-To: <20261231-b4-ntfs-compress-fix-v9-6-42fb848c3f49@proton.me>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgC3v7Z1eDdrrsWOPA--.22934S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWftw4UCFyrCFW3WF4xtFb_yoW5CFWrpF
-	ZrGry7tr4Ivr17Kwsava1jga42g348Gr4jgryj9r1kAFsYgrn7XFyFqF1vga1UtrWrJw1q
-	vF4qvFW7Jw1rX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uw6pQUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rbjrms3eHbx9AAA3l
+X-CM-TRANSID:_____wBXNxOOeDdrAhcmSw--.30503S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AF4rXF1DtFyrAw13WryrXrb_yoW7WFy8pr
+	W3CF9akrn7Wr17Cws3trsFyw1fu34rZFWUA34Sk34fAr95Jrn2gFyktrs5WrWjqrn7A3Wk
+	AF4DAwsrCrn0qFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uwo7_UUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g-ptGs3eI90iwAA3s
 
 
 
 在 2027/1/1 01:11, Ernest Borowski via B4 Relay 写道:
 > From: Ernest Borowski <ernest.borowski.git@proton.me>
 > 
-> A directory marked compressed has ATTR_IS_COMPRESSED set
-> on its $INDEX_ROOT, which on NTFS only means that new files
-> in the directory should be compressed. ntfs_read_locked_inode() turns
-> it into NInoCompressed() on the directory inode, whose attribute is that
-> $INDEX_ROOT, and ntfs_attr_truncate_i_locked() refuses to resize any
-> attribute of a compressed inode. Adding or removing an index entry
-> resizes the index root, so creating a file in such a directory fails
-> with -EOPNOTSUPP and logs:
+> A write that extends a compressed file raises i_size before
+> the initialized size and then reads the rest of the last compression
+> block through read_mapping_folio(). If the old end of the file lies
+> inside that block, the pages after it are now inside i_size,
+> so ntfs_read_compressed_block() looks for them in the compressed data.
+> When the compressed data ends where the old data ended, the decompressor
+> stops there and never fills the requested page:
 > 
->    ntfs: Failed to truncate compressed attribute
->    ntfs: (device loop0): ntfs_ir_truncate(): Failed to truncate INDEX_ROOT
+>    ntfs_read_compressed_block(): Still have pages left! Terminating
+>    them with extreme prejudice.  Inode 0x43, page index 0x5.
 > 
-> Windows, ntfs-3g and ntfs3 allow it.
+> The read returns -EIO and the write fails. It fails this way every time
+> when appending to a compressed file written by ntfs-3g, if the size
+> of the file is a multiple of the page size but not of the compression
+> block size. This driver compresses whole blocks, so the compressed data
+> of a block it wrote does not end early.
 > 
-> Refuse the resize only for a compressed $DATA attribute. With only that
-> change, ntfs_resident_attr_resize() stores the new size
-> in attr_ni->itype.compressed.size for the compressed directory inode.
-> For a directory itype holds the index geometry instead, so that store
-> overwrites the index block size, and the next lookup
-> in the directory fails:
-> 
->    ntfs_index_block_inconsistent(): Corrupt index block : s64 (0) of
->    inode 64 has a size (4096) differing from the index specified size (528)
-> 
-> Update the compressed size only for $DATA as well. New files
-> in the directory are created uncompressed for now.
+> Data past the initialized size reads as zeroes and need not be on disk.
+> Limit the pages that are read from the compression block to the smaller
+> of i_size and the initialized size, zero a requested page that lies
+> wholly past that limit, and treat a compression block that starts
+> at or after it as sparse, as one past i_size already is.
 > 
 > Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 > Cc: stable@vger.kernel.org
@@ -113,40 +109,99 @@ X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rbjrms3eHbx9AAA3l
 > Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 > Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 > ---
->   fs/ntfs/attrib.c | 10 ++++++++--
->   1 file changed, 8 insertions(+), 2 deletions(-)
+>   fs/ntfs/compress.c | 49 +++++++++++++++++++++++++++----------------------
+>   1 file changed, 27 insertions(+), 22 deletions(-)
 > 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 45c01b10a7d..8c8d117c099 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -5089,7 +5089,9 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
->   			/* Update attribute size everywhere. */
->   			attr_ni->data_size = attr_ni->initialized_size = newsize;
->   			attr_ni->allocated_size = (newsize + 7) & ~7;
-> -			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
-> +			/* itype holds the index geometry of a directory. */
-> +			if (attr_ni->type == AT_DATA &&
-> +			    (NInoCompressed(attr_ni) || NInoSparse(attr_ni)))
->   				attr_ni->itype.compressed.size = attr_ni->allocated_size;
->   			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
->   				NInoSetFileNameDirty(attr_ni);
-> @@ -5462,7 +5464,11 @@ int ntfs_attr_truncate_i_locked(struct ntfs_inode *ni, const s64 newsize,
->   		return -EACCES;
+> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+> index 79f81ed7924..bd8dba3f615 100644
+> --- a/fs/ntfs/compress.c
+> +++ b/fs/ntfs/compress.c
+> @@ -476,7 +476,7 @@ int ntfs_read_compressed_block(struct folio *folio)
+>   {
+>   	struct page *page = &folio->page;
+>   	loff_t i_size;
+> -	s64 initialized_size;
+> +	s64 initialized_size, data_size, data_pages;
+>   	struct address_space *mapping = folio->mapping;
+>   	struct ntfs_inode *ni = NTFS_I(mapping->host);
+>   	struct ntfs_volume *vol = ni->vol;
+> @@ -527,6 +527,27 @@ int ntfs_read_compressed_block(struct folio *folio)
+>   		return -EIO;
 >   	}
 >   
-> -	if (NInoCompressed(ni)) {
+> +	read_lock_irqsave(&ni->size_lock, flags);
+> +	i_size = i_size_read(VFS_I(ni));
+> +	initialized_size = ni->initialized_size;
+> +	read_unlock_irqrestore(&ni->size_lock, flags);
 > +	/*
-> +	 * On a directory the compression flag of $INDEX_ROOT only marks new
-> +	 * files for compression; the index itself is not compressed.
+> +	 * Data past the initialized size reads as zeroes and need not be on
+> +	 * disk.  A write that extends the file reads the rest of its last
+> +	 * compression block after raising i_size, so such pages must read as
+> +	 * zeroes rather than be looked for in the compressed data.
 > +	 */
-> +	if (NInoCompressed(ni) && ni->type == AT_DATA) {
->   		pr_err("Failed to truncate compressed attribute\n");
->   		return -EOPNOTSUPP;
->   	}
+> +	data_size = min_t(s64, i_size, initialized_size);
+> +	data_pages = (data_size + PAGE_SIZE - 1) >> PAGE_SHIFT;
+> +	/* Is the page fully outside the data? */
+> +	if (index >= data_pages) {
+> +		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
+> +		ntfs_debug("Compressed read past the initialized data.");
+> +		SetPageUptodate(page);
+> +		unlock_page(page);
+> +		return 0;
+> +	}
+> +
+>   	pages = kmalloc_objs(struct page *, nr_pages, GFP_NOFS);
+>   	completed_pages = kmalloc_objs(int, nr_pages + 1, GFP_NOFS);
+>   
+> @@ -549,24 +570,7 @@ int ntfs_read_compressed_block(struct folio *folio)
+>   	 * The remaining pages need to be allocated and inserted into the page
+>   	 * cache, alignment guarantees keep all the below much simpler. (-8
+>   	 */
+> -	read_lock_irqsave(&ni->size_lock, flags);
+> -	i_size = i_size_read(VFS_I(ni));
+> -	initialized_size = ni->initialized_size;
+> -	read_unlock_irqrestore(&ni->size_lock, flags);
+> -	max_page = ((i_size + PAGE_SIZE - 1) >> PAGE_SHIFT) -
+> -			offset;
+> -	/* Is the page fully outside i_size? (truncate in progress) */
+> -	if (xpage >= max_page) {
+> -		kfree(pages);
+> -		kfree(completed_pages);
+> -		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
+> -		ntfs_debug("Compressed read outside i_size - truncated?");
+> -		SetPageUptodate(page);
+> -		unlock_page(page);
+> -		return 0;
+> -	}
+> -	if (nr_pages < max_page)
+> -		max_page = nr_pages;
+> +	max_page = min_t(s64, data_pages - offset, nr_pages);
+>   
+>   	for (i = 0; i < max_page; i++, offset++) {
+>   		if (i != xpage)
+> @@ -613,10 +617,11 @@ int ntfs_read_compressed_block(struct folio *folio)
+>   	vcn = start_vcn;
+>   	start_vcn += cb_clusters;
+>   	/*
+> -	 * A cb starting at or after EOF may be unallocated, so treat it
+> -	 * as sparse rather than failing the runlist lookup below.
+> +	 * A cb starting at or after EOF may be unallocated, and one starting
+> +	 * at or after the initialized size holds no data, so treat it as
+> +	 * sparse rather than failing the runlist lookup below.
+>   	 */
+> -	if (ntfs_cluster_to_bytes(vol, vcn) >= i_size)
+> +	if (ntfs_cluster_to_bytes(vol, vcn) >= data_size)
+>   		goto sparse_cb;
+>   	for (; vcn < start_vcn; vcn++) {
+>   		bool is_retry = false;
 > 
 
 Looks good to me, thanks.
 
+Tested with v9: hole punch under fail-nth 1..80 with the page cache
+dropped before the read: the hole reads as zeroes and the rest of the
+file is intact.
+
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
