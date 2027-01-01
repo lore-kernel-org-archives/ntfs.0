@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790915;
-	b=dZmtTowtdMnOfKHECLcDYXddxw9yAkFhc9IjBPHZ7f8TWcJkqYfl4fCgEW4oA9RR5Pmj
-	 +n7G0KBU6YbAPG5QBvwmRcI+A1Zh8vA6UfCls9O9YDgijAsWsgdYAow1sq3oaso6nzZ5i
-	 6uA0vjS0jHsSh8dAZhUADrSd4et9lD58DoyIPLRGT84U6PHYYibzK8j6xhRPh5E2Yobvy
-	 lJkomIqcWB1XHW+sYOlVOlgiCmUjthfsyBo6YxhhNuCPAsb2Y6oa2zH3pEQDBy273wt72
-	 XFtX+AMT3fQAA3wiXb0ZecyIVofqXMFj/Bm90tY+/pJU3oX8XAnecSZ9TpW+cVZ4DJw==
+	t=1798791878;
+	b=lC5MEvxFEcwmmWmEZxOVWwVv01TZM/jvLNLbuoKUXuKAh0Ouzq25OGxFsbFLyGqT1yXN
+	 isltcbyXMPNjcZ/O62JX7sgnXrcPj5/g8Q/QsNib+6vpoEO1jxjDiEtck96KyGwEa/pZ9
+	 ZRDhsFlvnmWG6KoxzhcirDWBtCA0AXgl63y1Sy092BKEHNagiioNUPAJlWzYCyXmhn77k
+	 P/YqVPfMcXjV/h90799I0jy5LymfpIro4Ui786qfmDq4kpT4NiTwzBSKg9z+1PvFA6C7Q
+	 BM1VFF9EyYC9Fxz8d2l+vpAOghMXSg+qPfCpiOsApk9CsPo4tA90JTHBAUMnP4QnVMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790915;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0SOSVqKFeIfBJKJ59IMTwNHRc71aoNWbb90brbOiWv4=;
-	b=tMy9iUWkWK9kOv3oMS48EQ0+B2qlvOvJYIatl+4crfP/N0JhfOXHQSa8hDM2Q90Fu48b
-	 1Br0nd49vg8T2VMVRtALVoIfvH2UJ1BFNlGpl0alGMgIBFoh2P3H/zNE0/GMBcwiJgUIx
-	 b1xpyBHkTGvgDRRWbK7O5Dkt23liXnlVLU/zkYb8davWwukX54HzCdECUY3tn5tvVYZ/H
-	 h3/D8ovAcTsOBFp15k3vXMNC28rnDr05IoEFG7srK+RBuggT2rWYGP0LDe0LbHWl2l4iG
-	 9LCszJGwpBvh+wpnqgB+ljAPHob8UawxuFO66H33FpzAF0q9AlWECMPeB0OdMyN3Q8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791878;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oyFszyGuYcD6iHdRW8gf61w7e4VO/WmVMggXPyCogZ4=;
+	b=XWVvFlyrUKU7LhbMhN2d2QzV07vVwYAy5ZJDdqPP9T875Hn5/PzxnF2Ztz9SQ+2YEc9f
+	 rqkrT7OUlgt9grxQ0jOe4b9HlCvqdvmENSisJjpDHbFUZVi7dsRIwcx3Bg15avAGgJldh
+	 PkqeTCP28RoPrFd4lAA/ZoPXrGq5S275k0XfVA/1OKsNs17cKZwSuOlEiYibeudTGLahF
+	 Y1Ct6T6RTLewiRZCyKPYGEK1sgNh1yxs+QAv7WLD1D6D3VJl5RsKGBLo3OLJY4o+kPNKp
+	 U+Voa70iMpKAsH3AnFDj6T53iPI9a7rI5LaaC2DTp0Ce547xPn+30nHt9Vh14kGeZfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihCnbpt8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85A2606A31F
-	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 08:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C85A2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 8520885005ba11f29a56ed5b684f684d-20270101
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:486b9bd2-00e3-4e21-9699-51c754a55e4f,IP:0,U
-	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:25
-X-CID-META: VersionHash:7db8b62,CLOUDID:64a34984296e1224aadf1dd3373e012e,BulkI
-	D:nil,BulkQuantity:0,SF:102|160|850|865|898,TC:nil,Content:0|15|50|99,EDM:
-	5,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,A
-	V:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8520885005ba11f29a56ed5b684f684d-20270101
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1770180174; Fri, 01 Jan 2027 16:08:25 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: read the allocated size under size_lock in the writeback mapping
-Date: Fri,  1 Jan 2027 16:08:21 +0800
-Message-Id: <20270101080821.1084959-1-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A35E606A31F
+	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 08:24:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihCnbpt8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620F51F000CA;
+	Fri,  1 Jan 2027 08:24:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798791878;
+	bh=oyFszyGuYcD6iHdRW8gf61w7e4VO/WmVMggXPyCogZ4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ihCnbpt89L1VjNJayiMI5xT9vlopU15L7EpEbnc2jv0a6cAyTonJc0uBr5MQSysJ6
+	 5fAzRV2PP9rzLCthJQEd2bOYS5QZOSfDaJ+SNwILpgRw65N/Jt5+Kdor9CyUQpaIGt
+	 nNzmB7geD/0ZUG2rGd4dKDFr1+jsEj3roBmrfOtcmnqMPNAX797txDBO+mbMjN1Yka
+	 ULfRclJYDkD8kzyyIgBz/8C5GwisHFdOar57Qp0bOtTh+xgo1wcAPN8c+QbhV9glmG
+	 RTEbL2C5eS0QXU4fYxTOjmxSjtzeJnGS+G9DI8XLJGUw0b4zzAdxjy+oL7oB9w+pRe
+	 WRoEzxvM7nJ7A==
+Message-ID: <sashiko-outbox-294575@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ntfs: read the allocated size under size_lock in the
+ writeback mapping
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongling Zeng" <zenghongling@kylinos.cn>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20270101080821.1084959-1-zenghongling@kylinos.cn>
+References: <20270101080821.1084959-1-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -72,71 +60,65 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 08:24:38 +0000
 
-ntfs_writeback_range() asks for a mapping up to the end of the allocation
-and reads ni->allocated_size without size_lock.  On 32-bit SMP a 64-bit
-load can be torn, which is why i_size_read() keeps a sequence counter
-there, and at any width a reader can pair a value from before an
-expansion with an offset past it.  The difference is then negative,
-round_up() turns it into a cluster count that ntfs_attr_map_cluster()
-takes as a request, the cluster allocator rejects the count, and the
-mapping fails after folio_start_writeback(): iomap_writeback_folio()
-clears the dirty range without submitting any I/O, so the data is lost
-and neither sync(2) nor umount reports it.  The same negative value ends
-up in iomap->length, which also makes every folio of the pass remap.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: size_lock in ntfs_writeback_range() does not serialize
+  allocated_size
+--
 
-Take the read side of size_lock for the snapshot and floor the length at
-one cluster.  The length only bounds how much of the mapping is asked
-for, and the request is clamped to the run that is found, so the floor
-changes nothing for a positive length.  Appending writes, punch hole,
-mmap faults and xattr growth never reached the negative case on their
-own; it was reproduced by replacing the snapshot with a stale value,
-which lost the pending data in the first pass.
+commit 1953f9f30897b8f1988db4ff31bf15d27a6725c4
+Author: Hongling Zeng <zenghongling@kylinos.cn>
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
----
- fs/ntfs/iomap.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ntfs: read the allocated size under size_lock in the writeback mapping
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 5a1a51e1c795..e94cfdf905d5 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -858,14 +858,25 @@ DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
- static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- 		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
- {
-+	struct ntfs_inode *ni = NTFS_I(wpc->inode);
-+
- 	if (offset < wpc->iomap.offset ||
- 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
-+		unsigned long flags;
-+		loff_t length;
- 		int error;
- 
--		error = __ntfs_write_iomap_begin(wpc->inode, offset,
--				NTFS_I(wpc->inode)->allocated_size - offset,
--				IOMAP_WRITE, &wpc->iomap,
--				NTFS_IOMAP_FLAGS_WRITEBACK);
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		length = ni->allocated_size - offset;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+
-+		/* The request is clamped to the run found, one cluster is enough. */
-+		if (length < ni->vol->cluster_size)
-+			length = ni->vol->cluster_size;
-+
-+		error = __ntfs_write_iomap_begin(wpc->inode, offset, length,
-+						 IOMAP_WRITE, &wpc->iomap,
-+						 NTFS_IOMAP_FLAGS_WRITEBACK);
- 		if (error)
- 			return error;
- 	}
+This commit wraps the ni->allocated_size read in ntfs_writeback_range()
+with ni->size_lock and floors the resulting mapping length at one
+cluster.
 
-base-commit: 8f2594c03330da34064cffa0a205336c72921feb
--- 
-2.25.1
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 5a1a51e1c795a..e94cfdf905d54 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -858,14 +858,25 @@ DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntf=
+s_dio_iomap_begin,
+>  static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
+>  		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
+>  {
+> +	struct ntfs_inode *ni =3D NTFS_I(wpc->inode);
+> +
+>  	if (offset < wpc->iomap.offset ||
+>  	    offset >=3D wpc->iomap.offset + wpc->iomap.length) {
+> +		unsigned long flags;
+> +		loff_t length;
+>  		int error;
+> =20
+> -		error =3D __ntfs_write_iomap_begin(wpc->inode, offset,
+> -				NTFS_I(wpc->inode)->allocated_size - offset,
+> -				IOMAP_WRITE, &wpc->iomap,
+> -				NTFS_IOMAP_FLAGS_WRITEBACK);
+> +		read_lock_irqsave(&ni->size_lock, flags);
+> +		length =3D ni->allocated_size - offset;
+> +		read_unlock_irqrestore(&ni->size_lock, flags);
 
+[Severity: Medium]
+Does taking ni->size_lock here actually prevent torn 64-bit loads of
+ni->allocated_size on 32-bit SMP?
+
+The forward writers of ni->allocated_size do not hold ni->size_lock.
+ntfs_non_resident_attr_expand() updates it without the lock (even though
+its rollback path takes it), and ntfs_non_resident_attr_shrink() and
+ntfs_trim_prealloc() omit it as well.
+
+Because ntfs_writeback_range() holds none of inode_lock, mrec_lock, or
+ni->runlist.lock, the read lock provides no mutual exclusion against those
+writers.  The one-cluster floor avoids the negative-length failure, but
+torn 64-bit loads and data races on ni->allocated_size remain unfixed.
+
+Updating those writers to take write_lock_irqsave(&ni->size_lock, flags)
+would make the lock actually serialize ni->allocated_size.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101080821.1084=
+959-1-zenghongling@kylinos.cn?part=3D1
