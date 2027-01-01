@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818620;
-	b=FsWWbvKSRHBqa4EsBtWtKVk0so5qUpJtwzxGlsIe3r+kqGW3CrVwqZdCS5PNqCxNttMC
-	 lcY4nIOxFJlbaruC31b3JYguK3dJVLN+RpLdS7bvxZrnKCLEos2G7dmIhxiXb4krhl8Zo
-	 HIO5QzYA6UlvtHNP1Me7RoWJKI/luhPFBqo2WHHYcnKqJ27cHPlRrWLdjIsUS+n0ijuX9
-	 L57myacfCa/k5vkiiHXW9gRrpABhidtEYN1fm2VVF64YEw8V7cXv0p6JZHTQ8MxVhWFHJ
-	 X2jsR9vv9ume4FOmO6cRp+u5qHzbF2R8mpH+e8EH4NAMoMnh9iKmjxtP1s/xbSmlWyg==
+	t=1798819059;
+	b=Twpp6klTgXt3Oql1qXTaClxCT2CDyaI1/cCMJG9158WW5pP/j1TjDEnwLJCVy9/2JPz3
+	 H8luG5etYxRanUjY8Qel0dTWLlmVCef8NC4Du1Eh0NOJddivEdsqWWjuD8PVoqrrtPfR0
+	 Z3CxCF0gMojWXTSvnPtVsikIkuHoaLAZpGoKN2CFZggudHmiU2YhgyOBhaLW9KQhJZRB7
+	 UHievQDHAwFJjeC69MdafSt6az0eLfO83iH2dXOCDONYN7Obj/OuMKwUgPueo+kqoswKz
+	 v+87ujc4y+wG9oXWdZCQrkPxACYWwHyM0gimGiw5hq0/B8yUK746CCsz4QcPKomCWqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818620;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=zsPKNRpJ3TF3eyN/OSv7DPGpx5iTkMubNaCeENwyzVM=;
-	b=vdDpXLBnePuo1rTMGntnh1xwpIElCvrakhKbdUXm40rKTKtRfLxeb5FQzraQPMEpkY+C
-	 ZTZ2ZKQvG4wngblpYVWsGnyHux6MRMVyPVwvqG5fjTXwaXsm0mcbiVxZcBTriNog3A8Dv
-	 A1V1jNXC7tQZYxRYbxWSkOPXHUbO7fK+CsNkhvOngHbMzCOSkj9T7ptQNikRoxTr1rjVH
-	 zSyuA4XB2mjF9R+vci3XdzA3Se53ICRaRuZmgwgboZTGJGIntKNWtH8jStCMTtqInSxps
-	 +UsSg3oz7FApjsh18kiyITvpMMcIVEiRat6ORPoyNwRCSfL5J5z8yQi3I+Jj4Y89JjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798819059;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xrf5F5CTXbrt6RDOyNARG3Sgbdg8t8WV9/INzkGT9mA=;
+	b=X+PucGSdnGwozR/q93UkIm+F1UmmcFoENqwP/sbwbOlUm986mndLa3zJRfRag7oPIa2Y
+	 sFZoUuhqMUKPcrquh+Nld1L7QGwopZYycja1I2xoZevCg0d3kAtv8lvH9t1vdJdXbSyok
+	 ie2h3/dQaruZJZ1crqNV1akhMAJnXh8Bufq1zyXrZRaKImXg9u6XitQ7ediZvoEJUHZt9
+	 1CVNcz0MzxnciEetKm2M1ugWXhcj3wKus/1RPQeVF8/UX+Zy9GTlW+Azv5gZ0z513MutH
+	 ZzCor8IQsTaxM65eMkMNIQ88dlpnB1u4hE3tsYbaF669iB7tDiTHu5buHYNxqMn9jtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cuc.edu.cn;
-	spf=pass smtp.mailfrom=cuc.edu.cn;
-	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b="kuI/NepU";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMU56Psb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D603606A31F
-	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 15:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D603606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CCB606A31F
+	for <ntfs@lists.linux.dev>; Fri,  1 Jan 2027 15:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=kuI/NepU
-Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f56c81e;
-	Fri, 1 Jan 2027 23:50:16 +0800 (GMT+08:00)
-From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin12138@163.com>,
-	Baolin Liu <liubaolin@kylinos.cn>,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yihuai Zhang <ptilopsis@cuc.edu.cn>
-Subject: [PATCH] ntfs: reject "." and ".." as base names in ntfs_stream_path_parse()
-Date: Fri,  1 Jan 2027 15:50:15 +0000
-Message-Id: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMU56Psb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0C91F000C4;
+	Fri,  1 Jan 2027 15:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798819058;
+	bh=xrf5F5CTXbrt6RDOyNARG3Sgbdg8t8WV9/INzkGT9mA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NMU56Psb+s14enFyJpOB2ptEzSY5B2rVxyYtt6i2jhwRD8eupQvPQqiP5kcrGfxZp
+	 MshoZC7bZl28fmKBXd1scjEybIoDaDGM2F/WLUoUL7+sj8GiVpmRGGRl5CtE/MhjeS
+	 CV9bNnvU5i9Lw7h8QrEcczQJr/izzTbWw8E4LN+VOQH795zsIj69Gil0jzToju7xVC
+	 l9JPd+JGqMGLVW3UtPDvNrW1YXqfDl2KcilCXI3mAz0A86P8p1u1NKlv52gzwSX7tX
+	 ee71SOVe7w1d/e4nouEaaRa+flntLnB6wvNdIP0LrnwyKZX+f5yyWtXd5B8BMbdrUI
+	 ajCCl8QGlbA1g==
+Message-ID: <sashiko-outbox-294836@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ntfs: reject "." and ".." as base names in
+ ntfs_stream_path_parse()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yihuai Zhang" <ptilopsis@cuc.edu.cn>
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
+References: <20270101155015.1075266-1-ptilopsis@cuc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -57,69 +60,25 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d1f1d3be03a2kunmdb0bdc46b4f5f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHU9JVhlJHkhDGE0eH0IZS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktISk
-	5MTlVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=kuI/NepUBFaJFewyi+7Lur5dEmGWrazibhLByAEddok2JhooC5WxyfOzfPwHHzvntOaKYND7vR7ORwa6KU2EE7jB0nRZT3wqtXxyKtmEgIOpHtFpskz8gAYggYlnApp1E3+x+OA2j0RYIMuZSHBgCMepPZg5vAIj4KQRaAzbDzg=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
-	bh=zsPKNRpJ3TF3eyN/OSv7DPGpx5iTkMubNaCeENwyzVM=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 01 Jan 2027 15:57:38 +0000
 
-With streams_interface=windows, pathname components such as ".:stream"
-and "..:stream" are not handled as "." or ".." by the VFS because the
-final component includes the ":stream" suffix. ntfs_stream_path_parse()
-currently splits them into a "." or ".." base name and a stream name,
-leaving lookup or creation to fail later in directory lookup with
--ENOENT as if a regular file were missing.
+> With streams_interface=3Dwindows, pathname components such as ".:stream"
+> and "..:stream" are not handled as "." or ".." by the VFS because the
+> final component includes the ":stream" suffix. ntfs_stream_path_parse()
+> currently splits them into a "." or ".." base name and a stream name,
+> leaving lookup or creation to fail later in directory lookup with
+> -ENOENT as if a regular file were missing.
+>=20
+> Windows also refuses "." and ".." as named-stream base names as invalid
+> syntax. Reject "." and ".." base names directly in
+> ntfs_stream_path_parse() with -EINVAL using name_is_dot_dotdot(),
+> consistent with other malformed stream path components.
+>=20
+> Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
+> Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
 
-Windows also refuses "." and ".." as named-stream base names as invalid
-syntax. Reject "." and ".." base names directly in
-ntfs_stream_path_parse() with -EINVAL using name_is_dot_dotdot(),
-consistent with other malformed stream path components.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
-Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
----
-Split out from the earlier patch per Baolin Liu's suggestion and rebased
-onto ntfs-next (8f2594c03330):
-- Prior discussion: https://lore.kernel.org/r/f9410958-427f-4ca9-af61-90d31bc17f45@163.com
-- Replaced the open-coded dot/dotdot comparison with the VFS helper
-  name_is_dot_dotdot() before populating @path, and updated the function
-  comment accordingly.
-
-An LLM assistant was used to help draft the patch and changelog; all
-changes were manually reviewed and verified by the author.
-
- fs/ntfs/named_stream.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
-index 5b2998f81909..0aae8c692da8 100644
---- a/fs/ntfs/named_stream.c
-+++ b/fs/ntfs/named_stream.c
-@@ -185,7 +185,8 @@ bool ntfs_stream_unlinked(struct ntfs_inode *base_ni,
-  * @path: receives slices of @qname on success
-  *
-  * Parse the ``file:stream`` form when the Windows pathname interface is
-- * enabled. This does not convert or validate the component names.
-+ * enabled. Reject "." and ".." as base names; this does not otherwise
-+ * convert or validate the component names.
-  *
-  * Return: 1 if stream syntax was parsed, 0 if streams are disabled or no
-  * stream separator is present, or -EINVAL for malformed syntax.
-@@ -203,6 +204,8 @@ int ntfs_stream_path_parse(struct ntfs_volume *vol,
- 		return 0;
- 	if (colon == qname->name || colon + 1 == qname->name + qname->len)
- 		return -EINVAL;
-+	if (name_is_dot_dotdot((const char *)qname->name, colon - qname->name))
-+		return -EINVAL;
- 	if (memchr(colon + 1, ':', qname->name + qname->len - colon - 1))
- 		return -EINVAL;
- 
--- 
-2.34.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101155015.1075=
+266-1-ptilopsis@cuc.edu.cn?part=3D1
