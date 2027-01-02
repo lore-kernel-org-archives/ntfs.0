@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889456;
-	b=xI4vH4EWbdQJhSraLmSgjRhzcIv5jxcC0HZQKfqzXOru/DbiHUwu9g8c7W+qyK0OCjeS
-	 Zi0+CLuRq/223hvBrmcYr0XGvI97vLUgNWEbtNAxlv4QPsrUya37Gmh5O1ROU0oh+L+LF
-	 NRtSRy/YhkXB9aHK/LsbeUxIJDZH0UDywFELJWDJi+bixEhwKzSw+NY5gLV2BwqIglJ+n
-	 gTxq0rEMb7c/XbXOYVOzZsqGzMUhpM3kzK/KvhNGjNuQY4t/fyVB3hzcOTm7ID9JZU0Ag
-	 nyyDhBsJ3dYrMiOQLPob52Nk4+n8bptuDovCQ3c7Nja19WI3y67wbKE6VzdJT7h9lsw==
+	t=1798889465;
+	b=YNdC1OHWz6KBZaSIhrfR31CCek4sKyea0JNcnAG8XAtXv7kemVuH0gp95CHXx9aMnqMP
+	 mMCUgdaXxMT0R5Y+YNleYKinG+y01Vt3Znt/EQgaTc59ap9gGwUfibpE1QUdVWB0L0Be3
+	 vS3GfPuLkEh4b1uZGmVWPVH7gU5xbcOhvXfBVbrvXRqNJby0PWv7VUi8xtq/wTD3j0iCL
+	 wQECMQ2Uj0lT0Jys1HrXAP22/OlOtMcnYXtsTRG3QjVNloTuBnikWiSC/HtqSp691grkP
+	 UnJbpcn9oz1ZSaWsDsGt/YHEYKmxQM38sxv2sylGidoMesPwTeJlidRqlZb4YtstYJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798889465;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yeP7QBoBWVlrnN6mKTAyWv9NO++GQdOstBsihv8rb8g=;
-	b=JW2LiakynKQgCRcUwMr5VuULzMrrJvA94qagD3ZFQt+F3sTuflc8CeTE940l/gdC8NJk
-	 +PYk5s+VArmGkDBu1I1bPotJ72ZUyqurRQMURYEVAGz+kscxTrvCiNWHkJM2VbbWyZZoj
-	 XVpEP+Btza3oVo57BoxQhkjaijrJi8xeKVZSY6odAR68+2Wsop/QfBSBLwwI6gkoyDsBZ
-	 tEF//bJiyPJs0jErgJ6gdlcq0l+9ZV77zgVt/Dn5qH1bWFrTJkS/izYcb3GB/tZi17/xM
-	 22PUg4nfVgDp8ycwJ/Zpscaf0bYs+bNFqFlqcXmxpEi4/oQcCPcWrBejQpp/5ZKfr8Q==
+	bh=R5MtjA7iPbvhIT7VTR5rK7VfHcKI9BPm3Q8AdlgfM/4=;
+	b=DjPi9zjwW7rCY8JdwmPhp93YABi5TG6MhxCqU6+GGS8LsQsEWpaNVWfnaFFkvl1wxByq
+	 G3iauB5ir7Wbr67GlTPx9ChtwIIwFZkM5J914i7qqzxNZf4zSN+Jby1PLgDfZJ7Q6MQQ9
+	 DFqomhA6SGq3hi+Jufbir3jOuihDkYnXG3eYD3qFldltylIXBcUeqzndRHOCBk2r8cyqK
+	 vSvZsR49iepkmowu5p6tYSbAZTOpF/euxyKVsDUGvmwWGXbYCb9rVYrLGKGKrjw+09gCr
+	 QawN3TdOx9sy9mcgxHXXJfmOEVwZchg3m+Ppdar/NnHURDhavzusHPunzE15f9tW8rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EzB3SPjy;
-	arc=none smtp.remote-ip=95.215.58.102
-Received: from out-102.mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VmYj1o2N;
+	arc=none smtp.remote-ip=95.215.58.104
+Received: from out-104.mta1.migadu.com (out-104.mta1.migadu.com [95.215.58.104])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E6606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:30:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0E6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA38606A683
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA38606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EzB3SPjy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VmYj1o2N
 X-Envelope-To: ntfs@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=A+4nQBpJAPITxcK+Eymo5sUly0M0ocnQJOLf4ALn5a4=;
+DKIM-Signature: a=rsa-sha256; bh=6S8gE7x06FBeWX8mbt7Uk018afgVBRwuU2UUMNFrXSs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798889454; v=1; x=1799494254;
- b=EzB3SPjyoMh35eVWt6WwBzy4OZRDCVk+SXqcC7BmmnwsocGtN7S8pYb2uKd1O3hJlhSWnCta
- VcHl8XHotVyikcEwoKWRC5oMVAUkH821TeMChXzRztmq+4sOSM3+H3UaKTmxVgNHisclQbJh7Vf
- wdvESa5o0Yo2wwVhIX2NjoMc=
+ t=1798889462; v=1; x=1799494262;
+ b=VmYj1o2N/csCqqqrU5JYrlmYTlEZRm4MDROa+HVNS9Q5mRdvmLr8eIvU2A3COVJNZHl1ir/7
+ 6lUbo08zGY1FP7zJacX4BPqm3vM0U3s5CN2arY5veLY67e2SPw/n5H9m6lyk3+0YxG1JeE96hs2
+ LhbBNupw8xLbq3YSmJ/+u5e4=
 X-Envelope-To: ntfs@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id ae8f627a5ad06c40;
-	Sat, 02 Jan 2027 11:30:53 +0000
-X-Mizu-Trace-ID: ae8f627a5ad06c40
+Received: by smtp.migadu.com with ESMTPS id 3e1222ac97727ec6;
+	Sat, 02 Jan 2027 11:31:01 +0000
+X-Mizu-Trace-ID: 3e1222ac97727ec6
 X-Migadu-Flow: FLOW_OUT
 From: baolin.liu@linux.dev
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
 Cc: ntfs@lists.linux.dev,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v2 1/2] writeback: add a mapping flag to opt out of cgroup writeback
-Date: Sat,  2 Jan 2027 19:30:41 +0800
-Message-ID: <e31861de487e9b89280e881e81a2079e9a3933ab.1798888824.git.liubaolin@kylinos.cn>
+Subject: [PATCH v2 2/2] ntfs: enable cgroup-aware writeback
+Date: Sat,  2 Jan 2027 19:30:42 +0800
+Message-ID: <bf57b659557f96622880b4bae4ff250a3861a43c.1798888824.git.liubaolin@kylinos.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798888824.git.liubaolin@kylinos.cn>
 References: <20261224151809.665945-1-baolin.liu@linux.dev> <cover.1798888824.git.liubaolin@kylinos.cn>
@@ -71,83 +71,115 @@ Content-Transfer-Encoding: 8bit
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-SB_I_CGROUPWB opts every inode of a filesystem into cgroup writeback.
-ntfs keeps its metadata in inodes of its own superblock, unlike other
-filesystems that keep it in the block device page cache, and has no way
-to keep them out.
-
-Add AS_NO_CGROUP_WRITEBACK and make inode_cgwb_enabled() return false
-for a mapping that carries it.  AS_KERNEL_FILE cannot be used: it only
-affects memcg accounting, and btrfs sets it on its btree inode, whose
-writeback is accounted to cgroups.
+Set SB_I_CGROUPWB so that the writeback of file data is charged to the
+cgroup that dirtied it, which fixes xfstests generic/563.  Mark the
+system files and their attribute inodes with AS_NO_CGROUP_WRITEBACK, so
+that the writeback of $MFT, $Bitmap and the other metadata stays on the
+root bdi_writeback instead of following the first cgroup that dirties
+it.
 
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
----
- include/linux/backing-dev.h |  7 ++++++-
- include/linux/pagemap.h     | 11 +++++++++++
- 2 files changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/backing-dev.h b/include/linux/backing-dev.h
-index a021b12fffd1..6dd37ea0946f 100644
---- a/include/linux/backing-dev.h
-+++ b/include/linux/backing-dev.h
-@@ -11,6 +11,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/fs.h>
-+#include <linux/pagemap.h>
- #include <linux/sched.h>
- #include <linux/device.h>
- #include <linux/writeback.h>
-@@ -165,7 +166,8 @@ void wb_blkcg_offline(struct cgroup_subsys_state *css);
-  *
-  * Cgroup writeback requires support from the filesystem.  Also, both memcg and
-  * iocg have to be on the default hierarchy.  Test whether all conditions are
-- * met.
-+ * met.  A mapping marked with mapping_set_no_cgroup_writeback() never takes
-+ * part in it.
-  *
-  * Note that the test result may change dynamically on the same inode
-  * depending on how memcg and iocg are configured.
-@@ -174,6 +176,9 @@ static inline bool inode_cgwb_enabled(struct inode *inode)
- {
- 	struct backing_dev_info *bdi = inode_to_bdi(inode);
- 
-+	if (mapping_no_cgroup_writeback(inode->i_mapping))
-+		return false;
-+
- 	return cgroup_subsys_on_dfl(memory_cgrp_subsys) &&
- 		cgroup_subsys_on_dfl(io_cgrp_subsys) &&
- 		(bdi->capabilities & BDI_CAP_WRITEBACK) &&
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index e180e6ef21dc..3b126b136059 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -203,6 +203,7 @@ enum mapping_flags {
- 	AS_WRITEBACK_MAY_DEADLOCK_ON_RECLAIM = 9,
- 	AS_KERNEL_FILE = 10,	/* mapping for a fake kernel file that shouldn't
- 				   account usage to user cgroups */
-+	AS_NO_CGROUP_WRITEBACK = 11,	/* keep writeback out of cgroup writeback */
- 	/* Bits 16-25 are used for FOLIO_ORDER */
- 	AS_FOLIO_ORDER_BITS = 5,
- 	AS_FOLIO_ORDER_MIN = 16,
-@@ -333,6 +334,16 @@ static inline bool mapping_writeback_may_deadlock_on_reclaim(const struct addres
- 	return test_bit(AS_WRITEBACK_MAY_DEADLOCK_ON_RECLAIM, &mapping->flags);
+---
+Changes since v1:
+- Keep metadata writeback on the root bdi_writeback with
+  AS_NO_CGROUP_WRITEBACK; v1 attached it to the first cgroup that
+  dirtied it.
+- New patch 1 adds the flag.
+---
+ fs/ntfs/inode.c | 37 ++++++++++++++++++++++++++++++++++---
+ fs/ntfs/super.c |  1 +
+ 2 files changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 41f4027a9e74..b2461e698652 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -765,6 +765,24 @@ static bool ntfs_sparse_compression_unit_invalid(struct inode *vi,
+ 	return true;
  }
  
-+static inline void mapping_set_no_cgroup_writeback(struct address_space *mapping)
++/*
++ * ntfs_is_system_file - check whether an inode is maintained by the driver
++ * @ni:		ntfs inode; for an attribute inode its base inode is used
++ *
++ * System files such as $MFT and $Bitmap hold filesystem metadata rather than
++ * file data.  They are the files that ntfs_read_locked_inode() makes
++ * immutable: $Extend with its contents, and the regular files below the
++ * first user file, which leaves out the root directory.
++ */
++static bool ntfs_is_system_file(struct ntfs_inode *ni)
 +{
-+	set_bit(AS_NO_CGROUP_WRITEBACK, &mapping->flags);
++	if (NInoAttr(ni))
++		ni = ni->ext.base_ntfs_ino;
++
++	return NInoExtendSys(ni) || ni->mft_no == FILE_Extend ||
++	       (ni->mft_no < FILE_first_user && S_ISREG(VFS_I(ni)->i_mode));
 +}
 +
-+static inline bool mapping_no_cgroup_writeback(const struct address_space *mapping)
-+{
-+	return test_bit(AS_NO_CGROUP_WRITEBACK, &mapping->flags);
-+}
-+
- static inline gfp_t mapping_gfp_mask(const struct address_space *mapping)
- {
- 	return mapping->gfp_mask;
+ /*
+  * ntfs_read_locked_inode - read an inode from its device
+  * @vi:		inode to read
+@@ -1353,10 +1371,14 @@ static int ntfs_read_locked_inode(struct inode *vi)
+ 	 * option. Protect $Extend and its system files too; modifying them
+ 	 * through the VFS can corrupt NTFS metadata.
+ 	 */
+-	if (NInoExtendSys(ni) ||
+-	    ni->mft_no == FILE_Extend ||
+-	    (ni->mft_no < FILE_first_user && S_ISREG(vi->i_mode)))
++	if (ntfs_is_system_file(ni)) {
+ 		vi->i_flags |= S_IMMUTABLE;
++		/*
++		 * Their writeback is metadata I/O, which must not be
++		 * charged to the cgroup that dirtied the folios.
++		 */
++		mapping_set_no_cgroup_writeback(vi->i_mapping);
++	}
+ 
+ 	/*
+ 	 * The number of 512-byte blocks used on disk (for stat). This is in so
+@@ -1637,6 +1659,8 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+ 	}
+ 	ni->ext.base_ntfs_ino = base_ni;
+ 	ni->nr_extents = -1;
++	if (ntfs_is_system_file(ni))
++		mapping_set_no_cgroup_writeback(vi->i_mapping);
+ 
+ 	ntfs_attr_put_search_ctx(ctx);
+ 	unmap_mft_record(base_ni);
+@@ -1917,6 +1941,8 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi, struct inode *vi)
+ 		goto unm_err_out;
+ 	ni->ext.base_ntfs_ino = base_ni;
+ 	ni->nr_extents = -1;
++	if (ntfs_is_system_file(ni))
++		mapping_set_no_cgroup_writeback(vi->i_mapping);
+ 
+ 	ntfs_debug("Done.");
+ 	return 0;
+@@ -2137,6 +2163,11 @@ int ntfs_read_inode_mount(struct inode *vi)
+ 
+ 	/* Provides read_folio() for map_mft_record(). */
+ 	vi->i_mapping->a_ops = &ntfs_mft_aops;
++	/*
++	 * $MFT is not read through ntfs_read_locked_inode(), so mark it
++	 * here: its writeback is metadata I/O, not file data.
++	 */
++	mapping_set_no_cgroup_writeback(vi->i_mapping);
+ 
+ 	ctx = ntfs_attr_get_search_ctx(ni, m);
+ 	if (IS_ERR(ctx)) {
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 6d861d171552..3a718c22031c 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -2854,6 +2854,7 @@ static int ntfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	sb->s_maxbytes = MAX_LFS_FILESIZE;
+ 	/* Ntfs measures time in 100ns intervals. */
+ 	sb->s_time_gran = 100;
++	sb->s_iflags |= SB_I_CGROUPWB;
+ 
+ 	sb->s_xattr = ntfs_xattr_handlers;
+ 	/*
 -- 
 2.53.0
 
