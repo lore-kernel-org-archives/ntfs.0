@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798848190;
-	b=tOuGJy8yUxXH5daZw+LXO0pu0IVrkTCT3lyL9fq5vUqv3KoT86rZRtbzTC2YIBpQm6y+
-	 WZN8L2Lf6HnixkPT9bwVp6y6pW0vfbA9pDR/Ckx8E/jk5CfDwEDni8O6Y1n+NOFBTKGYo
-	 1/0IsZ8O8x55PjIyPR+wsOGFqTrbxJuVL994FHbtpOWB9flG8SEC4eWIhhODViiO1Vot8
-	 RtfLHxddEAP3gI/p0GMPl1ciLb2e/OvzoF2fJhATB5SrP59KmrNg0Xawtcp1WlQsKdgtj
-	 6zlVr7ocPDCQP64GvlrCuFlP1E8IsKtGAXWD0wP7uYr5nP/1ahv0KXRK/3FVLziiflw==
+	t=1798851626;
+	b=YrJ54wfbkwxiYEd04SOPcMQ2wYaA1Cxp8Q3tDAsRO1cUjkEIHa0+/pBtTCDc9Bzj42Lq
+	 Rq3cBEG6+cw9FOLDjpdgR79ljZymYGkerDuWkZTfojMH/3Jnuc8GtOsq7kdhk2L1E53mv
+	 UeHUWc23FyTYU5jwFRbKwdlCpXILpAzBpomtPDW+SNcMHHLiEgXTiDOJ6zDzCy5G4vEwZ
+	 FCC7ggy6BpXSbDfmZSYKFR0kMA5f6m5WBsFnIJIdAzNiEpKhNTgB8X0yaeRA6FiBToJKL
+	 zytwzpQqeDkTCbPykJV9etlDLseLwmMWXSHTY4nIjaiyku0eDRTNYpfh0OJOpTjvAlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798848190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851626;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xEfc0cbjeZuQHOAVWZS3+x9LJ6fGU6p9ExId0BUu4QY=;
-	b=vXgcKso33X2Y4mO/U+qIYN6mlQM66/Mt2oZAnW/zrjUzOhqZrmFTIJn+JOqLiCIP/nPj
-	 3vDSGEbU7V/LTlwv0tjzG69ixlzxraErHJ0NMEPb8m28spLR9jHVlE+VNn/1+SFpIaAok
-	 dWMn+PYhZqRfFMTWi1J6FJ6iFSQK/YSCVon8dy/bxKxwkJI5mva4Qn9IwVuWGJeBmFQZf
-	 7ldVWURV4jkNhU4pOWCiDJHFnlNvmfaf6NQvHrkue+uWVLPIofE4VcciWJjEmr85A2oyg
-	 5PT1mkBAHPYT/FQV3qpWWk5etT6e7muU1HB2ZqqLuzkQbd4nf3elwy5TPqAwqWw5q8A==
+	bh=uBb6VuMSOo2qg+UOm11sn/H2cnbvmuU4w5Q2qfXrqI4=;
+	b=2/pYXgFlMDfSeB1EJhv/GZxiVlj+AcvPNonCd0HjTl+/SfiJ6+zgvldRU+i1+/A+6d1e
+	 kv2LaNJhebfNokB2yHx3BxMZjFttCrIc04k2cfaNvN0gbHKHG+PtAVXExM2JbjHSpS2xR
+	 uXr80qMm3ZAcgAimWGKKT8tMz9BZtxX/byG86AgCd7RljmVJPyibw+HMGSUkerS5aIEZq
+	 fSJuEuDs6SaStypxXSpxHeb0GcXGpSvJyDeDbbQs9pazC9mosRh+c4HY/gPwcBMoH4Cfd
+	 mce9GZq40I/MRiOmHZ3EwUWo8qOl4f2v1Y9Bf6DxFtKKxmBLxBv4pn8JJNlKSpgy7AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko2PaMB0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WIsb6B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF24606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 00:03:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2075606A31F
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 01:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko2PaMB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7871F000CA
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 00:03:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WIsb6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67CB71F000D2
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 01:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798848190;
-	bh=xEfc0cbjeZuQHOAVWZS3+x9LJ6fGU6p9ExId0BUu4QY=;
+	s=k20260515; t=1798851626;
+	bh=uBb6VuMSOo2qg+UOm11sn/H2cnbvmuU4w5Q2qfXrqI4=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Ko2PaMB0GhtoCjpAGJ1v2nWgSTO4obbjXWUeFGeTTS2HmyASSCKTR7N0Gh6ge5NL4
-	 Top8Irm1nWDU8XDCb6xy+yFSYBXoY64Xcn966qpvrqBw2TixX6h87CLk5w8jOonX7P
-	 9IknDtj+JEsdswwJVWjfqdzaqebi4DIerRhkwtZMCGZEC1kPoCvHWfrtEZeLOjmF6l
-	 DpZqEUbctwuIrok7MIdQQKf8gy+qmZ0OhNSyqDyqOCFcBUBq6rQPskkivNVJIr/m9Y
-	 fgiefe3PlJWclQ3GyJHz12R2uh/yVKgXhZzubKgPCJx6kn9ZtQepRix8hN89jl9R8v
-	 Tv5YKjapN0I+g==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso11895512a12.0
-        for <ntfs@lists.linux.dev>; Fri, 01 Jan 2027 16:03:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE1O+gS70Sr6z58XMrwuo7ZAjuoyep/mNBd2mEKQumgbzJ9PO9lk+Da+x1oGkf9Tj1PqHf+@lists.linux.dev
-X-Gm-Message-State: AB4q+uENi1X6PjWwNJL7yOvGyJ4VK6+XM6Baeghu4qSV2iAn1ST5L5+a
-	sbHZyeXqHNjaYqCJWVx+aJGBBQkrje77zfM+3BOpPCZhbcTB1V7MMe5daJAZktNh7aC/HVE+17h
-	qqb7uEeckRFyaiGl1OuA5THCJlX7XIa4=
-X-Received: by 2002:a17:907:2d92:b0:c55:a2bc:f847 with SMTP id
- a640c23a62f3a-c59ea4957d8mr2048294566b.0.1798848188666; Fri, 01 Jan 2027
- 16:03:08 -0800 (PST)
+	b=R7WIsb6B1KbBAH79L+dnXYDaH3Fx3fwyUNzDAjxmeE4e2j94iB9JJORkigD9lquvN
+	 0dbpGIDvzHMgRjwaDEKq96RRS8r+joNc5QwpQDFUyjRc8Zr/tke8AYi8qUOj2f5BXH
+	 WrG/aEJ3+lELQ2+OVou6AhPFrrrByUA1JVTnW1IVF+jFNug6wAZwpJSZlf+BRveFb1
+	 rB2ViKMmLAjaPLetWEWkepYGWtehy8oFGdH9m5hukybBL6FioTWLtVzZJlkalQRK7R
+	 XoeOcjvnHonAgNa+nnbWSbIDO2XSQ9mppKYw9Lz54k5XgjaqIQ/WZzwLNGtQ2cPb+x
+	 aMST2HzZFFIpg==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5678b92ac1so1040311666b.0
+        for <ntfs@lists.linux.dev>; Fri, 01 Jan 2027 17:00:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHng+GC6UuSt+mXAaueCzcO20OM3PF7HVjJkOYT87JDzynTUB8AZvSqQPbHnZLwJfb11SN7@lists.linux.dev
+X-Gm-Message-State: AB4q+uFYBIFXDagoNxdkZs3if3+Wznn7iSZVNWnsMHLRut1SkXUsVwzE
+	2b2IvGgr29Al4nhPkzgYaqIhfFricDu3G6fTxQfgZhj5LDl9b8RHHrJq22B94iU7KqcU2ymcrUV
+	hlRD2QC4/MLthAGYDHJgkWTpnPqjNf+c=
+X-Received: by 2002:a17:907:3cc3:b0:c5a:ac79:55e2 with SMTP id
+ a640c23a62f3a-c5aac795c15mr289069266b.42.1798851625101; Fri, 01 Jan 2027
+ 17:00:25 -0800 (PST)
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,76 +59,52 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101230052.206241-1-rich.varone271@gmail.com>
-In-Reply-To: <20270101230052.206241-1-rich.varone271@gmail.com>
+References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me> <47edb7f6-5fcf-46d8-a5bc-bfd04073630f@163.com>
+In-Reply-To: <47edb7f6-5fcf-46d8-a5bc-bfd04073630f@163.com>
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 2 Jan 2027 09:02:55 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8orJfSG4-Snmk-YjRzUrrZeDTB_GmYkJUZfYDGvDQaiA@mail.gmail.com>
-X-Gm-Features: Aa3M54pdZOhTd1GiHa_8geLMr4OKQxSTVKXuHPa9FngqtoS2XE0ckmom8uT5FJs
-Message-ID: <CAKYAXd8orJfSG4-Snmk-YjRzUrrZeDTB_GmYkJUZfYDGvDQaiA@mail.gmail.com>
-Subject: Re: [BUG] ntfs: old files lost if power fails while a folder grows
-To: Richard Varone <rich.varone271@gmail.com>
-Cc: hyc.lee@gmail.com, liubaolin12138@163.com, liubaolin@kylinos.cn, 
-	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Sat, 2 Jan 2027 10:00:12 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-YSrQQOOVyKAypSTR5kXGCXKnwxRxk0OeKH+oh6SA_0w@mail.gmail.com>
+X-Gm-Features: Aa3M54rzRM7xHBRKQTxtTxLsb2IB5f31ruffmpkmUxe5DPPGS3byajbCDPRiPtE
+Message-ID: <CAKYAXd-YSrQQOOVyKAypSTR5kXGCXKnwxRxk0OeKH+oh6SA_0w@mail.gmail.com>
+Subject: Re: [PATCH v9 00/16] ntfs: compressed write fixes
+To: liubaolin <liubaolin12138@163.com>
+Cc: ernest.borowski.git@proton.me, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, 
+	stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Jan 2, 2027 at 8:00=E2=80=AFAM Richard Varone <rich.varone271@gmail=
-.com> wrote:
+On Fri, Jan 1, 2027 at 10:55=E2=80=AFPM liubaolin <liubaolin12138@163.com> =
+wrote:
 >
-> Hi,
-Hi Richard,
 >
-> If the power fails while new files are being added to a folder, files
-> that were in that folder long before, and were safely on the disk, can
-> no longer be opened afterwards.
 >
-> ntfs_ib_split() moves half of an index block to a new block and puts
-> the way to it into the parent, which is the index root or another index
-> block. The blocks are written with the $INDEX_ALLOCATION inode. The
-> index root and the size of $INDEX_ALLOCATION are in the folder's mft
-> record, which is written with the folder's own inode. I see nothing in
-> normal writeback that orders the two. In between, the disk can have
+> =E5=9C=A8 2027/1/1 01:11, Ernest Borowski via B4 Relay =E5=86=99=E9=81=93=
+:
+> > Writing to a compressed file on a volume whose free space is fragmented
+> > overwrites other files, directory index blocks and MFT records.
+> > ntfs_write_cb() asks for one contiguous run, gets a shorter one, and
+> > still writes the whole compression block there. Patch 3 fixes that, and
+> > the other patches fix bugs found while testing it.
+> >
+> > The reproducers are in https://github.com/xerrni/linux-ntfs
+> > (tests/*compressed_*.sh and tests/ntfs_punch_hole_errors.sh). One
+> > of them, ntfs_compressed_reread, needs patch 1 of Baolin Liu's large
+> > folio series [2]. That patch applies on top of this series as it is.
+> > Please take it together with this series, which lets some writes succee=
+d
+> > that fail today and that depend on correct reads. The series applies
 >
->  - a record that leads to a block which is not written yet, or
->  - cut blocks, and a record that does not cover the new blocks yet.
->
-> ntfs_inode_sync_filename() can also cause the second one. When a file
-> is written back, it writes the index block with the file's name at
-> once, also when the other half of a split is only in memory.
->
-> I have a short script that shows the second one. The log then says:
->
-> ntfs: (device loop1): ntfs_lookup_inode_by_name(): Child node vcn 16 is o=
-utside $INDEX_ALLOCATION in directory inode 0x1b.
->
-> I saw the first one in a recording with fsync() on the folder.
->
-> I recorded all writes with dm-log-writes on Ubuntu's 7.3.0-27 kernel and
-> the ntfs module that comes with it: 300 old files in a folder and 300 in
-> its subfolder, then 2500 new files, no fsync. In 3439 of the 5067 disk
-> states some old files could not be opened. The longest such period was
-> 25.6 s. That is not a vanilla kernel. I have not checked whether chkdsk
-> brings the files back.
->
-> The script puts 300 files into a new folder, unmounts, mounts again,
-> adds 600 files, and copies the image every 1.7 s. A copy is the disk as
-> a power failure would leave it. On ntfs-next 8f2594c03330, in copies 3
-> to 5, 147 of the 300 old files cannot be read, for 3 to 7 seconds. From
-> copy 6 on all are back. Two runs gave the same numbers. The script first
-> adds a line to 15 of the old files, so that their writeback calls
-> ntfs_inode_sync_filename() after the splits, and it shortens the
-> writeback times. I can send you the script, .config and dmesg.
->
-> Mainline 4282ca8931bb has the same code.
->
-> Baolin's patch "ntfs: flush directory index allocation in
-> ntfs_dir_fsync()" [1] is about fsync() on the folder. It does not
-> change the normal writeback, which is the case here.
->
-> In my own copy of the driver I changed the order of these writes, and
-> the script then loses no file (on kernel 7.3.0-27). That is not ported
-> to ntfs-next. Would you like a patch, or do you prefer another way?
-Yes, please send your patch against ntfs-next to the list. Please also
-share your reproducer, so I can reproduce the issue locally.
-Thanks for the detailed report!
+> Hi Ernest,
+>     [2] is v4 of that series; it is at v6 now, and its patch 1 is
+> 20270101103427.3388463-2-baolin.liu@linux.dev, changed since v4 and
+> with no open Sashiko comment.  It also takes the compressed reads off
+> the block device page cache, which is where the Sashiko comment on
+> 12/16 comes from.  On today's ntfs-next, 8f2594c03330, this series and
+> that patch do not conflict in either order; only 01/16 fails to apply,
+> against "lock named streams and base inodes in rename order" in ea.c
+> and file.c, with or without that patch.
+>     Namjae, taking 01/10 of my series before this one is fine with me.
+Thanks for checking both series and pointing out that your patch fixes
+the issue reported by Sashiko on 12/16!
+I have applied your 1/10 and Ernest's 16 patches to #ntfs-next after
+fixing conflicts.
