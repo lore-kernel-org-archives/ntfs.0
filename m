@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798870020;
-	b=mDyzpx8WHvc2ml1jZXm2icXPmybjklVHi7EOtJDKq9tAoGNo//e2PNk014eg1iHXl+C/
-	 XIKI9yjc9z+7OJHG22UOmgGRNh0zuB+4a6UYpWboUGIcVFPm1MbVkT4Nzr2aeznu6p4JU
-	 UzaKU5ZQu2uI3IM42ghjZwz1xpVEnOuSnPXL2iXuncbGC+J7rgzSlaaOMinvu19wlSSMZ
-	 sAUdV7u5sA+1WYnO4apcivYp0z/D73dbw0w13+SNdauh1uQtJ5XPvS9LcwLo/7cW2liI+
-	 nB/YNaZU3W4DjWpKdVASMbmHZcjvi+Z4ugJAP/lh25nUdoJdrz2XE84AIue7dA05fCw==
+	t=1798870607;
+	b=glgl7zlgcYI4LE58+uZ/oMQI9ro1bycqZavQMZxe4Gn2/I+FPRQqcu00RcY/R6KurvAD
+	 /yc6Uu39cz2LnvO5ZeQ/rcmu7sz4AWbKWE4V2gVSuohbhHKs4medjGGQJ/3/EaeFpDfb+
+	 Zv4W5c4kCpp/jq6TLTrKvDxwDoxqC0eDTyI93Ni8kPrg/mzV9MQPfeXey+A8SCLOKmxdE
+	 38Rs8yuQvaiWDZTun2mL1De02TrrD9UGDqlD41ANELFfMyudl3SjKnfK5nGArruREzezQ
+	 /dBy9YrUz609+oRUmAAOx8uCrrn/hEZIqhOgXhcfmjEf+ZqtXIOsHGFO7GLFuLe+HXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798870020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hnG4lvNm0Ns+gtbIxw3StzWT8TsVnfetBECU2sMixm8=;
-	b=pK40a2uSQWx6v8tKNBensMQUHsWG9KrZ4A35/JEy8ZlOrrCwc/36eWrw8YLD+tTKgNzf
-	 40s5f8Fb6Cutg+WotwzYtSOFzSXaRFIA0dBUCzZ8bX/JP0vzsGL1bxOcvNjK+OVuCNPDw
-	 UKfKZIWz06xR3o70w4PcrYUBfwVWvPjwdvPeFFLE5lT5LVvJa4gRiJusn3Iz92ZNnhCJJ
-	 ox9T/nOa1LxpcfEWZADeOwyL9NxbLZoo+OCfUw6jdhYc4YblWNjMNGIR69tmgHNmU615D
-	 gVle6lzo+QRzncsCP28VrFMMSuX33EY96k4wNpkHzwz7JycrM9gER00p1LyNEvX/wfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798870607;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vlxkkyYSVmG38Yd5A0uAgb/ebOAYuc1xRpxMt77Jq14=;
+	b=OxaauC8r3hR9v8c0s2b8pYtuDr/d4lruP3m0oO7TXxzYlpMM+K0pRBHLurURLWKvutHe
+	 fQnf3N6zEeQmr0mpmTuMJIdYFY8YkjwrMvcPdhWkLRAlgtZ5/LuF7sUgoDN1a8858D4gk
+	 VXzGdDm9pR21wrxjPwHd34o5yd6aPkezxqofiB4xT9vDGmjwNw9hgQJC5KGsZlvMPKrJi
+	 DKlTspvKCMtij9RVxKm2T/Htfvv5ktyJWq/qW6DyViVM6EF5LXQSPNAqFm27fkQ7/QuVy
+	 /8hALmriaZuHZiEdYLfAJOpCtOJXynoyKNKfTJ7xTeaiRY5BKqRrqd1sCPLD+whKb/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilO0aSTa;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efcfSPlS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA654606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 06:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA654606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAAE6606A31F
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 06:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilO0aSTa
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so6446882f8f.2
-        for <ntfs@lists.linux.dev>; Fri, 01 Jan 2027 22:06:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798870018; x=1799474818; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hnG4lvNm0Ns+gtbIxw3StzWT8TsVnfetBECU2sMixm8=;
-        b=ilO0aSTazqrByGcJTBXtAgp0JApPSJi8XO4jjQUJIeU8FsskryYRLsuaRn+ZJRvJVT
-         ggylmy6NK664OzMk90l1XeAMYuY+aPTXYrI7aAdqGlFC1TI9WQGLHITUBq2Ce3HPNQBq
-         YLPJhujrYvixISjvSFlZp7aRsRWRnyFf9wAj3KZ/XI2qClfG1YqlbYzHE15YRDm72VcB
-         lOhRNqUNPTNUL8eGOfycixRyoXtev0ZIa24IuwzpMpWUINW/vTOmXm8vgZe74Qyury+p
-         1guJFyr/QHhCdKoVpzd7ggs2TNFWM7ke5TcIyrucFHaVwQztXU6+G8V2jViYrWQQn0va
-         NG/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798870018; x=1799474818;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hnG4lvNm0Ns+gtbIxw3StzWT8TsVnfetBECU2sMixm8=;
-        b=AVQjV5LFiWhk1EfvV6SIJAJbdU197TJX3752C4NveOhgp4X1nWOID03lQ8u9RjLxUu
-         yS6Ri9l7/2zLzaZkLiz5d1gKiUL6wh1bNb+Ke75Rr48nQIUufTibaw8HrgTH2CndC+E1
-         k0vmBl8la4n/H3yp1i8p5ilPKrlLp/t0EaDZDH2Oc8ZhXHB4T0WoP9vYRPR5/vdp3wd2
-         im8vYlKzXoJVYM7XhKQpki/7NLPhsOyweAbuzPs5nzgDCTPW3HLrqYe5bxLzGQJ2/0mO
-         dlhuO0NJRiwvPSI+AuMhRZJEZBR46pUMh4Zw/cZ4Daf2LvApHEi9zaoW0uuyiP/3DgMR
-         l20g==
-X-Forwarded-Encrypted: i=1; AL+hErHdsntyv+FIlA30ErKkbtKpibdB6CaSUppWLZFUCYdI1ths4HmyxBFinwbC7fY3NtlxzI6/@lists.linux.dev
-X-Gm-Message-State: AB4q+uGO01zo6Jj/rirCeLXohtBZVniz6t1Xdi4VKt0kds6GrWbyjACy
-	Rxz3/1NyITjZ6AKwMEkYd39tK8lQwznACACYVlrCSZDb3Qzh+pQe7viA
-X-Gm-Gg: AZFdTZfrhTXcVUd0cTZZPSm0YS1CdEecuB5zs5kDjKE/a0dtpFZehnTL4IXsgHto1Kn
-	pRS0jbsDnzhZ8Fkdko6G3KPSsFzkQrinHcnt+7SWYAornVMFL77ey+UIt76pcADVc/m+m6t4sxo
-	6ra+drtymg0ZqwJWfJWSAVYdH3t2Pw8pIxruWZbjC0k2YrZ0XAbx+AiF2ygCnWlZzznI7pMkSOP
-	ij0fBjPnJL/TmpbuhkWtIOX1xurYwe8Gr3ftpE1GGnw6/ls9x17fRBdz6xI/N5nWKP0kExceaoO
-	C85gFDsJB8dv3tnsVksUIuGZWwINLCVq9bR0cnj2p6lA2HgVXVEWCmrxw+D8C8Yc8ye9EbYcgNr
-	WqpzlCWo4xy3iX3gjv/8F3Dz6ZSKLtDhnmaK6IRvVkp8Nb3Pbang15pzNcvb60WwYVcV2QBmHaL
-	UC72OUJ5GKZGWo67TsmQjD3iSLmBNZPrJHIUV76WRqPVsgQt7gxUjb6xN662RPDrhSj04jOc0dV
-	5eB3mLJ7Udq/rEQbe/qaW6F/81xaOz5UUIePN+0u1nxxj+ZZmDtZGI5+NS1Q5inroKmpskrVUnf
-	9Jst0/lcyJwMZiARVAPWe7DadAzbYeSi7r1B75V9FD+OwQ12kMDPmGNcxrFcU4/D7roOqmEX/gc
-	IUQPJdpuR
-X-Received: by 2002:a05:6000:2886:b0:4f1:68df:c7f6 with SMTP id ffacd0b85a97d-4f168dfc962mr26785133f8f.57.1798870017964;
-        Fri, 01 Jan 2027 22:06:57 -0800 (PST)
-Received: from cachyos-x8664 ([2a00:1d34:2e61:2201:2d11:237b:1eae:c38])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm59931572f8f.29.2027.01.01.22.06.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:06:57 -0800 (PST)
-From: ogunm61@gmail.com
-To: linkinjeon@kernel.org
-Cc: hyc.lee@gmail.com,
-	liubaolin12138@163.com,
-	ntfs@lists.linux.dev
-Subject: [PATCH] ntfs: mark MFT record dirty after root index truncation
-Date: Sat,  2 Jan 2027 09:06:46 +0300
-Message-ID: <20270102060646.8626-1-ogunm61@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efcfSPlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B1E1F000C4;
+	Sat,  2 Jan 2027 06:16:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798870607;
+	bh=vlxkkyYSVmG38Yd5A0uAgb/ebOAYuc1xRpxMt77Jq14=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=efcfSPlSrGTm1fl7b3YgVQlLPFlrpAFE27cLgJ0z/M5ZmKSsDTpTtKXHkymzS4taw
+	 2eBvLErbMzMWSEUA9s0tqduQ4/m9XpiiM8zsAzUM+hIQ/l1VVNwn9IdR72ky/hhVUC
+	 blg1+SnJlJ0bEDKPkwpEaBG1DihH1BIz3kEgzpkwcEAj6oikz+pkAN+NJkL8IpvUSu
+	 RzGP+xQtL10mWf0uKZQOFO9J6+WEg09k8XNCfnXpRkHCBmiv47qdRiOadbwr1cutt5
+	 67uhQAmd8DR2jy+BKnxvCOeP+Udq+xIqMEhnaSI9MRAHjsVvE6GM5kLA9O1l4IeHsY
+	 c7jDdxOTGOi7w==
+Message-ID: <sashiko-outbox-295205@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ntfs: mark MFT record dirty after root index truncation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ogunm61@gmail.com
+Cc: ntfs@lists.linux.dev
+In-Reply-To: <20270102060646.8626-1-ogunm61@gmail.com>
+References: <20270102060646.8626-1-ogunm61@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -97,43 +59,33 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 02 Jan 2027 06:16:46 +0000
 
-From: Ogün Mert <ogunm61@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ntfs: missing Fixes trailer for ntfs_index_rm_node() bug fix
+--
 
-When ntfs_index_rm_node() replaces an entry in the resident
-$INDEX_ROOT and the size does not change, the truncate path can
-return without marking the MFT record dirty, so the replacement
-may never reach disk. This leaves a stale entry in the root.
+commit 3d585656d4672338807c343235f47526a00bd290
+Author: Og=C3=BCn Mert <ogunm61@gmail.com>
 
-Mark the record dirty after a successful truncation.
+> ntfs: mark MFT record dirty after root index truncation
+>
+> When ntfs_index_rm_node() replaces an entry in the resident
+> $INDEX_ROOT and the size does not change, the truncate path can
+> return without marking the MFT record dirty, so the replacement
+> may never reach disk. This leaves a stale entry in the root.
+>
+> Mark the record dirty after a successful truncation.
+>
+> Signed-off-by: Og=C3=BCn Mert <ogunm61@gmail.com>
 
-Signed-off-by: Ogün Mert <ogunm61@gmail.com>
----
- fs/ntfs/index.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+[Severity: Low]
+This fixes a bug in ntfs_index_rm_node().  To help stable and downstream
+trees track the regression, should this include:
 
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index f80cd42ed..3c5b8f5bb 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -2112,10 +2112,13 @@ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
- 	ntfs_ie_delete(ih, entry);
- 	ntfs_ie_insert(ih, ie, entry);
- 
--	if (icx->is_in_root)
-+	if (icx->is_in_root) {
- 		ret = ntfs_ir_truncate(icx, new_size);
--	else
-+		if (!ret)
-+			mark_mft_record_dirty(icx->actx->ntfs_ino);
-+	} else {
- 		ret = ntfs_icx_ib_write(icx);
-+	}
- 	if (ret)
- 		goto out2;
- 
--- 
-2.98.0
+  Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102060646.8626=
+-1-ogunm61@gmail.com?part=3D1
