@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851746;
-	b=oVBmsy2pVTTOPSpb2pUaRXD7bcgdYY2ihAEk0kLDDHid21KlUPQYw4zK7i/7KNgqwwis
-	 2+ufvdHHGZjPYL+N+4YId1Coh16D9jHLyPXKEcsDWqdg6aqo0y9Fz0dv1AHKNvkxSVuPr
-	 IKf/mtJsn3/S4cSXkac56Uik2IKa0k9AOQXXiTridpsxTOfVaHlikh/EkaHdksYrQAStt
-	 2CjOS2Xbz9CmCNtjrbUOu1BIgG97wmpJIP6K9gKZZ8ql96+WiOPN+7KmwtonWOrAwKBgs
-	 Q8jvA1WiFjnSNwBde8WIu+oqvL8kI4JruszfAG4yIpLLbf8Co5M+HOFHR1NBss9mCwg==
+	t=1798854879;
+	b=cLIPTg7E4N8/2mxw16dc3KFgCPENUmKuawMEf7shtqZXUezVbd8Ch68AXuuUZ3u1lRWE
+	 yPy2BBsa3bUig8mvFLATpGQzBrdQEpcIs6PwC/pfn1VBKq6mqVjmLPx+2IwpsAhu2J/s7
+	 hDorIUHejhKxjB0PChOzw211befoj3TP3HwDZOwdEOInslKxRTNj7zTyVOTbtHYNv6CRh
+	 qcDs360fH1vJAeAWT/NHAW4OXseGagSFMs3YWaiGJmFaM6cWK3m/ZLOJcjbaTpjKJ0f0x
+	 234VXTWgfO3EkDZwCOlvrhHeAdWjIZkYxJ3G2ju1SFT3MKRKSEVFctx7Yu08qkPLoSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851746;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=VZOLO3wtVESFV7/0fF7UoBk6P3Pt/acPrhA9LG62s7c=;
-	b=QlkvwgfC8r4X6TslB9QrAhw3YRhWITP0VB9KKNROz/zSugNNuTaYyOOkH2RrvlUuY2WK
-	 2M5RVfNLTOBsBJjT93DqVe7o6UyP7BSxeBdd4x8JYGTd/YjdYcCt/5Q+nYkeVSm4HBOeI
-	 TKqTG1EraYD9hQpmJgrqdWyW9aEv6ezhQiV8REmpSldg+whcEHI5FkcN4JStQ9CR5GLBz
-	 TPmK2psqbt7UD/ksB77L0+DgSJsmunkPUS5Lp+s4ckFJskivwSdtlNFAi45cK+V6v1kPr
-	 lstSNJjiOLgJImJiMojvrhn48EzC5NjAXuAJKrLDUdIs6OC75PmRGb8VcACYlwSBfCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798854879;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=LQM4WfvGRrSGPP8gewIaVfNxRpygl0gLm3s6LRNYN9Y=;
+	b=oB65BajcuQT0ViW6FSYZBOTDs2Gw7aaXUNp/MxhT+yi2zp1tiZTQyEbXR0+0Ss8k7ET4
+	 PLjakKeFzPJOagzYCJfukowKYlBsjT91MP2YId8rpZJ2wXUmbRnkupCUC/YLlhNUfaJyb
+	 CTD+wX9Q1UJwXyHcsfYmlTsD05nAJx70xBmPfkl8gBJEURxlD5fu1wgjClJ0qZpPZeHXQ
+	 zP9KfOdqCvC7gTbvH6CdwMyu7agJgCI98EVX8llgRPd3NfDB+kzdVWR/uZmMwWS3xhZEs
+	 0dCYTp61eJxHIqXIgpBZPcSgMvKQsOwzC8UZSMGEcYQrv/WkN2/HuH7hY56uKQlHjvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6SjJLZD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Apt55nol;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D390D606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 01:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6EBF606A31F
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 01:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6EBF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6SjJLZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7800B1F000CA
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 01:02:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798851746;
-	bh=VZOLO3wtVESFV7/0fF7UoBk6P3Pt/acPrhA9LG62s7c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=T6SjJLZDswafuJZ9WJUnab9dDWhD0Nn+tGpZXxE71+6jXv7z8YjrsqxD4kVpVN9OV
-	 Qov7gZI3a/AA2UzyR0LkMDNRx6DlF0WxT1kE/buf8WTXAK0VwgZ2NBAtyjFWn56LuD
-	 UbKvmOaEhrQItm+YKFgURvVelnbdrEXYq1pYGWYOAGdZtwNwM4fmJL6t7FQN1F1K+Q
-	 BK8ANWURtz+DxuFaTRhhCDccc1DruMbud17CoNmWdIq4uK/clXO2/Ggfb5BlWE936L
-	 hanNtb3Mt9JXQj9RviJfwaAYyZEWEj2ckjwOKt7Vjd0m2Cywzyd2a9iwn4We0uZTZP
-	 Xqgb7Q9LvkSEQ==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598afac7ebso1136495966b.1
-        for <ntfs@lists.linux.dev>; Fri, 01 Jan 2027 17:02:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG4ryqjWXhsdUMsiN8Uh0iuNom9Cna/CHLm38fQksK6kDe/Up/f6gxLLZDaFs50GJzBVHKz@lists.linux.dev
-X-Gm-Message-State: AB4q+uFMfudtTTrVsebZkfJmjfysV0M0fRm2k7M4znDcIIP4PnovNHs4
-	9WFJ60nqgTgrv9rgUEsBvbCbzgCxMfjtCCTn9Ni81ClcO5BdnlvUS0f8U11wJ/wOcW7EuNY5Mr6
-	AJLvVIcpZyoBpc3JY3RgPC9mucUqemXA=
-X-Received: by 2002:a17:907:3e02:b0:c42:5363:38dc with SMTP id
- a640c23a62f3a-c59ea8111b4mr1816791466b.25.1798851745211; Fri, 01 Jan 2027
- 17:02:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Apt55nol
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=LQM4WfvGRrSGPP8gewIaVfNxRpygl0gLm3s6LRNYN9Y=;
+	b=Apt55noldZji5XuB7RvL4KPydXcpIgRXblAvJ0pjRSunYKAlUnpbLz89KY0y+m
+	azcHt5jP9eCqkFhG7B8tBcPPw7zJjAL4ega0EBrj22iUpD1+B8VfLNJNVQBgltkz
+	1NeY+zCLdX+gKyJ3/boosOWkW4OWKUOeYIg+Iq4XzhFX8=
+Received: from [IPV6:2409:8900:1fd7:d05e:9270:2749:f491:97da] (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAnVBvNWDhrKdGhOQ--.55037S2;
+	Sat, 02 Jan 2027 09:54:23 +0800 (CST)
+Message-ID: <25c8ebc3-15f1-400f-87a6-7adf3ac7a320@163.com>
+Date: Sat, 2 Jan 2027 09:54:21 +0800
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -59,34 +54,85 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101103427.3388463-1-baolin.liu@linux.dev>
- <20270101103427.3388463-2-baolin.liu@linux.dev> <0af04237-dcf4-4202-bcdb-a08fff810b61@linux.dev>
-In-Reply-To: <0af04237-dcf4-4202-bcdb-a08fff810b61@linux.dev>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 2 Jan 2027 10:02:12 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9LtaGsEB1wHxbsFrOemKO2is6Yyc56Uu6Ra1DreWL3sA@mail.gmail.com>
-X-Gm-Features: Aa3M54oaIo9rYL_uppCNAy7PBtxhzO5TaNfG4tBodGZaS1h0msZbrdo2bOfv37I
-Message-ID: <CAKYAXd9LtaGsEB1wHxbsFrOemKO2is6Yyc56Uu6Ra1DreWL3sA@mail.gmail.com>
-Subject: Re: [PATCH v6 01/10] ntfs: read compression units without the block
- device page cache
-To: "baolin.liu@linux.dev" <baolin.liu@linux.dev>
-Cc: hyc.lee@gmail.com, Ernest Borowski <ernest.borowski.git@proton.me>, ntfs@lists.linux.dev, 
-	Baolin Liu <liubaolin@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 00/16] ntfs: compressed write fixes
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: ernest.borowski.git@proton.me, Hyunchul Lee <hyc.lee@gmail.com>,
+ ntfs@lists.linux.dev, stable@vger.kernel.org,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
+ <47edb7f6-5fcf-46d8-a5bc-bfd04073630f@163.com>
+ <CAKYAXd-YSrQQOOVyKAypSTR5kXGCXKnwxRxk0OeKH+oh6SA_0w@mail.gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <CAKYAXd-YSrQQOOVyKAypSTR5kXGCXKnwxRxk0OeKH+oh6SA_0w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgAnVBvNWDhrKdGhOQ--.55037S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWFWUAw4xXw4DAF4xGF45ZFb_yoW5Ww1rpr
+	WagasxKw1DJr1kAr9Fvr4xXayF9ws2yryrXr1FgFWrCFZ0kr4IqFZ7Kr4v9F1jkr93Gw4D
+	uFWY93s7uFn8AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR-o7iUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Q8y-Gs4WM9OOQAA3b
 
-> Hi Namjae and Hyunchul,
->     Ernest's "compressed write fixes" series
-> (https://lore.kernel.org/all/20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me/)
-> says one of its reproducers needs 01/10 of this large folio series and
-> asks to be taken together with it; the Sashiko comment on its 12/16 is
-> about stale pages in the block device page cache as well.
->     My 01/10,"ntfs: read compression units without the block device page
-> cache",
-> stands alone: it has its own Fixes: tag and no open Sashiko comment,
-> applies and builds on ntfs-next 8f2594c03330 by itself, and does not
-> conflict with the compressed write fixes series in either order.
->     If the review of my 01/10 finds nothing, could it go into ntfs-next
-> first,
-> before the rest of this large folio series and before the compressed
-> write fixes series?
-Done. Thanks!
+
+
+在 2027/1/2 09:00, Namjae Jeon 写道:
+> On Fri, Jan 1, 2027 at 10:55 PM liubaolin <liubaolin12138@163.com> wrote:
+>>
+>>
+>>
+>> 在 2027/1/1 01:11, Ernest Borowski via B4 Relay 写道:
+>>> Writing to a compressed file on a volume whose free space is fragmented
+>>> overwrites other files, directory index blocks and MFT records.
+>>> ntfs_write_cb() asks for one contiguous run, gets a shorter one, and
+>>> still writes the whole compression block there. Patch 3 fixes that, and
+>>> the other patches fix bugs found while testing it.
+>>>
+>>> The reproducers are in https://github.com/xerrni/linux-ntfs
+>>> (tests/*compressed_*.sh and tests/ntfs_punch_hole_errors.sh). One
+>>> of them, ntfs_compressed_reread, needs patch 1 of Baolin Liu's large
+>>> folio series [2]. That patch applies on top of this series as it is.
+>>> Please take it together with this series, which lets some writes succeed
+>>> that fail today and that depend on correct reads. The series applies
+>>
+>> Hi Ernest,
+>>      [2] is v4 of that series; it is at v6 now, and its patch 1 is
+>> 20270101103427.3388463-2-baolin.liu@linux.dev, changed since v4 and
+>> with no open Sashiko comment.  It also takes the compressed reads off
+>> the block device page cache, which is where the Sashiko comment on
+>> 12/16 comes from.  On today's ntfs-next, 8f2594c03330, this series and
+>> that patch do not conflict in either order; only 01/16 fails to apply,
+>> against "lock named streams and base inodes in rename order" in ea.c
+>> and file.c, with or without that patch.
+>>      Namjae, taking 01/10 of my series before this one is fine with me.
+> Thanks for checking both series and pointing out that your patch fixes
+> the issue reported by Sashiko on 12/16!
+> I have applied your 1/10 and Ernest's 16 patches to #ntfs-next after
+> fixing conflicts.
+
+Hi Ernest,
+    My 01/10 only takes care of the Critical comment on 12/16.
+Namjae has already merged it together with your series, so what Sashiko 
+raised on
+the other patches is in ntfs-next now and still needs to be dealt
+with:
+- 04/16: when ntfs_cluster_alloc() fails after the reservation, its
+   error path sets vol->dirty_clusters to 0, so the clusters reserved
+   for the delayed allocation of other files count as free again.  With
+   the runlist allocation in that call made to fail, the 16 clusters
+   reserved by a 64 KiB buffered write to another file disappear while
+   that write is still dirty.  The check and the reservation are also
+   not atomic against those writers, which do not take lcnbmp_lock,
+   and Sashiko counted the extra lcnbmp_lock round trip.
+- 12/16: the Medium one, the synchronous write of the resident data
+   in __ntfs_attr_make_non_resident() under mrec_lock and
+   ni->runlist.lock.
+- 14/16: ntfs_range_has_clusters() reads ni->runlist.rl without the
+   lock, which FIEMAP replaces under it.
+
+    Could you send separate follow-up patches for them?
+
+Thanks,
+Baolin
+
