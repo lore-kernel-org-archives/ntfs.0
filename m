@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798891457;
-	b=oCtLLi4/B+NbDDuriTe30kiT9awlXJOpG36lgcWsZRZpA6W3BmKl6g+Z1IaAe9gsFDXQ
-	 UZyYkKODEFKM62Le7T+eGbne43YtiqvPAX0rXDprrZPCubd91EXD6ImdHYcYIn5r5J4ae
-	 W5YYZpPJLTdR2twxSbBp1FhwXY2x7HUo8z9oFUluxaIBueqA3gafGMCoxgq0fnZZqRXdI
-	 zE58BBV9h0eIpGVdSNabNNrR06xyEgUy2yCR7/2lkwS0ovZ+jPmpCx/Xmg+Izwit5gctY
-	 a6EMZspB3BZ0o/xxeyiabPXRojVhf8BUOrtzEhrW8amoZ3Afrp41y4O93jkkcurl3/A==
+	t=1798891540;
+	b=F+qwFaMn37mBGmdsV3hReO0QL1Ht8YP8rrVDJflfXkLtwJNeGpRIml5QWlKDu971Z5im
+	 vb71/1b2+GKDp5G+KCYgSUBJgeHO6BGKKyv79tNISZVte/E1Af4a6SK6SrRiwtW+lGamc
+	 YAj6TJuQqIRsTOD3phwoU+ezpbh7i/v4pwY1iy5Em38ems63N2S63SISTQ+JLIHxUN2x1
+	 42UTvKUAJ4p+A1SIr6wtFKmFNQVOyx9vMKLKuGvNqRd3nt5UNohqQRXLYg2HhSzCvP7Rw
+	 RWVJcZx4J2LdY8sqcQTYEdQ6Z38Q1ccheaxHef3tv2D1K+3/SUuV4eGXMRXoEauQ7ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798891457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891540;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lxSfCKoFhMvHFfeMs7RQCTWjF0D2H7zcJotWAQDNDiQ=;
-	b=Pmxyjz4o6Xuyrl2OCciV9+F3fmxPnifDkfbGz/hXfXsxkboByyxxzmN2E4aH/jUZnt78
-	 eNLZwPEBJScjeJuB1TxkqGLfcSEemY4TGZ3HJqpjGFqo0EQWxje3J9v/AD1CiGF4HmHA9
-	 Vnd042Lj+qPPFpKt2Ya8I7l7Zsaznn49NBytHn4JrgcEdh26btVZa7XZ7O8rlbY4nTPxO
-	 zspOyH/VQl6w7x3HBn9nU1BsG2/mQYC3E4bwntyR8w1Y4S9Upiolfuysxj6eeqIQALqxk
-	 QM8Jo5JP0/XkD+dLY5D1VPbkML8OZhMhHXsUtq/pPv+blFbY/5WTMqEz4O7rhyyS9/Q==
+	bh=SO3tXapyL6jO1dmA/RLmgd4+fPMWsag7iVCKTqUFEBk=;
+	b=Gq86+vV0yOk7GSirnTpNmMGQHvaTXiYUZpfNVqfUP9AzLtGwg5vRu6mJlWshWPXiYWN7
+	 pGA6PSznkDvQSCpOP58X0DsZHF/OhyM0ZyKJNgxk1jwhvZn0k44Fz8/HYAvFctDWo7orH
+	 bkg5FdLu+I3CpOQ9jrFb8SnfyKU6LsfXURmVIkSvhj9T6bkPiPV8u9mOdkcE5BJ7PIXtE
+	 Om5PC3sD0en4LqJVAvLR4+H7Xu7rpWrHCI+E39VzKzqq8JJ6lGr2K9b3gAhroNfu8alWM
+	 j4lNw4yOrlGIJJq6UQv4JffXcj8j27sET2xPp2lW6o1zpiU4cPLDKR42bLKpP7/++XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpEFDY2e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA2gBRTq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F6A606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 12:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F75606A683
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 12:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpEFDY2e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1948E1F000CA;
-	Sat,  2 Jan 2027 12:04:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA2gBRTq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6F461F000C4;
+	Sat,  2 Jan 2027 12:05:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798891457;
-	bh=lxSfCKoFhMvHFfeMs7RQCTWjF0D2H7zcJotWAQDNDiQ=;
+	s=k20260515; t=1798891540;
+	bh=SO3tXapyL6jO1dmA/RLmgd4+fPMWsag7iVCKTqUFEBk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kpEFDY2eM257gBrHRDynh9dJsIYpyuiNLnv8zOP5B693qyNGIG0J8j1OoSrwwtj19
-	 0nHfaXvAgH9rp1lFLjaYYt3h9R+LRNWLltRGaiye7r6kPtmA6emsVvKzulFdbYgidv
-	 9lQI1SBR4lmCedKGwHmXm6GGa62TMAUDFyIrmX92V4BppTJyird0XbKNasBFVKnYb0
-	 HFPRXUYh9e8fabRvOUvogwAZzMLyYI6K/4xpKQzZFvGckn+W+xsT0h88D2WzHuPHeo
-	 0T0+IlkZah3fOwnmipVlqQCPDUJVNqTZjvIqoW7Q4pER1PTt0mWvUR+oLC+jEd4Fo/
-	 Vxgl/CKlWXE5A==
-Message-ID: <sashiko-outbox-295389@kernel.org>
+	b=aA2gBRTqoH1Xg5xlMIhEySn0Lw4N/ukWrKKpG0oyS0GeA/5w1zkyFqcXo/BjkT5YO
+	 0H/tYGbMLlF0o9fCyvMtf+n0aXIlA+yYB2gy8Ge92h3+Emkq6sZ0ja742e/a/UT2+u
+	 qniQuHcPUojZ3XrsMImJRKdf96B/FJWT4XWKohlvRA/c9IiFOFQm5RzjdmPeXw3KSU
+	 jdKuOwBVzcdaJhhXQCKezr63e4Xm/FaaebCMt4uPLEFo/DTEwsdAGxQTzu4tsXV7cK
+	 tT0OzztnSmTVc8jnSUZBXO47CJqQRqXKBruphJjYtvCNteJOuKShLijBW5DEK2fhoy
+	 jans4mzJ/PDYg==
+Message-ID: <sashiko-outbox-295394@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] ntfs: return errors of the parent folder from
- fsync()
+Subject: Re: [PATCH 1/3] ntfs: write a new index block before anything leads
+ to it
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Richard Varone" <rich.varone271@gmail.com>
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20270102115019.3681656-4-rich.varone271@gmail.com>
+In-Reply-To: <20270102115019.3681656-2-rich.varone271@gmail.com>
 References: <CAKYAXd8orJfSG4-Snmk-YjRzUrrZeDTB_GmYkJUZfYDGvDQaiA@mail.gmail.com>
  <20270102115019.3681656-1-rich.varone271@gmail.com>
- <20270102115019.3681656-4-rich.varone271@gmail.com>
+ <20270102115019.3681656-2-rich.varone271@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -62,121 +62,129 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 12:04:16 +0000
+Date: Sat, 02 Jan 2027 12:05:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ntfs: concurrent ntfs_index_writepages() can swallow EIO and
-  advance splits
-- [Medium] ntfs: removing I_SYNC causes O(N) synchronous MFT writes on
-  concurrent fsync()
-- [Medium] ntfs: concurrent fsync() race on single-consumer parent index
-  error flags
+- [Medium] ntfs: ntfs_ib_write_new() truncates ia_ni to pos instead of
+  pre-write i_size
+- [Medium] ntfs: ntfs_ib_write_new() holds rename and $Extend locks
+  across sync bio wait
+- [Medium] ntfs: sync write in ntfs_ib_write_new() serializes per-extent
+  single-bvec bios
+- [Low] ntfs: ntfs_ib_write_new() flushes adjacent blocks if block_size
+  < sector_size
 --
 
-commit d883f95052093effe2f899e94a723e6b67b6dcd3
+commit be4a4dd6c75a215e958b6d63ca7e38765890cab9
 Author: Richard Varone <rich.varone271@gmail.com>
 
-ntfs: return errors of the parent folder from fsync()
+ntfs: write a new index block before anything leads to it
 
-This commit replaces write_inode_now(ia_vi, 1) with
-filemap_write_and_wait(ia_vi->i_mapping) and propagates errors from
-writing the parent directory's index and MFT record in ntfs_dir_fsync()
-and ntfs_file_fsync().
+This commit adds ntfs_ib_write_new() and uses it in ntfs_ib_copy_tail() and
+ntfs_ir_reparent() to synchronously write new index blocks that extend
+$INDEX_ALLOCATION, truncating the attribute back if the write fails.
 
-> diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-> index 6106ca727215e..dbb91280c9e46 100644
-> --- a/fs/ntfs/dir.c
-> +++ b/fs/ntfs/dir.c
+Link: https://lore.kernel.org/all/20270101230052.206241-1-rich.varone271@gm=
+ail.com/
 
-[ ... ]
+> diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
+> index a294fb3491b78..5d4f449cdb44c 100644
+> --- a/fs/ntfs/index.c
+> +++ b/fs/ntfs/index.c
+> @@ -149,6 +149,33 @@ static int ntfs_ib_write(struct ntfs_index_context *=
+icx, struct index_block *ib)
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * Write a new block at the end of the index at once: what leads to it c=
+an go to
+> + * disk at any time after this.  A block that was in use before has to w=
+ait for
+> + * the next writeback, as the index on disk can still need its old entri=
+es.
+> + */
+> +static int ntfs_ib_write_new(struct ntfs_index_context *icx,
+> +			     struct index_block *ib)
+> +{
+> +	s64 pos =3D ntfs_ib_vcn_to_pos(icx, le64_to_cpu(ib->index_block_vcn));
+> +	int err;
+> +
+> +	err =3D ntfs_icx_ia_ensure(icx);
+> +	if (err)
+> +		return err;
+> +
+> +	icx->sync_write =3D pos >=3D i_size_read(VFS_I(icx->ia_ni));
 
-> @@ -1221,9 +1221,13 @@ static int ntfs_dir_fsync(struct file *filp, loff_=
-t start, loff_t end,
->  			iput(parent_vi);
->  			continue;
->  		}
-> -		write_inode_now(ia_vi, 1);
-> +		err =3D filemap_write_and_wait(ia_vi->i_mapping);
-> +		if (err && !ret)
-> +			ret =3D err;
->  		iput(ia_vi);
+[Severity: Low]
+Can this flush an adjacent dirty in-use index block to disk when
+icx->block_size is smaller than vol->sector_size?
 
-[Severity: Medium]
-Can concurrent fsync() callers now race in ntfs_index_writepages(),
-discard an -EIO, and falsely advance dir->index_splits_done?
+Per-index validation in ntfs_index_lookup() and ntfs_read_locked_inode()
+only checks block_size against NTFS_BLOCK_SIZE (512), not vol->sector_size.
+On a volume with larger sectors, __ntfs_inode_non_resident_attr_pwrite()
+rounds offset down to vol->sector_size.
 
-Replacing write_inode_now(ia_vi, 1) with
-filemap_write_and_wait(ia_vi->i_mapping) here and in ntfs_file_fsync()
-drops the I_SYNC serialization that writeback_single_inode() previously
-provided.  When a directory has an uncompleted split
-(dir->index_splits !=3D dir->index_splits_done), two concurrent callers can
-now interleave in ntfs_index_writepages():
-
-CPU0                                CPU1
-ntfs_index_writepages()             ntfs_index_writepages()
-  lock(&dir->mrec_lock)
-  ntfs_write_split_records(dir)       lock(&dir->mrec_lock)  (blocks)
-  iomap_writepages(wpc)
-  unlock(&dir->mrec_lock)
-  filemap_fdatawait_keep_errors()     (acquires dir->mrec_lock)
-                                      ntfs_write_split_records(dir)
-  <index BIO fails with -EIO;
-   sets wb_err, leaves folio clean>
-  err =3D -EIO
-  lock(&dir->mrec_lock)  (blocks)
-                                      errseq_check_and_advance(..., &since)
-                                        <-- advances past -EIO, discards it
-                                      iomap_writepages(wpc)  (nothing dirty)
-                                      unlock(&dir->mrec_lock)
-                                      filemap_fdatawait_keep_errors()
-                                      err =3D errseq_check_and_advance() ->=
- 0
-                                      lock(&dir->mrec_lock)
-                                      dir->index_splits_done =3D splits
-                                        <-- falsely advances splits
-
-Under the default ON_ERRORS_CONTINUE mount policy, CPU0's NVolSetErrors()
-does not halt the volume, so dir->index_splits_done remains falsely
-advanced and CPU1 returns 0 from ntfs_index_writepages().  Later writes
-then take the unordered fast path, risking lost directory entries on power
-loss.
+A synchronous write at pos can therefore flush a preceding dirty block in
+the same sector ahead of the MFT record.  Rejecting block_size smaller than
+vol->sector_size during index validation, or aligning i_size up to
+vol->sector_size before comparing with pos, would avoid this.
 
 [Severity: Medium]
-Does dropping I_SYNC serialization here and in ntfs_file_fsync() also
-amplify one directory index split into O(N) synchronous MFT writes under
-concurrent fsync()?
+Does waiting on submit_bio_wait() here stall locks wider than the folder's
+mrec_lock?
 
-While one caller runs ntfs_write_split_records(dir) inside
-ntfs_index_writepages(), PAGECACHE_TAG_DIRTY remains set on ia_vi, so
-other concurrent fsync() callers enter ntfs_index_writepages() and queue
-on dir->mrec_lock.  When the first caller drops dir->mrec_lock to wait
-for index block I/O before updating dir->index_splits_done, the next
-waiter still sees splits !=3D dir->index_splits_done and repeats
-ntfs_write_split_records(dir).
+Cross-directory ntfs_rename() calls __ntfs_link() and ntfs_delete() while
+VFS holds the superblock-wide s_vfs_rename_mutex.  Updates to
+$Extend/$Reparse and $Extend/$ObjId also hold their singleton mrec_locks
+across ntfs_ie_add() and ntfs_index_rm().
 
-Because ntfs_write_split_records() unconditionally marks the base and
-extent MFT records dirty and issues synchronous write_mft_record() disk
-I/O while holding dir->mrec_lock and dir->extent_lock, each queued caller
-repeats the full synchronous MFT write pass, stalling directory lookups,
-creates, unlinks, and concurrent fsync() calls.
+Cascading splits in ntfs_ib_split() can issue several sequential
+synchronous writes in one syscall, stalling all cross-directory renames or
+volume-wide reparse and object-id updates on a busy disk.
+
+> +	err =3D ntfs_ib_write(icx, ib);
 
 [Severity: Medium]
-Can concurrent fsync() calls in the same directory still lose a parent
-index writeback error because filemap_write_and_wait() consumes
-single-consumer error flags?
+Will routing every extending block through sync=3Dtrue turn a single
+fragmented index block into multiple serialized bio round-trips?
 
-filemap_write_and_wait(ia_vi->i_mapping) reports errors through
-filemap_check_errors(), which clears AS_EIO and AS_ENOSPC with
-test_and_clear_bit().  When two threads concurrently wait on the same
-failing index block writeback in ntfs_dir_fsync() or ntfs_file_fsync(),
-the first waiter clears the flag and returns the error while the second
-sees 0 and can return success from fsync().
+In __ntfs_inode_non_resident_attr_pwrite(), the sync path takes
+down_write(&ni->runlist.lock), maps one contiguous runlist extent, allocates
+a 1-bvec bio, and blocks in submit_bio_wait() before mapping the next
+extent.
 
-Sampling ia_vi->i_mapping->wb_err with errseq_sample() before starting
-writeback and checking it with errseq_check() after waiting would report
-the error to all concurrent waiters.
+When cluster_size < icx->block_size, a fragmented 4 KiB block can take up
+to 8 serialized disk round-trips under the caller's locks.  On 16 KiB or
+64 KiB PAGE_SIZE kernels, each extending block also issues an isolated
+synchronous bio instead of coalescing per folio during writeback.
+
+> +	/*
+> +	 * Take the block off the index, or the next try treats it as one in
+> +	 * use.
+> +	 */
+> +	if (err && icx->sync_write && pos < i_size_read(VFS_I(icx->ia_ni)))
+> +		ntfs_attr_truncate(icx->ia_ni, pos);
+
+[Severity: Medium]
+Should this truncate icx->ia_ni back to its pre-write i_size rather than
+pos?
+
+If a prior failed write left a $BITMAP bit set past i_size (such as when
+ntfs_ibm_clear() fails in ntfs_ib_split() or ntfs_ir_reparent(), where its
+return value is ignored), the next allocation has pos > old_i_size.
+
+Because AT_INDEX_ALLOCATION does not use sparse holes,
+ntfs_non_resident_attr_expand() allocates real disk clusters across
+[old_i_size, pos + block_size) and raises i_size and initialized_size.
+
+When ntfs_ib_write() then fails, truncating only to pos leaks the clusters
+in [old_i_size, pos) and leaves uninitialized blocks marked initialized in
+$INDEX_ALLOCATION.  Saving old_size =3D i_size_read(VFS_I(icx->ia_ni)) befo=
+re
+ntfs_ib_write() and truncating back to old_size handles both cases.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102115019.3681=
-656-1-rich.varone271@gmail.com?part=3D3
+656-1-rich.varone271@gmail.com?part=3D1
