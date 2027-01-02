@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890082;
-	b=tC8zVz/5uBjgpIFnrYpbM8OMSSABoXlPAHhoZvLdmTxXQplruTdGsLrPTBPu6NS+q2as
-	 wUalQ2yA5sR3Q44BTNiNT4LkdL7da5LFEg7ERkuigc84NW8TS/wp4dfaXd5T3eaOoNJfp
-	 mg7iTDRc6R98/swsdNNDpncgHkmaDIbRvrictxxMpsXsGYwUBkRhmC5RQjJJJkPVNvMJs
-	 bN3fnWueoL0nlJgLyse5AGYYlg8oPuk1OBGpN9FX6SQ+LMjRdUdmd2yNNNIernKxkUkX1
-	 63kgl2rF28hTsbBg1YPENaZrYZWMEkUBVtJg/DnbE+RMCMi4HVvSaOOq7wauNygGHsg==
+	t=1798890315;
+	b=ARX09suKiaQ51jZ/CZM/joJd3BsqfQnk1Q6COWCnGglp6CUzjo3iDHQJg/fdi0mLOhF1
+	 bqsBm0o09ZiN5z+/CwrrAS5B0oDeVY5vsl6gEDf7shMMYiKRJmIwfU/BQTj6U3v1se5CO
+	 YKClbf1v2SOIlsgQ5dZfGJ0VaeVpbRI8GEmLyz5/RFOcNNnjRrtl1Kugk+Qbsydv4HQzW
+	 fuR7qyu5wM24pfPUIS8fS+//VPvL5+ziHxBqFR48ph0XNKq9murQwK1S8WSyJNNrm3Xb9
+	 Ca3wMUWo/9bMILFlAdVesoq7KL1voRI1KMKSLFy0Og8ODMrGKr13BSwoYuX8DMVDHqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890315;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kl+f6FvIe0eMxXbD/ekyu+wRieYgJ3OtEySP5LAR4XA=;
-	b=mn2024rE09G6Icf8ncn9ZwaJiBwIUqAOdDkKDq7NYFyP1saDQGqZCrkvIxpc2JfA7y/B
-	 ILSAaHXGmJJRtKcgqnLTslcvnaTNs3UNXsMEAf+Uy0vfkO8PkyToJeEX1303A3M67q2li
-	 D+QaMe5k/n+bNa8XpBqmuNsvsvkqlFud852twHDMkodwoDibTNF8j4lLUy6CeH3AISJ9s
-	 2nlYZhjrKf1bQWD6NqfUCRoZEUZ8Ed6tepFxAg58Y4U/cF07YswtWaEdoc0I421CWLId3
-	 OxCDqv54p6YuGijvTfgNlOVc4J/LMRKcNiEvS9KkcMG5eyBJeH8kWx48loxXQUJOWXA==
+	bh=/waGHlrrkGvGBtjKxYrSvlcJwUVk21Xz5lbds5sEjfs=;
+	b=vKfOlJH05izAkzUtvD73SMn8U7j9ayp48woQCZOSC0vEgO/S6CHGtRRF1GiFBFgOEI4B
+	 E8fIxr8y3XPSq+7U3fIliNj+/moRb6ZwdcVZudav+aHGVdorJ/3jRAWMrHJQkuQ9SjfWe
+	 CgZNWIrWp9WmUTrCyR+/ornDZNc6jlv3moTQPYPwm+WzWPE/lkcPukoRpzKfdQaFmHid0
+	 26zUNnl6w7BwTKEVzTzQUVSw554bJ+intO4Ao7f8l9wSLQ6NApqjrbaTdbzKebhNCO67I
+	 EhXIFGJDCX/D/hHwgVFWGBMd47uc2a6G10Q85bziMiJN3iV/jHtPFKO2m38ADapI/LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9Pouncz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJEWpCvL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEC4606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DA7606A31F
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9Pouncz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38AD61F000C4;
-	Sat,  2 Jan 2027 11:41:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJEWpCvL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2453C1F000C4;
+	Sat,  2 Jan 2027 11:45:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890082;
-	bh=kl+f6FvIe0eMxXbD/ekyu+wRieYgJ3OtEySP5LAR4XA=;
+	s=k20260515; t=1798890315;
+	bh=/waGHlrrkGvGBtjKxYrSvlcJwUVk21Xz5lbds5sEjfs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K9PounczIYk908pXEHPPdW+Daq+BR2mGjb0BTurNMDUAEpz2ObVLdbFJoGSceU1Fe
-	 NHrtuZLlJv7W9oVLbhSmkag2Ojad/W7I4p5ZJ98vlybNBajo8tw24wLgKTSMELtXwK
-	 P8C8s/GnJMd9s5WI2RHqy9yOAUPDZ9QI9FxjD1Hd3Oc206PLpcHwHyxh1+qeQYkyIk
-	 fiNjYqqD/LB+T2ta6QZfwS1zdempU+ggGbZwBVX6C5ZwkBalz5Ax0CktAlW9xe1ayo
-	 VyVxniHrcLkxn4PXqR7VqyMJSIeHD4Ir9i4sOEfbTBtkNjcugLMJEa4ZeIFCevHu4E
-	 li/AVRXsPv9SA==
-Message-ID: <sashiko-outbox-295359@kernel.org>
+	b=IJEWpCvLTycPFF89ENgyFacv2sWdb3S9zC18WVdu36/uyd0oQ0XxOrCaMdEHgcH6e
+	 V9X2Ov3bFU4k3hcfSQjs7iJ6MxMtDC2jDuqEZnxQDfvi0vmjIa64hqh82TEhW+9rDh
+	 Ysbs7oJTM7nfMC8bVYgIBhII+ftVQZTkMpUzn3DZD70pbMh5mKJ3Akhd0tif2WH+MZ
+	 OzhkNKMO4aOIwRS/WR5XuJwNguSnWqsiIDpOCK0erWjhiWlqSvUMD8ScBp07yMhW9b
+	 CECbOvvJ6MRwy9jqA3Ultuo8KU+VTUPPqgniQ8dR5XOFPhXeZMZzOtmfJKCNMUUJBA
+	 md6Ks+JlP8x6g==
+Message-ID: <sashiko-outbox-295366@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ntfs: report physical address of resident extents in
- fiemap
+Subject: Re: [PATCH v2 2/2] ntfs: enable cgroup-aware writeback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: baolin.liu@linux.dev
 Cc: ntfs@lists.linux.dev
-In-Reply-To: <20270102112752.3930769-1-baolin.liu@linux.dev>
-References: <20261224151752.665884-1-baolin.liu@linux.dev>
- <20270102112752.3930769-1-baolin.liu@linux.dev>
+In-Reply-To: <bf57b659557f96622880b4bae4ff250a3861a43c.1798888824.git.liubaolin@kylinos.cn>
+References: <20261224151809.665945-1-baolin.liu@linux.dev>
+ <cover.1798888824.git.liubaolin@kylinos.cn>
+ <bf57b659557f96622880b4bae4ff250a3861a43c.1798888824.git.liubaolin@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ntfs@lists.linux.dev
@@ -61,212 +61,143 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 11:41:21 +0000
+Date: Sat, 02 Jan 2027 11:45:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] ntfs: holding mrec_lock across copy_to_user() in
-  ntfs_fiemap_iomap_begin()
-- [Medium] ntfs: resident fiemap omits FIEMAP_EXTENT_ENCODED for
-  MST-fixed MFT data
-- [Medium] ntfs: ntfs_read_iomap_begin_resident() uses base_ni->mft_no
-  for extent MFT
-- [Medium] ntfs: off-by-one cluster adjacency check in
-  ntfs_read_iomap_begin_resident()
-- [Low] ntfs: repeated MFT runlist lock and linear scan in resident
-  fiemap
+- [High] ntfs: directory and non-stream metadata inodes miss
+  AS_NO_CGROUP_WRITEBACK
+- [Medium] ntfs: attribute inodes loaded in ntfs_read_locked_inode()
+  miss cgroup opt-out
+- [Low] ntfs: S_ISREG check in ntfs_is_system_file() bypassed by crafted
+  mode bits
+- [Low] ntfs: comment in ntfs_read_inode_mount() contradicts
+  ntfs_read_locked_inode()
 --
 
-commit 6d861a8f654668d37338903529b953ca9a2dc687
+commit 080bfea46ad824059f32ffb44f7abf0de596b964
 Author: Baolin Liu <liubaolin@kylinos.cn>
 
-ntfs: report physical address of resident extents in fiemap
+ntfs: enable cgroup-aware writeback
 
-This commit adds a dedicated iomap begin callback for fiemap so that
-resident NTFS attributes report their on-disk byte offset inside the $MFT
-data attribute instead of physical address 0, splitting extents where MFT
-record clusters are not contiguous.
+This commit sets SB_I_CGROUPWB on NTFS superblocks and marks system files
+and their attribute and index inodes with AS_NO_CGROUP_WRITEBACK so metadata
+writeback stays on the root bdi_writeback.
 
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index 5a1a51e1c795a..226398cca3ec6 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-> @@ -80,8 +80,28 @@ const struct iomap_write_ops ntfs_iomap_folio_ops =3D {
->  	.put_folio =3D ntfs_iomap_put_folio,
->  };
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 41f4027a9e74c..b2461e6986523 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -765,6 +765,24 @@ static bool ntfs_sparse_compression_unit_invalid(str=
+uct inode *vi,
+>  	return true;
+>  }
 > =20
 > +/*
-> + * ntfs_mft_lcn - look up the cluster holding a byte of an MFT record
-> + * @vol:		volume the record belongs to
-> + * @file_ofs:		byte offset into $MFT
+> + * ntfs_is_system_file - check whether an inode is maintained by the dri=
+ver
+> + * @ni:		ntfs inode; for an attribute inode its base inode is used
 > + *
-> + * Return the logical cluster number, or a negative LCN_ code.
+> + * System files such as $MFT and $Bitmap hold filesystem metadata rather=
+ than
+> + * file data.  They are the files that ntfs_read_locked_inode() makes
+> + * immutable: $Extend with its contents, and the regular files below the
+> + * first user file, which leaves out the root directory.
 > + */
-> +static s64 ntfs_mft_lcn(struct ntfs_volume *vol, u64 file_ofs)
+> +static bool ntfs_is_system_file(struct ntfs_inode *ni)
 > +{
-> +	struct ntfs_inode *mft_ni =3D NTFS_I(vol->mft_ino);
-> +	s64 vcn =3D ntfs_bytes_to_cluster(vol, file_ofs);
-> +	s64 lcn;
+> +	if (NInoAttr(ni))
+> +		ni =3D ni->ext.base_ntfs_ino;
 > +
-> +	down_read(&mft_ni->runlist.lock);
-> +	lcn =3D ntfs_attr_vcn_to_lcn_nolock(mft_ni, vcn, false);
-> +	up_read(&mft_ni->runlist.lock);
-> +	return lcn;
+> +	return NInoExtendSys(ni) || ni->mft_no =3D=3D FILE_Extend ||
+> +	       (ni->mft_no < FILE_first_user && S_ISREG(VFS_I(ni)->i_mode));
 > +}
 
 [Severity: Low]
-Can this avoid taking mft_ni->runlist.lock and linearly scanning the $MFT
-runlist on every cluster in the loop below?
+Can a crafted $LXMOD EA on a fixed system file bypass S_ISREG() here?
 
-ntfs_attr_vcn_to_lcn_nolock() calls ntfs_rl_vcn_to_lcn(), which walks from
-rl[0] on each lookup.  When vol->cluster_size < vol->mft_record_size,
-calling ntfs_mft_lcn() per cluster repeats both the linear scan and the
-volume-global rw_semaphore round-trip.  Holding mft_ni->runlist.lock once
-and using __ntfs_attr_find_vcn_nolock() would give rl->length directly via
-binary search.
+If an image sets non-S_IFREG file-type bits such as S_IFIFO in $LXMOD on
+$Bitmap, ntfs_ea_get_wsl_inode() loads those bits into i_mode and ORing
+S_IFREG in ntfs_read_locked_inode() leaves S_ISREG() false.
 
-[ ... ]
-
-> @@ -132,6 +152,59 @@ static int ntfs_read_iomap_begin_resident(struct ino=
-de *inode, loff_t offset, lo
->  	iomap->inline_data =3D kattr;
->  	iomap->offset =3D 0;
->  	iomap->length =3D attr_len;
-> +	if (fiemap) {
-> +		/*
-> +		 * A resident value is stored inside an MFT record, that is in
-> +		 * the $MFT data attribute.  Report where the part of the value
-> +		 * starting at @offset lies.  With clusters smaller than an MFT
-> +		 * record the record can occupy clusters that are not adjacent,
-> +		 * so follow the clusters of the record and end the mapping
-> +		 * where they stop being adjacent on disk.
-> +		 *
-> +		 * On disk the last two bytes of every 512-byte sector of the
-> +		 * record hold the update sequence number in place of file
-> +		 * data, so the reported range is not a verbatim copy of the
-> +		 * data across sector ends.  The extent is reported as data
-> +		 * that is inline with metadata.
-> +		 */
-
-[Severity: Medium]
-Does reporting this on-disk offset without FIEMAP_EXTENT_ENCODED violate
-the FIEMAP contract?
-
-Documentation/filesystems/fiemap.rst allows applications to read extent
-data directly from an unmounted block device whenever
-FIEMAP_EXTENT_ENCODED is clear.  Because pre_write_mst_fixup() overwrites
-the last two bytes of every 512-byte MFT sector on disk with the update
-sequence number, an offline consumer reading fe_physical for a resident
-file that crosses a sector boundary silently gets corrupted bytes.
-
-iomap_to_fiemap() only sets FIEMAP_EXTENT_DATA_INLINE for IOMAP_INLINE.
-Handling resident inodes directly in ntfs_fiemap() with
-fiemap_fill_next_extent() (or adding an iomap flag for
-FIEMAP_EXTENT_ENCODED) would let ntfs set FIEMAP_EXTENT_ENCODED.
-
-> +		struct ntfs_volume *vol =3D base_ni->vol;
-> +		u64 file_ofs =3D ((u64)base_ni->mft_no << vol->mft_record_size_bits) +
-> +			       ((u8 *)kattr - (u8 *)ctx->mrec) + offset;
-
-[Severity: Medium]
-Should this use ctx->ntfs_ino->mft_no instead of base_ni->mft_no?
-
-When a resident attribute lives in an extent MFT record via an
-ATTRIBUTE_LIST, ntfs_attr_lookup() -> ntfs_external_attr_find() updates
-ctx->mrec and ctx->ntfs_ino to the extent record while base_ni still
-points to the base record.  Combining base_ni->mft_no with an offset
-inside ctx->mrec then reports fe_physical inside the wrong MFT record and
-checks contiguity against the base record's clusters.
-
-> +		loff_t len =3D min_t(loff_t, attr_len - offset,
-> +				   vol->cluster_size -
-> +				   ntfs_bytes_to_cluster_off(vol, file_ofs));
-> +		s64 lcn;
-> +
-> +		lcn =3D ntfs_mft_lcn(vol, file_ofs);
-> +		if (lcn < 0) {
-> +			err =3D lcn =3D=3D LCN_ENOMEM ? -ENOMEM : -EIO;
-> +			goto out;
-> +		}
-> +
-> +		/*
-> +		 * @len starts inside the first cluster of the mapping, so the
-> +		 * cluster at @file_ofs + @len is the one after the
-> +		 * @len / cluster_size clusters that follow it.
-> +		 */
-> +		while (len < attr_len - offset) {
-> +			s64 next_lcn =3D ntfs_mft_lcn(vol, file_ofs + len);
-> +
-> +			if (next_lcn < 0) {
-> +				err =3D next_lcn =3D=3D LCN_ENOMEM ? -ENOMEM : -EIO;
-> +				goto out;
-> +			}
-> +			if (next_lcn !=3D lcn + 1 + (len >> vol->cluster_size_bits))
-> +				break;
-> +			len +=3D vol->cluster_size;
-> +		}
-
-[Severity: Medium]
-Is this adjacency check off by one when file_ofs is cluster-aligned?
-
-When ntfs_bytes_to_cluster_off(vol, file_ofs) is 0 and
-attr_len - offset > vol->cluster_size, len starts at vol->cluster_size, so
-lcn + 1 + (len >> vol->cluster_size_bits) evaluates to lcn + 2 on the
-first iteration instead of lcn + 1.  As a result, contiguous clusters are
-spuriously split into single-cluster extents, while a 1-cluster gap
-(next_lcn =3D=3D lcn + 2) is falsely merged into one extent covering the
-unrelated cluster at lcn + 1.
-
-Tracking an expected_lcn starting at lcn + 1 and incrementing it per
-iteration avoids the off-by-one.
+$Bitmap then misses AS_NO_CGROUP_WRITEBACK (and S_IMMUTABLE), allowing its
+writeback to attach to a cgroup.  Checking ni->mft_no !=3D FILE_root instead
+of S_ISREG() avoids trusting on-disk mode bits for fixed system records.
 
 [ ... ]
 
-> @@ -302,6 +376,16 @@ static int ntfs_read_iomap_end(struct inode *inode, =
-loff_t pos, loff_t length,
->  DEFINE_IOMAP_ITER_NEXT_END(ntfs_read_iomap_next, ntfs_read_iomap_begin,
->  		ntfs_read_iomap_end);
+> @@ -1637,6 +1659,8 @@ static int ntfs_read_locked_attr_inode(struct inode=
+ *base_vi, struct inode *vi)
+>  	}
+>  	ni->ext.base_ntfs_ino =3D base_ni;
+>  	ni->nr_extents =3D -1;
+> +	if (ntfs_is_system_file(ni))
+> +		mapping_set_no_cgroup_writeback(vi->i_mapping);
 > =20
-> +static int ntfs_fiemap_iomap_begin(struct inode *inode, loff_t offset, l=
-off_t length,
-> +		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
-> +{
-> +	return __ntfs_read_iomap_begin(inode, offset, length, flags, iomap,
-> +			srcmap, true, true, true);
-> +}
-> +
-> +DEFINE_IOMAP_ITER_NEXT_END(ntfs_fiemap_next, ntfs_fiemap_iomap_begin,
-> +		ntfs_read_iomap_end);
+>  	ntfs_attr_put_search_ctx(ctx);
+>  	unmap_mft_record(base_ni);
+
+[Severity: Medium]
+Will ntfs_is_system_file() evaluate too early for attribute inodes loaded
+during ntfs_read_locked_inode()?
+
+When a system file such as $Bitmap or a $Extend system file has a
+non-resident AT_ATTRIBUTE_LIST, ntfs_read_locked_inode() calls
+load_attribute_list() -> ntfs_attr_iget() before NInoSetExtendSys() and
+S_IFREG have been set on the base inode.
+
+ntfs_is_system_file() then returns false and the attribute inode remains
+cached without AS_NO_CGROUP_WRITEBACK, so later updates via
+ntfs_attrlist_update_locked() attach its writeback to the dirtying cgroup.
+
+> @@ -1917,6 +1941,8 @@ static int ntfs_read_locked_index_inode(struct inod=
+e *base_vi, struct inode *vi)
+>  		goto unm_err_out;
+>  	ni->ext.base_ntfs_ino =3D base_ni;
+>  	ni->nr_extents =3D -1;
+> +	if (ntfs_is_system_file(ni))
+> +		mapping_set_no_cgroup_writeback(vi->i_mapping);
+> =20
+>  	ntfs_debug("Done.");
+>  	return 0;
 
 [Severity: High]
-Can passing keep_mrec_lock =3D true here deadlock on base_ni->mrec_lock?
+Should directory index inodes and non-stream metadata attribute inodes be
+marked with AS_NO_CGROUP_WRITEBACK unconditionally rather than gated on
+ntfs_is_system_file()?
 
-Previously a resident attribute always returned a single extent, so
-fiemap_fill_next_extent() only ran after the iomap_iter() loop exited and
-ntfs_read_iomap_end() had released base_ni->mrec_lock.  Now that a
-resident attribute can split across multiple extents, the second iteration
-returns with base_ni->mrec_lock held and iomap_fiemap_iter() copies the
-previous extent to userspace under that lock:
+Because ntfs_is_system_file() returns false for FILE_root (S_IFDIR) and all
+user directories and files, their AT_INDEX_ALLOCATION and non-stream
+metadata attributes (such as AT_BITMAP and AT_ATTRIBUTE_LIST) remain on
+cgroup writeback.
 
-iomap_fiemap()
-  ntfs_fiemap_iomap_begin()             /* 2nd split extent */
-    mutex_lock(&base_ni->mrec_lock)
-  iomap_fiemap_iter()
-    iomap_to_fiemap() -> fiemap_fill_next_extent()
-      copy_to_user()
-        <page fault on mmap of same file>
-          mmap_read_lock()
-          filemap_fault() -> ntfs_read_folio()
-            ntfs_read_iomap_begin_resident()
-              mutex_lock(&base_ni->mrec_lock)  <-- deadlock
+If a throttled cgroup modifies a shared directory like FILE_root, its index
+and bitmap inodes attach to that cgroup's bdi_writeback.  An unrelated
+cgroup calling fsync() on the directory then blocks in ntfs_dir_fsync()
+while holding inode_lock(vi) across write_inode_now(bmp_vi, ...).
 
-Any unprivileged user with read access can trigger this by passing an
-fm_extents buffer backed by an mmap() of the same resident file, which
-also inverts the mmap_lock -> folio_lock -> mrec_lock ordering.  Since
-iomap_fiemap() never accesses iomap->inline_data, ntfs_fiemap_iomap_begin()
-can pass keep_mrec_lock =3D false and use DEFINE_IOMAP_ITER_NEXT without
-ntfs_read_iomap_end, matching ntfs_seek_iomap_next.
+Index inodes in ntfs_read_locked_index_inode() are always metadata, and
+ntfs_read_locked_attr_inode() can opt out all non-stream attributes
+(!ntfs_inode_is_named_stream(ni)) in addition to ntfs_is_system_file(ni).
+
+> @@ -2137,6 +2163,11 @@ int ntfs_read_inode_mount(struct inode *vi)
+> =20
+>  	/* Provides read_folio() for map_mft_record(). */
+>  	vi->i_mapping->a_ops =3D &ntfs_mft_aops;
+> +	/*
+> +	 * $MFT is not read through ntfs_read_locked_inode(), so mark it
+> +	 * here: its writeback is metadata I/O, not file data.
+> +	 */
+> +	mapping_set_no_cgroup_writeback(vi->i_mapping);
+> =20
+>  	ctx =3D ntfs_attr_get_search_ctx(ni, m);
+>  	if (IS_ERR(ctx)) {
+
+[Severity: Low]
+Is this comment accurate?  ntfs_read_inode_mount() calls
+ntfs_read_locked_inode(vi) on $MFT later in the same function on every
+successful mount, which also calls mapping_set_no_cgroup_writeback().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102112752.3930=
-769-1-baolin.liu@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798888824.gi=
+t.liubaolin@kylinos.cn?part=3D2
