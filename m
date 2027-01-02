@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.205
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889203;
-	b=yGcuspHW+S9tjEr66qW7XQpv+BtdXKVNDbfsHx105JPGOSyK1EzCyBG6/wSI5i6/aq+1
-	 9x0LtEQ5JF0cEf8/iLVyiQdZHx7ZLOfGggF/JdASsjvLwcpcS8J6HDMMHSXxTFw8PHtpr
-	 YAmtTTSJwvZlzS2XNDuWPNvvZb/WgGYOoY+nglPT+buVs1MJwHEIYvYhVTPc4XloN4UsF
-	 UITXvQU12IFzzeBkCL1I030gBgVAjYb+0hY8y76AxSkJikeHfxPvh74qglUfLazwZVFfE
-	 tTkJfGLBPxrVLvYKe89SBjBLKi4WVAJpw1ctm5MlixhsywQB2G67yv1xHkAJ5uKWU1A==
+	t=1798889296;
+	b=H7b00TlrH4kols4FOOjiOm2ymXfz4uwOFw1uZTMZFQB8dZL/Nbr5FxL0R3Bm3WW59p1I
+	 7ZpqFzNSOAZQ2wp/Q4ZEiIFe+l0B6mxHJOg9HBSdCmUGgxKUvbZB8x19sjxJ8+W7FpSbN
+	 U5IIBMnAPZjBI2zzlVBYMgHBr3IOrEID9x3noSf8zrGfnyhTJaNz6Jvq9t6qcWSAKY0dz
+	 NxZrap8tD9QG1yEFO1FYGDGpl8BDmvUKpYHYiHmBDTUf4oMtfbram5FOlO4Q6VR7jnS8d
+	 eu3GHJT8CqSeu5+JYpLWHfieITG0RqhEoW7ExdZgG4C5NA53bRqWDvRgKFcvE4XPTSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798889296;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WaZp4ndUBheNOAAK1k6tNVUmf6vmm/a4sE4sLwWiqRM=;
-	b=XiWZ661T3HGocsTeZCnPNkAq7nFKdkaX1qOKZWIVPXRIUYWfshZnrU9oETK02fs/dto3
-	 iA/bkj4BekMmOF6AOwZIBfS95MAptPrKLykIjfJW7yUaVbGIJ5X/gjkHcuLXtx9libmMw
-	 EBAlgg3iwI8mqjCTnkvbn8jP+H9Ad3fi213VypbjQHr+FZnOi2WAkA1T7XzG2y3o96Fje
-	 Jm6XBCqqd7637sBIY/EpFEQOYEQ6I4SlhUiVqmLt9JKtjVub5m8lD11o/dBg9y02ylnrX
-	 8VC+qhcifO+14MKGrk/wwSv+clVhEwLspyxLR8nFnj/E8k7spYTIviy2iJY/OKZEizg==
+	bh=O4oYmmAqLqPJkjlPqOGGBcZVSeSj6V/Uk7nXiEHAzcQ=;
+	b=Ji9ufEEjNp43XWxbVv74QqFCf+MdvyIDlJjCT+7iFL8PZ+ghGur0wjmrdLxmkAW/AKSj
+	 F8Op+fG70tzkm1YnGH3dRh+/j5uzn/TyfWptjEsWFox9yvqTiap0KkEkUA6DTFVhjpjQ3
+	 zP7e08+MT/dCYimxIEvVPXdQtCmXXd1EW3jlvGe21PY/Rilu8JIjqTawhTG54iKnc+Rn/
+	 eMKXrYw4RkvsgIYsfgRq2eGct+ziU1nas1tjGOUVNweQZQ3bko3ijWw6Ruu/hg+7Ixt3K
+	 KgMFIbb23W8gvqREE5W4NUTE5uU+41h4g+v1bZk7+h6ZmM5rUMQ6fkIfVtRKpmbtYPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YBDFNwtt;
-	arc=none smtp.remote-ip=95.215.58.76
-Received: from out-76.mta1.migadu.com (out-76.mta1.migadu.com [95.215.58.76])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RAzAzMQE;
+	arc=none smtp.remote-ip=91.218.175.205
+Received: from out-205.mta0.migadu.com (unknown [91.218.175.205])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8405606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8405606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C876606A683
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C876606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YBDFNwtt
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RAzAzMQE
 X-Envelope-To: ntfs@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=4z5Pj4h77DNJHK4QY8eqIPeA7PThODu4hzUS7jBrrwE=;
+DKIM-Signature: a=rsa-sha256; bh=0ICmxbzrETOJmTNrAvrjueOrzBB9UIh4IdoNsvkUZhM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798889200; v=1; x=1799494000;
- b=YBDFNwtt8fmaBdliudpg2IK7ejWH17EHgM/BsQCgXhTjWx7Xz7fVBrotmGdm5nCBbjpbLk+3
- AoIP8ALLdjysIsQKJE0MCRoKlL1HnkmVFZRGpOMKC7H1vVWa0o4B4kfyyXws99LHlxndEUiu+es
- 4LaktMAKANYHCVRy0QQqAHF4=
+ t=1798889288; v=1; x=1799494088;
+ b=RAzAzMQEZb+CThbzEeZGHIIm2TbVqNSWb3qusXOWZVIEy77JX9ISqL5iT6QvwQ4ohdTrpobg
+ FzbuDFnCzNKfZ9SSgPHruAkovfNLl1whAXVi9IlAcV2bekRVHRl5/ypJra2aCKcNSF3uSDL2njN
+ xbJ2iAdoO3ywSklM6m9LRr1g=
 X-Envelope-To: ntfs@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id cd0eba67b8fd36fb;
-	Sat, 02 Jan 2027 11:26:40 +0000
-X-Mizu-Trace-ID: cd0eba67b8fd36fb
+Received: by smtp.migadu.com with ESMTPS id 131a7273ab515084;
+	Sat, 02 Jan 2027 11:28:04 +0000
+X-Mizu-Trace-ID: 131a7273ab515084
 X-Migadu-Flow: FLOW_OUT
 From: baolin.liu@linux.dev
 To: linkinjeon@kernel.org,
@@ -53,12 +53,12 @@ To: linkinjeon@kernel.org,
 Cc: ntfs@lists.linux.dev,
 	Baolin Liu <liubaolin@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] ntfs: flush directory index allocation in ntfs_dir_fsync()
-Date: Sat,  2 Jan 2027 19:26:34 +0800
-Message-ID: <20270102112634.3930480-1-baolin.liu@linux.dev>
+Subject: [PATCH v2] ntfs: report physical address of resident extents in fiemap
+Date: Sat,  2 Jan 2027 19:27:52 +0800
+Message-ID: <20270102112752.3930769-1-baolin.liu@linux.dev>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224151735.665840-1-baolin.liu@linux.dev>
-References: <20261224151735.665840-1-baolin.liu@linux.dev>
+In-Reply-To: <20261224151752.665884-1-baolin.liu@linux.dev>
+References: <20261224151752.665884-1-baolin.liu@linux.dev>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -72,86 +72,209 @@ Content-Transfer-Encoding: 8bit
 
 From: Baolin Liu <liubaolin@kylinos.cn>
 
-A directory's non-resident $INDEX_ALLOCATION blocks live in a separate
-attribute inode, which ntfs_dir_fsync() never flushes.  After fsync() on
-a directory whose index has grown past $INDEX_ROOT, a crash loses the
-directory updates and can leave index blocks with invalid signatures.
+iomap->addr stays 0 for IOMAP_INLINE mappings, so fiemap reports
+fe_physical = 0, the boot sector, for every resident file, which
+fiemap-tester rejects.
 
-Write back the $INDEX_ALLOCATION and $BITMAP attribute inodes with
-filemap_write_and_wait() before the MFT record, which also reports the
-errors of an earlier writeback, and propagate the errors.
+Give fiemap its own iomap begin, ntfs_fiemap_iomap_begin(), that derives
+the on-disk offset of the resident value from the $MFT runlist.  The
+mapping ends where the clusters of the MFT record stop being adjacent,
+and a failed lookup is returned as an error instead of address 0.  The
+read and seek paths are left alone.
 
-Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 
 ---
 Changes since v1:
-- Use filemap_write_and_wait() instead of write_inode_now(), which hid
-  the errors of an earlier writeback.
-- Use ntfs_attr_ilookup().
----
- fs/ntfs/dir.c | 35 +++++++++++++++++++++++++----------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+- Look up the address for fiemap only; reads and seeks no longer take
+  the $MFT runlist lock.
+- Split the extent where the clusters of the MFT record are not
+  adjacent.
+- Return an error when the $MFT lookup fails.
 
-diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
-index 3cf5274ed340..9f7c312ca36c 100644
---- a/fs/ntfs/dir.c
-+++ b/fs/ntfs/dir.c
-@@ -1145,8 +1145,7 @@ static int ntfs_dir_fsync(struct file *filp, loff_t start, loff_t end,
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct inode *parent_vi, *ia_vi;
--	int err, ret;
--	struct ntfs_attr na;
-+	int err, ret = 0;
+The two bytes the update sequence fixup puts at the end of each
+512-byte sector of an MFT record are not file data, so the reported
+range is not a verbatim copy across sector ends.  The extent is
+reported as FIEMAP_EXTENT_DATA_INLINE; iomap cannot set
+FIEMAP_EXTENT_ENCODED.
+---
+ fs/ntfs/file.c  |  2 +-
+ fs/ntfs/iomap.c | 94 ++++++++++++++++++++++++++++++++++++++++++++++---
+ fs/ntfs/iomap.h |  1 +
+ 3 files changed, 91 insertions(+), 6 deletions(-)
+
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index a947b25ece95..c4d01596e397 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1346,7 +1346,7 @@ int ntfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 	if (NInoWofCompressed(NTFS_I(inode)))
+ 		return -EOPNOTSUPP;
  
- 	ntfs_debug("Entering for inode 0x%llx.", ni->mft_no);
+-	return iomap_fiemap(inode, fieinfo, start, len, ntfs_read_iomap_next);
++	return iomap_fiemap(inode, fieinfo, start, len, ntfs_fiemap_next);
+ }
  
-@@ -1189,19 +1188,35 @@ static int ntfs_dir_fsync(struct file *filp, loff_t start, loff_t end,
- 		return err;
- 	inode_lock(vi);
+ static const char *ntfs_get_link(struct dentry *dentry, struct inode *inode,
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 5a1a51e1c795..226398cca3ec 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -80,8 +80,28 @@ const struct iomap_write_ops ntfs_iomap_folio_ops = {
+ 	.put_folio = ntfs_iomap_put_folio,
+ };
  
-+	/* If the index allocation attribute inode is in memory sync it, too. */
-+	ia_vi = ntfs_attr_ilookup(vi, AT_INDEX_ALLOCATION, I30, 4);
-+	if (ia_vi) {
-+		/*
-+		 * Besides flushing the folios, this reports errors that an
-+		 * earlier writeback of the mapping left behind, which
-+		 * write_inode_now() misses once the inode is clean.
-+		 */
-+		err = filemap_write_and_wait(ia_vi->i_mapping);
-+		iput(ia_vi);
-+		if (err && !ret)
-+			ret = err;
-+	}
++/*
++ * ntfs_mft_lcn - look up the cluster holding a byte of an MFT record
++ * @vol:		volume the record belongs to
++ * @file_ofs:		byte offset into $MFT
++ *
++ * Return the logical cluster number, or a negative LCN_ code.
++ */
++static s64 ntfs_mft_lcn(struct ntfs_volume *vol, u64 file_ofs)
++{
++	struct ntfs_inode *mft_ni = NTFS_I(vol->mft_ino);
++	s64 vcn = ntfs_bytes_to_cluster(vol, file_ofs);
++	s64 lcn;
 +
- 	/* If the bitmap attribute inode is in memory sync it, too. */
--	na.mft_no = vi->i_ino;
--	na.type = AT_BITMAP;
--	na.name = I30;
--	na.name_len = 4;
--	bmp_vi = ilookup5(vi->i_sb, vi->i_ino, ntfs_test_inode, &na);
-+	bmp_vi = ntfs_attr_ilookup(vi, AT_BITMAP, I30, 4);
- 	if (bmp_vi) {
--		write_inode_now(bmp_vi, !datasync);
-+		err = filemap_write_and_wait(bmp_vi->i_mapping);
- 		iput(bmp_vi);
-+		if (err && !ret)
-+			ret = err;
- 	}
--	ret = __ntfs_write_inode(vi, 1);
-+	err = __ntfs_write_inode(vi, 1);
-+	if (err && !ret)
-+		ret = err;
++	down_read(&mft_ni->runlist.lock);
++	lcn = ntfs_attr_vcn_to_lcn_nolock(mft_ni, vcn, false);
++	up_read(&mft_ni->runlist.lock);
++	return lcn;
++}
++
+ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, loff_t length,
+-		unsigned int flags, struct iomap *iomap, bool keep_mrec_lock)
++		unsigned int flags, struct iomap *iomap, bool keep_mrec_lock,
++		bool fiemap)
+ {
+ 	struct ntfs_inode *base_ni, *ni = NTFS_I(inode);
+ 	struct ntfs_attr_search_ctx *ctx;
+@@ -132,6 +152,59 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 	iomap->inline_data = kattr;
+ 	iomap->offset = 0;
+ 	iomap->length = attr_len;
++	if (fiemap) {
++		/*
++		 * A resident value is stored inside an MFT record, that is in
++		 * the $MFT data attribute.  Report where the part of the value
++		 * starting at @offset lies.  With clusters smaller than an MFT
++		 * record the record can occupy clusters that are not adjacent,
++		 * so follow the clusters of the record and end the mapping
++		 * where they stop being adjacent on disk.
++		 *
++		 * On disk the last two bytes of every 512-byte sector of the
++		 * record hold the update sequence number in place of file
++		 * data, so the reported range is not a verbatim copy of the
++		 * data across sector ends.  The extent is reported as data
++		 * that is inline with metadata.
++		 */
++		struct ntfs_volume *vol = base_ni->vol;
++		u64 file_ofs = ((u64)base_ni->mft_no << vol->mft_record_size_bits) +
++			       ((u8 *)kattr - (u8 *)ctx->mrec) + offset;
++		loff_t len = min_t(loff_t, attr_len - offset,
++				   vol->cluster_size -
++				   ntfs_bytes_to_cluster_off(vol, file_ofs));
++		s64 lcn;
++
++		lcn = ntfs_mft_lcn(vol, file_ofs);
++		if (lcn < 0) {
++			err = lcn == LCN_ENOMEM ? -ENOMEM : -EIO;
++			goto out;
++		}
++
++		/*
++		 * @len starts inside the first cluster of the mapping, so the
++		 * cluster at @file_ofs + @len is the one after the
++		 * @len / cluster_size clusters that follow it.
++		 */
++		while (len < attr_len - offset) {
++			s64 next_lcn = ntfs_mft_lcn(vol, file_ofs + len);
++
++			if (next_lcn < 0) {
++				err = next_lcn == LCN_ENOMEM ? -ENOMEM : -EIO;
++				goto out;
++			}
++			if (next_lcn != lcn + 1 + (len >> vol->cluster_size_bits))
++				break;
++			len += vol->cluster_size;
++		}
++
++		iomap->bdev = inode->i_sb->s_bdev;
++		iomap->addr = ntfs_cluster_to_bytes(vol, lcn) +
++			      ntfs_bytes_to_cluster_off(vol, file_ofs);
++		iomap->inline_data = kattr + offset;
++		iomap->offset = offset;
++		iomap->length = min_t(loff_t, len, attr_len - offset);
++	}
  
--	write_inode_now(vi, !datasync);
-+	err = write_inode_now(vi, !datasync);
-+	if (err && !ret)
-+		ret = err;
+ out:
+ 	if (ctx)
+@@ -273,20 +346,21 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
  
- 	write_inode_now(vol->mftbmp_ino, 1);
- 	down_write(&vol->lcnbmp_lock);
+ static int __ntfs_read_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 		unsigned int flags, struct iomap *iomap, struct iomap *srcmap,
+-		bool need_unwritten, bool keep_mrec_lock)
++		bool need_unwritten, bool keep_mrec_lock, bool fiemap)
+ {
+ 	if (NInoNonResident(NTFS_I(inode)))
+ 		return ntfs_read_iomap_begin_non_resident(inode, offset, length,
+ 				flags, iomap, need_unwritten);
+ 	return ntfs_read_iomap_begin_resident(inode, offset, length,
+-					     flags, iomap, keep_mrec_lock);
++					     flags, iomap, keep_mrec_lock,
++					     fiemap);
+ }
+ 
+ static int ntfs_read_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
+ {
+ 	return __ntfs_read_iomap_begin(inode, offset, length, flags, iomap,
+-			srcmap, true, true);
++			srcmap, true, true, false);
+ }
+ 
+ static int ntfs_read_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+@@ -302,6 +376,16 @@ static int ntfs_read_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+ DEFINE_IOMAP_ITER_NEXT_END(ntfs_read_iomap_next, ntfs_read_iomap_begin,
+ 		ntfs_read_iomap_end);
+ 
++static int ntfs_fiemap_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
++		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
++{
++	return __ntfs_read_iomap_begin(inode, offset, length, flags, iomap,
++			srcmap, true, true, true);
++}
++
++DEFINE_IOMAP_ITER_NEXT_END(ntfs_fiemap_next, ntfs_fiemap_iomap_begin,
++		ntfs_read_iomap_end);
++
+ /*
+  * Check that the cached iomap still matches the NTFS runlist before
+  * iomap_zero_range() is called. if the runlist changes while iomap is
+@@ -339,7 +423,7 @@ static int ntfs_seek_iomap_begin(struct inode *inode, loff_t offset, loff_t leng
+ 		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
+ {
+ 	return __ntfs_read_iomap_begin(inode, offset, length, flags, iomap,
+-			srcmap, false, false);
++			srcmap, false, false, false);
+ }
+ 
+ static int ntfs_zero_read_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+diff --git a/fs/ntfs/iomap.h b/fs/ntfs/iomap.h
+index 726bd3e5f0f1..dbd62a568174 100644
+--- a/fs/ntfs/iomap.h
++++ b/fs/ntfs/iomap.h
+@@ -13,6 +13,7 @@
+ #include "inode.h"
+ 
+ DECLARE_IOMAP_ITER_NEXT(ntfs_read_iomap_next);
++DECLARE_IOMAP_ITER_NEXT(ntfs_fiemap_next);
+ DECLARE_IOMAP_ITER_NEXT(ntfs_seek_iomap_next);
+ DECLARE_IOMAP_ITER_NEXT(ntfs_page_mkwrite_iomap_next);
+ DECLARE_IOMAP_ITER_NEXT(ntfs_dio_iomap_next);
 
 base-commit: 8f2594c03330da34064cffa0a205336c72921feb
 -- 
