@@ -1,50 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798879039;
-	b=2q9dfb0JkiAFaX7zNXuEq1+C46lZM5G+fg/Cbkg4K6CaMmyEb5cvfziUzuEbgbMUcJTP
-	 0mRpbJ7AlnN449YzoVL4QQYiDtkkaTK3v7PTQGQ5qU9jbAMzxdA4U4NKjXrH3q/IdEKys
-	 vGj77bkEQsAIvIw8Fcy0pUXNp1ulZ2B9q5l7+Xaae8rUTIN40m4h9828eziNzBwmGS4jC
-	 DkTiXGJHcnnXnfxHoWpDX5A6f2atSvGzFiDdSywvoKaa7zU3uoaGB29LRwAG9/Yu5ck0Q
-	 ac+Jfy4rH7ahAjAj2o3zoiV97ZGNyLFj4ZKWQkP7UcU4cIADnQcgGD5BsadAwiQYEyg==
+	t=1798889184;
+	b=orLXF5+NXdOn13uT8nQHDqzOcWI6Xktbd3M2bb6TqWrWIs8SICQS+o8w7m1fXvVVgO2P
+	 WakkRsbhTW5fz8lljr7k7WlqKj4Yy7ZAP4ujc0GkLpZpvFhCrC4dt0PfaKaDYjB94SA3r
+	 Gz9pdiQ9EMdyFy/L9iu6sljK77+oUSz2EJRM+GnY46gdopStY6eL4QWT65d+f3HgfTgFZ
+	 dvR0LWkEPi4LV+JF4R09Dz8esOk5ycd0mq/7Ricb8CuJbdu+j+BAptaIDetGQ+sFuFYdY
+	 e5LOdykqhKDj8o4dexRYZsEzv99bQmTBsjWglhyGOi1TFuNUmv6ags8QZ8R/61h+Ipg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879039;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=2gWY2WMqCyUBnHCTv2/rHQ40n2H7aNYClo46dV4b77g=;
-	b=Vpgee2ULIUqCMEGyJY2AAZwTPEUruSyjVF9tH7d18kfpfLGlYns/P8rWx5YzBPRuMPcu
-	 8sN5UlNljQVjIf1N/BZ4z5DxyrSHihK+GSOAsZh5DM6uq4auyqAj49lfwAhvzE30BlRmH
-	 SXiiRVsVtraxftMYHjnAeanPa7J1oALo8+vM11LfMgXA8AcbCXgMFNlFsaCAVM1uCY5lB
-	 8jL+MUfaYnZqkkdPuWkKieB896+Ba4HsAeThxN2P0y9JFxmpKnFKLaWGu1HfcH8+NfkqU
-	 TrUjP5XoNbhBMABshNpOKAxyiZjDzPgXtKRjjLP4liT66rg6SKiPHCdsO7OwckOefiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798889184;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ItXpPlDRxFHh0gBTmJ7OK3l7MQF2IH03UsmjuNslDUI=;
+	b=uR1TiGrqwGRBFMCOWm39axO/h9VD5fsue5NhbCvyHNNI5z3R4985qS3U5Nmbi+sQ1YX9
+	 ITeN2FzGkDccgmb5XfCyC8PeC1tvYjKrO6ofEKF/oHXHLjEaYaYbZ4+ImUkt+cfhH+xY1
+	 K9B0CsbbqUwkUBCV0gJmqG4HlM5TOEpxRi78fwTOeSTOzNs1x6wchJ9FEkEFs5n83Djrg
+	 nYjzj7ScBoQnYOIZpz5Unch24sFLJaa639t9pv7hNXjfY5ED9XTWJOAfxceb6u53Nc53Q
+	 NFc9BXZ13MzsMWCfCsveghZPDOjBeZdTBtHwy9euKQVplB6Df/DzPE3iULpbmzkM1cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FCS8x9Qx;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OKD+AZH1;
+	arc=none smtp.remote-ip=95.215.58.72
+Received: from out-72.mta1.migadu.com (unknown [95.215.58.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644DB606A31F
-	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 08:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 644DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B086606A31F
+	for <ntfs@lists.linux.dev>; Sat,  2 Jan 2027 11:26:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B086606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FCS8x9Qx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=2gWY2WMqCyUBnHCTv2/rHQ40n2H7aNYClo46dV4b77g=;
-	b=FCS8x9QxfY1ZEWiweLg+vceTEXukz2gELSfSBCfoz/0B0Kr69sGoTRt0OZambV
-	g4cuFw2CCLekF07xZsQZFDzVmLBwfFaIAFm9HkkKBj4d++oMDLv3kSBNsXnvMrcJ
-	tpSsI24WUf/gnyeQvrsDbeYgNc1wzHpBy7G2icWRCqyQs=
-Received: from [IPV6:2409:8900:1fd7:d05e:9270:2749:f491:97da] (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3v14vtzhrQ2bqSw--.8456S2;
-	Sat, 02 Jan 2027 16:37:04 +0800 (CST)
-Message-ID: <b2fa2ba2-5ce1-4e4c-842d-1d8af5a95c9f@163.com>
-Date: Sat, 2 Jan 2027 16:37:03 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OKD+AZH1
+X-Envelope-To: ntfs@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=6fdUcxWHvZLBD1Fjggn2Dmf0g3M6HHNl/ERLpYKQ9PI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798889181; v=1; x=1799493981;
+ b=OKD+AZH132kFCUzE6dTy5ew1I7D3dpuYUe2H1B/XhNhJ/1PCU/ACQmmxTMPGj8iOZuNAJ0p+
+ BEDRuA2dSB032jZRpFkXgux6qNTMF23uwSYTdu+dj1tvhh0cd4ArreBPZ5T6wi14d7LylFG6JSD
+ RdwwvuGLBnV4rExuVGINsR1g=
+X-Envelope-To: ntfs@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 79f14f6b48cdde33;
+	Sat, 02 Jan 2027 11:26:21 +0000
+X-Mizu-Trace-ID: 79f14f6b48cdde33
+X-Migadu-Flow: FLOW_OUT
+From: baolin.liu@linux.dev
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	Baolin Liu <liubaolin@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ntfs: allow negating boolean mount options
+Date: Sat,  2 Jan 2027 19:26:11 +0800
+Message-ID: <20270102112611.3930400-1-baolin.liu@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224151715.665766-1-baolin.liu@linux.dev>
+References: <20261224151715.665766-1-baolin.liu@linux.dev>
 X-Mailing-List: ntfs@lists.linux.dev
 List-Id: <ntfs.lists.linux.dev>
 List-Post: <mailto:ntfs@lists.linux.dev>
@@ -54,79 +68,79 @@ List-Unsubscribe: <mailto:ntfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ntfs: mark MFT record dirty after root index
- truncation
-To: =?UTF-8?Q?Og=C3=BCn_Mert?= <ogunm61@gmail.com>, linkinjeon@kernel.org
-Cc: hyc.lee@gmail.com, ntfs@lists.linux.dev
-References: <20270102060646.8626-1-ogunm61@gmail.com>
- <20270102063101.13941-1-ogunm61@gmail.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20270102063101.13941-1-ogunm61@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v14vtzhrQ2bqSw--.8456S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4UCFykGw1UAryxtFyDtrb_yoW8AFy7pr
-	ZrCFn2kw4kJr17CFs3KF47KFWI9ws7K3yUGrWUCw17W393Xr18JF109r1rXwn7trWfC34r
-	JF4qvrZxJa1jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UjYLPUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RHirWs4tzH4pgAA38
 
+From: Baolin Liu <liubaolin@kylinos.cn>
 
+ntfs_parameters[] declares show_sys_files, showmeta, case_sensitive,
+sys_immutable, hide_dot_files, windows_names, acl and discard with
+fsparam_flag(), so their negated forms are rejected as unknown options
+although ntfs_parse_param() already handles them.  Switch to
+fsparam_flag_no(), and accept noacl without CONFIG_NTFS_FS_POSIX_ACL
+as well, dropping the SB_POSIXACL flag that mount(2) may have passed
+down.  This is the "mount -o noacl" failure seen with xfstests
+generic/696.
 
-在 2027/1/2 14:31, Ogün Mert 写道:
-> When ntfs_index_rm_node() replaces an entry in the resident
-> $INDEX_ROOT and the size does not change, the truncate path can
-> return without marking the MFT record dirty, so the replacement
-> may never reach disk. This leaves a stale entry in the root.
-> 
-> Mark the record dirty after a successful truncation.
-> 
-> Fixes: 0a8ac0c1fa0b ("ntfs: update directory operations")
-> Signed-off-by: Ogün Mert <ogunm61@gmail.com>
-> ---
-> Changes since v1:
-> - Add the Fixes trailer suggested by the Sashiko review.
-> 
->   fs/ntfs/index.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-> index f80cd42ed..3c5b8f5bb 100644
-> --- a/fs/ntfs/index.c
-> +++ b/fs/ntfs/index.c
-> @@ -2112,10 +2112,13 @@ static int ntfs_index_rm_node(struct ntfs_index_context *icx)
->   	ntfs_ie_delete(ih, entry);
->   	ntfs_ie_insert(ih, ie, entry);
->   
-> -	if (icx->is_in_root)
-> +	if (icx->is_in_root) {
->   		ret = ntfs_ir_truncate(icx, new_size);
-> -	else
-> +		if (!ret)
-> +			mark_mft_record_dirty(icx->actx->ntfs_ino);
-> +	} else {
->   		ret = ntfs_icx_ib_write(icx);
-> +	}
->   	if (ret)
->   		goto out2;
->   
+Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 
-Hi Ogün,
-    The stale entry described in the commit message does not occur
-through the current callers: ntfs_index_remove(),
-ntfs_delete_reparse_index() and ntfs_delete_object_id_index() all
-call mark_mft_record_dirty() as soon as ntfs_index_rm() returns.  On
-22555a08b765, deleting the file whose entry is the node entry in the
-$INDEX_ROOT of a directory with 900 files leaves the replacement on
-disk right after sync().
+---
+Changes since v1:
+- Clear SB_POSIXACL on noacl without CONFIG_NTFS_FS_POSIX_ACL too, where
+  it made chmod() fail with EOPNOTSUPP.
+---
+ fs/ntfs/super.c | 24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-    Marking the record here as well does no harm, and I am fine with the 
-patch going in as it is.
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 6d861d171552..b146c51e5c83 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -116,18 +116,18 @@ static const struct fs_parameter_spec ntfs_parameters[] = {
+ 	fsparam_string("nls",			Opt_nls),
+ 	fsparam_string("iocharset",		Opt_charset),
+ 	fsparam_enum("errors",			Opt_errors, ntfs_param_enums),
+-	fsparam_flag("show_sys_files",		Opt_show_sys_files),
+-	fsparam_flag("showmeta",		Opt_show_meta),
+-	fsparam_flag("case_sensitive",		Opt_case_sensitive),
++	fsparam_flag_no("show_sys_files",	Opt_show_sys_files),
++	fsparam_flag_no("showmeta",		Opt_show_meta),
++	fsparam_flag_no("case_sensitive",	Opt_case_sensitive),
+ 	fsparam_flag("disable_sparse",		Opt_disable_sparse),
+ 	fsparam_s32("mft_zone_multiplier",	Opt_mft_zone_multiplier),
+ 	fsparam_u64("preallocated_size",	Opt_preallocated_size),
+-	fsparam_flag("sys_immutable",		Opt_sys_immutable),
++	fsparam_flag_no("sys_immutable",	Opt_sys_immutable),
+ 	fsparam_flag("nohidden",		Opt_nohidden),
+-	fsparam_flag("hide_dot_files",		Opt_hide_dot_files),
+-	fsparam_flag("windows_names",		Opt_check_windows_names),
+-	fsparam_flag("acl",			Opt_acl),
+-	fsparam_flag("discard",			Opt_discard),
++	fsparam_flag_no("hide_dot_files",	Opt_hide_dot_files),
++	fsparam_flag_no("windows_names",	Opt_check_windows_names),
++	fsparam_flag_no("acl",			Opt_acl),
++	fsparam_flag_no("discard",		Opt_discard),
+ 	fsparam_flag("sparse",			Opt_sparse),
+ 	fsparam_flag("nocase",			Opt_nocase),
+ 	fsparam_enum("native_symlink",		Opt_native_symlink, ntfs_native_symlink_enums),
+@@ -246,6 +246,14 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 			fc->sb_flags &= ~SB_POSIXACL;
+ 		break;
+ #else
++		/*
++		 * mount(2) hands MS_POSIXACL down in fc->sb_flags as well, so
++		 * noacl has to drop it here as it does with ACL support enabled.
++		 */
++		if (!result.boolean) {
++			fc->sb_flags &= ~SB_POSIXACL;
++			break;
++		}
+ 		return -EINVAL;
+ #endif
+ 	case Opt_discard:
 
-Thanks,
-Baolin
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+base-commit: 8f2594c03330da34064cffa0a205336c72921feb
+-- 
+2.53.0
 
